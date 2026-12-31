@@ -68,6 +68,23 @@ When the whole file is complete, add the [completion marker](notes.md#completion
 
 ## Running the built game
 
-Place the compiled `hlboot.dat` alongside the game's `res.pak`, language data, matching HashLink runtime libraries, and `steam.hdll` (or a compatible stub). Launch it with the HashLink VM. The repository does not include the original game files or platform libraries.
+The repository does not include the game's assets or libraries, so you need an installed copy of the game. The script below is for Linux. It downloads [HashLink](https://github.com/HaxeFoundation/hashlink) 1.16, copies the game's native libraries and language data into `deadcells/bin/run`, and builds the game there with debug information:
+
+```bash
+bash tools/prepare_run.sh
+deadcells/bin/run/run.sh hlboot.dat
+```
+
+Set `DEADCELLS_DIR` if the game is not in the default Steam library.
+
+Steam must be running, or the game exits at startup. It runs as Dead Cells, so achievements and Steam Cloud are live: turn off Steam Cloud for the game and back up your saves first. Saves go to `deadcells/bin/run/save`.
+
+The game needs its own native libraries: current upstream builds of them do not match the signatures the bytecode declares. Only the VM and `libhl` come from upstream.
+
+### Debugging in VS Code
+
+Install the [HashLink Debugger](https://marketplace.visualstudio.com/items?itemName=HaxeFoundation.haxe-hl) extension, open the repository root, and run **Dead Cells (debug)**. It runs the script above before each launch. Breakpoints work in the game's source and in the libraries under `.haxe405-libs`.
+
+### CI artifacts
 
 CI publishes two artifacts: `hlboot.dat` (Linux) and `hlboot-windows` (a `hlboot.dat` built with `build.windows.hxml`).

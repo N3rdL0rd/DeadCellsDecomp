@@ -1,0 +1,19 @@
+{
+  // Needs the HashLink Debugger extension (HaxeFoundation.haxe-hl) and a
+  // running Steam client: the game exits if Steam is not available.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dead Cells (debug)",
+      "type": "hl",
+      "request": "launch",
+      // Debug info names sources relative to their class path, and the adapter
+      // resolves the game's own against this directory. run.sh runs the game
+      // from bin/run.
+      "cwd": "${workspaceFolder}/deadcells/src/game",
+      "hl": "${workspaceFolder}/deadcells/bin/run/run.sh",
+      "program": "${workspaceFolder}/deadcells/bin/run/hlboot.dat",
+      "preLaunchTask": "Prepare debug run"
+    }
+  ]
+}
