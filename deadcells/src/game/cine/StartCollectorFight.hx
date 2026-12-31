@@ -63,14 +63,9 @@ class StartCollectorFight extends GameCinematic {
                     600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
+                    this.cd.unset("collectorElectric");
+                    this.boss.cd.unset("flyTeleport");
                 });
-                this.cm.__add(function() {
-        this.cd.unset("collectorElectric");
-    }, 0, null);
-                this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.unset("flyTeleport");
-    }, 0, null);
                 this.cm.__add(function() {
         var roomAt3: Room;
         var levelMap3: LevelMap;
@@ -208,14 +203,9 @@ class StartCollectorFight extends GameCinematic {
                     600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
                     pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
                     2000;
+                    this.cd.unset("collectorElectric");
+                    this.boss.cd.unset("flyTeleport");
                 });
-                this.cm.__add(function() {
-        this.cd.unset("collectorElectric");
-    }, 0, null);
-                this.cm.__add(function() {
-        var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd.unset("flyTeleport");
-    }, 0, null);
                 this.cm.__add(function() {
         var roomAt3: Room;
         var levelMap3: LevelMap;

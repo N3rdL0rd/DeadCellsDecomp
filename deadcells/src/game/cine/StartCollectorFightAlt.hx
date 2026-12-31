@@ -347,40 +347,17 @@ class StartCollectorFightAlt extends GameCinematic {
                     this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                    this.cd.setS("fxSwitchPhase", 2.0);
+                    this.boss.spr.get_anim().stopWithStateAnims();
+                    this.boss.spr.get_anim().play("teleport", null, null).loop(null);
+                    200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                    300 >> hero.spr.get_anim().play("travolta", null, null);
+                    600 >> ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
+                    2000;
+                    this.cd.unset("collectorElectric");
+                    this.boss.cd.unset("flyTeleport");
                 });
-                this.cm.__add(function(): Void {
-        var langT: CdInst;
-        this.cd.setS("fxSwitchPhase", 2.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("teleport", null, null).loop(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
-        }, 600, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function() {
-        this.cd.unset("collectorElectric");
-    }, 0, null);
-                this.cm.__add(function() {
-        this.boss.cd.unset("flyTeleport");
-    }, 0, null);
                 this.cm.__add(function(): Void {
         var roomAt: Room;
         var levelMap: LevelMap;

@@ -33,114 +33,43 @@ class MajorItemFound extends GameCinematic {
             200;
             this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, 1200.0).end(this.cm.signal.bind((null : Dynamic)));
             this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, 800.0);
+            this.cd.setS("shake", 99999.0);
+            end;
+            300;
+            this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0).end(this.cm.signal.bind((null : Dynamic)));
+            end;
+            hero.spr.get_anim().unsuspend();
+            this.cd.unset("shake");
+            pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 4477883, 0.9);
+            hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+            this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20>(hero.cx + hero.xr) * 24.0, 300.0);
+            this.tw.createMs(this.icon.y, hero.get_headY() - 20.0, 450.0);
+            600;
+            pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 2596568);
+            1000;
+            hero.spr.get_anim().play("secretPortal", null, null);
+            this.cd.setF("shake", 99999.0 * this.cd.baseFps, true, null);
+            750;
+            hero.spr.get_anim().suspend();
+            pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+            100;
+            pr.Game.ME.curLevel.fx.flashMask(4105418, 0.5, 0.3);
+            pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 4105418);
+            this.icon.set_visible(false);
+            200;
+            hero.setHeadMode(tool.HeadMode.Electric(905458, 2981185), 1.2, null);
+            1400;
+            hero.applyItemPickEffect(e, item);
+            if (onComplete != null) {
+                onComplete(true);
+            }
+            hero.spr.get_anim().unsuspend();
+            hero.spr.get_anim().stopWithStateAnims();
+            400;
+            200;
+            e.destroy();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var getCdObject: CdInst;
-        this.cd.setS("shake", 99999.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0).end(this.cm.signal.bind((null : Dynamic)));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().unsuspend();
-    }, 0, null);
-        this.cm.__add(function() {
-        this.cd.unset("shake");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 4477883, 0.9);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20>(hero.cx + hero.xr) * 24.0, 300.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, hero.get_headY() - 20.0, 450.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 2596568);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("secretPortal", null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var getCdObject: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("shake", 99999.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 750, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().suspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.3;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(4105418, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 4105418);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.icon.set_visible(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        hero.setHeadMode(tool.HeadMode.Electric(905458, 2981185), 1.2, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1400, null);
-        this.cm.__add(function(): Void {
-        hero.applyItemPickEffect(e, item);
-    }, 0, null);
-        if (onComplete != null) {
-            this.cm.__add(function(): Void {
-        onComplete(true);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().unsuspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        e.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function update(): Void {
