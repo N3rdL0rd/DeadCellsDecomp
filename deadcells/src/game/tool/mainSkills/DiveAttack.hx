@@ -1342,7 +1342,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         }
         this.hero.lockControlsS(d);
         this.hero.onInvisibilityBreakingAction();
-        for (s in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 22462) : Array<en.ltrap.Spikes>)) {
+        for (s in (cast this.hero._level.entitiesByClass.get(22462) : Array<en.ltrap.Spikes>)) {
             var hero63: en.Hero = this.hero;
             var heroRadius: Float = hero63.radius;
             var sRadius: Float = s.radius;
@@ -1365,7 +1365,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         this.hero.breakBreakableGround(this.hero.cx, this.hero.cy);
         this.hero.pushFloatingPlatform(this.hero.cx, this.hero.cy, height);
         var flag:Bool;
-        for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 56837) : Array<en.inter.HiddenGroundBlock>)) {
+        for (e in (cast this.hero._level.entitiesByClass.get(56837) : Array<en.inter.HiddenGroundBlock>)) {
             if (e.cy == this.hero.cy + 1) {
                 var hero66: en.Hero = this.hero;
                 var heroCx: Int = hero66.cx;

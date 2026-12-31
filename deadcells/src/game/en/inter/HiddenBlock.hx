@@ -266,7 +266,7 @@ class HiddenBlock extends en.Interactive {
         }
         this._level.fx.hiddenBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
         var gameLog: LogManager = this._level.game.log;
-        var inlineL113: String = Lang.t.get("Secret découvert",null);
+        var text: String = Lang.t.get("Secret découvert",null);
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam417):
@@ -296,7 +296,7 @@ class HiddenBlock extends en.Interactive {
             case BossRushStatueUnlock(enumParam428):
                 item3 = Assets.getItem(enumParam428);
         }
-        gameLog.text(inlineL113, 16777215, item3, 0.6);
+        gameLog.text(text, 16777215, item3, 0.6);
         tool.vote.SecretTip.onSecretFound();
         Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_secret);
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;

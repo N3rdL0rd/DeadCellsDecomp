@@ -50,7 +50,7 @@ class PullBomb extends en.LevelTrap {
         }
         this._level.fx.customMask(16763904, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this._level.fx.pullTrapDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16757504);
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+        for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
             if (this.tryToApplyForce(e, -0.85)) {
                 if (this.isOpponent(e)) {
                     if (Data.truelle == null) {
@@ -686,7 +686,7 @@ class PullBomb extends en.LevelTrap {
             }
         }
         if (this.skill.chargeF > 0.0) {
-            for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+            for (e2 in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
                 this.tryToApplyForce(e2, 0.13);
             }
         }

@@ -82,8 +82,8 @@ class PerkMaster extends en.inter.Npc {
         } else {
             var n: Int = this.getAvailablePerks();
             if (n > 0) {
-                var inlineL113: String = (n > 1 ? Lang.t.get("::n:: mutations disponibles",{ _n: n }) : Lang.t.get("1 mutation disponible",null));
-                e.title(inlineL113);
+                var text: String = (n > 1 ? Lang.t.get("::n:: mutations disponibles",{ _n: n }) : Lang.t.get("1 mutation disponible",null));
+                e.title(text);
             }
             e.activate(Lang.t.get("Mutations",null), null, null);
             e.activate(Lang.t.get("Parler à Guillain",null), null, true);
@@ -181,9 +181,9 @@ class PerkMaster extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         super.lookAt(h);
-        var inlineL113: String = Lang.t.get("Hé, bonjour monsieur le prisonnier !",null);
+        var text: String = Lang.t.get("Hé, bonjour monsieur le prisonnier !",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -200,7 +200,7 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public function setDoor(wantOpen: Bool): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
+        for (e in (cast this._level.entitiesByClass.get(64804) : Array<en.inter.door.TriggeredDoor>)) {
             var roomAt: Room;
             if (e._level == null) {
                 roomAt = null;

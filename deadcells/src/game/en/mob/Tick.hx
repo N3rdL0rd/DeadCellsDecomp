@@ -54,7 +54,7 @@ class Tick extends en.Mob {
 
     public function fillBossDoor(): Void {
         this.bossDoors = ([] : Array<en.inter.door.BossDoor>);
-        for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (d in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             if (d.cx < this.cx) {
                 d.closeAndLock(null);
             }
@@ -399,7 +399,7 @@ class Tick extends en.Mob {
 
     public override function onDetectRevealer(h: en.Hero): Void {
         super.onDetectRevealer(h);
-        for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (d in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             var roomAt: Room;
             if (this._level == null) {
                 roomAt = null;

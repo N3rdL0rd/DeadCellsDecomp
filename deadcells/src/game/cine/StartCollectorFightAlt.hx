@@ -25,7 +25,7 @@ class StartCollectorFightAlt extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
+        this.boss = (cast pr.Game.ME.curLevel.entitiesByClass.get(24919) : Array<en.mob.boss.Collector>)[0];
         hero.cancelVelocities();
         hero.resetTpItems();
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
@@ -70,7 +70,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         hero.substractCells(hero.cells, true);
         if (this.boss != null) {
-            for (e in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;

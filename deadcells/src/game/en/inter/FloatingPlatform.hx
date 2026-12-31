@@ -412,7 +412,7 @@ class FloatingPlatform extends en.Interactive {
         if (this.get_floorY() != this.lastCy) {
             this.clearCol();
             this.resetLastCy();
-            for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (h.dy + h.bdy != 0.0 && this.dy < 0.0 && h.cx >= this.get_leftX() && h.cx <= this.get_rightX() && h.cy == this.lastCy + 1 && (h.ignoreGround == null || h.cy >= h.ignoreGround.untilY)) {
                     h.yr = this.yr;
                     h.cy = this.get_floorY() - 1;

@@ -168,16 +168,16 @@ class MobSelector extends GridSelector {
         }
         lockedSprite.set_visible(true);
         var nameText: Text = this.nameText;
-        var inlineL113: String;
+        var text: String;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
-            inlineL113 = Lang.t.get("VERROUILLÉ",null);
+            text = Lang.t.get("VERROUILLÉ",null);
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
             var mob3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-            inlineL113 = langT.get((cast dataMob.byId.get(mob3.id) : Rows.MobRow).name, null);
+            text = langT.get((cast dataMob.byId.get(mob3.id) : Rows.MobRow).name, null);
         }
-        nameText.set_text(inlineL113);
+        nameText.set_text(text);
         this.updateTextsPosition();
     }
 

@@ -206,9 +206,9 @@ class SewerCreature extends en.inter.Npc {
             }
         } else {
             var h2: en.Hero = this.h;
-            var inlineL113: String = (this.talkDone ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
+            var text: String = (this.talkDone ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
             if (h2.life > 0 && !h2.destroyed) {
-                h2.say(inlineL113, null, null, null);
+                h2.say(text, null, null, null);
                 if (h2.lastSay != null) {
                     var cd6: tool.Cooldown;
                     cd6 = h2.cd;
@@ -299,9 +299,9 @@ class SewerCreature extends en.inter.Npc {
             } else {
                 var h2: en.Hero;
                 h2 = this.h;
-                var inlineL113: String = (this.willShow ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
+                var text: String = (this.willShow ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
                 if (h2.life > 0 && !h2.destroyed) {
-                    h2.say(inlineL113, null, null, null);
+                    h2.say(text, null, null, null);
                     if (h2.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = h2.cd;
@@ -567,7 +567,7 @@ class SewerCreature extends en.inter.Npc {
         this._level.viewport.track(this.h, null);
         this.talkDone = true;
         gc.destroyed = true;
-        for (sc in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24790) : Array<en.inter.npc.SewerCreature>)) {
+        for (sc in (cast this._level.entitiesByClass.get(24790) : Array<en.inter.npc.SewerCreature>)) {
             if (sc != this) {
                 sc.updateProgress();
             }

@@ -167,7 +167,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(63, 99999.0);
         this.looped = false;
         this.currentPhaseStep = 1;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56619) : Array<en.ltrap.UnstablePF>)) {
+        for (e in (cast this._level.entitiesByClass.get(56619) : Array<en.ltrap.UnstablePF>)) {
             var n: Int;
             if (e._level == null) {
                 n = -1;
@@ -2046,7 +2046,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(2025848832, 2.75 * this.cd.baseFps, false);
-                for (mush in (cast pr.Level.inlineL41(this._level.entitiesByClass, 6950) : Array<en.mob.boss.gardener.Mushroom>)) {
+                for (mush in (cast this._level.entitiesByClass.get(6950) : Array<en.mob.boss.gardener.Mushroom>)) {
                     if (mush.gardenerBoss == null) {
                         mush.gardenerBoss = this;
                     }
@@ -2652,8 +2652,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initMushroom(posX: Int): Void {
-        var isLastSeed: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
-        var hasSpiker: Bool = (pr.Level.inlineL41(this._level.entitiesByClass, 43653) : Array<en.mob.Spiker>).length > 0;
+        var isLastSeed: Bool = (cast this._level.entitiesByClass.get(14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
+        var hasSpiker: Bool = (cast this._level.entitiesByClass.get(43653) : Array<en.mob.Spiker>).length > 0;
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd._hasSetF(1973420032, 15.0 * this.cd.baseFps, false)) {
             var level2: pr.Level = this._level;
             var levelMap: LevelMap;
@@ -4474,10 +4474,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
             this.giveAchievements();

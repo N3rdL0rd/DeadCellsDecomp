@@ -446,13 +446,13 @@ class Spawner extends en.Mob {
             if (this.dh != null) {
                 this.dh.reset();
                 var children: Int = 0;
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13170) : Array<en.mob.Spawnling>)) {
+                for (e in (cast this._level.entitiesByClass.get(13170) : Array<en.mob.Spawnling>)) {
                     if (e.source == this && !e.destroyed && e.life > 0) {
                         children++;
                     }
                 }
                 var closest: en.Hero = null;
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                     var value7: Float;
                     if (e == null) {
                         value7 = 99999.0;

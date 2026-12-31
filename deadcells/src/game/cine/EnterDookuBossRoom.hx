@@ -49,7 +49,7 @@ class EnterDookuBossRoom {
         this.h = hero;
         var game: pr.Game = pr.Game.ME;
         this.boss = this.h._level.boss;
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(this.h._level.entitiesByClass, 30847);
+        var bossDoors: Array<en.inter.door.BossDoor> = cast this.h._level.entitiesByClass.get(30847);
         this.boss.visible = false;
         this.boss.spr.set_visible(false);
         this.boss.setAffectS(21, 99999.0);
@@ -65,7 +65,7 @@ class EnterDookuBossRoom {
             roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.middleM = roomAt.getMarker("CustomSpot", "middle", false);
-        var manager: en.DookuManager = (pr.Level.inlineL41(this.h._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
+        var manager: en.DookuManager = (cast this.h._level.entitiesByClass.get(23126) : Array<en.DookuManager>)[0];
         this.fakeDooku = manager.fakeDooku;
         this.h.cancelMainSkills(null);
         this.h.cancelVelocities();
@@ -90,7 +90,7 @@ class EnterDookuBossRoom {
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
-            bossDoors = pr.Level.inlineL41(this.h._level.entitiesByClass, 30847);
+            bossDoors = (cast this.h._level.entitiesByClass.get(30847));
             HUD.ME.hide(null);
             if (bossDoors.length > 0) {
                 for (e in bossDoors) {
@@ -172,10 +172,10 @@ class EnterDookuBossRoom {
         this.h.spr.get_anim().stopWithStateAnims();
         this.h.closeSay();
         this.boss.closeSay();
-        for (richter in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 40569) : Array<en.inter.npc.RichterNpc>)) {
+        for (richter in (cast this.boss._level.entitiesByClass.get(40569) : Array<en.inter.npc.RichterNpc>)) {
             richter.destroy();
         }
-        for (alucard in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 60421) : Array<en.inter.npc.AlucardNpc>)) {
+        for (alucard in (cast this.boss._level.entitiesByClass.get(60421) : Array<en.inter.npc.AlucardNpc>)) {
             alucard.destroy();
         }
         var boss4: en.mob.Boss = this.boss;

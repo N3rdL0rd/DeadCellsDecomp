@@ -31,9 +31,9 @@ class PlagueDoctor extends en.inter.Npc {
             return;
         }
         if (this.cd.fastCheck.exists(882900992)) {
-            var inlineL113: String = Lang.t.get("Je sais que c'est bon, mais il ne faut pas en abuser...",null);
+            var text: String = Lang.t.get("Je sais que c'est bon, mais il ne faut pas en abuser...",null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
@@ -123,8 +123,8 @@ class PlagueDoctor extends en.inter.Npc {
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
             var spr: HSprite = this.spr;
-            var inlineL243: Float = tool.Cooldown.inlineL243(spr.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr.x = inlineL243;
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            spr.x = value;
         }
     }
 

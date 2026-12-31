@@ -44,20 +44,20 @@ class TimeDistorsion extends Power {
             itemData2 = (cast item4.getItemData());
         }
         var d: Float = cast(itemData2.props.tick, Float) + 0.1;
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             e.setAffectS(24, d);
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             if (e.parent != null && Std.is(e.parent, en.Mob)) {
                 e.setAffectS(24, d);
             }
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             if (e.parent != null && Std.is(e.parent, en.Mob)) {
                 e.setAffectS(24, d);
             }
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
             if (e.parent != null && Std.is(e.parent, en.Mob)) {
                 e.setAffectS(24, d);
             }
@@ -70,16 +70,16 @@ class TimeDistorsion extends Power {
         var owner3: Entity = this.owner;
         this.owner._level.fx.timeDistorsionEnd((owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, 192.0, 3591558);
         Audio.ME.fadeTimeDistortEffect(0.0);
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             e.removeAllAffects(24);
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             e.removeAllAffects(24);
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             e.removeAllAffects(24);
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
             e.removeAllAffects(24);
         }
     }

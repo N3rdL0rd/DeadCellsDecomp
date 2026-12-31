@@ -49,13 +49,13 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
 
     public override function onOutOfAmmoTry(): Void {
         var targetAmmo: en.loot.Ammo = null;
-        for (a in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+        for (a in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
             if (a.item == this.item && a._team == pr.Game.ME.hero._team) {
                 targetAmmo = a;
             }
         }
         if (targetAmmo == null) {
-            for (b in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (b in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 if (b.itemAmmoRef == this.item && b._team == pr.Game.ME.hero._team) {
                     targetAmmo = b.createAmmoDrop();
                     b.destroy();
@@ -174,7 +174,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         if (this.owner == null || this.owner._level == null) {
             return;
         }
-        var ammoEntities: Array<en.loot.Ammo> = pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619);
+        var ammoEntities: Array<en.loot.Ammo> = cast this.owner._level.entitiesByClass.get(60619);
         if (ammoEntities != null) {
             for (a in ammoEntities) {
                 if (a.item == this.item) {
@@ -183,7 +183,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
         }
         if (targetAmmo == null) {
-            var bulletEntities: Array<en.Bullet> = pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428);
+            var bulletEntities: Array<en.Bullet> = cast this.owner._level.entitiesByClass.get(1428);
             if (bulletEntities != null) {
                 for (b in bulletEntities) {
                     if (b.itemAmmoRef == this.item) {

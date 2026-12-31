@@ -104,9 +104,9 @@ class Banker extends en.inter.Npc {
             case 2:
                 super.say(Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_3",null), null, null, null);
             default:
-                var inlineL113: String = Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_4",null);
+                var text: String = Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_4",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;

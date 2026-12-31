@@ -82,9 +82,9 @@ class Maria extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_1",null);
+                var text: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -99,9 +99,9 @@ class Maria extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_2",null);
+                var text2: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_2",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -116,9 +116,9 @@ class Maria extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_3",null);
+                var text3: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_3",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -133,9 +133,9 @@ class Maria extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_4",null);
+                var text4: String = Lang.t.get("DLCP_MARIA_TALK_AFTER_CINE_4",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -194,9 +194,9 @@ class Maria extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var inlineL113: String = Lang.t.get("DLCP_MARIA_GREET_1",null);
+        var text: String = Lang.t.get("DLCP_MARIA_GREET_1",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

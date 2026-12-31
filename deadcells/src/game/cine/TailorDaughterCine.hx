@@ -11,9 +11,9 @@ class TailorDaughterCine extends GameCinematic {
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
-        var tailor: en.inter.npc.Tailor = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 21542) : Array<en.inter.npc.Tailor>)[0];
+        var tailor: en.inter.npc.Tailor = (cast pr.Game.ME.curLevel.entitiesByClass.get(21542) : Array<en.inter.npc.Tailor>)[0];
         var roomAt: Room;
-        for (fe in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+        for (fe in (cast pr.Game.ME.curLevel.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
             var roomAt2: Room;
             if (fe._level == null) {
                 roomAt2 = null;

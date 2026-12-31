@@ -504,7 +504,7 @@ class Castle extends BiomeDisp {
         this.renderBackground();
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         if (fxLevelCandle != null && this.lmap.infos.group != 1) {
-            for (e in (cast pr.Level.inlineL41(this.level.entitiesByClass, 20446) : Array<en.inter.exit.BgDoor>)) {
+            for (e in (cast this.level.entitiesByClass.get(20446) : Array<en.inter.exit.BgDoor>)) {
                 sbAlcovesTorches = this.sbAlcovesTorches;
                 tile = sbAlcovesTorches.tile;
                 if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {

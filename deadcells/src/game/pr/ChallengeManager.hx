@@ -32,7 +32,7 @@ class ChallengeManager extends Process implements hxbit.Serializable {
         var userUserStats: UserStats = this.lvl.game.user.userStats;
         userUserStats.challengeSucceded++;
         Achievements.setAchievement(EAchievement.EXPLO_FIRST_RIFTCHALLENGE);
-        for (id in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+        for (id in (cast this.lvl.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
             var lvlFrom: pr.Level;
             lvlFrom = this.lvl.from;
             var fromLastHeroCX: Int;

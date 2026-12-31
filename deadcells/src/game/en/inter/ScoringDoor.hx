@@ -467,9 +467,9 @@ class ScoringDoor extends en.Interactive {
     };
         } else {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-            var inlineL113: String = Lang.t.get("Impossible de l'ouvrir...",null);
+            var text: String = Lang.t.get("Impossible de l'ouvrir...",null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;

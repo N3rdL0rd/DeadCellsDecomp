@@ -148,21 +148,21 @@ class RockPile extends en.Interactive {
         if (this.cd.fastCheck.exists(1163919360)) {
             var eE3: HSprite;
             eE3 = e.e;
-            var inlineL243: Float;
-            inlineL243 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE3.x = inlineL243;
+            var value: Float;
+            value = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(1163919360);
+            eE3.x = value;
             var eE4: HSprite;
             eE4 = e.e;
-            var inlineL243_2: Float;
-            inlineL243_2 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE4.y = inlineL243_2;
+            var value2: Float;
+            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(1163919360);
+            eE4.y = value2;
         }
         i++;
     }
     if (this.cd.fastCheck.exists(1163919360)) {
         var spr3: HSprite = this.spr;
-        var inlineL243_3: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
-        spr3.x = inlineL243_3;
+        var value: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(1163919360);
+        spr3.x = value;
     }
 }
 

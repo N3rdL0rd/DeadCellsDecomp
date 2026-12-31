@@ -234,7 +234,7 @@ class Taunt extends Power {
         var pickLimit: Null<Int> = null;
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
         var troll: Bool = this.item.hasAffix("Troll");
-        for (m in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (m in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var flag: Bool;
             if (m.life > 0 && !m.destroyed && this.owner.isOpponent(m)) {
                 var owner2: Entity;

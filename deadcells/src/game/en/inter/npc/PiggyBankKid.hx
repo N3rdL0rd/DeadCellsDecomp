@@ -36,7 +36,7 @@ class PiggyBankKid extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        this.piggy = (pr.Level.inlineL41(this._level.entitiesByClass, 31900) : Array<en.inter.PiggyBank>)[0];
+        this.piggy = (cast this._level.entitiesByClass.get(31900) : Array<en.inter.PiggyBank>)[0];
         var piggy: en.inter.PiggyBank = this.piggy;
         var dir: Int = (piggy == null ? this.dir : ((piggy.cx + piggy.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var dir2: Int = (dir >= 0 ? 1 : -1);

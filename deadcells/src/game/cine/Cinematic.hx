@@ -24,12 +24,12 @@ class EnterGiantRoom extends GameCinematic {
         var game: pr.Game = pr.Game.ME;
         var boss3: en.mob.Boss = hero._level.boss;
         this.boss = Std.downcast(boss3, en.mob.boss.Giant);
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(hero._level.entitiesByClass, 47407);
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
+        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
         hero.cancelVelocities();
         hero.resetTpItems();
         if (this.boss != null) {
-            for (e in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;

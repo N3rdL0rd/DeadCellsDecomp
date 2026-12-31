@@ -87,7 +87,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function launchTentacle(cinf: Rows.StrikeRow): Void {
-        this.chain = new tool.HookChain(this.owner, "hookChain", "kunai", cast(cinf.props.range, Float) * 24.0, () -> pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068));
+        this.chain = new tool.HookChain(this.owner, "hookChain", "kunai", cast(cinf.props.range, Float) * 24.0, () -> (cast this.owner._level.entitiesByClass.get(32068)));
         this.chain.item = this.item;
         this.chain.visible = false;
         this.chain.audible = false;

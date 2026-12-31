@@ -127,7 +127,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
     }
 
     public function getScreamerWithScroll(le: pr.Level): en.mob.Screamer {
-        for (s in (cast pr.Level.inlineL41(le.entitiesByClass, 60101) : Array<en.mob.Screamer>)) {
+        for (s in (cast le.entitiesByClass.get(60101) : Array<en.mob.Screamer>)) {
             for (l in s.loots) {
                 switch ((l : LootType)) {
                     case InvItem(i):

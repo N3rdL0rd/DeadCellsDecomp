@@ -155,8 +155,4 @@ class GameData implements hxbit.Serializable {
     public function isLevelIncentivized(id: String): Bool {
         return this.currentIncentivizedLevel == id;
     }
-
-    @:extern public static inline function inlineL300(v0: Int): Int {
-        return v0 + 1;
-    }
 }

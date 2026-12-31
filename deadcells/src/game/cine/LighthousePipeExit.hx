@@ -14,11 +14,11 @@ class LighthousePipeExit extends GameCinematic {
 
     public function new() {
         super();
-        var pipe: en.inter.TopLighthouseGetAway = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 51492) : Array<en.inter.TopLighthouseGetAway>)[0];
+        var pipe: en.inter.TopLighthouseGetAway = (cast pr.Game.ME.curLevel.entitiesByClass.get(51492) : Array<en.inter.TopLighthouseGetAway>)[0];
         if (pipe == null) {
             throw "pipe not found!";
         }
-        this.hom = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
+        this.hom = (cast pr.Game.ME.curLevel.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
         if (this.hom == null) {
             throw "Homunculus not found!";
         }

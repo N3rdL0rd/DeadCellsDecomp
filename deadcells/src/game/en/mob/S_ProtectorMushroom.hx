@@ -146,7 +146,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var levelMap2: LevelMap;
         if (this.cd.fastCheck.exists(1551892480)) {
             pts = ([] : Array<{ var x: Int; var y: Int; }>);
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 if (e._team != this.parent._team && e.get_pf() != null) {
                     if (e == null) {
                         value = 99999.0;
@@ -199,7 +199,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     result = 0.0;
                 } else {
                     var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-                    for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    for (item in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                         if (item.get_pf() == platformGrid) {
                             mobs.push(item);
                         }
@@ -1292,8 +1292,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
             }
             this.mushExplose(range);
-            var inlineL113: String = Lang.t.get("Pourquoi ?",null);
-            this.popText(inlineL113, 11141120);
+            var text: String = Lang.t.get("Pourquoi ?",null);
+            this.popText(text, 11141120);
             Achievements.setAchievement(EAchievement.FEAT_EXPLODE_MUSHROOM_BOI);
             var parent2: en.Hero = (cast this.parent : en.Hero);
             var flag2: Bool;
@@ -1350,7 +1350,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public function triggerSacrifice(): Void {
         var enumParam: String;
         var flag: Bool;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38784) : Array<en.inter.npc.TickPriest>)) {
+        for (e in (cast this._level.entitiesByClass.get(38784) : Array<en.inter.npc.TickPriest>)) {
             e.reactToSacrifice();
         }
         var hero: en.Hero = (cast this.parent : en.Hero);
@@ -1625,9 +1625,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function noPetReaction(): Void {
-        var inlineL113: String = Lang.t.get("U30_HARDY_NOPAT",null);
+        var text: String = Lang.t.get("U30_HARDY_NOPAT",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -1644,9 +1644,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function petReaction(): Void {
-        var inlineL113: String = Lang.t.get("U30_HARDY_PAT",null);
+        var text: String = Lang.t.get("U30_HARDY_PAT",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

@@ -174,7 +174,7 @@ class HomunculusFlush extends en.Deco {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var flag: Bool;
             if (e.awake) {
                 var n: Int;
@@ -212,7 +212,7 @@ class HomunculusFlush extends en.Deco {
                 break;
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+        for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
             var n3: Int;
             if (e._level == null) {
                 n3 = -1;

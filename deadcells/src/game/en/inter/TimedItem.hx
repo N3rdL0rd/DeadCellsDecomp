@@ -868,9 +868,9 @@ class TimedItem extends en.Interactive {
         flag = true;
     }
     if (!(flag && this.item != null)) {
-        var inlineL113: String = Lang.t.get("Ce qui se trouvait sur cet autel a disparu il y a ::t::...",{ _t: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
+        var text: String = Lang.t.get("Ce qui se trouvait sur cet autel a disparu il y a ::t::...",{ _t: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown = by.cd;
                 var byCd2: tool.Cooldown = by.cd;
@@ -1009,7 +1009,7 @@ class TimedItem extends en.Interactive {
             flag = true;
         }
         if (flag && this.item != null && this.frozenTime == null) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value2: Float;
                 if (e == null) {
                     value2 = 99999.0;

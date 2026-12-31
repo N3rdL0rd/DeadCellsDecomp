@@ -526,7 +526,7 @@ class BossRushChest extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = 99999.0;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var value: Float;
             if (e == null) {
                 value = 99999.0;

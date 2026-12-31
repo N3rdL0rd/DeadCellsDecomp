@@ -15,7 +15,7 @@ class FasterAggressiveTeleport extends pr.infection.VariableInfectionRule {
     public override function onActivate(): Void {
         super.onActivate();
         if (super.get_game().curLevel != null) {
-            for (mob in (cast pr.Level.inlineL41(super.get_game().curLevel.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (mob in (cast (cast super.get_game().curLevel.entitiesByClass.get(32068)) : Array<en.Mob>)) {
                 mob.setChargeTimerForAggressiveTeleport(this.variable.value);
             }
         }
@@ -24,7 +24,7 @@ class FasterAggressiveTeleport extends pr.infection.VariableInfectionRule {
     public override function onDeactivate(): Void {
         super.onDeactivate();
         if (super.get_game().curLevel != null) {
-            for (mob in (cast pr.Level.inlineL41(super.get_game().curLevel.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (mob in (cast (cast super.get_game().curLevel.entitiesByClass.get(32068)) : Array<en.Mob>)) {
                 mob.resetChargeTimerForAggressiveTeleport();
             }
         }

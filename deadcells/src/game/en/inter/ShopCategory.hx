@@ -533,7 +533,7 @@ class ShopCategory extends en.Interactive {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.mechanism2, cast 1, null, null);
         var left: Int = this.cx;
         var e: en.inter.ShopCategory = null;
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(26073) : Array<en.inter.ShopCategory>)) {
             e = e2;
             var n2: Int;
             if (e._level == null) {
@@ -617,7 +617,7 @@ class ShopCategory extends en.Interactive {
                 roomAt3.merchant.items.splice(i, 1);
             }
         }
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(32699) : Array<en.inter.ShopReroll>)) {
             var n4: Int;
             if (e2._level == null) {
                 n4 = -1;
@@ -647,7 +647,7 @@ class ShopCategory extends en.Interactive {
                 e2.cat = this.cat;
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {
+        for (e in (cast this._level.entitiesByClass.get(26073) : Array<en.inter.ShopCategory>)) {
             var n6: Int;
             if (e._level == null) {
                 n6 = -1;

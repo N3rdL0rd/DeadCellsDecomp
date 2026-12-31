@@ -110,7 +110,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.speedMultiplier = 0.75;
         super.init();
         if (this.manager == null) {
-            this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 23126) : Array<en.DookuManager>)[0];
+            this.manager = (cast this._level.entitiesByClass.get(23126) : Array<en.DookuManager>)[0];
         }
         this._level.fx.gravityFactor = 1.0;
         var roomAt: Room;
@@ -446,7 +446,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onDie(): Void {
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock(-(e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
             }
         } else {

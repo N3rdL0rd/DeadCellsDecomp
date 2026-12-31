@@ -146,7 +146,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             e.bump((b.dir * (0.01 + Math.random() * 0.03)), 0.0, null);
         }
         if (atk.hasTag(2)) {
-            for (ammo in (cast pr.Level.inlineL41(e._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            for (ammo in (cast e._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 if (ammo.snappedEnt != null) {
                     var ammoSnappedEnt: Entity = ammo.snappedEnt;
                     flag2 = ammoSnappedEnt.life > 0 && !ammoSnappedEnt.destroyed;

@@ -120,7 +120,7 @@ class Npc extends en.Interactive {
     }
 
     public function closeAllSays(): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+        for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
             e.closeSay();
         }
     }

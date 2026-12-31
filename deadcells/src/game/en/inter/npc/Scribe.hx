@@ -53,9 +53,9 @@ class Scribe extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var inlineL113: String = Lang.t.get("Encore mort ?",null);
+            var text: String = Lang.t.get("Encore mort ?",null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;

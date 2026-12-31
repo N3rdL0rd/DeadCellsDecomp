@@ -134,7 +134,7 @@ class PrisonFountain extends en.Deco {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd._hasSetF(1126170624, 0.1 * this.cd.baseFps, false)) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var flag: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
                     var value: Float;

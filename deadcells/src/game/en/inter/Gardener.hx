@@ -65,9 +65,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("Tiens, un nouveau venu.",null);
+        var text: String = Lang.t.get("Tiens, un nouveau venu.",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -96,9 +96,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("Les rats n'y ont pas encore touché...",null);
+        var text: String = Lang.t.get("Les rats n'y ont pas encore touché...",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -124,9 +124,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("...Peut-être reste-t-il quelque chose à récupérer!",null);
+        var text: String = Lang.t.get("...Peut-être reste-t-il quelque chose à récupérer!",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -155,9 +155,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("Juste une vieille clef...",null);
+        var text: String = Lang.t.get("Juste une vieille clef...",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -185,9 +185,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("...et une lettre déchirée.",null);
+        var text: String = Lang.t.get("...et une lettre déchirée.",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -215,13 +215,13 @@ class Gardener extends en.Interactive {
         var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113_2: String = Lang.t.get("\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"",null);
+        var text: String = Lang.t.get("\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"",null);
         var n: Null<Int> = 16773299;
         if (n == null) {
             n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113_2, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -248,13 +248,13 @@ class Gardener extends en.Interactive {
         var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113_2: String = Lang.t.get("\"Pour notre salut à tous, ceci est votre dernier avertissement.\"",null);
+        var text: String = Lang.t.get("\"Pour notre salut à tous, ceci est votre dernier avertissement.\"",null);
         var n: Null<Int> = 16773299;
         if (n == null) {
             n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113_2, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -281,13 +281,13 @@ class Gardener extends en.Interactive {
         var value2: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113_2: String = Lang.t.get("\"Signé: Commandant Castaing.\"",null);
+        var text: String = Lang.t.get("\"Signé: Commandant Castaing.\"",null);
         var n: Null<Int> = 16773299;
         if (n == null) {
             n = 16777215;
         }
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113_2, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -317,9 +317,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("Non rien, définitivement rien d'intéressant...",null);
+        var text: String = Lang.t.get("Non rien, définitivement rien d'intéressant...",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -349,9 +349,9 @@ class Gardener extends en.Interactive {
         var value: Float;
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var inlineL113: String = Lang.t.get("A part le manteau.",null);
+        var text: String = Lang.t.get("A part le manteau.",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
@@ -400,7 +400,7 @@ class Gardener extends en.Interactive {
     }
 
     public function closeAllSays(): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+        for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
             e.closeSay();
         }
     }

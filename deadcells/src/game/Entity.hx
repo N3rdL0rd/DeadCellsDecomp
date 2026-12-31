@@ -3845,7 +3845,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             } else {
                 if (this._level.boss != null) {
-                    for (trigger in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60264) : Array<en.inter.HiddenTrigger>)) {
+                    for (trigger in (cast this._level.entitiesByClass.get(60264) : Array<en.inter.HiddenTrigger>)) {
                         if (!trigger.used && (caseCoord.x + 0.5) * 24.0 >= trigger.r.x && (caseCoord.y + 0.5) * 24.0 >= trigger.r.y && (caseCoord.x + 0.5) * 24.0 < trigger.r.x + trigger.r.w && (caseCoord.y + 0.5) * 24.0 < trigger.r.y + trigger.r.h) {
                             lastCoordOk = caseCoord;
                             success = false;

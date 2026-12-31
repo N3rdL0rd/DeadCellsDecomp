@@ -44,7 +44,7 @@ class BridgeLever extends en.Interactive {
             return;
         }
         var bridges: Array<en.inter.PurpleBridge> = ([] : Array<en.inter.PurpleBridge>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)) {
+        for (item in (cast this._level.entitiesByClass.get(4310) : Array<en.inter.PurpleBridge>)) {
             var n: Int;
             if (item._level == null) {
                 n = -1;

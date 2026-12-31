@@ -455,7 +455,7 @@ class TitleScreen extends Pkg_ui_Process {
                 var gameExistsOnTwitch: Bool;
                 gameExistsOnTwitch = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData._twitchMode;
                 if (gameExistsOnTwitch) {
-                    var inlineL113: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé - streaming)",null) : Lang.t.get("Continuer (mode normal - streaming)",null);
+                    var text: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé - streaming)",null) : Lang.t.get("Continuer (mode normal - streaming)",null);
                     var fn: (Void -> Void);
                     fn = function() {
         if (!Main.ME.isStreamConfigured()) {
@@ -464,21 +464,21 @@ class TitleScreen extends Pkg_ui_Process {
             this.close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8));
         }
     };
-                    var inlineL113_2: String = !Main.ME.isStreamConfigured() ? Lang.t.get("Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.",null) : null;
-                    this.addMenu(inlineL113, fn, inlineL113_2, null);
+                    var text2: String = !Main.ME.isStreamConfigured() ? Lang.t.get("Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.",null) : null;
+                    this.addMenu(text, fn, text2, null);
                 } else {
                     if (!gameExistsOnTwitch) {
                         var f: (((Void -> Void)) -> Void);
                         f = this.close;
-                        var inlineL113_3: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé)",null) : Lang.t.get("Continuer (mode normal)",null);
-                        this.addMenu(inlineL113_3, () -> f(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
+                        var text: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé)",null) : Lang.t.get("Continuer (mode normal)",null);
+                        this.addMenu(text, () -> f(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
                     }
                 }
             }
             if (this.menuItems.length > 0) {
                 this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
             }
-            var inlineL113_4: String = Lang.t.get("Mode normal",null);
+            var text: String = Lang.t.get("Mode normal",null);
             var fn2: (Void -> Void) = () -> {
         if (gameExists) {
             this.confirmNewGame(false);
@@ -487,13 +487,13 @@ class TitleScreen extends Pkg_ui_Process {
         }
         return;
     };
-            var inlineL113_5: String = gameExists ? Lang.t.get("(La progression auprès du Collecteur et les Runes seront conservés)",null) : null;
-            this.addMenu(inlineL113_4, fn2, inlineL113_5, null);
+            var text2: String = gameExists ? Lang.t.get("(La progression auprès du Collecteur et les Runes seront conservés)",null) : null;
+            this.addMenu(text, fn2, text2, null);
             var customIsEnabled: Bool = this.user != null && this.user.canPlayCustomGame();
             var bind: (Void -> Void) = this.customModeMenu.bind(false);
-            var inlineL113_6: String = Lang.t.get("Mode personnalisé",null);
-            var inlineL113_7: String = customIsEnabled ? null : Lang.t.get("À débloquer dans le mode normal",null);
-            this.addMenu(inlineL113_6, bind, inlineL113_7, customIsEnabled);
+            var text3: String = Lang.t.get("Mode personnalisé",null);
+            var text4: String = customIsEnabled ? null : Lang.t.get("À débloquer dans le mode normal",null);
+            this.addMenu(text3, bind, text4, customIsEnabled);
             var inlineL113_8: String = this.isStreamEnable ? Lang.t.get("Streaming : Activé",null) : Lang.t.get("Streaming : Désactivé",null);
             this.addMenu(inlineL113_8, function() {
         if (!Main.ME.isStreamConfigured()) {
@@ -517,7 +517,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (this.menuItems.length > 0) {
             this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
         }
-        var inlineL113_9: String = Lang.t.get("UPDATE_POPUP_SHOW",null);
+        var text: String = Lang.t.get("UPDATE_POPUP_SHOW",null);
         var popupFn2: (Void -> Void);
         var popupFn: (Void -> Void) = () -> new UpdatePopUp(null, null);
         if (popupFn == null) {
@@ -525,7 +525,7 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             popupFn2 = popupFn;
         }
-        this.addMenu(inlineL113_9, popupFn2, null, null);
+        this.addMenu(text, popupFn2, null, null);
         this.fControlLabel.set_visible(true);
         this.fControlLabel.reflow();
         this.select(0);

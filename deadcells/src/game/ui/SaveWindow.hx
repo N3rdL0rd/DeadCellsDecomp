@@ -209,8 +209,8 @@ class SaveWindow extends h2d.Layers {
                 logo.y = hei;
             }
         }
-        var inlineL113: String = (isCurSlot ? Lang.t.get("0::index:: (actif)",{ _index: si.index + 1 }) : Lang.t.get("0::index::",{ _index: si.index + 1 }));
-        var tSlot: Text = Assets.makeText(inlineL113, null, true, this);
+        var text2: String = (isCurSlot ? Lang.t.get("0::index:: (actif)",{ _index: si.index + 1 }) : Lang.t.get("0::index::",{ _index: si.index + 1 }));
+        var tSlot: Text = Assets.makeText(text2, null, true, this);
         var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
             var tSlotText: String = tSlot.text;

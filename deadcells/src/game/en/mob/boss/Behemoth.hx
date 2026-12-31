@@ -231,7 +231,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function isLast(): Bool {
         var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
+        for (item in (cast this._level.entitiesByClass.get(13045) : Array<en.mob.boss.Behemoth>)) {
             if (item != this) {
                 behemoths.push(item);
             }
@@ -280,7 +280,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isLast()) {
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+                for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                     e.open();
                 }
                 this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
@@ -295,7 +295,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
             this.cd._setF(1830813696, this.spr.get_anim().getDurationF(), false);
             var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
+            for (item in (cast this._level.entitiesByClass.get(13045) : Array<en.mob.boss.Behemoth>)) {
                 if (item != this) {
                     behemoths.push(item);
                 }
@@ -347,10 +347,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             if (!this._level.game.isTraining() && this.isLast()) {
                 Boot.ME.slowMo(1.5, 0.35, true, false);
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+                for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                     e.open();
                 }
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+                for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                     e.openAndUnlock();
                 }
                 super.giveAchievements();
@@ -726,7 +726,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_auraend, this, null, null, null);
         }
         if (k == "screamBump") {
-            for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (h == null) {
                     value = 99999.0;
@@ -1232,7 +1232,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.initLife(this.maxLife * 0.8 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
         this.bossLevel = (pr.Game.ME.user.br_numActivated() < 5 ? 3 : 6);
         this.initSkills();
-        var length: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>).length;
+        var length: Int = (cast this._level.entitiesByClass.get(13045) : Array<en.mob.boss.Behemoth>).length;
         if (length < 2) {
             var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
             var behemoth: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(this._level, this.cx + 1, this.cy, Std.int(value), this.trueLifeTier);
@@ -1244,7 +1244,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bossRushModifiers.bossRushClone.setColorMap("behemoth", "bossRushHardB", null);
         } else {
             if (this.bossRushModifiers.bossRushClone == null) {
-                for (beh in (cast pr.Level.inlineL41(this._level.entitiesByClass, 13045) : Array<en.mob.boss.Behemoth>)) {
+                for (beh in (cast this._level.entitiesByClass.get(13045) : Array<en.mob.boss.Behemoth>)) {
                     if (beh != this) {
                         this.bossRushModifiers.bossRushClone = beh;
                     }

@@ -1023,7 +1023,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
             a.addTag(14);
             a.addTag(19);
-            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast pr.Level.inlineL41(this._level.entitiesByClass, 51275);
+            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast (cast this._level.entitiesByClass.get(51275));
             for (barrel in arBarrel) {
                 if (barrel != null && barrel.isOnScreen) {
                     var value3: Float = (barrel.cx + barrel.xr) * 24.0;
@@ -1038,7 +1038,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     }
                 }
             }
-            var arPulley: Array<en.ltrap.Pulley> = cast pr.Level.inlineL41(this._level.entitiesByClass, 29422);
+            var arPulley: Array<en.ltrap.Pulley> = cast (cast this._level.entitiesByClass.get(29422));
             for (pulley in arPulley) {
                 if (this.inBossRoom()) {
                     break;
@@ -1360,7 +1360,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.teleJump.chooseDestination = this.getSpotPosition;
         this.teleJump.listAlikes = function(): Array<Entity> {
             var result: Array<Entity> = ([] : Array<Entity>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)) {
+            for (item in (cast this._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)) {
                 result.push(item);
             }
             return result;
@@ -2502,7 +2502,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 hasMarker = true;
             }
         if (hasMarker) {
-            var arPulley: Array<en.ltrap.Pulley> = pr.Level.inlineL41(this._level.entitiesByClass, 29422);
+            var arPulley: Array<en.ltrap.Pulley> = cast this._level.entitiesByClass.get(29422);
             var selectedClosePulley: en.ltrap.Pulley = null;
             var selectedClosePulleyMinDist: Float = 0.0;
             var selectedHighPulley: en.ltrap.Pulley = null;
@@ -2625,7 +2625,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 hasMarker2 = true;
             }
         if (hasMarker2) {
-            var arBarrel: Array<en.inter.ExplosiveBarrel> = pr.Level.inlineL41(this._level.entitiesByClass, 51275);
+            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast this._level.entitiesByClass.get(51275);
             var selectedCloseBarrel: en.inter.ExplosiveBarrel = null;
             var selectedCloseBarrelMinDist: Float = 0.0;
             var selectedHighBarrel: en.inter.ExplosiveBarrel = null;

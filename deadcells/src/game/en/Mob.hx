@@ -157,7 +157,7 @@ class Mob extends Entity {
         super.setTacticTier(dmgTier);
         this.revivals = 0;
         this.radius = 14.399999999999999;
-        var dir: Int = ((((pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>).length : Int) % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
+        var dir: Int = ((((cast this._level.entitiesByClass.get(32068) : Array<en.Mob>).length : Int) % 2 == 0 ? 1 : -1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir) {
             this.onDirChange(dir);
         }
@@ -4022,7 +4022,7 @@ class Mob extends Entity {
                                     fn9.score += (value24 < 0.0 ? -value24 : value24);
                                 }
                             }
-                            for(e in (cast pr.Level.inlineL41(this._level.entitiesByClass,55878):Array<en.inter.ShieldPylon>)){
+                            for(e in (cast this._level.entitiesByClass.get(55878):Array<en.inter.ShieldPylon>)){
                                 if (e.life > 0 && !e.destroyed) {
                                     for (i2 in 0...dh.elementsCount) {
                                         if (!dh.all[i2].out) {
@@ -4243,7 +4243,7 @@ class Mob extends Entity {
             skillList.add(fn10, i2);
             if (!this.cd.fastCheck.exists(102760448) && skillList.drawList.length > 0) {
                 var eliteNearby: Bool = false;
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     if (e != this && e.life > 0 && !e.destroyed && e.elite) {
                         var n134: Int;
                         if (this._level == null) {
@@ -5119,8 +5119,8 @@ class Mob extends Entity {
         if (this._level.game.infection != null && this.cd.fastCheck.exists(109051904)) {
             this._level.game.infection.cancelGracePeriodFrom(this);
         }
-        if (this._team == this._level.teamMob && (pr.Level.inlineL41(this._level.entitiesByClass, 63942) : Array<en.pet.SpeedRunner>).length > 0) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63942) : Array<en.pet.SpeedRunner>)) {
+        if (this._team == this._level.teamMob && (cast this._level.entitiesByClass.get(63942) : Array<en.pet.SpeedRunner>).length > 0) {
+            for (e in (cast this._level.entitiesByClass.get(63942) : Array<en.pet.SpeedRunner>)) {
                 e.onMobDeath();
             }
         }
@@ -5617,7 +5617,7 @@ class Mob extends Entity {
         }
         super.onDie();
         if (this.elite) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(64804) : Array<en.inter.door.TriggeredDoor>)) {
                 var room2: Int;
                 if (this._level == null) {
                     room2 = -1;
@@ -5893,7 +5893,7 @@ class Mob extends Entity {
             value13 = false;
         }
         if (value13) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (!e.destroyed && e._targetable && super.isOpponent(e) && e.curseCounter > 0) {
                     e.reduceCurse(1);
                 }
@@ -5906,7 +5906,7 @@ class Mob extends Entity {
             item.addAffix("QualityUp", true);
             item.addAffix("QualityUp", true);
             item.addAffix("Legendary", true);
-            for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            for (d in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
                 var itemKind2: tool.InventItemKind = d.item.kind;
                 var enumParam:String;            switch (itemKind2) {
                     case Weapon(enumParam2547):
@@ -6056,7 +6056,7 @@ class Mob extends Entity {
 
     public function notifyHeroOfDeath(): Void {
         if (this._team == this._level.teamMob) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (e.life > 0 && !e.destroyed) {
                     e.onMobDeath(this);
                 }
@@ -6126,7 +6126,7 @@ class Mob extends Entity {
         }
         if (flag) {
             if (this.affects[79].length <= 0) {
-                return (pr.Level.inlineL41(this._level.entitiesByClass, 47958) : Array<Entity>).length > 0;
+                return (cast this._level.entitiesByClass.get(47958) : Array<Entity>).length > 0;
             }
         }
         return false;
@@ -6438,7 +6438,7 @@ class Mob extends Entity {
                     }
                     str = (rtName : LocaleString).add(rtSuffix);
             }
-            var inlineL113: String = langT.get("Utilisez ::name:: !",{ _name: str });
+            var text: String = langT.get("Utilisez ::name:: !",{ _name: str });
             var iKind2: tool.InventItemKind = i.kind;
             var tile: h2d.Tile = switch (iKind2) {
                 case Weapon(enumParam821):
@@ -6468,7 +6468,7 @@ class Mob extends Entity {
                 case BossRushStatueUnlock(enumParam832):
                     Assets.getItem(enumParam832);
             };
-            gameLog.text(inlineL113, 16777088, tile, null);
+            gameLog.text(text, 16777088, tile, null);
         }
         if (a.hasTag(17)) {
             var cd3: tool.Cooldown = this.cd;
@@ -6483,7 +6483,7 @@ class Mob extends Entity {
         }
         this.setAffectS(49, 2.0);
         var closestHero: Entity = null;
-        for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             if (h.life > 0 && !h.destroyed) {
                 if (closestHero != null) {
                     if (h == null) {
@@ -7159,7 +7159,7 @@ class Mob extends Entity {
                 atk = tool.atk.AttackUtils.createFromHero(null, super.getHighestAffectValue(105), null);
                 atk.addTag(2);
                 atk.critMul = 1.0;
-                for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (m in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     var flag2: Bool;
                     if (m != this && m != e && !m.isOutOfGame) {
                         var eCx: Int;
@@ -8791,7 +8791,7 @@ class Mob extends Entity {
         if (floors >= 0.3) {
             this.invalidateMove(null);
         }
-        for (s in (cast pr.Level.inlineL41(this._level.entitiesByClass, 44837) : Array<en.active.GroundSaw>)) {
+        for (s in (cast this._level.entitiesByClass.get(44837) : Array<en.active.GroundSaw>)) {
             if (s.checkFallHit(this, floors)) {
                 break;
             }
@@ -9610,7 +9610,7 @@ class Mob extends Entity {
                 this._level.game.cd._setF(83886080 | (this.btTarget.cx + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                 this._level.game.cd._setF(83886080 | (this.btTarget.cx + 1 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                 this._level.game.cd._setF(83886080 | (this.btTarget.cx + 2 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     var flag4: Bool;
                     if (!this.cd.fastCheck.exists(322961408) && e != this && e.life > 0 && !e.destroyed && e.aTarget == null && this._level.game.infection.mobTpWithNeighbourRange.isActive) {
                         var value5: Float;
@@ -9878,7 +9878,7 @@ class Mob extends Entity {
                     this._level.game.cd._setF(83886080 | (this.btTarget.cx + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                     this._level.game.cd._setF(83886080 | (this.btTarget.cx + 1 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
                     this._level.game.cd._setF(83886080 | (this.btTarget.cx + 2 + this.btTarget.cy * (this._level == null ? null : this._level.map).wid & 4194303), cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, true, null);
-                    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                         if (e != this && e.life > 0 && !e.destroyed && e._team == this._team && e.canUseAggressiveTeleport()) {
                             var ctlRate = e.cd;
                             e.cd._setF(320864256, cast(inf.props.lock, Float) * (0.8 + Math.random() * 0.3999999999999999) * ctlRate.baseFps, false);
@@ -9947,7 +9947,7 @@ class Mob extends Entity {
 
     public function getNearestEtheralDoor(): en.active.EtheralDoorSocle {
         var nearestDoor: en.active.EtheralDoorSocle = null;
-        for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 58953) : Array<en.active.EtheralDoorSocle>)) {
+        for (door in (cast this._level.entitiesByClass.get(58953) : Array<en.active.EtheralDoorSocle>)) {
             var flag: Bool;
             if (nearestDoor != null) {
                 var value: Float;
@@ -10853,7 +10853,7 @@ class Mob extends Entity {
         } else {
             if (this.hidden) {
                 if (this.affects[8].length <= 0 && !this.cd.fastCheck.exists(343932928)) {
-                    for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                    for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                         if (this.canBeRevealedBy(h)) {
                             this.revealer = h;
                             this.onDetectRevealer(h);

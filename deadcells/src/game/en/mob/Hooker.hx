@@ -107,7 +107,7 @@ class Hooker extends en.Mob {
         }
         this.spr.get_anim().registerTransition("idle", "atkLoad", "idleAtkLoad", null, null, null);
         this.spr.get_anim().registerTransition("idle", "kickLoad", "idleKickLoad", null, null, null);
-        this.chain = new tool.HookChain(this, "smallChain", "hookArrow", (cast(super.getOldSkillInfos("hook").props.distance, Float) + 1.0) * 24.0, () -> pr.Level.inlineL41(this._level.entitiesByClass, 60929));
+        this.chain = new tool.HookChain(this, "smallChain", "hookArrow", (cast(super.getOldSkillInfos("hook").props.distance, Float) + 1.0) * 24.0, () -> (cast this._level.entitiesByClass.get(60929)));
         this.chain.colorize(12160165);
         this.chain.hookRadius = (this.diffLayer >= 1 ? 20.0 : 5.0);
         this.chain.enableOnionTrail = true;
@@ -284,7 +284,7 @@ class Hooker extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.diffLayer >= 1) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (e == null) {
                     value = 99999.0;

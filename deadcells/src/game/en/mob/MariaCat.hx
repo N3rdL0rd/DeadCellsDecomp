@@ -47,7 +47,7 @@ class MariaCat extends en.Mob {
     public override function init(): Void {
         super.init();
         this.lastJumpPos = new tool.CPoint(0, 0);
-        for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19054) : Array<en.inter.npc.Maria>)) {
+        for (m in (cast this._level.entitiesByClass.get(19054) : Array<en.inter.npc.Maria>)) {
             this.maria = m;
         }
         this.positionDecisionHelper = new tool.DecisionHelper((cast new hl.types.ArrayObj() : Array<Dynamic>));
@@ -119,9 +119,9 @@ class MariaCat extends en.Mob {
         key.dx = 0.15;
         key.dy = -0.3;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
-        var inlineL113: String = Lang.t.get("DLCP_MARIA_CAT_MEOW",null);
+        var text: String = Lang.t.get("DLCP_MARIA_CAT_MEOW",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -234,7 +234,7 @@ class MariaCat extends en.Mob {
             });
         }
         if (this.maria == null) {
-            for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19054) : Array<en.inter.npc.Maria>)) {
+            for (m in (cast this._level.entitiesByClass.get(19054) : Array<en.inter.npc.Maria>)) {
                 this.maria = m;
             }
         }

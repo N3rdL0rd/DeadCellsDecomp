@@ -275,13 +275,13 @@ class Blowgunner extends en.Mob {
                 result = -50.0;
             } else {
                 var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-                for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (item2 in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     if (item2.get_pf() == platformGrid) {
                         mobs.push(item2);
                     }
                 }
                 var value15: Float = mobs.length * 20.0;
-                for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 18300) : Array<en.mob.Blowgunner>)) {
+                for (item in (cast this._level.entitiesByClass.get(18300) : Array<en.mob.Blowgunner>)) {
                     var flag4: Bool;
                     if (item != this && item.life > 0 && item.teleJump.chargeF > 0.0) {
                         var levelMap9: LevelMap;
@@ -349,7 +349,7 @@ class Blowgunner extends en.Mob {
         this.shootOffsetY = cast(inf.props.y, Float);
         this.shoot.addSurroundingCircle(cast 11);
         this.shoot.dynOnChargeStart = function(): Void {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 18300) : Array<en.mob.Blowgunner>)) {
+            for (e in (cast this._level.entitiesByClass.get(18300) : Array<en.mob.Blowgunner>)) {
                 var a: tool.skill.OldMobSkill = e.shoot;
                 if (e != this && e.life > 0 && a.chargeF > 0.0) {
                     var t: Float = (a.chargeMaxF + a.coolDownMaxF) * 0.6;
@@ -1018,7 +1018,7 @@ class Blowgunner extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
             var result: Array<Entity> = ([] : Array<Entity>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 18300) : Array<en.mob.Blowgunner>)) {
+            for (item in (cast this._level.entitiesByClass.get(18300) : Array<en.mob.Blowgunner>)) {
                 result.push(item);
             }
             return result;

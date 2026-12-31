@@ -1014,7 +1014,7 @@ class Medusa extends en.mob.Boss {
         }
     }, 1.0);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
                     e.openAndUnlock(-(e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)));
                 }

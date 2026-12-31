@@ -1304,7 +1304,7 @@ class Bomber extends en.Mob {
             var value21: Float;
             var get2: tool.Cooldown.ToolCdInst;
             var cdInst: tool.Cooldown.ToolCdInst;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33982) : Array<en.mob.Bomber>)) {
+            for (e in (cast this._level.entitiesByClass.get(33982) : Array<en.mob.Bomber>)) {
                 var flag7: Bool;
                 if (e != this && e.life > 0 && !e.destroyed) {
                     if (e == null) {

@@ -56,7 +56,7 @@ class ScoringMode {
     public function startBossBattle(): Void {
         this.isBossBattle = true;
         ScoringInfo.ME.onResize();
-        for (m in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (m in (cast this.game.curLevel.entitiesByClass.get(32068) : Array<en.Mob>)) {
             if (m._infos == null) {
                 m._infos = Data.mob.byId.get(m.type);
             }
@@ -117,7 +117,7 @@ class ScoringMode {
                 gameCd._setF(125829120, value, true, null);
                 flag = false;
             }
-            if (!flag && (pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 60887) : Array<en.loot.Blueprint>).length == 0) {
+            if (!flag && (cast this.game.curLevel.entitiesByClass.get(60887) : Array<en.loot.Blueprint>).length == 0) {
                 new EndScoreMode();
             }
         }

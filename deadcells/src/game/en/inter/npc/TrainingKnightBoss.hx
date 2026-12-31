@@ -73,9 +73,9 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 var sentenceIndex: Int = Std.random(3);
                 switch (sentenceIndex) {
                     case 0:
-                        var inlineL113 = Lang.t.get("Once more unto the breach, I see? || TutoKnight boss room emote",null);
+                        var value = Lang.t.get("Once more unto the breach, I see? || TutoKnight boss room emote",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(inlineL113, null, null, null);
+                            super.say(value, null, null, null);
                             if (this.lastSay != null) {
                                 var cd2: tool.Cooldown;
                                 cd2 = this.cd;
@@ -90,9 +90,9 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 1:
-                        var inlineL113_2 = Lang.t.get("Good training!",null);
+                        var value2 = Lang.t.get("Good training!",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(inlineL113_2, null, null, null);
+                            super.say(value2, null, null, null);
                             if (this.lastSay != null) {
                                 var cd4: tool.Cooldown;
                                 cd4 = this.cd;
@@ -107,9 +107,9 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                             }
                         }
                     case 2:
-                        var inlineL113_3 = Lang.t.get("And once again, don't fear death.",null);
+                        var value3 = Lang.t.get("And once again, don't fear death.",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(inlineL113_3, null, null, null);
+                            super.say(value3, null, null, null);
                             if (this.lastSay != null) {
                                 var cd6: tool.Cooldown;
                                 cd6 = this.cd;

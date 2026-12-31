@@ -43,7 +43,7 @@ class ShopMimicManager extends Entity {
     }
 
     public function triggerMimic(): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
+        for (e in (cast this._level.entitiesByClass.get(65409) : Array<en.inter.ShopBooth>)) {
             var roomAt: Room;
             if (e._level == null) {
                 roomAt = null;
@@ -62,7 +62,7 @@ class ShopMimicManager extends Entity {
                 e.destroy();
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+        for (e in (cast this._level.entitiesByClass.get(32699) : Array<en.inter.ShopReroll>)) {
             var roomAt3: Room;
             if (e._level == null) {
                 roomAt3 = null;
@@ -82,7 +82,7 @@ class ShopMimicManager extends Entity {
             }
         }
         var t: Float = 0.6 + 0.6 / 60.0;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
+        for (e in (cast this._level.entitiesByClass.get(43886) : Array<en.inter.Merchant>)) {
             var roomAt5: Room;
             if (e._level == null) {
                 roomAt5 = null;

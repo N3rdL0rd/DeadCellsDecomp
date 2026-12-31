@@ -219,7 +219,7 @@ class SecretLever extends en.Interactive {
         if (!this.isUsed && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value4: Float;
                 if (e == null) {
                     value4 = 99999.0;

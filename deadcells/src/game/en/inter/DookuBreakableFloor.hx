@@ -105,12 +105,12 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         } else {
             this.respawn();
         }
-        for (pf in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24137) : Array<en.inter.DookuBreakableFloor>)) {
+        for (pf in (cast this._level.entitiesByClass.get(24137) : Array<en.inter.DookuBreakableFloor>)) {
             if (pf.enabled) {
                 return;
             }
         }
-        var middlePF: en.inter.DookuBreakableFloor = (pr.Level.inlineL41(this._level.entitiesByClass, 24137) : Array<en.inter.DookuBreakableFloor>)[1];
+        var middlePF: en.inter.DookuBreakableFloor = (cast this._level.entitiesByClass.get(24137) : Array<en.inter.DookuBreakableFloor>)[1];
         var middlePFCd: tool.Cooldown = middlePF.cd;
         middlePFCd._unsetK(834666496);
         middlePF.respawn();

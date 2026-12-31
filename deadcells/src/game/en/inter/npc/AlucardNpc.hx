@@ -34,7 +34,7 @@ class AlucardNpc extends en.inter.Npc {
         this.radius = 24.0;
         this.hei = 72.0;
         if (this.progress == 0) {
-            for (elev in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {
+            for (elev in (cast this._level.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
                 elev.activated = false;
             }
         }
@@ -147,9 +147,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_1 || After First encounter in purple biome 1",null);
+                var text: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_1 || After First encounter in purple biome 1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -164,9 +164,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_2 || After First encounter in purple biome 1",null);
+                var text2: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_2 || After First encounter in purple biome 1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -181,9 +181,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_3 || After First encounter in purple biome 1",null);
+                var text3: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_3 || After First encounter in purple biome 1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -198,9 +198,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_4 || After First encounter in purple biome 1",null);
+                var text4: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_4 || After First encounter in purple biome 1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
@@ -241,9 +241,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_1 || After encounter in death arena",null);
+                var text: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_1 || After encounter in death arena",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -258,9 +258,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_2 || After encounter in death arena",null);
+                var text2: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_2 || After encounter in death arena",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -275,9 +275,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_3 || After encounter in death arena",null);
+                var text3: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_3 || After encounter in death arena",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -292,9 +292,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_4 || After encounter in death arena",null);
+                var text4: String = Lang.t.get("DLCP_DEATH_ALUCARD_NPC_TALK_4 || After encounter in death arena",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -318,9 +318,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_1 || After encounter in prison",null);
+                var text: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_1 || After encounter in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -335,9 +335,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_2 || After encounter in prison",null);
+                var text2: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_2 || After encounter in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -352,9 +352,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_3 || After encounter in prison",null);
+                var text3: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_3 || After encounter in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -369,9 +369,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_4 || After encounter in prison",null);
+                var text4: String = Lang.t.get("DLCP_PRISON_ALUCARD_NPC_TALK_4 || After encounter in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -395,9 +395,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock in prison",null);
+                var text: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -412,9 +412,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock in prison",null);
+                var text2: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -429,9 +429,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock in prison",null);
+                var text3: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -446,9 +446,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock in prison",null);
+                var text4: String = Lang.t.get("DLCP_PRISON_AFTER_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock in prison",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -472,9 +472,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock",null);
+                var text: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_1 || After encounter in clock",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -489,9 +489,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock",null);
+                var text2: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_2 || After encounter in clock",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -506,9 +506,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock",null);
+                var text3: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_3 || After encounter in clock",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -523,9 +523,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock",null);
+                var text4: String = Lang.t.get("DLCP_CLOCK_ALUCARD_NPC_TALK_4 || After encounter in clock",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -549,9 +549,9 @@ class AlucardNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_1 || After encounter in dookuA",null);
+                var text: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_1 || After encounter in dookuA",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -566,9 +566,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_2 || After encounter in dookuA",null);
+                var text2: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_2 || After encounter in dookuA",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -583,9 +583,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_3 || After encounter in dookuA",null);
+                var text3: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_3 || After encounter in dookuA",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -600,9 +600,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_4 || After encounter in dookuA",null);
+                var text4: String = Lang.t.get("DLCP_DOOKU_ALUCARD_NPC_TALK_4 || After encounter in dookuA",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -636,7 +636,7 @@ class AlucardNpc extends en.inter.Npc {
             pCd._setF(33554432, 0.5 * p.cd.baseFps, true, null);
         }
         if (this.progress == 1) {
-            for (elev in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {
+            for (elev in (cast this._level.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
                 elev.activated = true;
             }
         }

@@ -258,9 +258,9 @@ class BankEntrance extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (this.isLock) {
-            var inlineL113: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
+            var text: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown;
                     byCd = by.cd;
@@ -335,7 +335,7 @@ class BankEntrance extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = 99999.0;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var value: Float;
             if (e == null) {
                 value = 99999.0;

@@ -76,9 +76,9 @@ class AspectMaster extends en.inter.Npc {
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
-            var inlineL113: String = Lang.t.get("U35_ASPECTMASTER_NOTAVAILABLE",null);
+            var text: String = Lang.t.get("U35_ASPECTMASTER_NOTAVAILABLE",null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     cd3 = this.cd;
                     cd4 = this.cd;
@@ -161,9 +161,9 @@ class AspectMaster extends en.inter.Npc {
         var random: Int = Std.random(3);
         switch (random) {
             case 0:
-                var inlineL113: String = Lang.t.get("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes",null);
+                var text: String = Lang.t.get("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -178,9 +178,9 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("Over here! Come give your body to science!",null);
+                var text2: String = Lang.t.get("Over here! Come give your body to science!",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -195,9 +195,9 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("My other collaborators? Let's just say that they... HAD to quit.",null);
+                var text3: String = Lang.t.get("My other collaborators? Let's just say that they... HAD to quit.",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;

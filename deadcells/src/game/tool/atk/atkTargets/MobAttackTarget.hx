@@ -294,7 +294,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             if (this.parent.affects[87].length > 0 && !atk.hasTag(20)) {
                 var inf: Rows.ItemRow2 = Data.item.byId.get("P_ShareDamage");
                 var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-                for (item in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (item in (cast this.parent._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     var flag: Bool;
                     if (item != self.parent && item.affects[87].length > 0) {
                         var parent2: Entity = self.parent;

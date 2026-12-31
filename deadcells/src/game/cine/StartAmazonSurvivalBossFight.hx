@@ -22,10 +22,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.spellSound = hxd.Res.sfx.enm.enm_amazon_s_release1;
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Survival Boss Fight", cast { fileName: "src/cine/StartAmazonSurvivalBossFight.hx", lineNumber: 13, className: "cine.StartAmazonSurvivalBossFight", methodName: "new" });
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
+        this.manager = (cast hero._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
         var game: pr.Game = pr.Game.ME;
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
+        this.servante = (cast hero._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
         var flag: Bool;
@@ -92,7 +92,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             flag2 = false;
         }
         if (flag2) {
-            for (e in (cast pr.Level.inlineL41(this.servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.servante._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
         }

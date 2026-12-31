@@ -72,7 +72,7 @@ class DashShield extends tool.weap.BaseShield {
             if (!this.owner.isChargingSkill()) {
                 this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
             }
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
                 if (!e.destroyed && e.parent != null && this.owner.isOpponent(e)) {
                     var frontArea2: tool.Area;
                     frontArea2 = this.frontArea;

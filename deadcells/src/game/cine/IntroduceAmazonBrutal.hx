@@ -15,7 +15,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
     public function new(_hero: en.Hero) {
         super();
         this.hero = _hero;
-        this.servante = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
+        this.servante = (cast this.hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
         var langT: GetText = Lang.t;
         var servante: en.mob.AmazonBrutal = this.servante;
         if (servante._infos == null) {

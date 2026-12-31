@@ -953,8 +953,8 @@ class InventItem implements hxbit.Serializable {
             return;
         }
         var n: Int = this.getMaxAmmo();
-        var inlineL41: Array<en.loot.Ammo> = pr.Level.inlineL41(level.entitiesByClass, 60619);
-        for (e in inlineL41) {
+        var ammos: Array<en.loot.Ammo> = cast level.entitiesByClass.get(60619);
+        for (e in ammos) {
             if (e.item == this) {
                 n--;
             }

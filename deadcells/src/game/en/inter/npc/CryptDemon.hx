@@ -124,9 +124,9 @@ class CryptDemon extends en.inter.Npc {
         var frames: Float;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
-            var inlineL113: String = Lang.t.get("Suivez la lumière.",null);
+            var text: String = Lang.t.get("Suivez la lumière.",null);
             if (this.life > 0 && !this.destroyed) {
-                this.say(inlineL113, null, null, null);
+                this.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown = this.cd;
                     cd2 = this.cd;

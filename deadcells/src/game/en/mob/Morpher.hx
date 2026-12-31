@@ -273,7 +273,7 @@ class Morpher extends en.Mob {
 
     public function setLocksAround(sec: Float = 0.0): Void {
         if (this.willMorph()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
+            for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
                 if (!e.willMorph()) {
                     if (sec <= 0.0) {
                         var eCd: tool.Cooldown;
@@ -380,7 +380,7 @@ class Morpher extends en.Mob {
             var ctlRate = this.cd;
             ctlCD._setF(662700032, (7.0 + Math.random()) * ctlRate.baseFps, false);
             super.lookAt(this._level.game.hero);
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
+            for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
                 var flag3: Bool;
                 if (e != this) {
                     var value6: Float;
@@ -439,7 +439,7 @@ class Morpher extends en.Mob {
             }
             if (!this.cd.fastCheck.exists(664797184)) {
                 super.kill();
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
+                for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
                     if (e.life > 0 && !e.destroyed) {
                         var ctlCD = e.cd;
                         var ctlRate = e.cd;

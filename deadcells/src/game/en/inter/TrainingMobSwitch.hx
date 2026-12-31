@@ -33,7 +33,7 @@ class TrainingMobSwitch extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.hasLinkedSpawners) {
-            for (spawner in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33156) : Array<en.inter.TrainingMobSpawnerStatue>)) {
+            for (spawner in (cast this._level.entitiesByClass.get(33156) : Array<en.inter.TrainingMobSpawnerStatue>)) {
                 var roomAt: Room;
                 if (spawner._level == null) {
                     roomAt = null;

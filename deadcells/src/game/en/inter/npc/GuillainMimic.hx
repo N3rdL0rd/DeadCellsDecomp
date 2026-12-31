@@ -45,7 +45,7 @@ class GuillainMimic extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var inlineL113: String;
+        var text: String;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
@@ -69,9 +69,9 @@ class GuillainMimic extends en.inter.Npc {
                 case 6:
                     super.say(Lang.t.get("...",null), null, null, null);
                 default:
-                    inlineL113 = Lang.t.get("...",null);
+                    text = Lang.t.get("...",null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(inlineL113, null, null, null);
+                        super.say(text, null, null, null);
                         if (this.lastSay != null) {
                             cd2 = this.cd;
                             cd3 = this.cd;
@@ -107,9 +107,9 @@ class GuillainMimic extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var inlineL113: String = Lang.t.get("U28_GUILLAIN_MIMIC_GREET_1",null);
+        var text: String = Lang.t.get("U28_GUILLAIN_MIMIC_GREET_1",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

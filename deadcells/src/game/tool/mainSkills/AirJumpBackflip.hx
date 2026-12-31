@@ -232,7 +232,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         p.animXr = 0.5;
         p.animYr = 0.7;
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
-        var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
+        var plants: Array<en.ltrap.CarnivorousPlant> = cast this.hero._level.entitiesByClass.get(4550);
         for (plant in plants) {
             var flag: Bool;
             if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {

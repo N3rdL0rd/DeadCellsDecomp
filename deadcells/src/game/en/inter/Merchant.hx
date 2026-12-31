@@ -61,7 +61,7 @@ class Merchant extends en.Interactive {
             (new en.inter.DarknessRemover(this._level, this.cx - this.dir * 3, this.cy, cast 12, flag2)).init();
         }
         var shouldAddPan: Bool = true;
-        for (other in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
+        for (other in (cast this._level.entitiesByClass.get(43886) : Array<en.inter.Merchant>)) {
             if (other != this && other.panFire != null) {
                 shouldAddPan = false;
             }
@@ -286,9 +286,9 @@ class Merchant extends en.Interactive {
                     }
                 }
             } else {
-                var inlineL113: String = Lang.t.get("Je n'ai rien à vous vendre, dégagez !",null);
+                var text: String = Lang.t.get("Je n'ai rien à vous vendre, dégagez !",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;

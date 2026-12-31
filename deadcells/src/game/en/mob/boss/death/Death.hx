@@ -1102,15 +1102,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.scroller.lightningAmount = cast(_setV, Float);
             },cast 1,0.0, null,600.0);
             HUD.ME.show(null);
-            for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
+            for (pet in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
                 pet.depop();
                 this._level.game.hero.startCooldownForItem(pet.item, null);
             }
-            for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+            for (pet in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
                 pet.depop();
                 this._level.game.hero.startCooldownForItem(pet.item, null);
             }
-            for (active in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30318) : Array<en.Active>)) {
+            for (active in (cast this._level.entitiesByClass.get(30318) : Array<en.Active>)) {
                 if (active != null && !active.destroyed) {
                     if (Std.is(active, en.active.EtheralDoorSocle)) {
                         (cast active : en.active.EtheralDoorSocle).door.kill();
@@ -1757,7 +1757,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     this.cd._unsetK(186646528);
     this.sicklesEnabled = false;
     this.destroySickles();
-    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 3370) : Array<en.bu.HomingSoul>)) {
+    for (e in (cast this._level.entitiesByClass.get(3370) : Array<en.bu.HomingSoul>)) {
         e.destroy();
     }
     if (this.scytheComboFx != null) {
@@ -1773,7 +1773,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     var moveDestX: Int = this.bossRoom.x + bossSpot.cx;
     var moveDestY: Int = this.bossRoom.y + bossSpot.cy - 3;
     var destroyForceFields: (Void -> Void) = function() {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+        for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
             e.open();
         }
     };
@@ -1909,7 +1909,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.viewport.track(this._level.game.hero, null);
         }
     }, 1.0);
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             e.openAndUnlock();
         }
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, 1.0, 1.0, null);
@@ -2502,7 +2502,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level.game.hero == null) {
             return;
         }
-        var curNbSickles: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 6565) : Array<en.mob.boss.death.DeathSickle>).length;
+        var curNbSickles: Int = (cast this._level.entitiesByClass.get(6565) : Array<en.mob.boss.death.DeathSickle>).length;
         var viewport2: Viewport = this._level.viewport;
         var minX: Float = viewport2.realX - viewport2.wid * 0.5;
         var viewport3: Viewport = this._level.viewport;
@@ -2532,7 +2532,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function destroySickles(): Void {
-        for (sickle in (cast pr.Level.inlineL41(this._level.entitiesByClass, 6565) : Array<en.mob.boss.death.DeathSickle>)) {
+        for (sickle in (cast this._level.entitiesByClass.get(6565) : Array<en.mob.boss.death.DeathSickle>)) {
             sickle.destroy();
         }
     }

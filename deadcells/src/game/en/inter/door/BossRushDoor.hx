@@ -339,7 +339,7 @@ class BossRushDoor extends en.Interactive {
         var value4: Float;
         var flag: Bool;
         super.fixedUpdate();
-        var test: Array<en.inter.door.BossRushDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 64105);
+        var test: Array<en.inter.door.BossRushDoor> = cast this._level.entitiesByClass.get(64105);
         if (this.locked) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {

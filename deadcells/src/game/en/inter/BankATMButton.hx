@@ -77,13 +77,13 @@ class BankATMButton extends en.Interactive {
             this.reduceUseLeft();
         } else {
             this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
-            var inlineL113: String = Lang.t.get("U28_ATM_LIMIT",null);
+            var text: String = Lang.t.get("U28_ATM_LIMIT",null);
             var color: Null<Int> = Text.COLORS.get("BR");
             if (color == null) {
                 color = 16777215;
             }
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -114,9 +114,9 @@ class BankATMButton extends en.Interactive {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    var inlineL113: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
+                    var text: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
                     if (this.life > 0 && !this.destroyed) {
-                        this.say(inlineL113, null, null, null);
+                        this.say(text, null, null, null);
                         if (this.lastSay != null) {
                             var cd5: tool.Cooldown = this.cd;
                             var cd6: tool.Cooldown = this.cd;
@@ -128,9 +128,9 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 1:
-                    var inlineL113_2: String = Lang.t.get("U28_ATM_GIVE_MONEY_2",null);
+                    var text2: String = Lang.t.get("U28_ATM_GIVE_MONEY_2",null);
                     if (this.life > 0 && !this.destroyed) {
-                        this.say(inlineL113_2, null, null, null);
+                        this.say(text2, null, null, null);
                         if (this.lastSay != null) {
                             var cd7: tool.Cooldown = this.cd;
                             var cd8: tool.Cooldown = this.cd;
@@ -142,9 +142,9 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 2:
-                    var inlineL113_3: String = Lang.t.get("U28_ATM_GIVE_MONEY_3",null);
+                    var text3: String = Lang.t.get("U28_ATM_GIVE_MONEY_3",null);
                     if (this.life > 0 && !this.destroyed) {
-                        this.say(inlineL113_3, null, null, null);
+                        this.say(text3, null, null, null);
                         if (this.lastSay != null) {
                             var cd9: tool.Cooldown = this.cd;
                             var cd10: tool.Cooldown = this.cd;
@@ -156,9 +156,9 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 3:
-                    var inlineL113_4: String = Lang.t.get("U28_ATM_GIVE_MONEY_4",null);
+                    var text4: String = Lang.t.get("U28_ATM_GIVE_MONEY_4",null);
                     if (this.life > 0 && !this.destroyed) {
-                        this.say(inlineL113_4, null, null, null);
+                        this.say(text4, null, null, null);
                         if (this.lastSay != null) {
                             var cd11: tool.Cooldown = this.cd;
                             var cd12: tool.Cooldown = this.cd;
@@ -195,7 +195,7 @@ class BankATMButton extends en.Interactive {
     }
 
     public function reduceUseLeft(): Void {
-        for (atm in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1036) : Array<en.inter.BankATMButton>)) {
+        for (atm in (cast this._level.entitiesByClass.get(1036) : Array<en.inter.BankATMButton>)) {
             atm.useLeft--;
         }
     }

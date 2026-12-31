@@ -304,9 +304,9 @@ class Fountain extends en.Interactive {
             flag = true;
         }
         if (!flag && !(0.0 < this._level.game.hero._level.game.data.heroInfection)) {
-            var inlineL113: String = Lang.t.get("Je n'en ai pas besoin.",null);
+            var text: String = Lang.t.get("Je n'en ai pas besoin.",null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown;
                     byCd = by.cd;

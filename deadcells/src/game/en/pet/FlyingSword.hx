@@ -332,7 +332,7 @@ class FlyingSword extends en.Pet {
         this.onMoveTargetReached();
         var petKiller: Bool = false;
         if (this._level.map.infos.group == 1) {
-            for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+            for (pet in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
                 if (!Std.is(pet, en.Pet) && !Std.is(pet, en.pet.PetMob) || Std.is(pet, en.pet.FlyingSword)) {
                     continue;
                 }
@@ -2482,9 +2482,9 @@ class FlyingSword extends en.Pet {
     }
 
     public override function noPetReaction(): Void {
-        var inlineL113: String = Lang.t.get("U30_SERENADE_NOPAT",null);
+        var text: String = Lang.t.get("U30_SERENADE_NOPAT",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -2504,9 +2504,9 @@ class FlyingSword extends en.Pet {
         this._level.fx.attackAnnounce(this);
         this.cd._setS(1321205760, 2.0, false);
         if (this.petCount == 0) {
-            var inlineL113: String = Lang.t.get("U30_SERENADE_PAT_1",null);
+            var text: String = Lang.t.get("U30_SERENADE_PAT_1",null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
@@ -2522,10 +2522,10 @@ class FlyingSword extends en.Pet {
             }
         } else {
             if (this.petCount == 1) {
-                var inlineL113_2: String;
-                inlineL113_2 = Lang.t.get("U30_SERENADE_PAT_2",null);
+                var text: String;
+                text = Lang.t.get("U30_SERENADE_PAT_2",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
@@ -2540,10 +2540,10 @@ class FlyingSword extends en.Pet {
                     }
                 }
             } else {
-                var inlineL113_3: String;
-                inlineL113_3 = Lang.t.get("U30_SERENADE_PAT_3",null);
+                var text: String;
+                text = Lang.t.get("U30_SERENADE_PAT_3",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
@@ -2574,9 +2574,9 @@ class FlyingSword extends en.Pet {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
         tool.atk.AttackUtils.hit(atk, (cast this.parent : en.Hero));
-        var inlineL113_4: String = Lang.t.get("U30_SERENADE_PAT_4",null);
+        var text: String = Lang.t.get("U30_SERENADE_PAT_4",null);
         if (this.life > 0 && !this.destroyed) {
-            this.say(inlineL113_4, null, null, null);
+            this.say(text, null, null, null);
             if (this.lastSay != null) {
                 arg0Cd = this.cd;
                 arg0Cd2 = this.cd;

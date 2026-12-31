@@ -12,11 +12,11 @@ class EnterRoomMedusa extends GameCinematic {
         super();
         var game: pr.Game = pr.Game.ME;
         this.medusa = medusa;
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
-        for (e in (cast pr.Level.inlineL41(medusa._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast medusa._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             e.destroy();
         }
         var langT: GetText = Lang.t;

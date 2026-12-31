@@ -48,7 +48,7 @@ class TeleportationRoR extends GameCinematic {
             pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 96.0, 1, 1.5, null, null);
         });
         this.cd._setF(805306368, 0.8 * this.cd.baseFps, true, this.end);
-        for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 584) : Array<en.TwitchPet>)) {
+        for (e in (cast this.hero._level.entitiesByClass.get(584) : Array<en.TwitchPet>)) {
             e.onHeroTeleport();
         }
         var userUserStats: UserStats = this.hero._level.game.user.userStats;

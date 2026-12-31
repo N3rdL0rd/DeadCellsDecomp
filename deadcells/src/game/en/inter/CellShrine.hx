@@ -836,7 +836,7 @@ class CellShrine extends en.Interactive {
         var n: Int;
         var genericCell: en.loot.GenericCell;
         var e: en.loot.GenericCell;
-        var inlineL41: Array<en.Hero>;
+        var heros: Array<en.Hero>;
         var h: en.Hero;
         var e2: { var e: HSprite; var off: Float; };
         var e1E: HSprite;
@@ -858,9 +858,9 @@ class CellShrine extends en.Interactive {
                 genericCell.dx = (0.2 + Math.random() * 0.39999999999999997) * (Std.random(2) * 2 - 1);
                 genericCell.dy = -(0.6 + Math.random() * 0.6);
                 genericCell.lockFor(0.2 + Math.random() * 0.09999999999999998);
-                inlineL41 = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
-                if (inlineL41.length > 0) {
-                    h = inlineL41[0];
+                heros = (cast this._level.entitiesByClass.get(60929));
+                if (heros.length > 0) {
+                    h = heros[0];
                     e.allocateTo(h);
                 }
                 this.cells--;

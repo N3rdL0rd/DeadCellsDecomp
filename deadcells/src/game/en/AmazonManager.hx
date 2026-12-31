@@ -137,9 +137,9 @@ class AmazonManager extends Entity {
         if (this.hero == null) {
             this.hero = this._level.game.hero;
         }
-        this.amazonSurvival = (pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
-        this.amazonTactic = (pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
-        this.amazonBrutal = (pr.Level.inlineL41(this._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
+        this.amazonSurvival = (cast this._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.amazonTactic = (cast this._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
+        this.amazonBrutal = (cast this._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
         this.hitAreaFire = new tool.Area(this._level.viewport.wid, 24.0 * (this.fireHitDownOffset - this.fireHitUpOffset));
         this._level.onMusicInitialized = this.overrideLevelInitMusic;
         this.fireAmbientChannel = this._level.lAudio.addAmbientLoop(tool.MusicManager.get(this._level.map.infos.props.droneMusic, null), cast 0);
@@ -355,7 +355,7 @@ class AmazonManager extends Entity {
             var hero: en.Hero = this._level.game.hero;
             var roomAt=hero._level==null?null:(hero._level==null?null:hero._level.map).getRoomAt(hero.cx,hero.cy);
             if (StringTools.startsWith(roomAt.name, "Boss")) {
-                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+                for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                     if ((e.cx+e.xr)*24.0<(hero.cx+hero.xr)*24.0 && (e._closed||e.locked)){
                         e.openAndUnlock();
                     }
@@ -1009,7 +1009,7 @@ class AmazonManager extends Entity {
                     }
                 }
                 if (this.noChase) {
-                    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+                    for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                         if(e._closed||e.locked)e.openAndUnlock();
                     }
                 }

@@ -9,8 +9,8 @@ class NunchuckPanIntro extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        this.bigShroom = cast((pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 33887) : Array<en.mob.Pitcher>)[0], en.mob.NunchuckPitcher);
-        this.smallShroom = cast((pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 55332) : Array<en.mob.ThrowableMushroom>)[0], en.mob.ThrowableMushroom.NunchuckThrowableMushroom);
+        this.bigShroom = cast((cast pr.Game.ME.curLevel.entitiesByClass.get(33887) : Array<en.mob.Pitcher>)[0], en.mob.NunchuckPitcher);
+        this.smallShroom = cast((cast pr.Game.ME.curLevel.entitiesByClass.get(55332) : Array<en.mob.ThrowableMushroom>)[0], en.mob.ThrowableMushroom.NunchuckThrowableMushroom);
         this.bigShroom.lockAiS(99999.0);
         this.smallShroom.lockAiS(99999.0);
         hero.cancelVelocities();

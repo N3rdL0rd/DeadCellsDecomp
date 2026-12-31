@@ -3921,7 +3921,7 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function setWeaponMainInfo(mainInfo: Text): Void {
-        var inlineL113: String;
+        var text: String;
         var str: String;
         var baseDps: Int;
         var critDps: Int;
@@ -3931,8 +3931,8 @@ class NewItemDesc extends h2d.Layers {
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
         var itemData: Rows.ItemRow2;
-        var inlineL113_2: String;
-        var inlineL113_3: String;
+        var text2: String;
+        var text3: String;
         var str2: String;
         var str3: String;
         var ii8: tool.InventItem;
@@ -3951,7 +3951,7 @@ class NewItemDesc extends h2d.Layers {
         var kind9: tool.InventItemKind;
         var itemData2: Rows.ItemRow2;
         var flag: Bool;
-        var inlineL113_4: String;
+        var text4: String;
         var inlineL113_5: String;
         var t: String = "";
         var getScaledValue: ((Dynamic, Int) -> Int) = function(_value: Dynamic, _tier: Int): Int {
@@ -4033,42 +4033,42 @@ class NewItemDesc extends h2d.Layers {
             var kind2: tool.InventItemKind = ii3.kind;
             switch (kind2) {
                 case Weapon(var17):
-                    inlineL113 = var17;
+                    text = var17;
                     str = var17;
                 case Active(var57):
-                    inlineL113 = var57;
+                    text = var57;
                     str = var57;
                 case Talisman(var58):
-                    inlineL113 = var58;
+                    text = var58;
                     str = var58;
                 case BagItem(var59):
-                    inlineL113 = var59;
+                    text = var59;
                     str = var59;
                 case __D_Passive:
                     str = null;
                 case Consumable(var61):
-                    inlineL113 = var61;
+                    text = var61;
                     str = var61;
                 case PreciousLoot(var62):
-                    inlineL113 = var62;
+                    text = var62;
                     str = var62;
                 case Meta(var63):
-                    inlineL113 = var63;
+                    text = var63;
                     str = var63;
                 case Perk(var64):
-                    inlineL113 = var64;
+                    text = var64;
                     str = var64;
                 case Skin(var65):
-                    inlineL113 = var65;
+                    text = var65;
                     str = var65;
                 case Head(value2):
-                    inlineL113 = value2;
+                    text = value2;
                     str = value2;
                 case Aspect(var67):
-                    inlineL113 = var67;
+                    text = var67;
                     str = var67;
                 case BossRushStatueUnlock(var68):
-                    inlineL113 = var68;
+                    text = var68;
                     str = var68;
             }
             ii3._itemData = dataItem.byId.get(str);
@@ -4085,42 +4085,42 @@ class NewItemDesc extends h2d.Layers {
             var kind3: tool.InventItemKind = ii4.kind;
             switch (kind3) {
                 case Weapon(var83):
-                    inlineL113 = var83;
+                    text = var83;
                     str = var83;
                 case Active(var84):
-                    inlineL113 = var84;
+                    text = var84;
                     str = var84;
                 case Talisman(var85):
-                    inlineL113 = var85;
+                    text = var85;
                     str = var85;
                 case BagItem(var86):
-                    inlineL113 = var86;
+                    text = var86;
                     str = var86;
                 case __D_Passive:
                     str = null;
                 case Consumable(var88):
-                    inlineL113 = var88;
+                    text = var88;
                     str = var88;
                 case PreciousLoot(var89):
-                    inlineL113 = var89;
+                    text = var89;
                     str = var89;
                 case Meta(var90):
-                    inlineL113 = var90;
+                    text = var90;
                     str = var90;
                 case Perk(var91):
-                    inlineL113 = var91;
+                    text = var91;
                     str = var91;
                 case Skin(var92):
-                    inlineL113 = var92;
+                    text = var92;
                     str = var92;
                 case Head(var93):
-                    inlineL113 = var93;
+                    text = var93;
                     str = var93;
                 case Aspect(var94):
-                    inlineL113 = var94;
+                    text = var94;
                     str = var94;
                 case BossRushStatueUnlock(var95):
-                    inlineL113 = var95;
+                    text = var95;
                     str = var95;
             }
             ii4._itemData = dataItem2.byId.get(str);
@@ -4137,42 +4137,42 @@ class NewItemDesc extends h2d.Layers {
             var kind4: tool.InventItemKind = ii5.kind;
             switch (kind4) {
                 case Weapon(str10):
-                    inlineL113 = str10;
+                    text = str10;
                     str = str10;
                 case Active(var114):
-                    inlineL113 = var114;
+                    text = var114;
                     str = var114;
                 case Talisman(var115):
-                    inlineL113 = var115;
+                    text = var115;
                     str = var115;
                 case BagItem(var116):
-                    inlineL113 = var116;
+                    text = var116;
                     str = var116;
                 case __D_Passive:
                     str = null;
                 case Consumable(var118):
-                    inlineL113 = var118;
+                    text = var118;
                     str = var118;
                 case PreciousLoot(var119):
-                    inlineL113 = var119;
+                    text = var119;
                     str = var119;
                 case Meta(var120):
-                    inlineL113 = var120;
+                    text = var120;
                     str = var120;
                 case Perk(seed2):
-                    inlineL113 = seed2;
+                    text = seed2;
                     str = seed2;
                 case Skin(var122):
-                    inlineL113 = var122;
+                    text = var122;
                     str = var122;
                 case Head(var123):
-                    inlineL113 = var123;
+                    text = var123;
                     str = var123;
                 case Aspect(var124):
-                    inlineL113 = var124;
+                    text = var124;
                     str = var124;
                 case BossRushStatueUnlock(var125):
-                    inlineL113 = var125;
+                    text = var125;
                     str = var125;
             }
             ii5._itemData = dataItem3.byId.get(str);
@@ -4185,42 +4185,42 @@ class NewItemDesc extends h2d.Layers {
                 kind5 = ii6.kind;
                 switch (kind5) {
                     case Weapon(var177):
-                        inlineL113 = var177;
+                        text = var177;
                         str = var177;
                     case Active(var178):
-                        inlineL113 = var178;
+                        text = var178;
                         str = var178;
                     case Talisman(var179):
-                        inlineL113 = var179;
+                        text = var179;
                         str = var179;
                     case BagItem(var180):
-                        inlineL113 = var180;
+                        text = var180;
                         str = var180;
                     case __D_Passive:
                         str = null;
                     case Consumable(var182):
-                        inlineL113 = var182;
+                        text = var182;
                         str = var182;
                     case PreciousLoot(var183):
-                        inlineL113 = var183;
+                        text = var183;
                         str = var183;
                     case Meta(var184):
-                        inlineL113 = var184;
+                        text = var184;
                         str = var184;
                     case Perk(var185):
-                        inlineL113 = var185;
+                        text = var185;
                         str = var185;
                     case Skin(var186):
-                        inlineL113 = var186;
+                        text = var186;
                         str = var186;
                     case Head(var187):
-                        inlineL113 = var187;
+                        text = var187;
                         str = var187;
                     case Aspect(var188):
-                        inlineL113 = var188;
+                        text = var188;
                         str = var188;
                     case BossRushStatueUnlock(var189):
-                        inlineL113 = var189;
+                        text = var189;
                         str = var189;
                 }
                 ii6._itemData = dataItem4.byId.get(str);
@@ -4233,42 +4233,42 @@ class NewItemDesc extends h2d.Layers {
                     kind6 = ii7.kind;
                     switch (kind6) {
                         case Weapon(var231):
-                            inlineL113 = var231;
+                            text = var231;
                             str = var231;
                         case Active(var232):
-                            inlineL113 = var232;
+                            text = var232;
                             str = var232;
                         case Talisman(var233):
-                            inlineL113 = var233;
+                            text = var233;
                             str = var233;
                         case BagItem(var234):
-                            inlineL113 = var234;
+                            text = var234;
                             str = var234;
                         case __D_Passive:
                             str = null;
                         case Consumable(var236):
-                            inlineL113 = var236;
+                            text = var236;
                             str = var236;
                         case PreciousLoot(var237):
-                            inlineL113 = var237;
+                            text = var237;
                             str = var237;
                         case Meta(var238):
-                            inlineL113 = var238;
+                            text = var238;
                             str = var238;
                         case Perk(var239):
-                            inlineL113 = var239;
+                            text = var239;
                             str = var239;
                         case Skin(var240):
-                            inlineL113 = var240;
+                            text = var240;
                             str = var240;
                         case Head(var241):
-                            inlineL113 = var241;
+                            text = var241;
                             str = var241;
                         case Aspect(var242):
-                            inlineL113 = var242;
+                            text = var242;
                             str = var242;
                         case BossRushStatueUnlock(var243):
-                            inlineL113 = var243;
+                            text = var243;
                             str = var243;
                     }
                     ii7._itemData = dataItem5.byId.get(str);
@@ -4276,21 +4276,21 @@ class NewItemDesc extends h2d.Layers {
                 itemData = (cast ii7._itemData);
                 if (itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3) {
                     if (this.ii.hasTag("NoUse")) {
-                        inlineL113_2 = Lang.t.get("Aucune utilisation",null);
+                        text2 = Lang.t.get("Aucune utilisation",null);
                     } else {
-                        inlineL113_2 = "";
+                        text2 = "";
                     }
-                    t = t + inlineL113_2;
+                    t = t + text2;
                     if (this.ii.activeHasDamage()) {
-                        inlineL113_3 = Lang.t.get("Inflige ::d:: dégâts",{ _d: getScaledValue(this.ii.getBaseActiveDamage(), tier) });
+                        text3 = Lang.t.get("Inflige ::d:: dégâts",{ _d: getScaledValue(this.ii.getBaseActiveDamage(), tier) });
                     } else {
-                        inlineL113_3 = "";
+                        text3 = "";
                     }
-                    t = t + inlineL113_3;
+                    t = t + text3;
                     if (this.ii.activeHasDPS()) {
                         str2 = (t.length > 0 ? " - " : "");
-                        inlineL113 = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getBaseActiveDPS(), tier) });
-                        str3 = str2 + inlineL113;
+                        text = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getBaseActiveDPS(), tier) });
+                        str3 = str2 + text;
                     } else {
                         str3 = "";
                     }
@@ -4301,42 +4301,42 @@ class NewItemDesc extends h2d.Layers {
                         kind7 = ii8.kind;
                         switch (kind7) {
                             case Weapon(var294):
-                                inlineL113 = var294;
+                                text = var294;
                                 str3 = var294;
                             case Active(var295):
-                                inlineL113 = var295;
+                                text = var295;
                                 str3 = var295;
                             case Talisman(var296):
-                                inlineL113 = var296;
+                                text = var296;
                                 str3 = var296;
                             case BagItem(var297):
-                                inlineL113 = var297;
+                                text = var297;
                                 str3 = var297;
                             case __D_Passive:
                                 str3 = null;
                             case Consumable(var299):
-                                inlineL113 = var299;
+                                text = var299;
                                 str3 = var299;
                             case PreciousLoot(var300):
-                                inlineL113 = var300;
+                                text = var300;
                                 str3 = var300;
                             case Meta(var301):
-                                inlineL113 = var301;
+                                text = var301;
                                 str3 = var301;
                             case Perk(var302):
-                                inlineL113 = var302;
+                                text = var302;
                                 str3 = var302;
                             case Skin(var303):
-                                inlineL113 = var303;
+                                text = var303;
                                 str3 = var303;
                             case Head(var304):
-                                inlineL113 = var304;
+                                text = var304;
                                 str3 = var304;
                             case Aspect(var305):
-                                inlineL113 = var305;
+                                text = var305;
                                 str3 = var305;
                             case BossRushStatueUnlock(var306):
-                                inlineL113 = var306;
+                                text = var306;
                                 str3 = var306;
                         }
                         ii8._itemData = dataItem6.byId.get(str3);
@@ -4351,33 +4351,33 @@ class NewItemDesc extends h2d.Layers {
                             kind8 = ii2.kind;
                             switch (kind8) {
                                 case Weapon(enumParam440):
-                                    inlineL113 = enumParam440;
+                                    text = enumParam440;
                                 case Active(enumParam441):
-                                    inlineL113 = enumParam441;
+                                    text = enumParam441;
                                 case Talisman(enumParam442):
-                                    inlineL113 = enumParam442;
+                                    text = enumParam442;
                                 case BagItem(enumParam443):
-                                    inlineL113 = enumParam443;
+                                    text = enumParam443;
                                 case __D_Passive:
-                                    inlineL113 = null;
+                                    text = null;
                                 case Consumable(enumParam444):
-                                    inlineL113 = enumParam444;
+                                    text = enumParam444;
                                 case PreciousLoot(enumParam445):
-                                    inlineL113 = enumParam445;
+                                    text = enumParam445;
                                 case Meta(enumParam446):
-                                    inlineL113 = enumParam446;
+                                    text = enumParam446;
                                 case Perk(enumParam447):
-                                    inlineL113 = enumParam447;
+                                    text = enumParam447;
                                 case Skin(enumParam448):
-                                    inlineL113 = enumParam448;
+                                    text = enumParam448;
                                 case Head(enumParam449):
-                                    inlineL113 = enumParam449;
+                                    text = enumParam449;
                                 case Aspect(enumParam450):
-                                    inlineL113 = enumParam450;
+                                    text = enumParam450;
                                 case BossRushStatueUnlock(enumParam451):
-                                    inlineL113 = enumParam451;
+                                    text = enumParam451;
                             }
-                            ii2._itemData = dataItem7.byId.get(inlineL113);
+                            ii2._itemData = dataItem7.byId.get(text);
                         }
                         str5 = str4 + langT.get("(::duration:: sec)",{ _duration: ii2._itemData.props.duration });
                     } else {
@@ -4427,11 +4427,11 @@ class NewItemDesc extends h2d.Layers {
                     }
                     if (flag && t == "") {
                         if (this.ii.getPetBaseActiveDPS() > 0.0) {
-                            inlineL113_4 = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getPetBaseActiveDPS(), tier) });
+                            text4 = Lang.t.get("::d:: DPS",{ _d: getScaledValue(this.ii.getPetBaseActiveDPS(), tier) });
                         } else {
-                            inlineL113_4 = "";
+                            text4 = "";
                         }
-                        t = t + inlineL113_4;
+                        t = t + text4;
                     }
                 }
             } else {

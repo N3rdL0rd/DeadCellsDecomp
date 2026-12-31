@@ -77,7 +77,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         super.onEnd();
         var e: en.Homunculus;
         var e: en.Homunculus;
-        for (e2 in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+        for (e2 in (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
             e = e2;
             e.kill();
         }
@@ -113,7 +113,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (!flag || (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length <= 0) {
+        if (!flag || (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length <= 0) {
             if (this.hero.heroHead.eye != null) {
                 this.hero.heroHead.eyeShine(772192);
             }
@@ -133,8 +133,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (flag && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0) {
-            var homunc: en.Homunculus = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
+        if (flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0) {
+            var homunc: en.Homunculus = (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
             var homuncController: tool.Controller.ControllerAccess = homunc.controller;
             var act: Int = 28;
             var parent2: tool.Controller;
@@ -220,8 +220,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (flag && (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
-            (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0].comeBack();
+        if (flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
+            (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0].comeBack();
         }
     }
 

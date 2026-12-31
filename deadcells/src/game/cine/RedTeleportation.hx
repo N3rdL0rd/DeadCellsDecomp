@@ -5,7 +5,7 @@ class RedTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleport: en.inter.RedTeleporter, t: tool.CPoint) {
         super();
         var redTeleporters: Array<en.inter.RedTeleporter> = ([] : Array<en.inter.RedTeleporter>);
-        for (item in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23651) : Array<en.inter.RedTeleporter>)) {
+        for (item in (cast pr.Game.ME.curLevel.entitiesByClass.get(23651) : Array<en.inter.RedTeleporter>)) {
             if (t != null && t.cx == item.cx && t.cy == item.cy) {
                 redTeleporters.push(item);
             }

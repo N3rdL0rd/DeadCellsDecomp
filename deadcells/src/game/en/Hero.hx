@@ -1062,7 +1062,7 @@ class Hero extends Entity {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(671088640);
             Audio.ME.fadeModalEffect(0.0);
-            this._level.lAudio.playEvent(GetAudio.inlineL62(Audio.a, "damned_vigor_success", SoundType.GpFeedback), null, null, null);
+            this._level.lAudio.playEvent(Audio.a.get("damned_vigor_success", SoundType.GpFeedback), null, null, null);
         }
     }
 
@@ -1093,7 +1093,7 @@ class Hero extends Entity {
         super.onReload();
         super.set_sprAlpha(1.0);
         this.inventory.onReload();
-        var caltrops: Array<en.Caltrop> = pr.Level.inlineL41(this._level.entitiesByClass, 62480);
+        var caltrops: Array<en.Caltrop> = cast this._level.entitiesByClass.get(62480);
         if (caltrops.length > 0) {
             var fn: ((Dynamic, Dynamic) -> Int) = ((c1: en.Caltrop, c2: en.Caltrop) -> c2.birth - c1.birth);
             caltrops.sort(fn);
@@ -1669,7 +1669,7 @@ class Hero extends Entity {
         if (on) {
             this.hasRepelling = false;
             this._level.game.hero.setAffectS(5, 99999.0);
-            for (mob in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (mob in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 mob.setAffectS(9, 99999.0);
             }
         } else {
@@ -1678,7 +1678,7 @@ class Hero extends Entity {
             this.hasRepelling = true;
             this._level.game.hero.removeAllAffects(5);
             this._level.game.hero.setAffectS(5, 0.3);
-            for (mob in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (mob in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 mob.removeAllAffects(9);
                 mob.setAffectS(9, 1.0);
             }
@@ -1699,7 +1699,7 @@ class Hero extends Entity {
             this.clearPets();
             this.disposeGfx();
             var bullets: Array<en.Bullet> = ([] : Array<en.Bullet>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (item in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 if (item.parent == this) {
                     bullets.push(item);
                 }
@@ -1707,7 +1707,7 @@ class Hero extends Entity {
             for (b in bullets) {
                 b.destroy();
             }
-            for (a in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            for (a in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 a.destroy();
             }
             var cc: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
@@ -1739,10 +1739,10 @@ class Hero extends Entity {
     }
 
     public function clearPets(): Void {
-        for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
+        for (pet in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
             pet.depop();
         }
-        for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+        for (pet in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
             pet.depop();
         }
     }
@@ -2993,40 +2993,40 @@ class Hero extends Entity {
         var i2: tool.InventItem;
         var v: Int;
         var enumParam: String;
-        var inlineL113: String;
+        var value4: String;
         var unlockItem: Bool;
         if (i.hasAffix("BlueprintOnPick")) {
             var user: User = (this._level == null ? null : this._level.game.user);
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(var140):
-                    inlineL113 = var140;
+                    value4 = var140;
                 case Active(var141):
-                    inlineL113 = var141;
+                    value4 = var141;
                 case Talisman(var142):
-                    inlineL113 = var142;
+                    value4 = var142;
                 case BagItem(var143):
-                    inlineL113 = var143;
+                    value4 = var143;
                 case __D_Passive:
-                    inlineL113 = null;
+                    value4 = null;
                 case Consumable(var145):
-                    inlineL113 = var145;
+                    value4 = var145;
                 case PreciousLoot(var146):
-                    inlineL113 = var146;
+                    value4 = var146;
                 case Meta(var147):
-                    inlineL113 = var147;
+                    value4 = var147;
                 case Perk(var148):
-                    inlineL113 = var148;
+                    value4 = var148;
                 case Skin(var149):
-                    inlineL113 = var149;
+                    value4 = var149;
                 case Head(var150):
-                    inlineL113 = var150;
+                    value4 = var150;
                 case Aspect(var151):
-                    inlineL113 = var151;
+                    value4 = var151;
                 case BossRushStatueUnlock(var152):
-                    inlineL113 = var152;
+                    value4 = var152;
             }
-            unlockItem = user.itemMeta.unlockItem(inlineL113);
+            unlockItem = user.itemMeta.unlockItem(value4);
         } else {
             unlockItem = false;
         }
@@ -3036,33 +3036,33 @@ class Hero extends Entity {
             var iKind9: tool.InventItemKind = i.kind;
             switch (iKind9) {
                 case Weapon(enumParam1341):
-                    inlineL113 = enumParam1341;
+                    value4 = enumParam1341;
                 case Active(enumParam1342):
-                    inlineL113 = enumParam1342;
+                    value4 = enumParam1342;
                 case Talisman(enumParam1343):
-                    inlineL113 = enumParam1343;
+                    value4 = enumParam1343;
                 case BagItem(enumParam1344):
-                    inlineL113 = enumParam1344;
+                    value4 = enumParam1344;
                 case __D_Passive:
-                    inlineL113 = null;
+                    value4 = null;
                 case Consumable(enumParam1345):
-                    inlineL113 = enumParam1345;
+                    value4 = enumParam1345;
                 case PreciousLoot(enumParam1346):
-                    inlineL113 = enumParam1346;
+                    value4 = enumParam1346;
                 case Meta(enumParam1347):
-                    inlineL113 = enumParam1347;
+                    value4 = enumParam1347;
                 case Perk(enumParam1348):
-                    inlineL113 = enumParam1348;
+                    value4 = enumParam1348;
                 case Skin(enumParam1349):
-                    inlineL113 = enumParam1349;
+                    value4 = enumParam1349;
                 case Head(enumParam1350):
-                    inlineL113 = enumParam1350;
+                    value4 = enumParam1350;
                 case Aspect(enumParam1351):
-                    inlineL113 = enumParam1351;
+                    value4 = enumParam1351;
                 case BossRushStatueUnlock(enumParam1352):
-                    inlineL113 = enumParam1352;
+                    value4 = enumParam1352;
             }
-            var r: String = Cdb.getBlueprintRarity(inlineL113);
+            var r: String = Cdb.getBlueprintRarity(value4);
             var iKind2: tool.InventItemKind = i.kind;
             switch (iKind2) {
                 case Weapon(enumParam1353):
@@ -3285,53 +3285,53 @@ class Hero extends Entity {
                 var iKind17: tool.InventItemKind = i.kind;
                 switch (iKind17) {
                     case Weapon(enumParam1413):
-                        inlineL113 = enumParam1413;
+                        value4 = enumParam1413;
                         enumParam2 = enumParam1413;
                         enumParam = enumParam1413;
                     case Active(enumParam1414):
-                        inlineL113 = enumParam1414;
+                        value4 = enumParam1414;
                         enumParam2 = enumParam1414;
                         enumParam = enumParam1414;
                     case Talisman(enumParam1415):
-                        inlineL113 = enumParam1415;
+                        value4 = enumParam1415;
                         enumParam2 = enumParam1415;
                         enumParam = enumParam1415;
                     case BagItem(enumParam1416):
-                        inlineL113 = enumParam1416;
+                        value4 = enumParam1416;
                         enumParam2 = enumParam1416;
                         enumParam = enumParam1416;
                     case __D_Passive:
                         enumParam = null;
                     case Consumable(enumParam1417):
-                        inlineL113 = enumParam1417;
+                        value4 = enumParam1417;
                         enumParam2 = enumParam1417;
                         enumParam = enumParam1417;
                     case PreciousLoot(enumParam1418):
-                        inlineL113 = enumParam1418;
+                        value4 = enumParam1418;
                         enumParam2 = enumParam1418;
                         enumParam = enumParam1418;
                     case Meta(enumParam1419):
-                        inlineL113 = enumParam1419;
+                        value4 = enumParam1419;
                         enumParam2 = enumParam1419;
                         enumParam = enumParam1419;
                     case Perk(enumParam1420):
-                        inlineL113 = enumParam1420;
+                        value4 = enumParam1420;
                         enumParam2 = enumParam1420;
                         enumParam = enumParam1420;
                     case Skin(enumParam1421):
-                        inlineL113 = enumParam1421;
+                        value4 = enumParam1421;
                         enumParam2 = enumParam1421;
                         enumParam = enumParam1421;
                     case Head(enumParam1422):
-                        inlineL113 = enumParam1422;
+                        value4 = enumParam1422;
                         enumParam2 = enumParam1422;
                         enumParam = enumParam1422;
                     case Aspect(enumParam1423):
-                        inlineL113 = enumParam1423;
+                        value4 = enumParam1423;
                         enumParam2 = enumParam1423;
                         enumParam = enumParam1423;
                     case BossRushStatueUnlock(enumParam1424):
-                        inlineL113 = enumParam1424;
+                        value4 = enumParam1424;
                         enumParam2 = enumParam1424;
                         enumParam = enumParam1424;
                 }
@@ -3369,15 +3369,15 @@ class Hero extends Entity {
                             }
                             var enumParam3: String;
                             if (enumParam2 == "BankFloor1Keycard") {
-                                (pr.Level.inlineL41(this._level.entitiesByClass, 28307) : Array<en.inter.door.BankNpcDoor>)[0].openAndUnlock();
+                                (cast this._level.entitiesByClass.get(28307) : Array<en.inter.door.BankNpcDoor>)[0].openAndUnlock();
                             }
                             var n2: Int = 0;
-                            var inlineL41: Array<en.inter.door.CardLockedDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 63440);
+                            var cardLockedDoors: Array<en.inter.door.CardLockedDoor> = cast this._level.entitiesByClass.get(63440);
                             while (true) {
-                                if (n2 >= inlineL41.length) {
+                                if (n2 >= cardLockedDoors.length) {
                                     break;
                                 }
-                                var cardDoor: en.inter.door.CardLockedDoor = inlineL41[n2];
+                                var cardDoor: en.inter.door.CardLockedDoor = cardLockedDoors[n2];
                                 n2++;
                                 var iKind4: tool.InventItemKind = i.kind;
                                 switch (iKind4) {
@@ -3415,7 +3415,7 @@ class Hero extends Entity {
                             }
                         case "BrutalityUp":
                             var gameLog2: LogManager = this._level.game.log;
-                            var inlineL113 = Lang.t.get("{Brutalité@BR} augmentée !",null);
+                            var value4 = Lang.t.get("{Brutalité@BR} augmentée !",null);
                             var iKind18: tool.InventItemKind = i.kind;
                             switch (iKind18) {
                                 case Weapon(enumParam1449):
@@ -3445,7 +3445,7 @@ class Hero extends Entity {
                                 case BossRushStatueUnlock(enumParam1460):
                                     str = enumParam1460;
                             }
-                            gameLog2.textBmp(inlineL113, 16777215, Icon.createItemIcon(str, null), null);
+                            gameLog2.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me: Audio = Audio.ME;
                             var loader = hxd.Res.get_loader();
@@ -3460,7 +3460,7 @@ class Hero extends Entity {
                             }
                         case "SurvivalUp":
                             var gameLog3: LogManager = this._level.game.log;
-                            var inlineL113 = Lang.t.get("{Survie@SU} augmentée !",null);
+                            var value4 = Lang.t.get("{Survie@SU} augmentée !",null);
                             var iKind19: tool.InventItemKind = i.kind;
                             switch (iKind19) {
                                 case Weapon(enumParam1461):
@@ -3490,7 +3490,7 @@ class Hero extends Entity {
                                 case BossRushStatueUnlock(enumParam1472):
                                     str = enumParam1472;
                             }
-                            gameLog3.textBmp(inlineL113, 16777215, Icon.createItemIcon(str, null), null);
+                            gameLog3.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me2: Audio = Audio.ME;
                             var loader2 = hxd.Res.get_loader();
@@ -3498,7 +3498,7 @@ class Hero extends Entity {
                             me2.playUIEvent((cast loader2.loadCache(enumParam2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TacticUp":
                             var gameLog4: LogManager = this._level.game.log;
-                            var inlineL113 = Lang.t.get("{Tactique@TA} augmentée !",null);
+                            var value4 = Lang.t.get("{Tactique@TA} augmentée !",null);
                             var iKind20: tool.InventItemKind = i.kind;
                             switch (iKind20) {
                                 case Weapon(enumParam1473):
@@ -3528,7 +3528,7 @@ class Hero extends Entity {
                                 case BossRushStatueUnlock(enumParam1484):
                                     str = enumParam1484;
                             }
-                            gameLog4.textBmp(inlineL113, 16777215, Icon.createItemIcon(str, null), null);
+                            gameLog4.textBmp(value4, 16777215, Icon.createItemIcon(str, null), null);
                             this.onEquipedItemsChange();
                             var me3: Audio = Audio.ME;
                             var loader3 = hxd.Res.get_loader();
@@ -3550,12 +3550,12 @@ class Hero extends Entity {
                                 this.hudUpdateKeyStock();
                                 var item = tool.InventItem.fromItem("TridentMapQuarter", null);
                                 var n3: Int = 0;
-                                var inlineL41_2: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
+                                var mobs: Array<en.Mob> = cast this._level.entitiesByClass.get(32068);
                                 while (true) {
-                                    if (n3 >= inlineL41_2.length) {
+                                    if (n3 >= mobs.length) {
                                         break;
                                     }
-                                    mob = inlineL41_2[n3];
+                                    mob = mobs[n3];
                                     n3++;
                                     if (mob.hasLoot(LootType.InvItem(item))) {
                                         mob.loots.remove(LootType.InvItem(item));
@@ -3705,7 +3705,7 @@ class Hero extends Entity {
                             }
                             enumParam2 = (onlyName12 : LocaleString).add(rpSpace12);
                     }
-                    var inlineL113 = Std.string(enumParam2);
+                    var value4 = Std.string(enumParam2);
                     var iKind22: tool.InventItemKind = i.kind;
                     switch (iKind22) {
                         case Weapon(enumParam1485):
@@ -3735,7 +3735,7 @@ class Hero extends Entity {
                         case BossRushStatueUnlock(enumParam1496):
                             item2 = Assets.getItem(enumParam1496);
                     }
-                    gameLog5.text(inlineL113, 12759173, item2, null);
+                    gameLog5.text(value4, 12759173, item2, null);
                 }
                 this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
             case __D_Passive:
@@ -3745,53 +3745,53 @@ class Hero extends Entity {
                     var iKind23: tool.InventItemKind = i.kind;
                     switch (iKind23) {
                         case Weapon(enumParam1509):
-                            inlineL113 = enumParam1509;
+                            value4 = enumParam1509;
                             enumParam2 = enumParam1509;
                             enumParam = enumParam1509;
                         case Active(enumParam1510):
-                            inlineL113 = enumParam1510;
+                            value4 = enumParam1510;
                             enumParam2 = enumParam1510;
                             enumParam = enumParam1510;
                         case Talisman(enumParam1511):
-                            inlineL113 = enumParam1511;
+                            value4 = enumParam1511;
                             enumParam2 = enumParam1511;
                             enumParam = enumParam1511;
                         case BagItem(enumParam1512):
-                            inlineL113 = enumParam1512;
+                            value4 = enumParam1512;
                             enumParam2 = enumParam1512;
                             enumParam = enumParam1512;
                         case __D_Passive:
                             enumParam = null;
                         case Consumable(enumParam1513):
-                            inlineL113 = enumParam1513;
+                            value4 = enumParam1513;
                             enumParam2 = enumParam1513;
                             enumParam = enumParam1513;
                         case PreciousLoot(enumParam1514):
-                            inlineL113 = enumParam1514;
+                            value4 = enumParam1514;
                             enumParam2 = enumParam1514;
                             enumParam = enumParam1514;
                         case Meta(enumParam1515):
-                            inlineL113 = enumParam1515;
+                            value4 = enumParam1515;
                             enumParam2 = enumParam1515;
                             enumParam = enumParam1515;
                         case Perk(enumParam1516):
-                            inlineL113 = enumParam1516;
+                            value4 = enumParam1516;
                             enumParam2 = enumParam1516;
                             enumParam = enumParam1516;
                         case Skin(enumParam1517):
-                            inlineL113 = enumParam1517;
+                            value4 = enumParam1517;
                             enumParam2 = enumParam1517;
                             enumParam = enumParam1517;
                         case Head(enumParam1518):
-                            inlineL113 = enumParam1518;
+                            value4 = enumParam1518;
                             enumParam2 = enumParam1518;
                             enumParam = enumParam1518;
                         case Aspect(enumParam1519):
-                            inlineL113 = enumParam1519;
+                            value4 = enumParam1519;
                             enumParam2 = enumParam1519;
                             enumParam = enumParam1519;
                         case BossRushStatueUnlock(enumParam1520):
-                            inlineL113 = enumParam1520;
+                            value4 = enumParam1520;
                             enumParam2 = enumParam1520;
                             enumParam = enumParam1520;
                     }
@@ -3827,53 +3827,53 @@ class Hero extends Entity {
                         var iKind24: tool.InventItemKind = i.kind;
                         switch (iKind24) {
                             case Weapon(enumParam1521):
-                                inlineL113 = enumParam1521;
+                                value4 = enumParam1521;
                                 enumParam2 = enumParam1521;
                                 enumParam = enumParam1521;
                             case Active(enumParam1522):
-                                inlineL113 = enumParam1522;
+                                value4 = enumParam1522;
                                 enumParam2 = enumParam1522;
                                 enumParam = enumParam1522;
                             case Talisman(enumParam1523):
-                                inlineL113 = enumParam1523;
+                                value4 = enumParam1523;
                                 enumParam2 = enumParam1523;
                                 enumParam = enumParam1523;
                             case BagItem(enumParam1524):
-                                inlineL113 = enumParam1524;
+                                value4 = enumParam1524;
                                 enumParam2 = enumParam1524;
                                 enumParam = enumParam1524;
                             case __D_Passive:
                                 enumParam = null;
                             case Consumable(enumParam1525):
-                                inlineL113 = enumParam1525;
+                                value4 = enumParam1525;
                                 enumParam2 = enumParam1525;
                                 enumParam = enumParam1525;
                             case PreciousLoot(enumParam1526):
-                                inlineL113 = enumParam1526;
+                                value4 = enumParam1526;
                                 enumParam2 = enumParam1526;
                                 enumParam = enumParam1526;
                             case Meta(enumParam1527):
-                                inlineL113 = enumParam1527;
+                                value4 = enumParam1527;
                                 enumParam2 = enumParam1527;
                                 enumParam = enumParam1527;
                             case Perk(enumParam1528):
-                                inlineL113 = enumParam1528;
+                                value4 = enumParam1528;
                                 enumParam2 = enumParam1528;
                                 enumParam = enumParam1528;
                             case Skin(enumParam1529):
-                                inlineL113 = enumParam1529;
+                                value4 = enumParam1529;
                                 enumParam2 = enumParam1529;
                                 enumParam = enumParam1529;
                             case Head(enumParam1530):
-                                inlineL113 = enumParam1530;
+                                value4 = enumParam1530;
                                 enumParam2 = enumParam1530;
                                 enumParam = enumParam1530;
                             case Aspect(enumParam1531):
-                                inlineL113 = enumParam1531;
+                                value4 = enumParam1531;
                                 enumParam2 = enumParam1531;
                                 enumParam = enumParam1531;
                             case BossRushStatueUnlock(enumParam1532):
-                                inlineL113 = enumParam1532;
+                                value4 = enumParam1532;
                                 enumParam2 = enumParam1532;
                                 enumParam = enumParam1532;
                         }
@@ -3891,53 +3891,53 @@ class Hero extends Entity {
                 var iKind25: tool.InventItemKind = i.kind;
                 switch (iKind25) {
                     case Weapon(enumParam1497):
-                        inlineL113 = enumParam1497;
+                        value4 = enumParam1497;
                         enumParam2 = enumParam1497;
                         enumParam = enumParam1497;
                     case Active(enumParam1498):
-                        inlineL113 = enumParam1498;
+                        value4 = enumParam1498;
                         enumParam2 = enumParam1498;
                         enumParam = enumParam1498;
                     case Talisman(enumParam1499):
-                        inlineL113 = enumParam1499;
+                        value4 = enumParam1499;
                         enumParam2 = enumParam1499;
                         enumParam = enumParam1499;
                     case BagItem(enumParam1500):
-                        inlineL113 = enumParam1500;
+                        value4 = enumParam1500;
                         enumParam2 = enumParam1500;
                         enumParam = enumParam1500;
                     case __D_Passive:
                         enumParam = null;
                     case Consumable(enumParam1501):
-                        inlineL113 = enumParam1501;
+                        value4 = enumParam1501;
                         enumParam2 = enumParam1501;
                         enumParam = enumParam1501;
                     case PreciousLoot(enumParam1502):
-                        inlineL113 = enumParam1502;
+                        value4 = enumParam1502;
                         enumParam2 = enumParam1502;
                         enumParam = enumParam1502;
                     case Meta(enumParam1503):
-                        inlineL113 = enumParam1503;
+                        value4 = enumParam1503;
                         enumParam2 = enumParam1503;
                         enumParam = enumParam1503;
                     case Perk(enumParam1504):
-                        inlineL113 = enumParam1504;
+                        value4 = enumParam1504;
                         enumParam2 = enumParam1504;
                         enumParam = enumParam1504;
                     case Skin(enumParam1505):
-                        inlineL113 = enumParam1505;
+                        value4 = enumParam1505;
                         enumParam2 = enumParam1505;
                         enumParam = enumParam1505;
                     case Head(enumParam1506):
-                        inlineL113 = enumParam1506;
+                        value4 = enumParam1506;
                         enumParam2 = enumParam1506;
                         enumParam = enumParam1506;
                     case Aspect(enumParam1507):
-                        inlineL113 = enumParam1507;
+                        value4 = enumParam1507;
                         enumParam2 = enumParam1507;
                         enumParam = enumParam1507;
                     case BossRushStatueUnlock(enumParam1508):
-                        inlineL113 = enumParam1508;
+                        value4 = enumParam1508;
                         enumParam2 = enumParam1508;
                         enumParam = enumParam1508;
                 }
@@ -3955,7 +3955,7 @@ class Hero extends Entity {
                             this.hudOnItemPick(i4, from.get_globalSprX(), from.get_globalSprY());
                             this.computeTiers();
                             var gameLog6: LogManager = this._level.game.log;
-                            var inlineL113 = Lang.t.get("Vos 3 caractéristiques ont été augmentées !",null);
+                            var value4 = Lang.t.get("Vos 3 caractéristiques ont été augmentées !",null);
                             var iKind26: tool.InventItemKind = i.kind;
                             switch (iKind26) {
                                 case Weapon(enumParam1533):
@@ -3985,7 +3985,7 @@ class Hero extends Entity {
                                 case BossRushStatueUnlock(enumParam1544):
                                     str = enumParam1544;
                             }
-                            gameLog6.textBmp(inlineL113, 16762368, Icon.createItemIcon(str, null), null);
+                            gameLog6.textBmp(value4, 16762368, Icon.createItemIcon(str, null), null);
                             Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_book, null);
                         case "AnyUp", "BSUp", "BTUp", "TSUp":
                             new TierSelect(this, from, i);
@@ -4079,7 +4079,7 @@ class Hero extends Entity {
                                     this.computeTiers();
                                 }
                                 var gameLog7: LogManager = this._level.game.log;
-                                var inlineL113 = Lang.t.get("U31_BOSSRUSH_PICK_STAT_UPGRADE",null);
+                                var value4 = Lang.t.get("U31_BOSSRUSH_PICK_STAT_UPGRADE",null);
                                 var iKind27: tool.InventItemKind = i.kind;
                                 switch (iKind27) {
                                     case Weapon(enumParam1545):
@@ -4109,7 +4109,7 @@ class Hero extends Entity {
                                     case BossRushStatueUnlock(enumParam1556):
                                         str = enumParam1556;
                                 }
-                                gameLog7.textBmp(inlineL113, 16762368, Icon.createItemIcon(str, null), null);
+                                gameLog7.textBmp(value4, 16762368, Icon.createItemIcon(str, null), null);
                                 Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_book, null);
                             }
                         case "CellBonus":
@@ -4123,11 +4123,11 @@ class Hero extends Entity {
                             }
                             var v = user2.pickDeathCells();
                             if (v == 1) {
-                                inlineL113 = Lang.t.get("::n:: Cellule retrouvée",{ _n: v });
+                                value4 = Lang.t.get("::n:: Cellule retrouvée",{ _n: v });
                             } else {
-                                inlineL113 = Lang.t.get("::n:: Cellules retrouvées",{ _n: v });
+                                value4 = Lang.t.get("::n:: Cellules retrouvées",{ _n: v });
                             }
-                            super.popText(inlineL113, cast(Text.COLORS.get("CE"), Int));
+                            super.popText(value4, cast(Text.COLORS.get("CE"), Int));
                             this.addCells(v, true);
                             Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
                         case "DeathMoney":
@@ -4429,53 +4429,53 @@ class Hero extends Entity {
                 var iKind35: tool.InventItemKind = i.kind;
                 switch (iKind35) {
                     case Weapon(enumParam1641):
-                        inlineL113 = enumParam1641;
+                        value4 = enumParam1641;
                         enumParam2 = enumParam1641;
                         enumParam = enumParam1641;
                     case Active(enumParam1642):
-                        inlineL113 = enumParam1642;
+                        value4 = enumParam1642;
                         enumParam2 = enumParam1642;
                         enumParam = enumParam1642;
                     case Talisman(enumParam1643):
-                        inlineL113 = enumParam1643;
+                        value4 = enumParam1643;
                         enumParam2 = enumParam1643;
                         enumParam = enumParam1643;
                     case BagItem(enumParam1644):
-                        inlineL113 = enumParam1644;
+                        value4 = enumParam1644;
                         enumParam2 = enumParam1644;
                         enumParam = enumParam1644;
                     case __D_Passive:
                         enumParam = null;
                     case Consumable(enumParam1645):
-                        inlineL113 = enumParam1645;
+                        value4 = enumParam1645;
                         enumParam2 = enumParam1645;
                         enumParam = enumParam1645;
                     case PreciousLoot(enumParam1646):
-                        inlineL113 = enumParam1646;
+                        value4 = enumParam1646;
                         enumParam2 = enumParam1646;
                         enumParam = enumParam1646;
                     case Meta(enumParam1647):
-                        inlineL113 = enumParam1647;
+                        value4 = enumParam1647;
                         enumParam2 = enumParam1647;
                         enumParam = enumParam1647;
                     case Perk(enumParam1648):
-                        inlineL113 = enumParam1648;
+                        value4 = enumParam1648;
                         enumParam2 = enumParam1648;
                         enumParam = enumParam1648;
                     case Skin(enumParam1649):
-                        inlineL113 = enumParam1649;
+                        value4 = enumParam1649;
                         enumParam2 = enumParam1649;
                         enumParam = enumParam1649;
                     case Head(enumParam1650):
-                        inlineL113 = enumParam1650;
+                        value4 = enumParam1650;
                         enumParam2 = enumParam1650;
                         enumParam = enumParam1650;
                     case Aspect(enumParam1651):
-                        inlineL113 = enumParam1651;
+                        value4 = enumParam1651;
                         enumParam2 = enumParam1651;
                         enumParam = enumParam1651;
                     case BossRushStatueUnlock(enumParam1652):
-                        inlineL113 = enumParam1652;
+                        value4 = enumParam1652;
                         enumParam2 = enumParam1652;
                         enumParam = enumParam1652;
                 }
@@ -4486,53 +4486,53 @@ class Hero extends Entity {
                     var iKind36: tool.InventItemKind = i.kind;
                     switch (iKind36) {
                         case Weapon(enumParam1653):
-                            inlineL113 = enumParam1653;
+                            value4 = enumParam1653;
                             str = enumParam1653;
                             enumParam2 = enumParam1653;
                         case Active(enumParam1654):
-                            inlineL113 = enumParam1654;
+                            value4 = enumParam1654;
                             str = enumParam1654;
                             enumParam2 = enumParam1654;
                         case Talisman(enumParam1655):
-                            inlineL113 = enumParam1655;
+                            value4 = enumParam1655;
                             str = enumParam1655;
                             enumParam2 = enumParam1655;
                         case BagItem(enumParam1656):
-                            inlineL113 = enumParam1656;
+                            value4 = enumParam1656;
                             str = enumParam1656;
                             enumParam2 = enumParam1656;
                         case __D_Passive:
                             enumParam2 = null;
                         case Consumable(enumParam1657):
-                            inlineL113 = enumParam1657;
+                            value4 = enumParam1657;
                             str = enumParam1657;
                             enumParam2 = enumParam1657;
                         case PreciousLoot(enumParam1658):
-                            inlineL113 = enumParam1658;
+                            value4 = enumParam1658;
                             str = enumParam1658;
                             enumParam2 = enumParam1658;
                         case Meta(enumParam1659):
-                            inlineL113 = enumParam1659;
+                            value4 = enumParam1659;
                             str = enumParam1659;
                             enumParam2 = enumParam1659;
                         case Perk(enumParam1660):
-                            inlineL113 = enumParam1660;
+                            value4 = enumParam1660;
                             str = enumParam1660;
                             enumParam2 = enumParam1660;
                         case Skin(enumParam1661):
-                            inlineL113 = enumParam1661;
+                            value4 = enumParam1661;
                             str = enumParam1661;
                             enumParam2 = enumParam1661;
                         case Head(enumParam1662):
-                            inlineL113 = enumParam1662;
+                            value4 = enumParam1662;
                             str = enumParam1662;
                             enumParam2 = enumParam1662;
                         case Aspect(enumParam1663):
-                            inlineL113 = enumParam1663;
+                            value4 = enumParam1663;
                             str = enumParam1663;
                             enumParam2 = enumParam1663;
                         case BossRushStatueUnlock(enumParam1664):
-                            inlineL113 = enumParam1664;
+                            value4 = enumParam1664;
                             str = enumParam1664;
                             enumParam2 = enumParam1664;
                     }
@@ -4569,12 +4569,12 @@ class Hero extends Entity {
                     var enumParam6: String;
                     if (str == "LadderKey") {
                         var n7: Int = 0;
-                        var inlineL41_3: Array<en.inter.VineLadder> = pr.Level.inlineL41(this._level.entitiesByClass, 35400);
+                        var vineLadders: Array<en.inter.VineLadder> = cast this._level.entitiesByClass.get(35400);
                         while (true) {
-                            if (n7 >= inlineL41_3.length) {
+                            if (n7 >= vineLadders.length) {
                                 break;
                             }
-                            var vl: en.inter.VineLadder = inlineL41_3[n7];
+                            var vl: en.inter.VineLadder = vineLadders[n7];
                             n7++;
                             vl.minimapTracking();
                         }
@@ -4612,22 +4612,22 @@ class Hero extends Entity {
                         var enumParam7: String;
                         if (enumParam6 == "TeleportKey") {
                             var n8: Int = 0;
-                            var inlineL41_4: Array<en.inter.RedTeleporter> = pr.Level.inlineL41(this._level.entitiesByClass, 23651);
+                            var redTeleporters: Array<en.inter.RedTeleporter> = cast this._level.entitiesByClass.get(23651);
                             while (true) {
-                                if (n8 >= inlineL41_4.length) {
+                                if (n8 >= redTeleporters.length) {
                                     break;
                                 }
-                                var rt: en.inter.RedTeleporter = inlineL41_4[n8];
+                                var rt: en.inter.RedTeleporter = redTeleporters[n8];
                                 n8++;
                                 rt.minimapTracking();
                             }
                             var n9: Int = 0;
-                            var inlineL41_5: Array<en.inter.npc.SewerCreature> = pr.Level.inlineL41(this._level.entitiesByClass, 24790);
+                            var sewerCreatures: Array<en.inter.npc.SewerCreature> = cast this._level.entitiesByClass.get(24790);
                             while (true) {
-                                if (n9 >= inlineL41_5.length) {
+                                if (n9 >= sewerCreatures.length) {
                                     break;
                                 }
-                                var sc: en.inter.npc.SewerCreature = inlineL41_5[n9];
+                                var sc: en.inter.npc.SewerCreature = sewerCreatures[n9];
                                 n9++;
                                 sc.updateProgress();
                             }
@@ -4698,12 +4698,12 @@ class Hero extends Entity {
                                 var enumParam8: String;
                                 if (enumParam9 == "BreakableGroundKey") {
                                     var n10: Int = 0;
-                                    var inlineL41_6: Array<en.inter.BreakableGround> = pr.Level.inlineL41(this._level.entitiesByClass, 32866);
+                                    var breakableGrounds: Array<en.inter.BreakableGround> = cast this._level.entitiesByClass.get(32866);
                                     while (true) {
-                                        if (n10 >= inlineL41_6.length) {
+                                        if (n10 >= breakableGrounds.length) {
                                             break;
                                         }
-                                        var bg: en.inter.BreakableGround = inlineL41_6[n10];
+                                        var bg: en.inter.BreakableGround = breakableGrounds[n10];
                                         n10++;
                                         bg.minimapTracking();
                                     }
@@ -5104,7 +5104,7 @@ class Hero extends Entity {
         var noDamageDuringBossBattle: Bool = cast(this.noDamageDuringBossBattle, Bool);
         if (noDamageDuringBossBattle) {
             this.noDamageDuringBossBattle = false;
-            for (boss in (cast pr.Level.inlineL41(this._level.entitiesByClass, 44161) : Array<en.mob.Boss>)) {
+            for (boss in (cast this._level.entitiesByClass.get(44161) : Array<en.mob.Boss>)) {
                 boss.removeFlawlessLoots();
             }
         }
@@ -5336,7 +5336,7 @@ class Hero extends Entity {
         this.curseCounter += count;
         this.displayCursePopup(count, reason, hidePopup);
         if (useAltSound) {
-            Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_WeaponCurse", SoundType.GpFeedback));
+            Audio.ME.playJingle(Audio.a.get("U35_WeaponCurse", SoundType.GpFeedback));
         } else {
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.curse_pop2);
         }
@@ -5384,7 +5384,7 @@ class Hero extends Entity {
         var value2: Float;
         this._level.game.log.text(this._level.game.isScoring() ? Lang.t.get("Malédiction levée (::pts:: points !)",{ _pts: Std.int(cast 25) }) : Lang.t.get("Malédiction levée.",null), null, null, null);
         if (this.cd.fastCheck.exists(681574400)) {
-            Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_CurseEnd", SoundType.GpFeedback));
+            Audio.ME.playJingle(Audio.a.get("U35_CurseEnd", SoundType.GpFeedback));
         } else {
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.curse_end);
         }
@@ -5455,7 +5455,7 @@ class Hero extends Entity {
         this.setPerkCooldownS(null, "P_DamnedVigor", 99999.0);
         this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id), null);
         Audio.ME.fadeModalEffect(1.0);
-        this._level.lAudio.playEvent(GetAudio.inlineL62(Audio.a, "damned_vigor_trigger", SoundType.GpFeedback), null, null, null);
+        this._level.lAudio.playEvent(Audio.a.get("damned_vigor_trigger", SoundType.GpFeedback), null, null, null);
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
@@ -6659,9 +6659,9 @@ class Hero extends Entity {
                         }
                         ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
                 }
-                var inlineL113: String = Lang.t.get("U31_WISHES_GRANTED",null);
+                var text: String = Lang.t.get("U31_WISHES_GRANTED",null);
                 get2 = Data.truelle.byId.get("WishGranted");
-                gameLog.textWithTitle(ctlLabel, inlineL113, null, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
+                gameLog.textWithTitle(ctlLabel, text, null, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
                 this.transformInventoryPerk(item, tool.InventItem.fromItem("P_WishesDepleted", null));
                 this.delayer.addF(null, () -> this.onEquipedItemsChange(true), 1.0);
                 return;
@@ -6926,7 +6926,7 @@ class Hero extends Entity {
 
     public function breakBreakableGround(x: Int, y: Int): Void {
         var any: Bool = false;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32866) : Array<en.inter.BreakableGround>)) {
+        for (e in (cast this._level.entitiesByClass.get(32866) : Array<en.inter.BreakableGround>)) {
             if (e.cy == y + 1 && x >= e.cx && e.cx + e.cwid >= x) {
                 var user: User = (this._level == null ? null : this._level.game.user);
                 if (user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
@@ -6944,7 +6944,7 @@ class Hero extends Entity {
 
     public function pushFloatingPlatform(x: Int, y: Int, force: Float): Void {
         var fp: en.inter.FloatingPlatform = null;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35390) : Array<en.inter.FloatingPlatform>)) {
+        for (e in (cast this._level.entitiesByClass.get(35390) : Array<en.inter.FloatingPlatform>)) {
             if (e.cy + e.offsetY == y + 1 && x >= e.cx + e.offsetX && e.cx + e.offsetX + e.cwid >= x) {
                 fp = e;
             }
@@ -7070,7 +7070,7 @@ class Hero extends Entity {
     }
 
     public function getBestRespawnPointAfterFatalFall(debug: Bool): tool.CPoint {
-        var floatingPlatforms: Array<en.inter.DookuBreakableFloor> = pr.Level.inlineL41(this._level.entitiesByClass, 24137);
+        var floatingPlatforms: Array<en.inter.DookuBreakableFloor> = cast this._level.entitiesByClass.get(24137);
         if (floatingPlatforms.length > 0) {
             var canBeRespawnedOn: Bool = false;
             for (pf in floatingPlatforms) {
@@ -7745,7 +7745,7 @@ class Hero extends Entity {
     }
 
     public function tryToShieldRepelGrenades(): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (e in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             if (e.parent != null && e.life > 0 && !e.destroyed) {
                 var flag: Bool;
                 if (e._level != null) {
@@ -7807,7 +7807,7 @@ class Hero extends Entity {
     public function tryToKickGrenades(a: tool.Area, item: tool.InventItem, repel: Float, tier: Int, shield: tool.weap.BaseShield, onRepel: (Void -> Void)): Void {
         var flag: Bool;
         var hasRepelled: Bool = false;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (e in (cast this._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             if (e.parent != null && e.life > 0 && !e.destroyed && !Std.is(e.parent, en.Hero)) {
                 var flag2: Bool;
                 if (e.life > 0 && !e.destroyed) {
@@ -9133,7 +9133,7 @@ class Hero extends Entity {
             this.setAffectS(114, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps * cast(inf.props.coolDown, Float), super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         if (i.hasAffix("AmmoBackOnUse")) {
-            for (ammo in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 ammo.fallFromEntity(false);
             }
         }
@@ -14611,12 +14611,12 @@ class Hero extends Entity {
         if (this._level == null) {
             return;
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
+        for (e in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
             if (e.life > 0 && !e.destroyed) {
                 e.onHeroTeleport();
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+        for (e in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
             if (e.life > 0 && !e.destroyed) {
                 e.onHeroTeleport();
             }
@@ -15041,7 +15041,7 @@ class Hero extends Entity {
         }
         if (!this.controlsLocked() && this.collisionMode == CollisionMode.WallGrab && this.cd.fastCheck.exists(1258291200) && !this.cd.fastCheck.exists(-1826619392) && super.distToCeilCase(true) > 4.0) {
             this.bump(0.0, -0.09 - 0.05 * this.cd._getRatio(1258291200), null);
-            this._level.fx.wallGrabPush(this, tool.Cooldown.inlineL243(0.4, 0.6, this.cd, 1258291200));
+            this._level.fx.wallGrabPush(this, 0.4 + 0.6 * this.cd._getRatio(1258291200));
             var cd8: tool.Cooldown = this.cd;
             cd8._setF(-1826619392,0.2 * this.cd.baseFps,false);
             var climbPhase2: Bool = this.climbPhase;
@@ -15699,7 +15699,7 @@ class Hero extends Entity {
             atk.addTag(14);
             atk.breachBonus = -1.0;
             atk.dmgType = DamageType.Bleed;
-            for (ammo in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                     tool.atk.AttackUtils.hit(atk, ammo.snappedEnt);
                     var atkDmgMultiplier: Float = atk.dmgMultiplier;

@@ -79,7 +79,7 @@ class FlyingCrow extends en.Mob {
     public override function dispose(): Void {
         super.dispose();
         if (this.crowManager == null) {
-            for (entity in (cast pr.Level.inlineL41(this._level.entitiesByClass, 51893) : Array<en.CrowManager>)) {
+            for (entity in (cast this._level.entitiesByClass.get(51893) : Array<en.CrowManager>)) {
                 if (entity != null) {
                     this.crowManager = entity;
                     this.crowManager.decrementCrow();

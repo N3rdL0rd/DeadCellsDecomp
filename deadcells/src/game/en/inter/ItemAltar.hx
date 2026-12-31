@@ -315,7 +315,7 @@ class ItemAltar extends en.Interactive {
 
     public function getHighestSellValue(): Int {
         var highest: Int = (this.item.canBeSold(null) ? this.item.getSellValue(null) : 0);
-        for (is in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+        for (is in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
             var n: Int;
             if (this._level == null) {
                 n = -1;
@@ -973,7 +973,7 @@ class ItemAltar extends en.Interactive {
             if (!this.item.hasTag("TierUpgrade")) {
                 this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 33023);
             }
-            for (is in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+            for (is in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
                 var n: Int;
                 if (this._level == null) {
                     n = -1;
@@ -1011,7 +1011,7 @@ class ItemAltar extends en.Interactive {
         super.preUpdate();
         if (!this.linked) {
             var itemAltars: Array<en.inter.ItemAltar> = ([] : Array<en.inter.ItemAltar>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+            for (item in (cast this._level.entitiesByClass.get(56468) : Array<en.inter.ItemAltar>)) {
                 var n: Int;
                 if (rtSelf._level == null) {
                     n = -1;

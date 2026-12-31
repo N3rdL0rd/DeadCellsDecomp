@@ -22,7 +22,7 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
         if (boss != null) {
             this.cm.__beginNewQueue();
             this.cm.__add(function(): Void {
@@ -166,8 +166,8 @@ class EDBR_Maria extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var inlineL113: String = Lang.t.get("DLCP_DOOKU_MARIA_INTRO_2 || After tp text ",null);
-        boss.say(inlineL113, 0, null, null);
+        var text: String = Lang.t.get("DLCP_DOOKU_MARIA_INTRO_2 || After tp text ",null);
+        boss.say(text, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");

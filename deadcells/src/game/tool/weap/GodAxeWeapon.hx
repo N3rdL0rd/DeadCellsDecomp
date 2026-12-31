@@ -19,8 +19,8 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
             return;
         }
         var recalled: Bool = false;
-        var inlineL41: Array<en.loot.Ammo> = pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619);
-        for (e in inlineL41) {
+        var ammos: Array<en.loot.Ammo> = cast this.owner._level.entitiesByClass.get(60619);
+        for (e in ammos) {
             if (e.life > 0 && !e.destroyed && e.item == this.item && !e.magneting && e._team == pr.Game.ME.hero._team) {
                 e.fallFromEntity(null);
                 e.cancelVelocities();

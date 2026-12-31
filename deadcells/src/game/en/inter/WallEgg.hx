@@ -54,7 +54,7 @@ class WallEgg extends en.Interactive {
             }
             return hasColl;
         });
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35915) : Array<en.inter.WallEgg>)) {
+        for (e in (cast this._level.entitiesByClass.get(35915) : Array<en.inter.WallEgg>)) {
             if (e != this) {
                 dh.remove(function(element2) return element2.x == e.cx && element2.y == e.cy);
             }
@@ -896,7 +896,7 @@ class WallEgg extends en.Interactive {
         if (this.mobData == null) {
             return;
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35915) : Array<en.inter.WallEgg>)) {
+        for (e in (cast this._level.entitiesByClass.get(35915) : Array<en.inter.WallEgg>)) {
             var value: Float;
             var flag: Bool;
             if (e != this && e.mobData == null && !e.cd.fastCheck.exists(870318080)) {
@@ -1347,7 +1347,7 @@ class WallEgg extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.mobData != null && this.isOnScreen && !this.cd.fastCheck.exists(870318080)) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (e == null) {
                     value = 99999.0;

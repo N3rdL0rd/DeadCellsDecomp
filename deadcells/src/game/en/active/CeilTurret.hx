@@ -89,7 +89,7 @@ class CeilTurret extends en.active.Turret {
                 dh.all[i3].out = true;
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56728) : Array<en.active.CeilTurret>)) {
+        for (e in (cast this._level.entitiesByClass.get(56728) : Array<en.active.CeilTurret>)) {
             if (e != this && e.target != null) {
                 for (i4 in 0...dh.elementsCount) {
                     var flag5: Bool;
@@ -435,11 +435,11 @@ class CeilTurret extends en.active.Turret {
         super.postUpdate();
         if (this.cd.fastCheck.exists(413138944)) {
             var spr2: HSprite = this.spr;
-            var inlineL243: Float = tool.Cooldown.inlineL243(spr2.x, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr2.x = inlineL243;
+            var value: Float = spr2.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(413138944);
+            spr2.x = value;
             var spr3: HSprite = this.spr;
-            var inlineL243_2: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr3.y = inlineL243_2;
+            var value2: Float = spr3.y + Math.random() * (Std.random(2) * 2 - 1) * this.cd._getRatio(413138944);
+            spr3.y = value2;
         }
         if (!this.snapped && !this.floating) {
             var spr4: HSprite = this.spr;

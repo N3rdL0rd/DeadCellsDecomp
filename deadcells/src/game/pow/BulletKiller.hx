@@ -64,7 +64,7 @@ class BulletKiller extends Power {
             flag = false;
         }
         if (!flag) {
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 var flag2: Bool;
                 if (this.owner.isOpponent(e)) {
                     var owner2: Entity;
@@ -105,7 +105,7 @@ class BulletKiller extends Power {
                     }
                 }
             }
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
                 var flag3: Bool;
                 if (this.owner.isOpponent(e)) {
                     var owner3: Entity;

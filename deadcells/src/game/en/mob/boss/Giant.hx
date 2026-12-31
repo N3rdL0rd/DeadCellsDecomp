@@ -1259,13 +1259,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         switch (k) {
             case "screamBump":
                 var n: Int = 0;
-                var inlineL41: Array<en.Hero> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
+                var heros: Array<en.Hero> = cast this._level.entitiesByClass.get(60929);
                 while (true) {
-                    if (n >= inlineL41.length) {
+                    if (n >= heros.length) {
                         break;
                     }
                     var h: en.Hero;
-                    h = inlineL41[n];
+                    h = heros[n];
                     n++;
                     h.cancelVelocities();
                     h.setAffectS(8, 1.0);
@@ -1735,7 +1735,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setLeftFloorState(true);
         this.setRightFloorState(true);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
             var user = this._level == null ? null : this._level.game.user;
@@ -1751,7 +1751,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setLeftFloorState(walkable: Bool): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
+        for (e in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
             if (e.cx < this.combatZoneCXMid) {
                 if (walkable) {
                     e.close();
@@ -1763,7 +1763,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setRightFloorState(walkable: Bool): Void {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
+        for (e in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
             if (e.cx > this.combatZoneCXMid) {
                 if (walkable) {
                     e.close();

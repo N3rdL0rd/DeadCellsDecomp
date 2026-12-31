@@ -145,10 +145,10 @@ class BossRushMode {
         if (!this.hasBossRemaining(boss) && canBeLastBoss) {
             tool.log.LogUtils.logInformation("All bosses dead, open doors", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 158, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
             this.currentBossRushData = this.nextBossRushData;
-            for (door in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 59846) : Array<en.inter.zdoor.TeleportZDoor>)) {
+            for (door in (cast this.game.curLevel.entitiesByClass.get(59846) : Array<en.inter.zdoor.TeleportZDoor>)) {
                 door.visible = true;
             }
-            for (door in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 32011) : Array<en.inter.exit.TeleportExit>)) {
+            for (door in (cast this.game.curLevel.entitiesByClass.get(32011) : Array<en.inter.exit.TeleportExit>)) {
                 if (door.destLevel != null) {
                     door.visible = true;
                 }
@@ -507,7 +507,7 @@ class BossRushMode {
         if (tierUpgradeDoor != null) {
             tierUpgradeDoor.open(1, null, null);
         }
-        var randomWeaponSpawners: Array<en.inter.RandomWeaponSpawner> = pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 63211);
+        var randomWeaponSpawners: Array<en.inter.RandomWeaponSpawner> = cast this.game.curLevel.entitiesByClass.get(63211);
         if (randomWeaponSpawners != null) {
             var fic: haxe.ds.IntMap<Int> = pr.Game.ME.user.itemMeta.forgeInvestedCells;
             var qualityProbabilities: Array<Float> = ([] : Array<Float>);
@@ -526,7 +526,7 @@ class BossRushMode {
     }
 
     public function getTierDoor(): en.inter.door.TriggeredDoor {
-        var bossDoors: Array<en.inter.door.TriggeredDoor> = pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 64804);
+        var bossDoors: Array<en.inter.door.TriggeredDoor> = cast this.game.curLevel.entitiesByClass.get(64804);
         if (bossDoors == null || bossDoors.length == 0) {
             return null;
         }
@@ -550,7 +550,7 @@ class BossRushMode {
                 }
             }
         }
-        for (rws in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 63211) : Array<en.inter.RandomWeaponSpawner>)) {
+        for (rws in (cast this.game.curLevel.entitiesByClass.get(63211) : Array<en.inter.RandomWeaponSpawner>)) {
             rws.allowSameItemKind = false;
         }
     }

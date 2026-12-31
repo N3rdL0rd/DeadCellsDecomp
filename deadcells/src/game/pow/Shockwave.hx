@@ -745,7 +745,7 @@ class Shockwave extends Power {
                 }
             }
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) {
                 for (g in e.counter(this.item, this.tier, false)) {
                     var owner17: Entity = this.owner;
@@ -753,7 +753,7 @@ class Shockwave extends Power {
                 }
             }
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             var flag2: Bool;
             if (e.life > 0 && !e.destroyed && this.owner.isOpponent(e)) {
                 var owner18: Entity = this.owner;

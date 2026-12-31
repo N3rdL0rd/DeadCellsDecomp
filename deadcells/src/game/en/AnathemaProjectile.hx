@@ -1149,7 +1149,7 @@ class AnathemaProjectile extends Entity {
                 this.tryApplyCurse();
             }
         }
-        this._level.lAudio.playEventAt(GetAudio.inlineL62(Audio.a, "anathema_explosion", SoundType.Weapon), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(Audio.a.get("anathema_explosion", SoundType.Weapon), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         super.destroy();
     }
 

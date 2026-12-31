@@ -26,7 +26,7 @@ class StaphyRoomManager extends Entity {
 
     public override function fixedUpdate(): Void {
         if (this.staphy == null && !this.hasStaphy) {
-            this.staphy = (pr.Level.inlineL41(this._level.entitiesByClass, 36676) : Array<en.mob.BoilerRoom>)[0];
+            this.staphy = (cast this._level.entitiesByClass.get(36676) : Array<en.mob.BoilerRoom>)[0];
             this.hasStaphy = true;
         }
         if (this.staphy != null && this.staphy.life <= 0 && this.hasStaphy) {

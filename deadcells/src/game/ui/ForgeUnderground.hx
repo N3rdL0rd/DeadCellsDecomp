@@ -612,8 +612,8 @@ class ForgeUnderground extends Process {
         refineFlow.set_minHeight(n7);
         var n8: Int = Std.int(this.get_pixelScale() * 2.0);
         refineFlow.getProperties(refineText).paddingTop = -n8;
-        var inlineL113: String = Lang.t.get("Augmenter en qualité \"::q::\"",{ _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
-        refineText.set_text(inlineL113);
+        var text: String = Lang.t.get("Augmenter en qualité \"::q::\"",{ _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
+        refineText.set_text(text);
         refineText.onResize();
         refineText.set_textColor((notEnoughMoney ? 8355711 : 16777215));
         untranslated2 = (cost == 0 ? "" : Lang.t.untranslated(cost + "{iconCoin@img}"));

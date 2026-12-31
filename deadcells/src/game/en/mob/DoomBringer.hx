@@ -266,7 +266,7 @@ class DoomBringer extends en.Mob {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push(GetAudio.inlineL62(Audio.a, "mob_speech_doombringer1", SoundType.Enm));
+        this.speechSfxDeck.push(Audio.a.get("mob_speech_doombringer1", SoundType.Enm));
         this.speechSfxDeck.push(Audio.a.get("mob_speech_doombringer" + 2, SoundType.Enm));
         this.speechSfxDeck.push(Audio.a.get("mob_speech_doombringer" + 3, SoundType.Enm));
         this.speechSfxDeck.push(Audio.a.get("mob_speech_doombringer" + 4, SoundType.Enm));
@@ -438,9 +438,9 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var inlineL113: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_0",null);
+                var text: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_0",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -455,9 +455,9 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_1",null);
+                var text2: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -472,9 +472,9 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_2",null);
+                var text3: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_2",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -496,9 +496,9 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var inlineL113: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_0",null);
+                var text: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_0",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -513,9 +513,9 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_1",null);
+                var text2: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -530,9 +530,9 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_2",null);
+                var text3: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_2",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;

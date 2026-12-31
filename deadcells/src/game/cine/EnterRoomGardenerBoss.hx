@@ -15,8 +15,8 @@ class EnterRoomGardenerBoss extends GameCinematic {
         super();
         var game: pr.Game = pr.Game.ME;
         this.boss = hero._level.boss;
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(hero._level.entitiesByClass, 47407);
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
+        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
@@ -28,7 +28,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             flag = false;
         }
         if (flag) {
-            for (e in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
@@ -172,7 +172,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }
 
     public function triggerEliteScoring(): Void {
-        for (es in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 53571) : Array<en.inter.EliteShrine>)) {
+        for (es in (cast pr.Game.ME.curLevel.entitiesByClass.get(53571) : Array<en.inter.EliteShrine>)) {
             if (!es.used) {
                 es.trigger(pr.Game.ME.hero);
             }

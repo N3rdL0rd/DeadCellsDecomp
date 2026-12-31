@@ -524,7 +524,7 @@ class ShopReroll extends en.Interactive {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
         var e: en.inter.ShopBooth;
         var e: en.inter.ShopBooth;
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(65409) : Array<en.inter.ShopBooth>)) {
             e = e2;
             var n3: Int;
             if (e._level == null) {
@@ -589,8 +589,8 @@ class ShopReroll extends en.Interactive {
                 mi.p = newPrice;
                 e = new en.inter.ShopBooth(this._level, x, this.cy, mi.i, mi.p);
                 e.init();
-                var inlineL113: String = Lang.t.get("+::n:: {iconCoin@img}",{ _n: priceDiff });
-                e.popText(inlineL113, 16711680);
+                var text: String = Lang.t.get("+::n:: {iconCoin@img}",{ _n: priceDiff });
+                e.popText(text, 16711680);
                 var fx2: Fx = this._level.fx;
                 var eCx2: Int = e.cx;
                 var eCx3: Float = e.cx;

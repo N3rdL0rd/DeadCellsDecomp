@@ -17,10 +17,10 @@ class StartAmazonTacticBossFight extends GameCinematic {
         this.spellSound = hxd.Res.sfx.enm.enm_amazon_s_release1;
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Tactic Boss Fight", cast { fileName: "src/cine/StartAmazonTacticBossFight.hx", lineNumber: 13, className: "cine.StartAmazonTacticBossFight", methodName: "new" });
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        var tactic: en.mob.AmazonTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
-        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.manager = (cast hero._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
+        var tactic: en.mob.AmazonTactic = (cast hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
+        this.servanteSurvival = (cast hero._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
         var servante: en.mob.AmazonBase = tactic;
         var game = pr.Game.ME;
         this.manager.onBossFightCinematicStarted();
@@ -83,7 +83,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         @:bypassAccessor servante.dir = faceDir;
         if (servante != null && servante.life > 0 && !servante.destroyed) {
-            for (e in (cast pr.Level.inlineL41(servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast servante._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
         }

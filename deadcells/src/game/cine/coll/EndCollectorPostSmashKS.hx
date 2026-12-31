@@ -37,7 +37,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.roomCenterX = (n + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
         var hero4: en.Hero = this.hero;
         this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
-        this.collectorCorpse = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 36999) : Array<en.CollectorCorpse>)[0];
+        this.collectorCorpse = (cast pr.Game.ME.curLevel.entitiesByClass.get(36999) : Array<en.CollectorCorpse>)[0];
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         super.showGameTime();
         this.onResize();

@@ -34,7 +34,7 @@ class PurpleElevatorButton extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        for (elevator in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {
+        for (elevator in (cast this._level.entitiesByClass.get(24519) : Array<en.inter.elevator.PurpleElevator>)) {
             var roomAt: Room;
             if (elevator._level == null) {
                 roomAt = null;

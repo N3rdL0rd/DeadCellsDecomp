@@ -276,7 +276,7 @@ class WormZombie extends en.Mob {
 
     public function countChildren(): Int {
         var count: Int = 0;
-        for (worm in (cast pr.Level.inlineL41(this._level.entitiesByClass, 29468) : Array<en.mob.S_Worm>)) {
+        for (worm in (cast this._level.entitiesByClass.get(29468) : Array<en.mob.S_Worm>)) {
             if (worm.parent == this) {
                 count++;
             }

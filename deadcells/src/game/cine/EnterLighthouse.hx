@@ -25,12 +25,12 @@ class EnterLighthouse extends GameCinematic {
     public function new(hero: en.Hero) {
         this.nbWidthCase = 2;
         super();
-        this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
+        this.manager = (cast hero._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
         var game: pr.Game = pr.Game.ME;
-        this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
-        this.servanteTactic = (pr.Level.inlineL41(hero._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)[0];
-        this.servanteBrutal = (pr.Level.inlineL41(hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
-        var lustre: en.inter.Lustre = (pr.Level.inlineL41(hero._level.entitiesByClass, 14369) : Array<en.inter.Lustre>)[0];
+        this.servanteSurvival = (cast hero._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
+        this.servanteTactic = (cast hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
+        this.servanteBrutal = (cast hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
+        var lustre: en.inter.Lustre = (cast hero._level.entitiesByClass.get(14369) : Array<en.inter.Lustre>)[0];
         var rooms: Array<Room> = ([] : Array<Room>);
         for (room in pr.Game.ME.curLevel.map.rooms) {
             if (room.name == "startLighthouse") {

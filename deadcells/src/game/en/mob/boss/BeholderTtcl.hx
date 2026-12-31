@@ -600,8 +600,8 @@ class BeholderTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var inlineL41: Array<en.mob.boss.BeholderTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 31357);
-        for (ttcl in inlineL41) {
+        var beholderTtcls: Array<en.mob.boss.BeholderTtcl> = cast this._level.entitiesByClass.get(31357);
+        for (ttcl in beholderTtcls) {
             if (ttcl.isSweepingAttk) {
                 return false;
             }

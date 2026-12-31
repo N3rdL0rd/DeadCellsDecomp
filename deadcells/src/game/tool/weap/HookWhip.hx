@@ -34,7 +34,7 @@ class HookWhip extends tool.Cooldown.Weapon {
     public override function prepare(attackSpeed: Float): Void {
         super.prepare(attackSpeed);
         if (this.item.hasAffix("Retiarus") && !this.owner.cd.fastCheck.exists(1541406720)) {
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 31366) : Array<en.CaltropRetiarus>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(31366) : Array<en.CaltropRetiarus>)) {
                 e.destroy();
             }
             var inf: Rows.AffixRow = Data.affix.byId.get("Retiarus");

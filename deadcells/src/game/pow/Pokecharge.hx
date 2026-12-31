@@ -15,7 +15,7 @@ class Pokecharge extends Power {
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);
         var self: pow.Pokecharge = this;
-        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>) : Array<en.Mob>));
         dh.remove(function(element1) return element1.affects[60].length <= 0);
         for (i2 in 0...dh.elementsCount) {
             var flag: Bool;
@@ -486,7 +486,7 @@ class Pokecharge extends Power {
             if (k != null) {
                 (new en.loot.Blueprint(this.owner._level, this.target.cx, this.target.cy, k)).init();
                 this.owner._level.game.log.text(Lang.t.get("Nouveau schéma découvert",null), 16772224, null, null);
-                for (m in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                for (m in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     m.refreshIcons();
                 }
             } else {

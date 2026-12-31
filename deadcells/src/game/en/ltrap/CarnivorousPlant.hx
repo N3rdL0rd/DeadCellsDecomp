@@ -194,7 +194,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var bump: Float = -0.5;
         var a: tool.atk.AttackData;
         var cdInst: tool.Cooldown.ToolCdInst;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var hitArea2: tool.Area = this.hitArea;
             var flag: Bool;
             if (e.life > 0 && !e.destroyed) {
@@ -1124,7 +1124,7 @@ class CarnivorousPlant extends en.LevelTrap {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(201326592) && !this.cd.fastCheck.exists(1965031424)) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 var hitArea2: tool.Area;
                 hitArea2 = this.hitArea;
                 var hits: Bool = hitArea2.hits(e);

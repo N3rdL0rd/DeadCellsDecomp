@@ -21,7 +21,7 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
         var h: en.Hero = parent.h;
         var nameBossTxt: Text = parent.nameBossTxt;
         var middleM: Marker = parent.middleM;
-        var dooku: en.mob.boss.Dooku = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35699) : Array<en.mob.boss.Dooku>)[0];
+        var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
         if (boss != null) {
             this.cm.__beginNewQueue();
             this.cm.__add(() -> {

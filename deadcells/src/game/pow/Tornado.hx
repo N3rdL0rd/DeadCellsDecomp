@@ -415,7 +415,7 @@ class Tornado extends Power {
             rpSelf.dx = dx2 * cast(itemData6.props.frict, Float);
             this.area.setAbsolutePos(this.curX, this.curY - this.area.heiPx * 0.5);
         }
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             var area2: tool.Area;
             area2 = this.area;
             var flag3: Bool;
@@ -1044,7 +1044,7 @@ class Tornado extends Power {
             flag7 = false;
         }
         if (!flag7) {
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 var area4: tool.Area;
                 area4 = this.area;
                 var flag8: Bool;
@@ -1275,7 +1275,7 @@ class Tornado extends Power {
                     e.block(true);
                 }
             }
-            for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            for (e2 in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
                 var area5: tool.Area;
                 area5 = this.area;
                 var flag9: Bool;

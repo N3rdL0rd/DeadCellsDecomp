@@ -26,8 +26,4 @@ class GetAudio {
         }
         return s;
     }
-
-    public static inline function inlineL62(v0: GetAudio, v1: String, v2: SoundType): hxd.res.Sound {
-        return v0.get(v1, v2);
-    }
 }

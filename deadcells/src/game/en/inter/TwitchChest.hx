@@ -248,7 +248,7 @@ class TwitchChest extends en.Interactive {
         }
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
         var gameLog: LogManager = this._level.game.log;
-        var inlineL113: String = Lang.t.get("La communauté est parvenue à ouvrir le coffre !",null);
+        var text: String = Lang.t.get("La communauté est parvenue à ouvrir le coffre !",null);
         switch (this.items[0].kind) {
             case Weapon(enumParam247):
                 item = Assets.getItem(enumParam247);
@@ -277,7 +277,7 @@ class TwitchChest extends en.Interactive {
             case BossRushStatueUnlock(enumParam258):
                 item = Assets.getItem(enumParam258);
         }
-        gameLog.twitch(inlineL113, null, null, item);
+        gameLog.twitch(text, null, null, item);
         this.items = ([] : Array<tool.InventItem>);
         this.spr.set(null, "chestTwOpen");
     }
@@ -849,7 +849,7 @@ class TwitchChest extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var d: Float = 99999.0;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var value: Float;
             if (e == null) {
                 value = 99999.0;

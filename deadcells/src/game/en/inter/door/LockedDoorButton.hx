@@ -235,9 +235,9 @@ class LockedDoorButton extends en.Interactive {
                     }
                     rtResult917 = (rtName : LocaleString).add(rtSuffix);
             }
-            var inlineL113: String = langT.get("Clé requise : ::name::",{ _name: rtResult917 });
+            var text: String = langT.get("Clé requise : ::name::",{ _name: rtResult917 });
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;

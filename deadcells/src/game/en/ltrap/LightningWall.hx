@@ -399,7 +399,7 @@ class LightningWall extends en.LevelTrap {
             cd2._setF(134217728, (cast 0) * this.cd.baseFps, false);
         }
         if (this.cd.fastCheck.exists(721420288) && !this.isOutOfGame) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+            for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
                 if (e != this && e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.fastCheck.exists(981467136)) {
                     if (e.affects[73].length > 0) {
                         continue;

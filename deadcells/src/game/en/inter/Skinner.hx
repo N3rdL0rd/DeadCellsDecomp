@@ -44,7 +44,7 @@ class Skinner extends en.Interactive {
             gc.destroyed = true;
         });
         gc.disableBars();
-        (pr.Level.inlineL41(this._level.entitiesByClass, 21542) : Array<en.inter.npc.Tailor>)[0].dance();
+        (cast this._level.entitiesByClass.get(21542) : Array<en.inter.npc.Tailor>)[0].dance();
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

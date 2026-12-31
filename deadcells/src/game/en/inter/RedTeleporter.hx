@@ -500,8 +500,8 @@ class RedTeleporter extends en.Interactive {
         spr2.y += 6.0;
         if (this.cd.fastCheck.exists(641728512)) {
             var spr3: HSprite = this.spr;
-            var inlineL243: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 641728512);
-            spr3.y = inlineL243;
+            var value: Float = spr3.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(641728512);
+            spr3.y = value;
             var rate: tool.Cooldown = this.cd;
             if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * Math.random(), 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);

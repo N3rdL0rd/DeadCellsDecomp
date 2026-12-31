@@ -46,7 +46,7 @@ class EtheralDoor extends en.inter.Door {
             scaleHeroLifeToTier = 1.0;
         }
         super.initLife(scaleHeroLifeToTier, null);
-        for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19859) : Array<en.inter.door.EtheralDoor>)) {
+        for (d in (cast this._level.entitiesByClass.get(19859) : Array<en.inter.door.EtheralDoor>)) {
             if (d != this && d.item == this.item) {
                 d.lastHitDir = -((this.cx + this.xr) * 24.0 < (d.cx + d.xr) * 24.0 ? -1 : 1);
                 d.onDie();
@@ -73,13 +73,13 @@ class EtheralDoor extends en.inter.Door {
     public override function init(): Void {
         super.init();
         this.openSfx = hxd.Res.sfx.active.active_etheral_door_open;
-        var mobs: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
+        var mobs: Array<en.Mob> = cast this._level.entitiesByClass.get(32068);
         this.cancelMobsPlannedMove(mobs);
         this.bumpOutOfTheDoor(cast mobs);
-        this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 30318));
-        this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 60929));
-        this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 27931));
-        for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
+        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(30318)));
+        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(60929)));
+        this.bumpOutOfTheDoor((cast this._level.entitiesByClass.get(27931)));
+        for (queen in (cast this._level.entitiesByClass.get(53828) : Array<en.mob.boss.Queen>)) {
             var cd2: tool.Cooldown;
             cd2 = this.cd;
             var cd3: tool.Cooldown;
@@ -119,7 +119,7 @@ class EtheralDoor extends en.inter.Door {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "destructionByQueen") {
-            for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
+            for (queen in (cast this._level.entitiesByClass.get(53828) : Array<en.mob.boss.Queen>)) {
                 if (queen.combatStarted() && !queen.get_isInCutScreenPhase() && !queen.hasSkillCharging()) {
                     queen.move.stop();
                     if (queen.get_isInTutorialPhase()) {
@@ -367,7 +367,7 @@ class EtheralDoor extends en.inter.Door {
             }
         }
         active.setPosCase(this.cx, this.cy, null, null);
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var flag: Bool;
             if (dir == this.lastHitDir) {
@@ -431,7 +431,7 @@ class EtheralDoor extends en.inter.Door {
         _tween = tw3.create_(function(): Dynamic { return this.opacity; }, function(_setV: Dynamic): Void { this.opacity = cast(_setV, Float); }, null, 0.0, TType.TEase, 250.0);
         this.delayer.addS(null, this.destroy, 0.3);
         active.onDie();
-        for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
+        for (queen in (cast this._level.entitiesByClass.get(53828) : Array<en.mob.boss.Queen>)) {
             queen.setNemesisTarget(this._level.game.hero);
         }
     }

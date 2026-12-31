@@ -32,7 +32,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
     }
 
     public function get_allATMs(): Array<en.inter.BankATMButton> {
-        return (cast pr.Level.inlineL41(this._level.entitiesByClass, 1036) : Array<en.inter.BankATMButton>);
+        return (cast this._level.entitiesByClass.get(1036) : Array<en.inter.BankATMButton>);
     }
 
     public override function init(): Void {

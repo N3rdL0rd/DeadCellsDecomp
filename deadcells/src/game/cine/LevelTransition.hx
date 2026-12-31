@@ -44,7 +44,7 @@ class LevelTransition extends GameCinematic {
             var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (noLoadingData ? null : { level: mainId, gameTimeS: pr.Game.ME.data.gameTimeS, bossRuneActivated: pr.Game.ME.user.br_numActivated() });
             if (mainId != null && mainId != "PrisonStart" && pr.Game.ME.curLevel.map.id == "PrisonStart") {
                 this.giveGentlemanAchievement = true;
-                for (door in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 30924) : Array<en.inter.Door>)) {
+                for (door in (cast pr.Game.ME.curLevel.entitiesByClass.get(30924) : Array<en.inter.Door>)) {
                     this.giveGentlemanAchievement = this.giveGentlemanAchievement && !door.broken;
                 }
             } else {

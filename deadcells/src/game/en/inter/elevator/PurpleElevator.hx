@@ -90,8 +90,8 @@ class PurpleElevator extends SimpleElevator {
     public override function onFocus(): Void {
         var lt: LightTip = super.createLightTip(null);
         lt.distance = Std.int(lt.get_pixelScale() * 14.0);
-        var inlineL113: String = (this.isGoingTo(this.yTop) ? Lang.t.get("U28_ELEVATOR_GO_DOWN",null) : Lang.t.get("U28_ELEVATOR_GO_UP",null));
-        lt.addActivate(inlineL113, null, null);
+        var text: String = (this.isGoingTo(this.yTop) ? Lang.t.get("U28_ELEVATOR_GO_DOWN",null) : Lang.t.get("U28_ELEVATOR_GO_UP",null));
+        lt.addActivate(text, null, null);
     }
 
     public function isGoingTo(cy: Int): Bool {

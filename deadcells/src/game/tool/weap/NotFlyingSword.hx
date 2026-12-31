@@ -8,7 +8,7 @@ class NotFlyingSword extends tool.Cooldown.Weapon {
 
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        this.swordPet = (pr.Level.inlineL41(this.owner._level.entitiesByClass, 43084) : Array<en.pet.FlyingSword>)[0];
+        this.swordPet = (cast this.owner._level.entitiesByClass.get(43084) : Array<en.pet.FlyingSword>)[0];
     }
 
     public override function onExecute(): Bool {

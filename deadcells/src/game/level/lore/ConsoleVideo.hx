@@ -50,13 +50,13 @@ class ConsoleVideo extends LoreManager {
                 e = super.getExaminable("treas");
                 this.get_viewport().track(e, true);
                 var n2: Int = 0;
-                var inlineL41: Array<en.GroundPart> = pr.Level.inlineL41(this.level.entitiesByClass, 45246);
+                var groundParts: Array<en.GroundPart> = cast this.level.entitiesByClass.get(45246);
                 while (true) {
-                    if (n2 >= inlineL41.length) {
+                    if (n2 >= groundParts.length) {
                         break;
                     }
                     var e: en.GroundPart;
-                    e = inlineL41[n2];
+                    e = groundParts[n2];
                     n2++;
                     e.destroy();
                 }

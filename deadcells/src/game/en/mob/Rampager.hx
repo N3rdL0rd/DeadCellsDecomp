@@ -195,7 +195,7 @@ class Rampager extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 23316) : Array<en.mob.Rampager>)) {
+        for (item in (cast this._level.entitiesByClass.get(23316) : Array<en.mob.Rampager>)) {
             result.push(item);
         }
         return result;

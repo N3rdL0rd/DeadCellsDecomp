@@ -101,10 +101,10 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             this.lvl.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
     }, 0, null);
-            for (atd in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 9227) : Array<en.inter.door.ATDoor>)) {
+            for (atd in (cast this.lvl.entitiesByClass.get(9227) : Array<en.inter.door.ATDoor>)) {
                 atd.toggle();
             }
-            for (atst in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 51765) : Array<en.inter.ATStatue>)) {
+            for (atst in (cast this.lvl.entitiesByClass.get(51765) : Array<en.inter.ATStatue>)) {
                 if (atst.lMob.outOfStoneInstantly) {
                     atst.isReleased = true;
                     var atstCd: tool.Cooldown;

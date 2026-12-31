@@ -299,8 +299,8 @@ class SewerTtcl extends en.Mob {
         if (this.isStrokeAttk) {
             return false;
         }
-        var inlineL41: Array<en.mob.SewerTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 42996);
-        for (ttcl in inlineL41) {
+        var sewerTtcls: Array<en.mob.SewerTtcl> = cast this._level.entitiesByClass.get(42996);
+        for (ttcl in sewerTtcls) {
             if (ttcl.isSweepingAttk) {
                 return false;
             }

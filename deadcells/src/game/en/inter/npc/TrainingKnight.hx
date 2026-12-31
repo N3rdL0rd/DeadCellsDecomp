@@ -212,9 +212,9 @@ class TrainingKnight extends en.inter.Npc {
                     var sentenceIndex: Int = Std.random(3);
                     switch (sentenceIndex) {
                         case 0:
-                            var inlineL113: String = Lang.t.get("Hello again! || TutoKnight training room emote",null);
+                            var text: String = Lang.t.get("Hello again! || TutoKnight training room emote",null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(inlineL113, null, null, null);
+                                super.say(text, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd3: tool.Cooldown = this.cd;
                                     var cd4: tool.Cooldown = this.cd;
@@ -231,9 +231,9 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 1:
-                            var inlineL113_2: String = Lang.t.get("It's great to see you invested in your training!",null);
+                            var text2: String = Lang.t.get("It's great to see you invested in your training!",null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(inlineL113_2, null, null, null);
+                                super.say(text2, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd5: tool.Cooldown = this.cd;
                                     var cd6: tool.Cooldown = this.cd;
@@ -250,9 +250,9 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 2:
-                            var inlineL113_3: String = Lang.t.get("No pain, no gain!",null);
+                            var text3: String = Lang.t.get("No pain, no gain!",null);
                             if (this.life > 0 && !this.destroyed) {
-                                super.say(inlineL113_3, null, null, null);
+                                super.say(text3, null, null, null);
                                 if (this.lastSay != null) {
                                     var cd7: tool.Cooldown = this.cd;
                                     var cd8: tool.Cooldown = this.cd;
@@ -282,8 +282,8 @@ class TrainingKnight extends en.inter.Npc {
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
             var spr: HSprite = this.spr;
-            var inlineL243: Float = tool.Cooldown.inlineL243(spr.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr.x = inlineL243;
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            spr.x = value;
         }
     }
 

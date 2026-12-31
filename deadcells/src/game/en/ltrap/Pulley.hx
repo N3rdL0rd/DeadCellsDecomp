@@ -481,7 +481,7 @@ class Pulley extends en.LevelTrap {
             this.initialized = true;
         } else {
             var foundWeight: Bool = false;
-            for (sw in (cast pr.Level.inlineL41(this._level.entitiesByClass, 39158) : Array<en.SuspendedWeight>)) {
+            for (sw in (cast this._level.entitiesByClass.get(39158) : Array<en.SuspendedWeight>)) {
                 if (sw.__uid == this.ballId) {
                     this.ball = sw;
                     foundWeight = true;

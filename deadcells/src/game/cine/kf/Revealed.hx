@@ -13,7 +13,7 @@ class Revealed extends GameCinematic {
     public function new() {
         super();
         this.hero = pr.Game.ME.hero;
-        var throne: en.inter.Throne = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
+        var throne: en.inter.Throne = (cast this.hero._level.entitiesByClass.get(7136) : Array<en.inter.Throne>)[0];
         (new en.UsableBody(this.hero._level, throne.cx - 3, throne.cy, 1, pr.Game.ME.user.heroSkin)).init();
         pr.Game.ME.hero.applySkin("KingDefault");
         this.hero.setPosCase(throne.cx, throne.cy - 5, null, null);

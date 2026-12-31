@@ -129,7 +129,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 atk.dmgMultiplier = cast(this.get_curSkillInf().props.pct, Float);
             }
             atk.addTag(14);
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 var dist: Float;
                 if (e == null) {
                     dist = 99999.0;

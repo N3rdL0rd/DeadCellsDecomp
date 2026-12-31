@@ -551,9 +551,9 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (flag) {
             var twitch: tool.TwitchIrc = this.twitch;
-            var inlineL113: String = Lang.t.get("Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.",null);
+            var text: String = Lang.t.get("Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.",null);
             var mainChannel: String = (twitch.mainChannel == null ? "__main" : twitch.mainChannel);
-            twitch.sendMessage(mainChannel, inlineL113);
+            twitch.sendMessage(mainChannel, text);
         }
     }
 
@@ -617,10 +617,10 @@ class Game extends Process implements hxbit.Serializable {
                 if (m.firstWordIs("resign")) {
                     var twitch: tool.TwitchIrc;
                     twitch = this.twitch;
-                    var inlineL113: String;
-                    inlineL113 = Lang.t.get("::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)",{ _user: chicken.displayName });
+                    var text: String;
+                    text = Lang.t.get("::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)",{ _user: chicken.displayName });
                     var mainChannel: String = (twitch.mainChannel == null ? "__main" : twitch.mainChannel);
-                    twitch.sendMessage(mainChannel, inlineL113);
+                    twitch.sendMessage(mainChannel, text);
                     this.log.twitch(Lang.t.get("::user:: a choisi de ne plus être Poulet, un nouveau vote a été lancé.",{ _user: chicken.displayName }), null, 16711680, Assets.getItem("Flask1"));
                     this.banCurrentChicken();
                 }
@@ -692,7 +692,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
         } else {
-            var boss: en.mob.Boss = (pr.Level.inlineL41(this.curLevel.entitiesByClass, 44161) : Array<en.mob.Boss>)[0];
+            var boss: en.mob.Boss = (cast this.curLevel.entitiesByClass.get(44161) : Array<en.mob.Boss>)[0];
             var hero: en.Hero;
             var flag: Bool;
             if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
@@ -1286,13 +1286,13 @@ class Game extends Process implements hxbit.Serializable {
                             this.sendTwitchExtensionMessage("bossSkills", haxe.format.JsonPrinter.print({ options: tool.vote.BecomeBoss.ALL_COMMANDS }, null, null));
                         } else {
                             var arg0Twitch: tool.TwitchIrc = this.twitch;
-                            var inlineL113: String = Lang.t.get("::user:: Attaques de boss disponibles : ::cmds::",{ _user: this.data.twitchBossDisplayName, _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"" });
+                            var text: String = Lang.t.get("::user:: Attaques de boss disponibles : ::cmds::",{ _user: this.data.twitchBossDisplayName, _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"" });
                             if (arg0Twitch.mainChannel == null) {
                                 mainChannel2 = "__main";
                             } else {
                                 mainChannel2 = arg0Twitch.mainChannel;
                             }
-                            arg0Twitch.sendMessage(mainChannel2, inlineL113);
+                            arg0Twitch.sendMessage(mainChannel2, text);
                         }
                     };
                 }
@@ -1302,9 +1302,9 @@ class Game extends Process implements hxbit.Serializable {
 
     public function onTwitchSubscribe(msgId: String, subscriber: String, giftSentBy: String): Void {
         var log: LogManager = this.log;
-        var inlineL113: String = Lang.t.get("Nouvel abonné : ::user::",{ _user: "@" + subscriber });
+        var text: String = Lang.t.get("Nouvel abonné : ::user::",{ _user: "@" + subscriber });
         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("NewSubscriber");
-        log.twitch(inlineL113, null, 9203936, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
+        log.twitch(text, null, 9203936, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
         if (this.hero.cd.fastCheck.exists(824180736)) {
             this.twitchParallelSubscribers++;
         } else {
@@ -1335,7 +1335,7 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function launchChickenVote(): Void {
-        for (e in (cast pr.Level.inlineL41(this.curLevel.entitiesByClass, 26113) : Array<en.tpet.CaptainChicken>)) {
+        for (e in (cast this.curLevel.entitiesByClass.get(26113) : Array<en.tpet.CaptainChicken>)) {
             if (e.life > 0 && !e.destroyed) {
                 e.depop();
             }
@@ -1395,7 +1395,7 @@ class Game extends Process implements hxbit.Serializable {
             var lvl: pr.Level;
             lvl = new pr.Level(this, map, refLevel, true, (null : cine.LevelTransition));
             var tc: en.inter.TreasureChest;
-            tc = (pr.Level.inlineL41(lvl.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)[0];
+            tc = (cast lvl.entitiesByClass.get(5789) : Array<en.inter.TreasureChest>)[0];
             tc.addContent(item);
             var i: Int;
             i = 0;
@@ -1822,9 +1822,9 @@ class Game extends Process implements hxbit.Serializable {
                         var log: LogManager = self.log;
                         var gPModeDesc: String = Lang.getGPModeDesc(self.gameplayMods[i]);
                         var gameplayMod: GameplayMod = self.gameplayMods[i];
-                        var inlineL113: String = (gameplayMod == self.nextTwitchGameplayMod ? Lang.t.get("Modification votée par vos spectateurs",null) : null);
+                        var text: String = (gameplayMod == self.nextTwitchGameplayMod ? Lang.t.get("Modification votée par vos spectateurs",null) : null);
                         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("TwitchGameplayMod");
-                        log.twitch(gPModeDesc, inlineL113, 8507318, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
+                        log.twitch(gPModeDesc, text, 8507318, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
                     }, 1.5 + 2 * i);}
             }
         }
@@ -1996,7 +1996,7 @@ class Game extends Process implements hxbit.Serializable {
         RoomTemplate.ALL = null;
         Data.room = null;
         if (this.hasGameplayMod(GameplayMod.BloodThirst)) {
-            for (e in (cast pr.Level.inlineL41(this.curLevel.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this.curLevel.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var e1Cd2: tool.Cooldown = e.cd;
                 var e1Cd: tool.Cooldown = e1Cd2;
                 var frames: Float = ((Math.ffloor(10.0 * e.cd.baseFps * 1000.0)) : Float) / 1000.0;
@@ -2027,15 +2027,15 @@ class Game extends Process implements hxbit.Serializable {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 var newIiKind: tool.InventItemKind;
                 var enumParam:String;
-                var inlineL113: Rows.ItemRow2;
+                var text: Rows.ItemRow2;
                 if (ii != null) {
                     var newIi = lg2.getNewRandItemInGroup(ii, mainTier);
                     if (newIi != null) {
                         self.hero.dropAndUpdateItem(ii);
                         self.hero.inventory.add(newIi);
                         newIi.posID = posId;
-                        inlineL113 = (cast newIi.getItemData());
-                        if ((inlineL113.group == 4 || inlineL113.group == 5 || inlineL113.group == 6) && (newIi.hasTag("DualWeaponBase") || newIi.hasTag("DualWeaponOffhand"))) {
+                        text = (cast newIi.getItemData());
+                        if ((text.group == 4 || text.group == 5 || text.group == 6) && (newIi.hasTag("DualWeaponBase") || newIi.hasTag("DualWeaponOffhand"))) {
                             var otherPosId: Int = (posId == 0 ? 1 : 0);
                             var otherIi: tool.InventItem = self.hero.inventory.getEquippedWeaponOn(otherPosId);
                             if (otherIi != null) {
@@ -2465,8 +2465,8 @@ class Game extends Process implements hxbit.Serializable {
             return savedStates;
         }
         var levelPets: Array<Entity> = ([] : Array<Entity>);
-        var allPets: Array<en.Pet> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 48197);
-        var allMobPets: Array<en.pet.PetMob> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 35936);
+        var allPets: Array<en.Pet> = cast this.hero._level.entitiesByClass.get(48197);
+        var allMobPets: Array<en.pet.PetMob> = cast this.hero._level.entitiesByClass.get(35936);
         for (pet in allPets) {
             levelPets.push(pet);
         }
@@ -2573,7 +2573,7 @@ class Game extends Process implements hxbit.Serializable {
             var heroX: Int = this.curLevel.lastHeroCX;
             var heroY: Int = this.curLevel.lastHeroCY;
             if (linkId != null) {
-                for (d in (cast pr.Level.inlineL41(this.curLevel.entitiesByClass, 3929) : Array<en.inter.ZDoor>)) {
+                for (d in (cast this.curLevel.entitiesByClass.get(3929) : Array<en.inter.ZDoor>)) {
                     if (d.linkId == linkId) {
                         heroX = d.cx;
                         heroY = d.cy;
@@ -3202,7 +3202,7 @@ class Game extends Process implements hxbit.Serializable {
             this.lastChickenUpdate = newChickenUsername;
             this.twitchServerSocket.sendMessage("chickenUpdate", haxe.format.JsonPrinter.print({ id: this.lastChickenUpdate }, null, null));
         }
-        var boss: en.mob.Boss = (pr.Level.inlineL41(this.curLevel.entitiesByClass, 44161) : Array<en.mob.Boss>)[0];
+        var boss: en.mob.Boss = (cast this.curLevel.entitiesByClass.get(44161) : Array<en.mob.Boss>)[0];
         var flag: Bool;
         if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
             var hero: en.Hero = this.hero;
@@ -3316,7 +3316,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             ui.Console.ME.updateUIVisibility();
         }
-        var homunculusEnts: Array<en.Homunculus> = pr.Level.inlineL41(this.curLevel.entitiesByClass, 17969);
+        var homunculusEnts: Array<en.Homunculus> = cast this.curLevel.entitiesByClass.get(17969);
         var flag: Bool;
         if (this.hero != null && this.hero.awake) {
             if (this.hero.controlsLocked(true)) {

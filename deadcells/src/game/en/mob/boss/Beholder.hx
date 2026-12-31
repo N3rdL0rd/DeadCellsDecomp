@@ -124,7 +124,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.initSquares();
         var retractableSpikeses: Array<en.ltrap.RetractableSpikes> = ([] : Array<en.ltrap.RetractableSpikes>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19444) : Array<en.ltrap.RetractableSpikes>)) {
+        for (item in (cast this._level.entitiesByClass.get(19444) : Array<en.ltrap.RetractableSpikes>)) {
             if (item.ang == -Math.PI * 0.5) {
                 retractableSpikeses.push(item);
             }
@@ -146,7 +146,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         }
         var retractableSpikeses2: Array<en.ltrap.RetractableSpikes> = ([] : Array<en.ltrap.RetractableSpikes>);
-        for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 19444) : Array<en.ltrap.RetractableSpikes>)) {
+        for (item2 in (cast this._level.entitiesByClass.get(19444) : Array<en.ltrap.RetractableSpikes>)) {
             if (item2.ang == Math.PI * 0.5) {
                 retractableSpikeses2.push(item2);
             }
@@ -174,7 +174,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setPlatformsState(open: Bool): Void {
-        for (tpf in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
+        for (tpf in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
             tpf.setState(open);
         }
     }
@@ -245,7 +245,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.behemothScream(super.get_headX(), super.get_headY(), this.dir, cast 0);
         this.isScreaming = true;
         this.deleteAllSpikes();
-        for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var value: Float;
             if (h == null) {
                 value = 99999.0;
@@ -1338,7 +1338,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function deleteAllSpikes(): Void {
-        for (sp in (cast pr.Level.inlineL41(this._level.entitiesByClass, 39940) : Array<en.bu.BeholderSpike>)) {
+        for (sp in (cast this._level.entitiesByClass.get(39940) : Array<en.bu.BeholderSpike>)) {
             sp.destroy();
         }
     }
@@ -1536,7 +1536,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = value9 * moveSpeedMul;
         }
-        if (this.bossRushModifiers.moreTentacles > 0 && !(this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6) && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles && this.cd._hasSetF(-1648361472, this.bossRushModifiers.ttclCooldown * this.cd.baseFps, false)) {
+        if (this.bossRushModifiers.moreTentacles > 0 && !(this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6) && (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles && this.cd._hasSetF(-1648361472, this.bossRushModifiers.ttclCooldown * this.cd.baseFps, false)) {
             this.tentaclesAtk.prepare(null);
         }
         if (!this.cd.fastCheck.exists(-1665138688)) {
@@ -1697,7 +1697,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag2: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
         if (flag2) {
-            for (ttcl in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
+            for (ttcl in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                 if (ttcl.life > 0 && !ttcl.destroyed) {
                     alive++;
                     ttcl.levelUp();
@@ -1891,7 +1891,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 tentacle.setAffectS(115, 99999.0, cast 0, null);
             }
         }
-        var tentacles: Array<en.mob.boss.BeholderTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 31357);
+        var tentacles: Array<en.mob.boss.BeholderTtcl> = cast this._level.entitiesByClass.get(31357);
         var dividedDamage: Float = 0.0;
         var flag: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
         if (flag || this.bossRushModifiers.moreTentacles > 0) {
@@ -1978,7 +1978,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.speedDash != null) {
             this.endDash(true);
         }
-        for (ttcl in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
+        for (ttcl in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
             ttcl.kill();
         }
         new BeholderDeath(this);
@@ -2001,12 +2001,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onDie();
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
             super.giveAchievements();
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
+        for (e in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
             if (e.life > 0 && !e.destroyed) {
                 e.destroy();
             }

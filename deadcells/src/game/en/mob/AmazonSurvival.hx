@@ -189,8 +189,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.chainRight.getEndY = () -> this.get_ballRightY();
         this.chainRight.getStartX = () -> this.get_handRightX();
         this.chainRight.getStartY = () -> this.get_handRightY();
-        this.chainHookRight = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<Entity>), "right");
-        this.chainHookLeft = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<Entity>), "left");
+        this.chainHookRight = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (cast this._level.entitiesByClass.get(60929) : Array<Entity>), "right");
+        this.chainHookLeft = new tool.HookChainSurvival(this, "servanteChain", "ServanteBall", 312.0, () -> (cast this._level.entitiesByClass.get(60929) : Array<Entity>), "left");
         super.init();
     }
 
@@ -458,7 +458,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     };
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)) {
+        for (item in (cast this._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)) {
             result.push(item);
         }
         return result;

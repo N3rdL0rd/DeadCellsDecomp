@@ -92,9 +92,9 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var inlineL113: String = Lang.t.get("Ca ne semble pas fonctionner.",null);
+        var text: String = Lang.t.get("Ca ne semble pas fonctionner.",null);
         if (h.life > 0 && !h.destroyed) {
-            h.say(inlineL113, null, null, null);
+            h.say(text, null, null, null);
             if (h.lastSay != null) {
                 var hCd: tool.Cooldown;
                 hCd = h.cd;

@@ -44,7 +44,7 @@ class S_HeroWorm extends en.Mob {
         var gameData: tool.GameData = this._level.game.data;
         var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
         if (gameData.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName)) {
-            gameData.gameFlags.set(headCheckHelperBlobbyGumHeadFlagName, tool.GameData.inlineL300(cast(gameData.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName), Int)));
+            gameData.gameFlags.set(headCheckHelperBlobbyGumHeadFlagName, cast(gameData.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName), Int) + 1);
         } else {
             gameData.gameFlags.set(headCheckHelperBlobbyGumHeadFlagName, 1);
         }

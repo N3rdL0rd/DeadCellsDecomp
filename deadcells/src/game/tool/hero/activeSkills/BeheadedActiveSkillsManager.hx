@@ -297,7 +297,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 enumParam = enumParam260;
         }
         if (enumParam == "Decoy") {
-            var decoyMobs: Array<en.mob.Decoy> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 7928);
+            var decoyMobs: Array<en.mob.Decoy> = cast this.hero._level.entitiesByClass.get(7928);
             if (decoyMobs.length > 0) {
                 for (e in decoyMobs) {
                     e.kill();
@@ -308,7 +308,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         if (decoyExplosion) {
             return;
         }
-        for (otherGrenade in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 27854) : Array<en.gr.GrenadeSkill>)) {
+        for (otherGrenade in (cast this.hero._level.entitiesByClass.get(27854) : Array<en.gr.GrenadeSkill>)) {
             var activeSkill: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = this.activeSkills[id];
             var entityCount: Int = activeSkill.countEntities();
             var maxUses: Int = activeSkill.maxUses;
@@ -726,7 +726,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var cdPerUseF: Null<Float>;
                 var cdProgressF: Null<Float>;
                 var gameLog: LogManager;
-                var inlineL113: String;
+                var text: String;
                 var e: pow.PolloPower;
                 var hero: en.Hero;
                 var heroController: tool.Controller.ControllerAccess;
@@ -812,8 +812,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         this.hero._level.fx.dispShockWave(this.hero.get_headX(), this.hero.get_headY(), 240.0, null, null);
                         this.hero._level.game.hud.minimap.revealAll();
                         gameLog = this.hero._level.game.log;
-                        inlineL113 = Lang.t.get("Les secrets des Architectes vous ont été révélés.",null);
-                        gameLog.text(inlineL113, null, Assets.getItem(i.getKindId()), null);
+                        text = Lang.t.get("Les secrets des Architectes vous ont été révélés.",null);
+                        gameLog.text(text, null, Assets.getItem(i.getKindId()), null);
                     case "Pokecharge":
                         new pow.Pokecharge(this.hero, i);
                     case "PolloPower":

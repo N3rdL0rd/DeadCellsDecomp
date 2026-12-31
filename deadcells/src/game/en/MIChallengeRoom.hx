@@ -49,7 +49,7 @@ class MIChallengeRoom extends Entity {
 
     public function populateChest(): Void {
         var treasureChests: Array<en.inter.TreasureChest> = ([] : Array<en.inter.TreasureChest>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)) {
+        for (item in (cast this._level.entitiesByClass.get(5789) : Array<en.inter.TreasureChest>)) {
             if (item.hasMultipleInvItem()) {
                 treasureChests.push(item);
             }
@@ -101,7 +101,7 @@ class MIChallengeRoom extends Entity {
             this.mainDoor.closeAndLock(null);
             return;
         }
-        for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (door in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             var roomAt: Room;
             if (door._level == null) {
                 roomAt = null;
@@ -130,7 +130,7 @@ class MIChallengeRoom extends Entity {
             this.mainDoor.openAndUnlock();
             return;
         }
-        for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (door in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             var roomAt: Room;
             if (door._level == null) {
                 roomAt = null;

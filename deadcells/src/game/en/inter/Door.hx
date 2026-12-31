@@ -666,14 +666,14 @@ class Door extends en.Interactive {
             this.fxOpenFactor = cast(value, Float);
         }, null, this.openFactor, TType.TLinear, (delayMs : Float));
         this.set_closed(true);
-        var inlineL41: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 30318);
-        this.bumpOutOfTheDoor(inlineL41);
-        var inlineL41_2: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
-        this.bumpOutOfTheDoor(inlineL41_2);
-        var inlineL41_3: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
-        this.bumpOutOfTheDoor(inlineL41_3);
-        var inlineL41_4: Array<Entity> = pr.Level.inlineL41(this._level.entitiesByClass, 27931);
-        this.bumpOutOfTheDoor(inlineL41_4);
+        var entitys: Array<Entity> = cast this._level.entitiesByClass.get(30318);
+        this.bumpOutOfTheDoor(entitys);
+        var entitys2: Array<Entity> = cast this._level.entitiesByClass.get(60929);
+        this.bumpOutOfTheDoor(entitys2);
+        var entitys3: Array<Entity> = cast this._level.entitiesByClass.get(32068);
+        this.bumpOutOfTheDoor(entitys3);
+        var entitys4: Array<Entity> = cast this._level.entitiesByClass.get(27931);
+        this.bumpOutOfTheDoor(entitys4);
     }
 
     public function bumpOutOfTheDoor(all: Array<Entity>): Void {
@@ -886,7 +886,7 @@ class Door extends en.Interactive {
         }
         this.doorExplosionFx();
         var flag: Bool;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var dir2: Int;
             if (e == null) {
                 dir2 = this.dir;
@@ -1487,7 +1487,7 @@ class Door extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this._closed && !this.broken && this._breakable) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+            for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
                 var flag: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
                     if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
@@ -1504,7 +1504,7 @@ class Door extends en.Interactive {
                     tool.atk.AttackUtils.createFromHeroAndHit(e, 1, Std.int((e.brutalityTier + e.survivalTier + e.tacticTier) / 3.0), this);
                 }
             }
-            for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
@@ -1541,7 +1541,7 @@ class Door extends en.Interactive {
         }
         if (!this._closed && !this.broken && !this.cd.fastCheck.exists(50331648)) {
             var heroIsNear: Bool = false;
-            for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy + 2 >= h.cy && Math.abs(h.cx - this.cx) < 4.0) {
                     heroIsNear = true;
                     break;

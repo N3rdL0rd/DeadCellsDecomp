@@ -140,7 +140,7 @@ class PressurePlate extends en.Interactive {
     public function execute(by: Entity): Void {
         var self = this;
         var entitys: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+        for (item in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
             var n: Int;
             if (item._level == null) {
                 n = -1;
@@ -222,7 +222,7 @@ class PressurePlate extends en.Interactive {
                 return true;
             }
             var all: Array<en.ltrap.TriggeredPF> = ([] : Array<en.ltrap.TriggeredPF>);
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4391) : Array<en.ltrap.TriggeredPF>)) {
+            for (item in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
                 var n: Int;
                 if (item._level == null) {
                     n = -1;
@@ -277,7 +277,7 @@ class PressurePlate extends en.Interactive {
                 return true;
             }
             var all: Array<en.ltrap.TriggeredSpikes> = ([] : Array<en.ltrap.TriggeredSpikes>);
-            for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38199) : Array<en.ltrap.TriggeredSpikes>)) {
+            for (item2 in (cast this._level.entitiesByClass.get(38199) : Array<en.ltrap.TriggeredSpikes>)) {
                 var n3: Int;
                 if (item2._level == null) {
                     n3 = -1;
@@ -332,7 +332,7 @@ class PressurePlate extends en.Interactive {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(1069547520)) {
             var onIt: Entity = null;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var flag: Bool;
                 if (value) {
@@ -729,7 +729,7 @@ class PressurePlate extends en.Interactive {
                     break;
                 }
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+            for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
                 var value2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var flag2: Bool;
                 if (value2) {
@@ -1126,7 +1126,7 @@ class PressurePlate extends en.Interactive {
                     break;
                 }
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<pow.PolloPower>)) {
+            for (e in (cast this._level.entitiesByClass.get(40423) : Array<pow.PolloPower>)) {
                 var value3 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var flag3: Bool;
                 if (value3) {

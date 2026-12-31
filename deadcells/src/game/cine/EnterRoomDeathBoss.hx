@@ -19,14 +19,13 @@ class EnterRoomDeathBoss extends GameCinematic {
         super();
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
-        var bossDoors: Array<en.inter.door.BossDoor> = pr.Level.inlineL41(hero._level.entitiesByClass, 30847);
-        var entitiesByClass: haxe.ds.IntMap<Array<Dynamic>> = hero._level.entitiesByClass;
-        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(entitiesByClass, 47407);
+        var bossDoors: Array<en.inter.door.BossDoor> = cast hero._level.entitiesByClass.get(30847);
+        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
         if (boss != null) {
-            for (e in (cast pr.Level.inlineL41(boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
             var fxDeath: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath);
@@ -297,7 +296,7 @@ class EnterRoomDeathBoss extends GameCinematic {
     }
 
     public function triggerEliteScoring(): Void {
-        for (es in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 53571) : Array<en.inter.EliteShrine>)) {
+        for (es in (cast pr.Game.ME.curLevel.entitiesByClass.get(53571) : Array<en.inter.EliteShrine>)) {
             if (!es.used) {
                 es.trigger(pr.Game.ME.hero);
             }

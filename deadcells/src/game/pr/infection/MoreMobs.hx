@@ -229,10 +229,10 @@ class MoreMobs extends pr.InfectionRule {
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
-                var inlineL113: String;
-                inlineL113 = Lang.t.get("Coucou toi!",null);
+                var text: String;
+                text = Lang.t.get("Coucou toi!",null);
                 if (mob.life > 0 && !mob.destroyed) {
-                    mob.say(inlineL113, null, null, null);
+                    mob.say(text, null, null, null);
                     if (mob.lastSay != null) {
                         var mobCd4: tool.Cooldown;
                         mobCd4 = mob.cd;

@@ -127,9 +127,9 @@ class TickPriest extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var inlineL113: String = Lang.t.get("Un nouveau disciple !",null);
+            var text: String = Lang.t.get("Un nouveau disciple !",null);
             if (this.life > 0 && !this.destroyed) {
-                super.say(inlineL113, null, null, null);
+                super.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -168,9 +168,9 @@ class TickPriest extends en.inter.Npc {
     }
 
     public function reactToSacrifice(): Void {
-        var inlineL113: String = Lang.t.get("LE SACRIFICE !",null);
+        var text: String = Lang.t.get("LE SACRIFICE !",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

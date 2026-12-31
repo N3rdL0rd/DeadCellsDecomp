@@ -162,9 +162,9 @@ class S_Cat extends en.pet.PetMob {
     public function mariaCineEnd(): Void {
         super.setPosCase(this.parent.cx + this.parent.dir * 2, this.parent.cy, null, null);
         this.spr.get_anim().play("Petting", null, null);
-        var inlineL113: String = Lang.t.get("DLCP_CAT_PET",null);
+        var text: String = Lang.t.get("DLCP_CAT_PET",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -2598,9 +2598,9 @@ class S_Cat extends en.pet.PetMob {
 
     public override function noPetReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var inlineL113: String = Lang.t.get("DLCP_CAT_NOPET",null);
+        var text: String = Lang.t.get("DLCP_CAT_NOPET",null);
         if (parent.life > 0 && !parent.destroyed) {
-            parent.say(inlineL113, null, null, null);
+            parent.say(text, null, null, null);
             if (parent.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = parent.cd;
@@ -2618,9 +2618,9 @@ class S_Cat extends en.pet.PetMob {
 
     public override function petReaction(): Void {
         this.spr.get_anim().play("Petting", null, null);
-        var inlineL113: String = Lang.t.get("DLCP_CAT_PET",null);
+        var text: String = Lang.t.get("DLCP_CAT_PET",null);
         if (this.life > 0 && !this.destroyed) {
-            super.say(inlineL113, null, null, null);
+            super.say(text, null, null, null);
             if (this.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

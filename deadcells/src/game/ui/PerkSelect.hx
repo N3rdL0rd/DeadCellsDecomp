@@ -3221,8 +3221,8 @@ class PerkSelect extends Process {
         }
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            var inlineL113: String = Lang.t.get("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ _gold: this.getResetCost() });
-            new Confirmation(this, inlineL113, () -> this.resetPerks(), function(): Void {
+            var text: String = Lang.t.get("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ _gold: this.getResetCost() });
+            new Confirmation(this, text, () -> this.resetPerks(), function(): Void {
             }, null, null, hxd.Res.sfx.inter.pick_buy);
         } else {
             this.resetPerks();

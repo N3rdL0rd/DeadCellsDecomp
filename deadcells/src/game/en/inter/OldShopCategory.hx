@@ -491,7 +491,7 @@ class OldShopCategory extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var inlineL113: String;
+        var text: String;
         var roomAt: Room;
         var levelMap: LevelMap;
         var n: Int;
@@ -513,7 +513,7 @@ class OldShopCategory extends en.Interactive {
                 roomAt2 = levelMap2.getRoomAt(this.cx, this.cy);
             }
             if (roomAt2.merchant == null) {
-                inlineL113 = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                text = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
             } else {
                 if (this._level == null) {
                     roomAt = null;
@@ -527,14 +527,14 @@ class OldShopCategory extends en.Interactive {
                 }
                 switch (roomAt.merchant.type) {
                     case level.MerchantType.Mini, level.MerchantType.Heals, level.MerchantType.Talismans:
-                        inlineL113 = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
+                        text = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
                     case level.MerchantType.Actives:
-                        inlineL113 = Lang.t.get("Obtenir des Capacités aléatoires (Choix définitif).",null);
+                        text = Lang.t.get("Obtenir des Capacités aléatoires (Choix définitif).",null);
                     case level.MerchantType.Weapons:
-                        inlineL113 = Lang.t.get("Obtenir des Armes aléatoires (Choix définitif)",null);
+                        text = Lang.t.get("Obtenir des Armes aléatoires (Choix définitif)",null);
                 }
             }
-            e.text(inlineL113, null, null);
+            e.text(text, null, null);
         } else {
             e.text(Lang.t.get("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ _c: this.getCategoryName() }), null, null);
         }
@@ -568,7 +568,7 @@ class OldShopCategory extends en.Interactive {
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.mechanism2, cast 1, null, null);
         var left: Int = this.cx;
         var e: en.inter.OldShopCategory = null;
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(56343) : Array<en.inter.OldShopCategory>)) {
             e = e2;
             var n2: Int;
             if (e._level == null) {
@@ -652,7 +652,7 @@ class OldShopCategory extends en.Interactive {
                 roomAt3.merchant.items.splice(i, 1);
             }
         }
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(32699) : Array<en.inter.ShopReroll>)) {
             var n4: Int;
             if (e2._level == null) {
                 n4 = -1;
@@ -682,7 +682,7 @@ class OldShopCategory extends en.Interactive {
                 e2.oldCat = this.oldCat;
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
+        for (e in (cast this._level.entitiesByClass.get(56343) : Array<en.inter.OldShopCategory>)) {
             var n6: Int;
             if (e._level == null) {
                 n6 = -1;

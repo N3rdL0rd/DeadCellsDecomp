@@ -158,9 +158,9 @@ class TimedDoor extends en.inter.Door {
         super.onActivate(by, lp);
         var value: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((value < 0.0 ? 0.0 : value) <= 0.0 && !this.cd._hasSetS(1115684864, 0.4, false) && !this.cd.fastCheck.exists(1117782016)) {
-            var inlineL113: String = Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
+            var text: String = Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown;
                     byCd = by.cd;
@@ -272,7 +272,7 @@ class TimedDoor extends en.inter.Door {
             flag = false;
         }
         if (flag) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value3: Float;
                 if (e == null) {
                     value3 = 99999.0;

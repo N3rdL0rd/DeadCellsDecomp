@@ -307,10 +307,10 @@ class Teleport extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var targets: Array<Entity>;
-        var inlineL41: Array<en.inter.Teleport>;
+        var teleports: Array<en.inter.Teleport>;
         if (this._level.nbTeleportOpened >= 2 && !this.broken) {
             targets = ([] : Array<Entity>);
-            inlineL41 = pr.Level.inlineL41(this._level.entitiesByClass, 1386);
+            teleports = (cast this._level.entitiesByClass.get(1386));
         } else {
             this._level.fx.refusal(this.pentagram.x, this.pentagram.y, null);
             var e: Tooltip = super.createLargeTip(cast 20);
@@ -318,12 +318,12 @@ class Teleport extends en.Interactive {
             e.text(Lang.t.get("Aucune destination disponible.",null), 16731983, null);
             return;
         }
-        for (t in inlineL41) {
+        for (t in teleports) {
             if (t.opened && !t.broken && t != this) {
                 targets.push(t);
             }
         }
-        for (t in (cast pr.Level.inlineL41(this._level.entitiesByClass, 20446) : Array<en.inter.exit.BgDoor>)) {
+        for (t in (cast this._level.entitiesByClass.get(20446) : Array<en.inter.exit.BgDoor>)) {
             if (t.shouldServeAsTp) {
                 targets.push(t);
             }
@@ -379,7 +379,7 @@ class Teleport extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.opened) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx: Int;
                 eCx = e.cx;

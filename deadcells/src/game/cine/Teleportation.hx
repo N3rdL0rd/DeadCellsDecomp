@@ -90,7 +90,7 @@ class Teleportation extends GameCinematic {
                 }
             }
         }
-        for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 584) : Array<en.TwitchPet>)) {
+        for (e in (cast this.hero._level.entitiesByClass.get(584) : Array<en.TwitchPet>)) {
             e.onHeroTeleport();
         }
         var userUserStats: UserStats = this.hero._level.game.user.userStats;

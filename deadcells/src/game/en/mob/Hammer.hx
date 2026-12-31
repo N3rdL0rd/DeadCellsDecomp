@@ -516,7 +516,7 @@ class Hammer extends en.Mob {
 
     public function countChildren(): Int {
         var n: Int = 0;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 59993) : Array<en.mob.S_Fly>)) {
+        for (e in (cast this._level.entitiesByClass.get(59993) : Array<en.mob.S_Fly>)) {
             if (e.parent == this && e.life > 0 && !e.destroyed) {
                 n++;
             }

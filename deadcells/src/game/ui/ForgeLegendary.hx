@@ -215,8 +215,8 @@ class ForgeLegendary extends Process {
                 tf.set_text("");
                 subTf.set_text("");
                 if (pct > 0 || Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                    var inlineL113 = Lang.t.get("::pct::% des objets trouvés seront de qualité \"::q::\".",{ _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
-                    tf.set_text(inlineL113);
+                    var value = Lang.t.get("::pct::% des objets trouvés seront de qualité \"::q::\".",{ _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
+                    tf.set_text(value);
                     tf.set_textColor(16777215);
                     var maxWidthWanted:Float = Std.int(this.get_pixelScale() * 280.0);
                     tf.maxWidthWanted = maxWidthWanted;

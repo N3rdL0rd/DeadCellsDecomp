@@ -18,13 +18,13 @@ class EnterThroneRoom extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         var game: pr.Game = pr.Game.ME;
-        var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(hero._level.entitiesByClass, 47407);
+        var forceFields: Array<en.inter.ForceField> = cast hero._level.entitiesByClass.get(47407);
         var boss2: en.mob.Boss = hero._level.boss;
         this.boss = (cast boss2 : en.mob.boss.KingsHand);
-        this.throne = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
+        this.throne = (cast pr.Game.ME.curLevel.entitiesByClass.get(7136) : Array<en.inter.Throne>)[0];
         hero.cancelVelocities();
         hero.resetTpItems();
-        for (e in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             e.destroy();
         }
         var langT: GetText = Lang.t;

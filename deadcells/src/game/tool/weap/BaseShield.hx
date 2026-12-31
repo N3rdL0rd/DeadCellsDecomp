@@ -313,7 +313,7 @@ class BaseShield extends tool.Cooldown.Weapon {
 
     public function parryInArea(area: tool.Area, fullParry: Bool): Void {
         var needParryFeedbacks: Bool = false;
-        for (grenade in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+        for (grenade in (cast this.owner._level.entitiesByClass.get(27931) : Array<en.Grenade>)) {
             var flag: Bool;
             if (grenade.life > 0 && !grenade.destroyed && grenade.parent != null && grenade.parent.isOpponent(this.owner)) {
                 if (grenade.life > 0 && !grenade.destroyed) {
@@ -992,7 +992,7 @@ class BaseShield extends tool.Cooldown.Weapon {
                 this.counterGrenade(grenade);
             }
         }
-        for (bullet in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (bullet in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
             var flag8: Bool;
             if (bullet.life > 0 && !bullet.destroyed && bullet.parent != null && bullet.parent.isOpponent(this.owner)) {
                 if (bullet.life > 0 && !bullet.destroyed) {

@@ -61,7 +61,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool) {
         super(lvl, x, y, k, dmgTier, lifeTier);
-        this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
+        this.manager = (cast this._level.entitiesByClass.get(26020) : Array<en.AmazonManager>)[0];
         this.lootDropDelay = 1.0;
         this.bossRushModifiers = { enabled: false, modifiersEnabled: true };
     }
@@ -104,7 +104,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             return;
         }
         var sisters: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31269) : Array<en.mob.AmazonBase>)) {
+        for (item in (cast this._level.entitiesByClass.get(31269) : Array<en.mob.AmazonBase>)) {
             sisters.push(item);
         }
         this.sisters = sisters;
@@ -925,12 +925,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.tpAwayFromHero(delay, true, true);
         HUD.ME.hideBossBar();
         super.enableBar(16711680, true);
-        for (ammo in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+        for (ammo in (cast this._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
             if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                 ammo.fallFromEntity(true);
             }
         }
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+        for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             e.openAndUnlock();
         }
         this.setDotsResistance(true);

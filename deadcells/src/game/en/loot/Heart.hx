@@ -84,7 +84,7 @@ class Heart extends en.Loot {
     }
 
     public override function pickUpdate(): Void {
-        for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var spr: HSprite;
             spr = this.spr;
             var sprX: Float;

@@ -805,13 +805,13 @@ class Elevator extends en.Interactive {
                 (((this._level == null ? null : this._level.map)).groundYr)[(cx + this.lastCy * ((this._level == null ? null : this._level.map)).wid)] = 1.0;
             }
             this.lastCy = this.cy;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (e.dy + e.bdy != 0.0 && this.dy < 0.0 && e.cx >= this.xLeft && e.cx <= this.xRight && e.cy == this.lastCy + 1 && (e.ignoreGround == null || e.cy >= e.ignoreGround.untilY)) {
                     e.yr = this.yr;
                     e.cy = this.cy;
                 }
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 if (Std.is(e, en.mob.S_LilStaphy)) {
                     continue;
                 }
@@ -821,7 +821,7 @@ class Elevator extends en.Interactive {
                 e.cy = this.cy;
                 e.yr = this.yr;
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+            for (e in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
                 if (Std.is(e, en.mob.S_LilStaphy) && e.cx >= this.xLeft && this.xRight >= e.cx && e.cy == this.lastCy + 1) {
                     var e2Cd: tool.Cooldown;
                     e2Cd = e.cd;

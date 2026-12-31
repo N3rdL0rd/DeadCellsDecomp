@@ -400,7 +400,7 @@ class BreakableGround extends en.Interactive {
         }
         var hasRune: Bool = user.itemMeta.hasPermanentItem("BreakableGroundKey");
         var e: en.Hero;
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (e2 in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             e = e2;
             var flag: Bool;
             if (e._level != null) {
@@ -486,7 +486,7 @@ class BreakableGround extends en.Interactive {
         if (!this.cd.fastCheck.exists(394264576) && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value2: Float;
                 if (e == null) {
                     value2 = 99999.0;

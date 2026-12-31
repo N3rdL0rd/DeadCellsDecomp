@@ -136,9 +136,9 @@ class Mirror extends en.Interactive {
         var frames: Float;
         var value2: Float;
         var gameHero: en.Hero = this._level.game.hero;
-        var inlineL113: String = Lang.t.get("C'est comme si je devais encore faire quelque chose avec cette créature...",null);
+        var text: String = Lang.t.get("C'est comme si je devais encore faire quelque chose avec cette créature...",null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
-            gameHero.say(inlineL113, null, null, null);
+            gameHero.say(text, null, null, null);
             if (gameHero.lastSay != null) {
                 cd2 = gameHero.cd;
                 cd3 = gameHero.cd;
@@ -244,9 +244,9 @@ class Mirror extends en.Interactive {
         if (this.mobId != null) {
             this.showMob();
         } else {
-            var inlineL113: String = Lang.t.get("On dirait que ce miroir n'a plus rien à me montrer...",null);
+            var text: String = Lang.t.get("On dirait que ce miroir n'a plus rien à me montrer...",null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(inlineL113, null, null, null);
+                by.say(text, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown = by.cd;
                     var byCd2: tool.Cooldown = by.cd;

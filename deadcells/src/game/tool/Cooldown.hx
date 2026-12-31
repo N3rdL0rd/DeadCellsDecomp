@@ -97,10 +97,6 @@ import en.Active;
         return frames / max;
     }
 
-    @:extern public static inline function inlineL243(v0: Float, v1: Float, v2: tool.Cooldown, v3: Int): Float {
-        return v0 + v1 * v2._getRatio(v3);
-    }
-
     public inline function _setS(k: Int, t: Float, onlyIfLonger: Bool): Void {
         this._setF(k, t * this.baseFps, onlyIfLonger);
     }
@@ -3137,7 +3133,7 @@ class Weapon {
     public function onOutOfAmmoTry(): Void {
         this.owner.popError(Lang.t.get("Plus de munitions",null), null);
         if (!this.owner.cd.fastCheck.exists(1103101952)) {
-            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
+            for (e in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 var flag: Bool;
                 if (e.item == this.item) {
                     var target: Entity = null;
@@ -5291,7 +5287,7 @@ class Weapon {
             this.owner.tryToKickGrenades(area, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.commonProps.grenadeKickPow, Float), this.owner.getRelevantTierFor(this.item), null, null);
         }
         if (this.item.hasAffix("CounterBullet")) {
-            for (b in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (b in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 var flag: Bool;
                 if (b.life <= 0 || b.destroyed) {
                     flag = false;

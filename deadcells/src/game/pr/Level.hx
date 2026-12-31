@@ -281,7 +281,7 @@ import ui.hud.MiniMap;
                         }
                         return result;
                     });
-                    for (e in (cast pr.Level.inlineL41(this.entitiesByClass, 55333) : Array<en.inter.BigBell>)) {
+                    for (e in (cast this.entitiesByClass.get(55333) : Array<en.inter.BigBell>)) {
                         dh.score(function(element3) {
                             var target: tool.CPoint = null;
                             var eCx: Null<Float> = (e.cx : Float);
@@ -490,12 +490,12 @@ import ui.hud.MiniMap;
         this.attachMoneyDoors();
         this.createLoreManagers();
         this.attachDeadCultistsInTumulus();
-        for (c in (cast pr.Level.inlineL41(this.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)) {
+        for (c in (cast this.entitiesByClass.get(5789) : Array<en.inter.TreasureChest>)) {
             if (!c.hasContent()) {
                 c.destroy();
             }
         }
-        for (c in (cast pr.Level.inlineL41(this.entitiesByClass, 9101) : Array<en.inter.CursedChest>)) {
+        for (c in (cast this.entitiesByClass.get(9101) : Array<en.inter.CursedChest>)) {
             if (!c.hasContent()) {
                 c.destroy();
             }
@@ -657,7 +657,7 @@ import ui.hud.MiniMap;
                 if (pf.occupations != null && pf.occupations.exists(pf.left + posX - pf.left)) {
                     continue;
                 }
-                for (inter in (cast pr.Level.inlineL41(this.entitiesByClass, 47977) : Array<en.Interactive>)) {
+                for (inter in (cast this.entitiesByClass.get(47977) : Array<en.Interactive>)) {
                     var value: Float;
                     value = (pf.left + posX) * 24;
                     var value2: Float;
@@ -1423,7 +1423,7 @@ import ui.hud.MiniMap;
 
     public function initRender(): Void {
         this.lDisp.render();
-        var flasks: Array<en.deco.CellFlask> = pr.Level.inlineL41(this.entitiesByClass, 8566);
+        var flasks: Array<en.deco.CellFlask> = cast this.entitiesByClass.get(8566);
         flasks.sort((a, b) -> b.cy - a.cy);
         for (f in flasks) {
             f.ySort();
@@ -1976,9 +1976,9 @@ import ui.hud.MiniMap;
         this.viewport.track(this.game.hero, true);
         this.viewport.shakeS(0.0, 1.0, 2.0);
         var gameHero: en.Hero = this.game.hero;
-        var inlineL113: String = Lang.t.get("On dirait que quelque chose a changé...",null);
+        var text: String = Lang.t.get("On dirait que quelque chose a changé...",null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
-            gameHero.say(inlineL113, null, null, null);
+            gameHero.say(text, null, null, null);
             if (gameHero.lastSay != null) {
                 var cd2: tool.Cooldown;
                 cd2 = gameHero.cd;
@@ -2003,7 +2003,7 @@ import ui.hud.MiniMap;
 
     public function afterBossRushEnd(failed: Bool): Void {
         if (!failed) {
-            var npc: en.inter.npc.BossRushNPC = (pr.Level.inlineL41(this.entitiesByClass, 40602) : Array<en.inter.npc.BossRushNPC>)[0];
+            var npc: en.inter.npc.BossRushNPC = (cast this.entitiesByClass.get(40602) : Array<en.inter.npc.BossRushNPC>)[0];
             if (npc != null) {
                 this.game.hero.setPosPixel((npc.cx + npc.xr) * 24.0 - 96.0, (npc.cy + npc.yr) * 24.0 - npc.hei * 0.5);
                 this.viewport.jumpToTarget();
@@ -2133,7 +2133,7 @@ import ui.hud.MiniMap;
                 }
                 @:bypassAccessor boss.dir = -1;
                 var cm: en.inter.CureMachine;
-                cm = (pr.Level.inlineL41(this.entitiesByClass, 53044) : Array<en.inter.CureMachine>)[0];
+                cm = (cast this.entitiesByClass.get(53044) : Array<en.inter.CureMachine>)[0];
                 this.boss.setPosCase(cm.cx - 8, cm.cy, null, null);
             }
         }
@@ -2335,12 +2335,12 @@ import ui.hud.MiniMap;
                                 if (alt != null) {
                                     (new en.inter.ItemDrop(this, cx, cy, alt, true, false)).init();
                                     var n2: Int = 0;
-                                    var inlineL41: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this.entitiesByClass, 60264);
+                                    var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this.entitiesByClass.get(60264);
                                     while (true) {
-                                        if (n2 >= inlineL41.length) {
+                                        if (n2 >= hiddenTriggers.length) {
                                             break;
                                         }
-                                        var ht: en.inter.HiddenTrigger = inlineL41[n2];
+                                        var ht: en.inter.HiddenTrigger = hiddenTriggers[n2];
                                         n2++;
                                         if (cx * 24 >= ht.r.x && cx * 24 <= ht.r.x + ht.r.w && cy * 24 >= ht.r.y && cy * 24 <= ht.r.y + ht.r.h) {
                                             ht.used = true;
@@ -2367,15 +2367,15 @@ import ui.hud.MiniMap;
                                         this.game.user.story.counters.set(marker.customId,1);
                                         var lockedDoors: Array<en.inter.door.LockedDoor> = ([] : Array<en.inter.door.LockedDoor>);
                                         var n4: Int = 0;
-                                        var inlineL41_2: Array<en.inter.door.LockedDoor> = pr.Level.inlineL41(this.entitiesByClass, 13827);
+                                        var lockedDoors2: Array<en.inter.door.LockedDoor> = cast this.entitiesByClass.get(13827);
                                         while (true) {
-                                            if (n4 >= inlineL41_2.length) {
+                                            if (n4 >= lockedDoors2.length) {
                                                 break;
                                             }
-                                            var inlineL41_3: en.inter.door.LockedDoor = inlineL41_2[n4];
+                                            var lockedDoor: en.inter.door.LockedDoor = lockedDoors2[n4];
                                             n4++;
-                                            if (inlineL41_3.unlockId == unlockId) {
-                                                lockedDoors.push(inlineL41_3);
+                                            if (lockedDoor.unlockId == unlockId) {
+                                                lockedDoors.push(lockedDoor);
                                             }
                                         }
                                         var doors: Array<en.inter.door.LockedDoor> = lockedDoors;
@@ -2391,12 +2391,12 @@ import ui.hud.MiniMap;
                                     }}}}
                     case Chest(items, trapped):
                         var n6: Int = 0;
-                        var inlineL41_4: Array<en.inter.TreasureChest> = pr.Level.inlineL41(this.entitiesByClass, 5789);
+                        var treasureChests: Array<en.inter.TreasureChest> = cast this.entitiesByClass.get(5789);
                         while (true) {
-                            if (n6 >= inlineL41_4.length) {
+                            if (n6 >= treasureChests.length) {
                                 break;
                             }
-                            var e: en.inter.TreasureChest = inlineL41_4[n6];
+                            var e: en.inter.TreasureChest = treasureChests[n6];
                             n6++;
                             var n7: Int;
                             if (e._level == null) {
@@ -2447,12 +2447,12 @@ import ui.hud.MiniMap;
                             }
                         }
                         var n11: Int = 0;
-                        var inlineL41_5: Array<en.inter.CursedChest> = pr.Level.inlineL41(this.entitiesByClass, 9101);
+                        var cursedChests: Array<en.inter.CursedChest> = cast this.entitiesByClass.get(9101);
                         while (true) {
-                            if (n11 >= inlineL41_5.length) {
+                            if (n11 >= cursedChests.length) {
                                 break;
                             }
-                            var e: en.inter.CursedChest = inlineL41_5[n11];
+                            var e: en.inter.CursedChest = cursedChests[n11];
                             n11++;
                             var n12: Int;
                             if (e._level == null) {
@@ -2488,12 +2488,12 @@ import ui.hud.MiniMap;
                             }
                         }
                         var n14: Int = 0;
-                        var inlineL41_6: Array<en.inter.TwitchChest> = pr.Level.inlineL41(this.entitiesByClass, 34542);
+                        var twitchChests: Array<en.inter.TwitchChest> = cast this.entitiesByClass.get(34542);
                         while (true) {
-                            if (n14 >= inlineL41_6.length) {
+                            if (n14 >= twitchChests.length) {
                                 break;
                             }
-                            var e: en.inter.TwitchChest = inlineL41_6[n14];
+                            var e: en.inter.TwitchChest = twitchChests[n14];
                             n14++;
                             var n15: Int;
                             if (e._level == null) {
@@ -2538,12 +2538,12 @@ import ui.hud.MiniMap;
                         }
                     case Cells(n):
                         var n17: Int = 0;
-                        var inlineL41_7: Array<en.inter.CellShrine> = pr.Level.inlineL41(this.entitiesByClass, 27191);
+                        var cellShrines: Array<en.inter.CellShrine> = cast this.entitiesByClass.get(27191);
                         while (true) {
-                            if (n17 >= inlineL41_7.length) {
+                            if (n17 >= cellShrines.length) {
                                 break;
                             }
-                            var e: en.inter.CellShrine = inlineL41_7[n17];
+                            var e: en.inter.CellShrine = cellShrines[n17];
                             n17++;
                             var n18: Int;
                             if (e._level == null) {
@@ -3010,7 +3010,7 @@ import ui.hud.MiniMap;
     }
 
     public function closePortal(map: LevelMap): Void {
-        for (e in (cast pr.Level.inlineL41(this.entitiesByClass, 45184) : Array<en.inter.Portal>)) {
+        for (e in (cast this.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
             if (e.destMap == map) {
                 e.close();
                 break;
@@ -3084,7 +3084,7 @@ import ui.hud.MiniMap;
             }
         }
         this.reparsePlatformPointsNeeded = ([] : Array<tool.CPoint>);
-        for (e in (cast pr.Level.inlineL41(this.entitiesByClass, 38538) : Array<Entity>)) {
+        for (e in (cast this.entitiesByClass.get(38538) : Array<Entity>)) {
             e.onPlatformParse();
         }
     }
@@ -3585,10 +3585,10 @@ import ui.hud.MiniMap;
                     }
                 }}
             {        var n23: Int = 0;
-                var inlineL41: Dynamic = pr.Level.inlineL41(this.entitiesByClass, 63654);
-                var inlineL41_2: Array<en.inter.Elevator> = inlineL41;
-                while (n23 < inlineL41_2.length) {
-                    var e: en.inter.Elevator = inlineL41_2[n23];
+                var value: Dynamic = cast this.entitiesByClass.get(63654);
+                var elevators: Array<en.inter.Elevator> = value;
+                while (n23 < elevators.length) {
+                    var e: en.inter.Elevator = elevators[n23];
                     n23++;
                     if (!e.destroyed && e.canUpdate()) {
                         e.afterFixedUpdate();
@@ -5596,7 +5596,7 @@ import ui.hud.MiniMap;
                                         var trainingDookuBeast: Bool = this.game.isTraining() && this.game.training.curBossKind == "DookuBeast";
                                         if(bossRushDookuBeast||trainingDookuBeast){
                                             this.delayer.addF(null, function() {
-                                                for (dookuManager in (cast pr.Level.inlineL41(this.entitiesByClass, 23126) : Array<en.DookuManager>)) {
+                                                for (dookuManager in (cast this.entitiesByClass.get(23126) : Array<en.DookuManager>)) {
                                                     var dookuManagerCd: tool.Cooldown = dookuManager.cd;
                                                     var cdTime:Float=0.0;        var frames: Float = Math.ffloor(cdTime * 1000.0) / 1000.0;
                                                     var get2: tool.Cooldown.ToolCdInst = dookuManagerCd.fastCheck.get(799014912);
@@ -6057,7 +6057,7 @@ import ui.hud.MiniMap;
 
     public function adjustLavaBounds(): Void {
         var list: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = ([] : Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>);
-        for (item in (cast pr.Level.inlineL41(this.entitiesByClass, 5471) : Array<en.ltrap.Lava>)) {
+        for (item in (cast this.entitiesByClass.get(5471) : Array<en.ltrap.Lava>)) {
             list.push({ e: item, rect: new tool.CRect(item.cx, item.cy, item.cwid, item.chei) });
         }
         var lavaRects: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }> = list;
@@ -6382,9 +6382,5 @@ import ui.hud.MiniMap;
             default:
                 return null;
         }
-    }
-
-    @:extern public static inline function inlineL41(v0: haxe.ds.IntMap<Dynamic>, v1: Int): Dynamic {
-        return v0.get(v1);
     }
 }

@@ -44,8 +44,8 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
-            var inlineL113: String = (numVoter == 1 ? Lang.t.get("::num:: personne en lice !",{ _num: numVoter }) : Lang.t.get("::num:: personnes en lice !",{ _num: numVoter }));
-            this.votes[0].label = inlineL113;
+            var text: String = (numVoter == 1 ? Lang.t.get("::num:: personne en lice !",{ _num: numVoter }) : Lang.t.get("::num:: personnes en lice !",{ _num: numVoter }));
+            this.votes[0].label = text;
             super.onResize();
             this.prevNumVoter = numVoter;
         }

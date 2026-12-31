@@ -8,9 +8,9 @@ class BankEntrance extends GameCinematic {
 
     public function new(hero: en.Hero, hasBanker: Bool, goldenSkin: Bool = false) {
         super();
-        this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 37380) : Array<en.inter.npc.Banker>)[0];
+        this.walkTo = (cast pr.Game.ME.curLevel.entitiesByClass.get(37380) : Array<en.inter.npc.Banker>)[0];
         if (this.walkTo == null) {
-            this.walkTo = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 35093) : Array<en.inter.BankDoorSign>)[0];
+            this.walkTo = (cast pr.Game.ME.curLevel.entitiesByClass.get(35093) : Array<en.inter.BankDoorSign>)[0];
         }
         if (this.walkTo == null) {
             this.destroyed = true;
@@ -76,9 +76,9 @@ class BankEntrance extends GameCinematic {
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var inlineL113: String = Lang.t.get("U28_SIGN_CINE_DIALOG_2",null);
+        var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_2",null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(inlineL113, null, null, null);
+            arg0WalkTo.say(text, null, null, null);
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
@@ -105,9 +105,9 @@ class BankEntrance extends GameCinematic {
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var inlineL113: String = Lang.t.get("U28_SIGN_CINE_DIALOG_3",null);
+        var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_3",null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(inlineL113, null, null, null);
+            arg0WalkTo.say(text, null, null, null);
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;

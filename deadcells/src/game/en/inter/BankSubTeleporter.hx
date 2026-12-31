@@ -49,9 +49,9 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
                     }
                     return;
                 }
-                (pr.Level.inlineL41(this._level.entitiesByClass, 44218) : Array<en.inter.elevator.MultiFloorElevator>)[0].callFromLevel(to.pt.cy);
+                (cast this._level.entitiesByClass.get(44218) : Array<en.inter.elevator.MultiFloorElevator>)[0].callFromLevel(to.pt.cy);
             case "MI_BankChallenge":
-                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
+                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (cast this._level.entitiesByClass.get(37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
                 return;
         }
         this.activated = true;

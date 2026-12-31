@@ -12,8 +12,8 @@ class DiscoverPurpleBridge extends GameCinematic {
     public function new(h: en.Hero, heroTargetX: Float) {
         super();
         this.hero = h;
-        var lever: BridgeLever = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 53248) : Array<BridgeLever>)[0];
-        var bridge: en.inter.PurpleBridge = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)[0];
+        var lever: BridgeLever = (cast this.hero._level.entitiesByClass.get(53248) : Array<BridgeLever>)[0];
+        var bridge: en.inter.PurpleBridge = (cast this.hero._level.entitiesByClass.get(4310) : Array<en.inter.PurpleBridge>)[0];
         this.cm.create({
             this.heroWalkUntil(this.hero, heroTargetX, 1, cast 5, () -> this.cm.signal("heroWalk"));
             end("heroWalk");

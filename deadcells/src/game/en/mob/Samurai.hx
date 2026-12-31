@@ -569,7 +569,7 @@ class Samurai extends en.Mob {
                             break;
                         }
                     }
-                    for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+                    for (b in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                         var flag: Bool;
                         if (b.dir == ((b.cx + b.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) {
                             var value: Float;

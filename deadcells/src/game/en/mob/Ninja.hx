@@ -135,7 +135,7 @@ class Ninja extends en.Mob {
     public override function onAttackTargetChange(old: Entity): Void {
         super.onAttackTargetChange(old);
         if (this.aTarget != null) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+            for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
                 if (e != this && e.get_pf() == super.get_pf() && e.aTarget == null) {
                     e.addThreat(this.aTarget, 100.0);
                 }
@@ -208,7 +208,7 @@ class Ninja extends en.Mob {
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("crawl");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnChargeStart = function() {
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
             var eCd: tool.Cooldown = e.cd;
             var frames: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
@@ -348,7 +348,7 @@ class Ninja extends en.Mob {
         var value3: Float;
         var flag: Bool;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
             if (e != this) {
                 if (e == null) {
                     value2 = 99999.0;
@@ -585,7 +585,7 @@ class Ninja extends en.Mob {
                         if (this.cd.fastCheck.exists(-2095054848)) {
                             super.getOldSkill("crawl").prepare(null);
                         } else {
-                            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+                            for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
                                 var flag5: Bool;
                                 if (e != this) {
                                     var value12: Float;
@@ -703,7 +703,7 @@ class Ninja extends en.Mob {
                         flag9 = false;
                     }
                     if (flag9) {
-                        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+                        for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
                             var flag10: Bool;
                             if (e != this) {
                                 var value23: Float;

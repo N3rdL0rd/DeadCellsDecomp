@@ -151,7 +151,7 @@ class SoreLooser extends en.Mob {
         }
         if (a.source != null && (Std.is(a.source, en.Hero) || Std.is(a.source, en.Pet) || Std.is(a.source, en.pet.PetMob) || Std.is(a.source, en.Active) || Std.is(a.source, en.Homunculus))) {
             this._level.fx.playEnmAnim("fxSoreLooserDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, false);
-            this._level.lAudio.playEventAt(GetAudio.inlineL62(Audio.a, "sore_looser_curse", SoundType.Enm), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(Audio.a.get("sore_looser_curse", SoundType.Enm), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             this._level.game.hero.curse(3, null, true);
         }
         return false;
@@ -164,7 +164,7 @@ class SoreLooser extends en.Mob {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.listAlikes = function(): Array<Entity> {
         var result: Array<Entity> = ([] : Array<Entity>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8735) : Array<en.mob.SoreLooser>)) {
+        for (item in (cast this._level.entitiesByClass.get(8735) : Array<en.mob.SoreLooser>)) {
             result.push(item);
         }
         return result;

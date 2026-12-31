@@ -122,7 +122,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.leftSide = this.battleground[0];
         this.rightSide = this.battleground[this.battleground.length - 1];
         this.bossRushModifiers = { enabled: false, furiesOnEveryPhase: false };
-        for (w in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40893) : Array<en.mob.boss.mamaTick.TickWall>)) {
+        for (w in (cast this._level.entitiesByClass.get(40893) : Array<en.mob.boss.mamaTick.TickWall>)) {
             if (w.cx == this.leftSide - 2) {
                 this.leftWall = w;
             }
@@ -695,7 +695,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
             }
             1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
@@ -714,7 +714,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.onDie();
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
-        for (g in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21430) : Array<en.gr.EnemyPoisonGrenade>)) {
+        for (g in (cast this._level.entitiesByClass.get(21430) : Array<en.gr.EnemyPoisonGrenade>)) {
             g.destroy();
         }
         var out: Bool = this.isOnSide;
@@ -741,10 +741,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
         heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
             super.giveAchievements();

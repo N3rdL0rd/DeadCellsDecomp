@@ -465,8 +465,8 @@ class Knight extends en.inter.Npc {
         super.postUpdate();
         if (this.cd.fastCheck.exists(884998144)) {
             var spr: HSprite = this.spr;
-            var inlineL243: Float = tool.Cooldown.inlineL243(spr.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr.x = inlineL243;
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            spr.x = value;
         }
         if (this.gotKilled() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, 5989945, null);

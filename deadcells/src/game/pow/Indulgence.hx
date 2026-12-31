@@ -283,7 +283,7 @@ class Indulgence extends Power {
                 this.nbExecute = (n < 5 ? n : 5);
             }
         }
-        this.owner._level.lAudio.playEvent(GetAudio.inlineL62(Audio.a, "indulgence_trigger", SoundType.Active), null, null, null);
+        this.owner._level.lAudio.playEvent(Audio.a.get("indulgence_trigger", SoundType.Active), null, null, null);
         if (this.nbExecute > 0) {
             var itemData3: Rows.ItemRow2;
             if (this.item == null) {
@@ -396,7 +396,7 @@ class Indulgence extends Power {
     }
 
     public function getTarget(): en.Mob {
-        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
+        var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>) : Array<en.Mob>));
         dh.remove(function(item) {
             var flag: Bool;
             if (item.life > 0 && !item.destroyed && item._targetable && this.owner.isOpponent(item)) {

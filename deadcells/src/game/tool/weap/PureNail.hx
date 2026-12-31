@@ -152,7 +152,7 @@ class PureNail extends tool.Cooldown.Weapon {
     public function checkLevelTrapsHit(): Void {
         var omitted: Null<Int> = null;
         var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 41441) : Array<en.LevelTrap>)) {
+        for (e in (cast this.owner._level.entitiesByClass.get(41441) : Array<en.LevelTrap>)) {
             var throughOneWays: Bool;
             throughOneWays = cast(super.get_curSkillInf().props.limit, Float) > 0.0;
             var flag: Bool;

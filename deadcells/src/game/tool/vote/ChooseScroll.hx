@@ -170,8 +170,8 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         }
         var n: Int = Std.int(100.0 * super.getVotePct("brut"));
         var n2: Int = Std.int(100.0 * super.getVotePct("tact"));
-        var inlineL113: String = langT.get("Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)",{ _item: str, _b: n, _t: n2, _s: Std.int(100.0 * super.getVotePct("surv")) });
-        log.twitch(inlineL113, null, 11388623, switch (i.kind) {
+        var text: String = langT.get("Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)",{ _item: str, _b: n, _t: n2, _s: Std.int(100.0 * super.getVotePct("surv")) });
+        log.twitch(text, null, 11388623, switch (i.kind) {
             case Weapon(id): Assets.getItem(id);
             case Active(id): Assets.getItem(id);
             case Talisman(id): Assets.getItem(id);

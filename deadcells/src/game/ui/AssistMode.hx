@@ -131,8 +131,8 @@ class AssistMode extends OptionsBase {
             return revealMap;
         }, Main.ME.options.assistMode.continueEnabled, this.scrollerFlow).needResize = true;
         if (Main.ME.options.assistMode.continueEnabled) {
-            var inlineL113: String = Lang.t.get("U29_CONTINUE_COUNT",null);
-            super.addListWidget(inlineL113, null, function(v: Int): Void { Main.ME.options.assistMode.gameContinue = v; }, Main.ME.options.assistMode.gameContinue, 5, [
+            var text: String = Lang.t.get("U29_CONTINUE_COUNT",null);
+            super.addListWidget(text, null, function(v: Int): Void { Main.ME.options.assistMode.gameContinue = v; }, Main.ME.options.assistMode.gameContinue, 5, [
                 Lang.t.untranslated("0"),
                 Lang.t.untranslated("1"),
                 Lang.t.untranslated("3"),
@@ -343,8 +343,8 @@ class AssistMode extends OptionsBase {
         if (pr.Game.ME == null || pr.Game.ME.curLevel == null) {
             return;
         }
-        var inlineL41: Array<en.Mob> = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068);
-        for (mob in inlineL41) {
+        var mobs: Array<en.Mob> = cast pr.Game.ME.curLevel.entitiesByClass.get(32068);
+        for (mob in mobs) {
             mob.reloadLife();
         }
         if (Main.ME.options.assistMode.continueEnabled) {

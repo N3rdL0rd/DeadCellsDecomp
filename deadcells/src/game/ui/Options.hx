@@ -175,17 +175,17 @@ class Options extends OptionsBase {
     }
 
     public function addCommonControlOptions(): Void {
-        var inlineL113: String = Lang.t.get("U29_LONG_ACTIVATE_BIND",null);
-        var inlineL113_2: String = Lang.t.get("U29_LONG_ACTIVATE_BIND_DESC",null);
+        var text: String = Lang.t.get("U29_LONG_ACTIVATE_BIND",null);
+        var text2: String = Lang.t.get("U29_LONG_ACTIVATE_BIND_DESC",null);
         var optionsLongActivateBind: Int = Main.ME.options.longActivateBind;
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(2);
         var langT: GetText = Lang.t;
         nativeArray[0] = langT.get("U29_LONG_ACTIVATE_BIND_DEFAULT",null);
         var langT2: GetText = Lang.t;
         nativeArray[1] = langT2.get("U29_LONG_ACTIVATE_BIND_CUSTOM_BIND",null);
-        super.addListWidget(inlineL113, inlineL113_2, function(v): Void { Main.ME.options.longActivateBind = v; }, optionsLongActivateBind, 2, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
-        var inlineL113_3: String = Lang.t.get("U29_DIVE_ATTACK_BIND",null);
-        var inlineL113_4: String = Lang.t.get("U29_DIVE_ATTACK_BIND_DESC",null);
+        super.addListWidget(text, text2, function(v): Void { Main.ME.options.longActivateBind = v; }, optionsLongActivateBind, 2, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
+        var text3: String = Lang.t.get("U29_DIVE_ATTACK_BIND",null);
+        var text4: String = Lang.t.get("U29_DIVE_ATTACK_BIND_DESC",null);
         var optionsDiveAttackBind: Int = Main.ME.options.diveAttackBind;
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT3: GetText = Lang.t;
@@ -196,7 +196,7 @@ class Options extends OptionsBase {
         nativeArray2[2] = langT5.get("U29_DIVE_ATTACK_BIND_DOUBLE_TAP",null);
         var langT6: GetText = Lang.t;
         nativeArray2[3] = langT6.get("U29_DIVE_ATTACK_BIND_CUSTOM_BIND",null);
-        super.addListWidget(inlineL113_3, inlineL113_4, function(v): Void { Main.ME.options.diveAttackBind = v; }, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
+        super.addListWidget(text3, text4, function(v): Void { Main.ME.options.diveAttackBind = v; }, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
         var inlineL113_5: String = Lang.t.get("U35_JUMP_DOWN_BIND",null);
         var inlineL113_6: String = Lang.t.get("U35_JUMP_DOWN_BIND_DESC",null);
         var optionsJumpDownBind: Int = Main.ME.options.jumpDownBind;
@@ -238,8 +238,8 @@ class Options extends OptionsBase {
         return Main.ME.options.gamepadRumble;
     }, Main.ME.options.gamepadRumble, this.scrollerFlow);
         this.addCommonControlOptions();
-        var inlineL113: String = Lang.t.get("U29_LSTICK_FUNCTION",null);
-        var inlineL113_2: String = Lang.t.get("U29_LSTICK_FUNCTION_DESC",null);
+        var text: String = Lang.t.get("U29_LSTICK_FUNCTION",null);
+        var text2: String = Lang.t.get("U29_LSTICK_FUNCTION_DESC",null);
         var optionsLstickFunction: Int = Main.ME.options.lstickFunction;
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT: GetText = Lang.t;
@@ -248,9 +248,9 @@ class Options extends OptionsBase {
         nativeArray[1] = langT2.get("U29_LSTICK_CAMERA",null);
         var langT3: GetText = Lang.t;
         nativeArray[2] = langT3.get("U29_LSTICK_BINDABLE",null);
-        super.addListWidget(inlineL113, inlineL113_2, function(v): Void { Main.ME.options.lstickFunction = v; }, optionsLstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
-        var inlineL113_3: String = Lang.t.get("U29_RSTICK_FUNCTION",null);
-        var inlineL113_4: String = Lang.t.get("U29_RSTICK_FUNCTION_DESC",null);
+        super.addListWidget(text, text2, function(v): Void { Main.ME.options.lstickFunction = v; }, optionsLstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray), 5, this.scrollerFlow);
+        var text3: String = Lang.t.get("U29_RSTICK_FUNCTION",null);
+        var text4: String = Lang.t.get("U29_RSTICK_FUNCTION_DESC",null);
         var optionsRstickFunction: Int = Main.ME.options.rstickFunction;
         var nativeArray2: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT4: GetText = Lang.t;
@@ -259,7 +259,7 @@ class Options extends OptionsBase {
         nativeArray2[1] = langT5.get("U29_RSTICK_CAMERA",null);
         var langT6: GetText = Lang.t;
         nativeArray2[2] = langT6.get("U29_RSTICK_BINDABLE",null);
-        super.addListWidget(inlineL113_3, inlineL113_4, function(v): Void { Main.ME.options.rstickFunction = v; }, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
+        super.addListWidget(text3, text4, function(v): Void { Main.ME.options.rstickFunction = v; }, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
         var inlineL113_5: String = Lang.t.get("U29_DPAD_FUNCTION || XBox terminology",null);
         var inlineL113_6: String = Lang.t.get("U29_DPAD_FUNCTION_DESC || XBox terminology",null);
         var optionsDpadFunction: Int = Main.ME.options.dpadFunction;
@@ -559,8 +559,8 @@ class Options extends OptionsBase {
                 flag = tool.DLC.installMask & 16 != 0;
         }
         if (flag) {
-            var inlineL113: String = Lang.t.get("CHANGE_TITLESCREEN",null);
-            super.addListWidget(inlineL113, null, function(v: Int): Void {
+            var text: String = Lang.t.get("CHANGE_TITLESCREEN",null);
+            super.addListWidget(text, null, function(v: Int): Void {
                 Main.ME.options.titleScreen = v;
                 if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
                     TitleScreen.ME.resetTitleScreen();
@@ -603,13 +603,13 @@ class Options extends OptionsBase {
                     break;
                 }
             }
-            var inlineL113_2: String = Lang.t.get("U29_FONT_CHOICE",null);
+            var text: String = Lang.t.get("U29_FONT_CHOICE",null);
             var available_fontsLength: Int = available_fonts.length;
             var list: Array<String> = ([] : Array<String>);
             for (f in available_fonts) {
                 list.push(Lang.getFontName(f));
             }
-            super.addListWidget(inlineL113_2, null, function(v: Int): Void {
+            super.addListWidget(text, null, function(v: Int): Void {
                 Main.ME.options.font = available_fonts[v];
                 Lang.set(Lang.LANG);
                 rpMenu.onResize();
@@ -626,22 +626,22 @@ class Options extends OptionsBase {
             }, Main.ME.options.hideCursePopup, this.scrollerFlow);
         }
         super.addSeparator(Lang.t.get("U35_VIDEO_SEPARATOR_CONTROL_ICONS",null), this.scrollerFlow);
-        var inlineL113_3: String = Lang.t.get("U35_CONTROL_ICONS_TYPES",null);
-        super.addListWidget(inlineL113_3, null, function(v: Int): Void { Main.ME.options.controlIconsType = v; }, Main.ME.options.controlIconsType, 3, [Lang.t.get("U35_CONTROL_ICONS_LEGACY",null), Lang.t.get("U35_CONTROL_ICONS_NEW",null), Lang.t.get("U35_CONTROL_ICONS_BIG",null)], 5, this.scrollerFlow);
-        var inlineL113_4: String = Lang.t.get("U35_CONTROL_ICONS_OVERRIDE",null);
-        super.addListWidget(inlineL113_4, null, function(v: Int): Void { Main.ME.options.overrideControlIconsController = v; }, Main.ME.options.overrideControlIconsController, 6, [Lang.t.get("U35_CONTROL_ICONS_AUTODETECT",null), Lang.t.get("U35_CONTROL_ICONS_XBOX",null), Lang.t.get("U35_CONTROL_ICONS_PS4",null), Lang.t.get("U35_CONTROL_ICONS_PS5",null), Lang.t.get("U35_CONTROL_ICONS_JOYCONS",null), Lang.t.get("U35_CONTROL_ICONS_SWITCH_PRO",null)], 5, this.scrollerFlow);
+        var text: String = Lang.t.get("U35_CONTROL_ICONS_TYPES",null);
+        super.addListWidget(text, null, function(v: Int): Void { Main.ME.options.controlIconsType = v; }, Main.ME.options.controlIconsType, 3, [Lang.t.get("U35_CONTROL_ICONS_LEGACY",null), Lang.t.get("U35_CONTROL_ICONS_NEW",null), Lang.t.get("U35_CONTROL_ICONS_BIG",null)], 5, this.scrollerFlow);
+        var text2: String = Lang.t.get("U35_CONTROL_ICONS_OVERRIDE",null);
+        super.addListWidget(text2, null, function(v: Int): Void { Main.ME.options.overrideControlIconsController = v; }, Main.ME.options.overrideControlIconsController, 6, [Lang.t.get("U35_CONTROL_ICONS_AUTODETECT",null), Lang.t.get("U35_CONTROL_ICONS_XBOX",null), Lang.t.get("U35_CONTROL_ICONS_PS4",null), Lang.t.get("U35_CONTROL_ICONS_PS5",null), Lang.t.get("U35_CONTROL_ICONS_JOYCONS",null), Lang.t.get("U35_CONTROL_ICONS_SWITCH_PRO",null)], 5, this.scrollerFlow);
         super.addSeparator(Lang.t.get("U29_VIDEO_SEPARATOR_HUD_LAYOUT",null), this.scrollerFlow);
         super.addToggleWidget(Lang.t.get("Place le sac à dos à côté des armes",null), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
-        var inlineL113_5: String = Lang.t.get("Pourcentage de transparence de l'icone backpack",null);
+        var text3: String = Lang.t.get("Pourcentage de transparence de l'icone backpack",null);
         var backpackAlphaChanged: ((Float) -> Float) = this.backpackAlphaChanged;
         var backpackAlphaChanged3: ((Float) -> Void);
         backpackAlphaChanged3 = backpackAlphaChanged;
-        super.addSliderWidget(inlineL113_5, backpackAlphaChanged3, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true);
-        var inlineL113_6: String = Lang.t.get("U29_HUD_ALPHA_NAME",null);
+        super.addSliderWidget(text3, backpackAlphaChanged3, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true);
+        var text4: String = Lang.t.get("U29_HUD_ALPHA_NAME",null);
         var hudAlphaChanged: ((Float) -> Float) = this.hudAlphaChanged;
         var hudAlphaChanged3: ((Float) -> Void);
         hudAlphaChanged3 = hudAlphaChanged;
-        super.addSliderWidget(inlineL113_6, hudAlphaChanged3, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
+        super.addSliderWidget(text4, hudAlphaChanged3, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
         var inlineL113_7: String = Lang.t.get("U29_HUD_SIZE_NAME",null);
         var hudSizeChanged: ((Float) -> Float) = this.hudSizeChanged;
         var hudSizeChanged3: ((Float) -> Void);
@@ -841,14 +841,14 @@ class Options extends OptionsBase {
         super.addHSVColorWidget(Lang.t.get("U29_MOBS_OUTLINE",null), Lang.t.get("U29_MOBS_OUTLINE_DESC",null), function(): Bool {
         Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068);
+            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(32068));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob); }
         }
         return Main.ME.options.outlineMobs;
     }, Main.ME.options.outlineMobs, function(v: Int) {
         Main.ME.options.outlineMobsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068);
+            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(32068));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
         }
     }, Main.ME.options.outlineMobsColor, this.scrollerFlow).needResize = true;
@@ -856,9 +856,9 @@ class Options extends OptionsBase {
         Main.ME.options.outlineNPCs = !Main.ME.options.outlineNPCs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 151);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(151));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 43886);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(43886));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
         }
         return Main.ME.options.outlineNPCs;
@@ -866,9 +866,9 @@ class Options extends OptionsBase {
         Main.ME.options.outlineNPCsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 151);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(151));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 43886);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(43886));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
         }
     }, Main.ME.options.outlineNPCsColor, this.scrollerFlow).needResize = true;
@@ -876,11 +876,11 @@ class Options extends OptionsBase {
         Main.ME.options.outlineActives = !Main.ME.options.outlineActives;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 30318);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(30318));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48197);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(48197));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32068);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(32068));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero); }
         }
         return Main.ME.options.outlineActives;
@@ -888,11 +888,11 @@ class Options extends OptionsBase {
         Main.ME.options.outlineActivesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 30318);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(30318));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48197);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(48197));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32068);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(32068));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
@@ -906,13 +906,13 @@ class Options extends OptionsBase {
         Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 9440);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(9440));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 56837);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(56837));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48324);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(48324));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32866);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(32866));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
         }
         return Main.ME.options.outlineSecrets;
@@ -920,27 +920,27 @@ class Options extends OptionsBase {
         Main.ME.options.outlineSecretsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 9440);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(9440));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 56837);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(56837));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48324);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(48324));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
-            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32866);
+            { var rpEntities = (cast curLevel.entitiesByClass.get(32866));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
         }
     }, Main.ME.options.outlineSecretsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(Lang.t.get("U35_SPIKES_OUTLINE",null), Lang.t.get("U35_SPIKES_OUTLINE_DESC",null), function(): Bool {
         Main.ME.options.outlineSpikes = !Main.ME.options.outlineSpikes;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462);
+            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(22462));
             this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSpikes, null); }
         }
         return Main.ME.options.outlineSpikes;
     }, Main.ME.options.outlineSpikes, function(v: Int) {
         Main.ME.options.outlineSpikesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462);
+            { var rpEntities = (cast pr.Game.ME.curLevel.entitiesByClass.get(22462));
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSpikesColor, null); }
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;
@@ -1416,7 +1416,7 @@ class Options extends OptionsBase {
             enable = index < this.activatedMods.length;
             var untranslated: String;
             untranslated = Lang.t.untranslated(modState.name);
-            var inlineL113: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t.get("Attention, ce mod peut débloquer certains objets automatiquement.",null) : null) : Lang.t.get("Ce mod n'est pas compatible avec ceux déjà activés",null);
+            var text: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t.get("Attention, ce mod peut débloquer certains objets automatiquement.",null) : null) : Lang.t.get("Ce mod n'est pas compatible avec ceux déjà activés",null);
             var fn: (Void -> Bool);
             fn = () -> {
         var activatedMods2: Array<haxe.Int64>;
@@ -1452,7 +1452,7 @@ class Options extends OptionsBase {
         return false;
     };
             var tw: OptionWidget;
-            tw = super.addToggleWidget(untranslated, inlineL113, fn, enable, this.scrollerFlow);
+            tw = super.addToggleWidget(untranslated, text, fn, enable, this.scrollerFlow);
             if (!this.cd.fastCheck.exists(306184192) && modState.activated) {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
             }
@@ -1908,8 +1908,8 @@ class Options extends OptionsBase {
                                     var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
                                     var u: String = (current == null ? null : current.userNick);
                                     var twitch: tool.TwitchIrc = pr.Game.ME.twitch;
-                                    var inlineL113: String = Lang.t.get("::user:: a été destitué du rôle de Poulet.",{ _user: "@" + u });
-                                    twitch.sendMessage(((twitch.mainChannel == null ? "__main" : twitch.mainChannel)), inlineL113);
+                                    var text: String = Lang.t.get("::user:: a été destitué du rôle de Poulet.",{ _user: "@" + u });
+                                    twitch.sendMessage(((twitch.mainChannel == null ? "__main" : twitch.mainChannel)), text);
                                     pr.Game.ME.log.twitch(Lang.t.get("::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.",{ _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
                                     pr.Game.ME.banCurrentChicken();
                                 }, 0, this.scrollerFlow);

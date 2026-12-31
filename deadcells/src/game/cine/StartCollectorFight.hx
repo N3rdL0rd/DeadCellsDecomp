@@ -21,14 +21,14 @@ class StartCollectorFight extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         this.hero = hero;
-        this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
+        this.boss = (cast pr.Game.ME.curLevel.entitiesByClass.get(24919) : Array<en.mob.boss.Collector>)[0];
         var tw3: Tweenie = this.tw;
         tw3.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;
         hero.cancelVelocities();
         hero.resetTpItems();
         if (this.boss != null) {
-            for (e in (cast pr.Level.inlineL41(this.boss._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            for (e in (cast this.boss._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
                 e.destroy();
             }
             var langT: GetText = Lang.t;

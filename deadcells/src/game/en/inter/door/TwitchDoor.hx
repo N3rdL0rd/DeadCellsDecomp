@@ -36,9 +36,9 @@ class TwitchDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var inlineL113: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
+        var text: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
         if (by.life > 0 && !by.destroyed) {
-            by.say(inlineL113, null, null, null);
+            by.say(text, null, null, null);
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown;
                 byCd = by.cd;

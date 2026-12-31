@@ -25,7 +25,7 @@ class CaltropBase extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var flag: Bool;
             if (e._targetable && e.isOpponent(this.hero) && e.cy == this.cy) {
                 var value: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;

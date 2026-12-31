@@ -431,7 +431,7 @@ class ItemDrop extends en.Interactive {
         super.initSprite(assetsGameElements, "empty", 0.5, cast 1, ((this._level == null ? null : this._level.map).hasMarker("FakeBlackWall", this.cx, this.cy) || (this._level == null ? null : this._level.map).hasMarker("SecretBlackWall", this.cx, this.cy) || ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rTemplate == "PrisonArmory") ? Const.DP_ROOM_FRONT_HERO : Const.DP_FOREGROUND), null, null, null);
         super.set_easeSpritePos(true);
         var allowLight: Bool = true;
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+        for (e in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
             if (e != this) {
                 var value: Float;
                 if (e == null) {
@@ -631,7 +631,7 @@ class ItemDrop extends en.Interactive {
         var itemData: Rows.ItemRow2;
         super.onFocus();
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
-        for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+        for (item in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var flag: Bool;
             if (item._team != owner._level.teamHero) {
                 var value: Float;
@@ -2271,7 +2271,7 @@ class ItemDrop extends en.Interactive {
             flag5 = false;
         }
         if (flag5) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+            for (e in (cast this._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
                 var flag6: Bool;
                 if (e != this && this.cx == e.cx && this.cy == e.cy) {
                     var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -2361,7 +2361,7 @@ class ItemDrop extends en.Interactive {
         var pt: h2d.col.IPoint;
         if (hasColl && !this.cd._hasSetF(-1784676352, 99999.0 * this.cd.baseFps, false)) {
             var inBlock: Bool = false;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 9440) : Array<en.inter.HiddenBlock>)) {
+            for (e in (cast this._level.entitiesByClass.get(9440) : Array<en.inter.HiddenBlock>)) {
                 if (e.cx == this.cx && e.cy == this.cy) {
                     inBlock = true;
                     break;

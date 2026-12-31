@@ -186,7 +186,7 @@ class DarknessRemover extends en.Interactive {
         if (!this.depleted) {
             super.removeAllLights(true);
             var close: Bool = false;
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47871) : Array<en.inter.DarknessRemover>)) {
+            for (e in (cast this._level.entitiesByClass.get(47871) : Array<en.inter.DarknessRemover>)) {
                 var flag: Bool;
                 if (e != this) {
                     var value: Float;
@@ -478,7 +478,7 @@ class DarknessRemover extends en.Interactive {
         }
         @:bypassAccessor this.dir = 1;
         if (!this.active && !this.depleted && !this.cd.fastCheck.exists(448790528)) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (e == null) {
                     value = 99999.0;
@@ -884,9 +884,9 @@ class DarknessRemover extends en.Interactive {
                     level2 = this._level;
                     var entitiesByClass: haxe.ds.IntMap<Dynamic>;
                     entitiesByClass = this._level.entitiesByClass;
-                    var inlineL41: Dynamic;
-                    inlineL41 = pr.Level.inlineL41(entitiesByClass, 47871);
-                    for (e in (cast inlineL41 : Array<en.inter.DarknessRemover>)) {
+                    var value: Dynamic;
+                    value = (cast entitiesByClass.get(47871));
+                    for (e in (cast value : Array<en.inter.DarknessRemover>)) {
                         var flag2: Bool;
                         if (e != this && e.active) {
                             var value9: Float;
@@ -951,7 +951,7 @@ class DarknessRemover extends en.Interactive {
             }
         }
         if (this.active) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value16: Float;
                 if (e == null) {
                     value16 = 99999.0;

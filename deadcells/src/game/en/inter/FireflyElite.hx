@@ -11,8 +11,8 @@ class FireflyElite extends en.Interactive {
         if (e.life <= 0 || e.destroyed) {
             return null;
         }
-        var inlineL41: Array<en.inter.FireflyElite> = pr.Level.inlineL41(e._level.entitiesByClass, 776);
-        for (se in inlineL41) {
+        var fireflyElites: Array<en.inter.FireflyElite> = cast e._level.entitiesByClass.get(776);
+        for (se in fireflyElites) {
             if (se.life > 0 && !se.destroyed && se.parent == e) {
                 return se;
             }

@@ -126,7 +126,7 @@ class TailorDaughter extends en.inter.Npc {
 }
 
     public function onEndCine(): Void {
-        for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+        for (fe in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
             var roomAt: Room;
             if (fe._level == null) {
                 roomAt = null;

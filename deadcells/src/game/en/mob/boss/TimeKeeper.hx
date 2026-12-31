@@ -300,10 +300,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
         var targetGetterFunction: (Void -> Array<Entity>) = function(): Array<Entity> {
         var ret: Array<Entity> = ([] : Array<Entity>);
-        for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+        for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             ret.push(h);
         }
-        for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 58953) : Array<en.active.EtheralDoorSocle>)) {
+        for (d in (cast this._level.entitiesByClass.get(58953) : Array<en.active.EtheralDoorSocle>)) {
             ret.push(d);
         }
         return ret;
@@ -1006,10 +1006,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.cancelVelocities();
             inf.setAffectS(8, cast(inf1.props.stunTime, Float));
             inf.lookAt(this);
-            var inlineL113: String = Lang.t.get("Viens par ici, toi !",null);
+            var text: String = Lang.t.get("Viens par ici, toi !",null);
             var life: Int = this.life;
             if (life > 0 && !this.destroyed) {
-                this.say(inlineL113, null, null, null);
+                this.say(text, null, null, null);
                 if (this.lastSay != null) {
                     cd2 = this.cd;
                     cd3 = this.cd;
@@ -2675,7 +2675,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         this.move.stop();
         Boot.ME.slowMo(1.5, 0.35, true, null);
-        for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40487) : Array<en.mob.boss.TimeKeeperSword>)) {
+        for (b in (cast this._level.entitiesByClass.get(40487) : Array<en.mob.boss.TimeKeeperSword>)) {
             b.destroy();
         }
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -2862,10 +2862,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_berserk_die, this, null, null, null);
         if (!this._level.game.isTraining()) {
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+            for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
             }
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            for (e in (cast this._level.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
             Achievements.setAchievement(EAchievement.FIGHT_BEAT_BERSERK);
@@ -2904,10 +2904,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.shuLaunch = null;
-        for (be in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40487) : Array<en.mob.boss.TimeKeeperSword>)) {
+        for (be in (cast this._level.entitiesByClass.get(40487) : Array<en.mob.boss.TimeKeeperSword>)) {
             be.destroy();
         }
-        for (be in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12895) : Array<en.bu.TimeKeeperShuriken>)) {
+        for (be in (cast this._level.entitiesByClass.get(12895) : Array<en.bu.TimeKeeperShuriken>)) {
             be.destroy();
         }
     }

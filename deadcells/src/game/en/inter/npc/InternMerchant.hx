@@ -36,9 +36,9 @@ class InternMerchant extends en.inter.Npc {
         super.onActivate(by, lp);
         switch (this.chatId++) {
             case 0:
-                var inlineL113: String = Lang.t.get("Euh. Bonjour, j'imagine ?",null);
+                var text: String = Lang.t.get("Euh. Bonjour, j'imagine ?",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113, null, null, null);
+                    super.say(text, null, null, null);
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
@@ -58,9 +58,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = Lang.t.get("Vous voulez m'acheter quelque chose ?",null);
+                var text2: String = Lang.t.get("Vous voulez m'acheter quelque chose ?",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_2, null, null, null);
+                    super.say(text2, null, null, null);
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
@@ -80,9 +80,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = Lang.t.get("C'est juste là.",null);
+                var text3: String = Lang.t.get("C'est juste là.",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_3, null, null, null);
+                    super.say(text3, null, null, null);
                     if (this.lastSay != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
@@ -102,9 +102,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = Lang.t.get("Je n'ai pas grand chose, désolé.",null);
+                var text4: String = Lang.t.get("Je n'ai pas grand chose, désolé.",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_4, null, null, null);
+                    super.say(text4, null, null, null);
                     if (this.lastSay != null) {
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
