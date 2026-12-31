@@ -365,5 +365,4 @@ class Audio extends Process {
             this.sfxWeaponChanGroup.priority = minPrio + prioPreset.sfxWeapPriority * (maxPrio - minPrio);
         }
     }
-
 }

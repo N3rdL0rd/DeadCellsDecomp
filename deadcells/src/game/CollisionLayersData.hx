@@ -13,5 +13,4 @@ class CollisionLayersData {
         intMap.set(64, 79 | 1073741824);
         return intMap;
     })();
-
 }

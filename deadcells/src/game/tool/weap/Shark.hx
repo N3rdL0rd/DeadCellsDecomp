@@ -210,5 +210,4 @@ class Shark extends tool.Cooldown.Weapon {
             i++;
         }
     }
-
 }

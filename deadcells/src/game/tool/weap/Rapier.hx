@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+
 class Rapier extends tool.Cooldown.Weapon {
     public var canCrit: Bool;
 

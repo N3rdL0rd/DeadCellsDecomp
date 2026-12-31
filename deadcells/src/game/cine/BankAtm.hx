@@ -13,22 +13,16 @@ class BankAtm extends GameCinematic {
         banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         banker.say(Lang.t.get("U28_BANKER_CINE_ATM_DIALOG_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         banker.closeSay();
@@ -37,7 +31,4 @@ class BankAtm extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
 }

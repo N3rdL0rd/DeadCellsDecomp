@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+
 class QuickSword extends tool.Cooldown.Weapon {
     public var chainHits: Int;
 

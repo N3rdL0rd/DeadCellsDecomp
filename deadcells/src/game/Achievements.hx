@@ -158,11 +158,4 @@ class Achievements {
         }
         pr.Game.ME.log.displayAchievements(Lang.getAchievementName(id), Lang.getAchievementDesc(id), tile);
     }
-
-
-
-
-
-
-
 }
