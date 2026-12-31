@@ -3,7 +3,8 @@
 # upstream HashLink (downloaded on first use), the native libraries and assets
 # from an installed copy of the game. The installation is only read.
 #
-# Usage: bash tools/prepare_run.sh
+# Usage: bash tools/prepare_run.sh [haxe arguments]
+# Extra arguments go to the compiler, e.g. -D deadcells_no_steam.
 # Set DEADCELLS_DIR if the game is not in the default Steam library.
 set -euo pipefail
 
@@ -45,4 +46,4 @@ EOF
 chmod +x "$RUN/run.sh"
 
 cd "$ROOT/deadcells"
-"$ROOT/.haxe-4.0.5/haxe" build.debug.hxml
+"$ROOT/.haxe-4.0.5/haxe" build.debug.hxml "$@"

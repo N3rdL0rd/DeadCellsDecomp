@@ -75,6 +75,9 @@ class Boot extends hxd.App {
                 pr.Game.ME.onSteamOverlay(active);
             }
         };
+#if deadcells_no_steam
+        Sys.println("Steam disabled in this build.");
+#else
         Sys.println("Steam init... ");
         Api.init(cast(Std.parseInt("588650"), Int));
         if (!Api.active) {
@@ -84,6 +87,7 @@ class Boot extends hxd.App {
         } else {
             Sys.println("done.");
         }
+#end
     }
 
     public static function initXboxGdk(): Void {

@@ -1608,7 +1608,7 @@ class Lang {
             Lang.initDone = true;
             Item.init(Lang.onItemDownloaded, (it) -> Lang.onItemInstalled(it, 0));
         }
-        var mods: Array<Item> = Item.listSubscribed();
+        var mods: Array<Item> = #if deadcells_no_mods null #else Item.listSubscribed() #end;
         if (mods != null) {
             for (mod in mods) {
                 var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = mod.getInstallInfo();
@@ -1625,7 +1625,7 @@ class Lang {
         var args: Array<String> = Sys.args();
         while (args.length > 0) {
             var arg: String = args.shift();
-            if (arg == "--workshop-test" && args.length > 0) {
+            if (arg == "--workshop-test" && args.length > 0 #if deadcells_no_mods && false #end) {
                 tool.mod.ModManager.instance.deactivateAllMods(true);
                 var p: String = args.shift();
                 Sys.println("[Workshop] Try to load mod content at: " + p);

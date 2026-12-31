@@ -39,6 +39,9 @@ class CustomSocketConnection {
     }
 
     public function reconnect(): Void {
+#if deadcells_no_twitch
+        return;
+#end
         var var9: Bool;
         var get2: Dynamic;
         if (!this.destroyed) {

@@ -63,7 +63,7 @@ class Main extends Process {
         Boot.ME.engine.backgroundColor = null;
         Process.resizeAll();
         this.initChroma();
-#if deadcells_windows
+#if (deadcells_windows && !deadcells_no_discord)
         tool.log.LogUtils.logInformation("discord.Init", cast { fileName: "src/Main.hx", lineNumber: 93, className: "Main", methodName: "new" });
         discord.Api.init("434291866003963904", "588650");
 #end

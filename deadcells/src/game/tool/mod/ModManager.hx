@@ -38,6 +38,9 @@ class ModManager {
         var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; };
         while (this.modStates.pop() != null) {
         }
+#if (deadcells_no_steam || deadcells_no_mods)
+        return;
+#end
         var mods: Array<Item> = Item.listSubscribed();
         var modItems: Array<Item> = new Array();
         if (mods != null) {

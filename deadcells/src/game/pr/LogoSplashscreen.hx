@@ -40,6 +40,12 @@ class LogoSplashscreen extends Process {
         this.logoMT = new h2d.Bitmap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("mtwin.png", hxd.res.Image); }) : hxd.res.Image).toTile(), this.root);
         this.logoEvilEmpire = new h2d.Bitmap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("eeLogo.png", hxd.res.Image); }) : hxd.res.Image).toTile(), this.root);
         this.logoEvilEmpire.alpha = 0.0;
+#if deadcells_skip_intro
+        // Show nothing and move on as soon as the assets are prepared.
+        this.logoMT.visible = false;
+        this.secondLogo = true;
+        this.nextWhenReady = true;
+#else
         this.delayer.addS(null, function() {
         if (this.ready) {
             this.next(null);
@@ -47,6 +53,7 @@ class LogoSplashscreen extends Process {
             this.nextWhenReady = true;
         }
     }, delay);
+#end
         this.onResize();
     }
 
@@ -147,6 +154,9 @@ class LogoSplashscreen extends Process {
             return;
         }
         this.ready = false;
+#if deadcells_skip_intro
+        this.nextWhenReady = false;
+#end
         this.controller.manualLock = true;
         this.nextProcess();
     }

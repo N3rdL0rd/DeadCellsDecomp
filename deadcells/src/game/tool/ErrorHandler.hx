@@ -336,6 +336,9 @@ class ErrorHandler {
     }
 
     public static function sendReport(obj: Dynamic): Void {
+#if deadcells_no_telemetry
+        return;
+#end
         if (tool.ErrorHandler.totalSent > 15) {
             return;
         }

@@ -96,11 +96,17 @@ class DLC {
     }
 
     public static function canShowStore(): Bool {
+#if deadcells_no_steam
+        return false;
+#else
         return true;
+#end
     }
 
     public static function showStore(id: tool.DLCId): Void {
+#if !deadcells_no_steam
         Native.n34661_activate_overlay_store(tool.DLC.getSteamId(id), 0);
+#end
     }
 
     public static function dlcIsPressHidden(dlc: String): Bool {

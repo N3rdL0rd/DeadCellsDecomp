@@ -77,9 +77,29 @@ deadcells/bin/run/run.sh hlboot.dat
 
 Set `DEADCELLS_DIR` if the game is not in the default Steam library.
 
-Steam must be running, or the game exits at startup. It runs as Dead Cells, so achievements and Steam Cloud are live: turn off Steam Cloud for the game and back up your saves first. Saves go to `deadcells/bin/run/save`.
+Steam must be running, or the game exits at startup, unless it is [built without Steam](#build-switches). With Steam, it runs as Dead Cells, so achievements and Steam Cloud are live: turn off Steam Cloud for the game and back up your saves first. Saves go to `deadcells/bin/run/save`.
 
 The game needs its own native libraries: current upstream builds of them do not match the signatures the bytecode declares. Only the VM and `libhl` come from upstream.
+
+### Build switches
+
+These defines change what the built game does. None is set by default, and a build for matching must not set any. Add them to a build command, or pass them to the run script:
+
+```bash
+bash tools/prepare_run.sh -D deadcells_no_steam -D deadcells_skip_intro
+(cd deadcells && haxe build.opengl.hxml -D deadcells_no_steam)
+```
+
+| Define | Effect |
+| --- | --- |
+| `deadcells_no_steam` | Runs without a Steam client. Saves stay local, achievements are recorded in the save, and the overlay, Steam Cloud, Workshop, leaderboard submission and store links are inactive. Installed DLC cannot be detected, so DLC content is unavailable. The `steam.hdll` library is still needed. |
+| `deadcells_skip_intro` | Skips the studio logos at startup. |
+| `deadcells_no_discord` | Disables Discord Rich Presence (Windows build). |
+| `deadcells_no_twitch` | Disables the Twitch integration. |
+| `deadcells_no_mods` | Ignores Steam Workshop mods, including translations. |
+| `deadcells_no_telemetry` | Sends no error reports or run statistics. |
+| `deadcells_no_scores` | Submits no scores to the online leaderboards. |
+| `deadcells_debug_console` | Enables the game's debug commands (`gold`, `cells`, `goto` and others) in the console, opened with Ctrl+Shift+F1; `help` lists them. Scores and run statistics are not submitted. The commands change your save, and with Steam they can unlock achievements. |
 
 ### Debugging in VS Code
 

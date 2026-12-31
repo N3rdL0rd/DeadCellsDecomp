@@ -19,6 +19,11 @@ class ServerApi {
     public static var pfName: String = null;
 
     public static function getPfUser(onResult: ((String, String) -> Void)): Void {
+#if deadcells_no_steam
+        // No auth ticket without Steam, and no callback would ever fire.
+        onResult(null, null);
+        return;
+#end
         if (tool.ServerApi.pfId != null) {
             onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
             return;
@@ -112,7 +117,11 @@ class ServerApi {
     }
 
     public static function canSaveScore(): Bool {
+#if (deadcells_no_steam || deadcells_no_scores || deadcells_debug_console)
+        return false;
+#else
         return true;
+#end
     }
 
     public static function getPlatformName(): String {
@@ -129,6 +138,10 @@ class ServerApi {
     }
 
     public static function saveScore(daily: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; }, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
+#if (deadcells_no_scores || deadcells_debug_console)
+        haxe.Timer.delay(() -> onData(tool.Result.Error("Score submission is disabled")), 1);
+        return;
+#end
         var cdbHash: String = Cdb.getCdbHashAtRuntime();
         if (hasBug) {
             state = state | 16;
@@ -154,14 +167,25 @@ class ServerApi {
     public static var SUPPORTED_STREAM_SERVICES: String = ["twitch"].join(",");
 
     public static function getStreamToken(onData: ((tool.Result) -> Void)): Void {
+#if deadcells_no_twitch
+        haxe.Timer.delay(() -> onData(tool.Result.Error("Twitch is disabled")), 1);
+        return;
+#end
         tool.ServerApi.request("/streamer/token?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
     public static function getStreamStatus(onData: ((tool.Result) -> Void)): Void {
+#if deadcells_no_twitch
+        haxe.Timer.delay(() -> onData(tool.Result.Error("Twitch is disabled")), 1);
+        return;
+#end
         tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
     public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<String>; var runNum: Int; }): Void {
+#if (deadcells_no_telemetry || deadcells_debug_console)
+        return;
+#end
         var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         for (m in u.userStats.monsters) {
             stringMap.set(m.id, { killed: m.killed, killedBy: m.killedBy, elites: m.elites });

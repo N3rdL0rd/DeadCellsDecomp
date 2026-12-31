@@ -172,6 +172,10 @@ class File {
     }
 
     public static function getSteamCloudStatus(): Null<Bool> {
+#if deadcells_no_steam
+        // Saves are local; ignore what an earlier Steam session recorded.
+        return null;
+#end
         if (tool.File.steamCloudStatus == null) {
             var f: String = tool.File.PATH + "/steam_cloud.dat";
             if (hxd.File.exists(f)) {

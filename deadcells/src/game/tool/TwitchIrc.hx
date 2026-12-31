@@ -65,6 +65,9 @@ class TwitchIrc {
     }
 
     public function connect(): Void {
+#if deadcells_no_twitch
+        return;
+#end
         this.close();
         tool.ServerApi.getStreamToken(function(r: tool.Result) {
         if (this.destroyed) {

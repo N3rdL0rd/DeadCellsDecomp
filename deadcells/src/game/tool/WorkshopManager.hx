@@ -20,6 +20,10 @@ class WorkshopManager {
     public var promptIndex: Int;
 
     public function new() {
+#if (deadcells_no_steam || deadcells_no_mods)
+        Sys.println("The Workshop manager is not available in this build.");
+        Sys.exit(1);
+#end
         this.user = Api.getUser();
         this.appId = cast(Std.parseInt("588650"), Int);
         this.options = Options.load();

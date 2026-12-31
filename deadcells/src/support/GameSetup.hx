@@ -10,6 +10,9 @@ class GameSetup {
         var access = [for (pack in ["cdb", "h2d", "h3d", "hxbit", "hxd", "hxsl", "sdl", "spine"]) '@:access($pack)'].join(" ");
         Compiler.addGlobalMetadata("", access, true);
 
+        if (Context.defined("deadcells_no_steam"))
+            Compiler.addGlobalMetadata("steam", "@:build(NoSteam.stub())", true);
+
         // The build uses `-dce full` for the libraries. Every game class is kept,
         // including functions that nothing in the decompiled sources references.
         Context.onGenerate(function(types) {
