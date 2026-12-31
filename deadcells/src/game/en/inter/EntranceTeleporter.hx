@@ -4,7 +4,6 @@ package en.inter;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
-import level.ZDoorContentClue;
 import ui.LightTip;
 import libs.data.GetText;
 import shader.GlowKey;

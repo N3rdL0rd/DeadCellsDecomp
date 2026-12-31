@@ -11,7 +11,6 @@ import libs.tilemap.Rectangle;
 import light.Scatterer;
 import shader.LScatContrib;
 import libs.Cooldown;
-import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
 

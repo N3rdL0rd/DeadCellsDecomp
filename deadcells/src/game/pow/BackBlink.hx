@@ -2,7 +2,6 @@
 package pow;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 
 class BackBlink extends Power {
     @:s public var color: Int = 8859647;

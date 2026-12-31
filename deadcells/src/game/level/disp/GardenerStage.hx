@@ -17,8 +17,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.TopFx;
-import light.Water;
-import shader.SSReflection;
 
 class GardenerStage extends Cliff {
     public var speedMult: Float;

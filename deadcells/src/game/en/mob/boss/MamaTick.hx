@@ -7,7 +7,6 @@ import level.LevelAudio.Event;
 import tool.skill.OldSkill;
 import level.LevelDisp;
 import level.LevelMap;
-import level.Room;
 import level.disp.SwampHeart;
 import libs.Delayer;
 import libs.Rand;

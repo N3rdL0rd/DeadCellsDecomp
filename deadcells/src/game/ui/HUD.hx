@@ -29,8 +29,6 @@ import ui.hud.TierBar;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_24049;
-import libs.Cooldown.__ClosureCtx_24051;
 import ui.hud.LifeBar;
 
 class HUD extends Process {

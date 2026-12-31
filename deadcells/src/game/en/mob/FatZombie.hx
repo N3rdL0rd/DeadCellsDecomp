@@ -10,9 +10,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_12972;
-import tool.Cooldown.__ClosureCtx_12976;
-import tool.Cooldown.__ClosureCtx_12979;
 
 class FatZombie extends en.Mob {
     public static var __eclids: Array<Int> = [45202, 32068, 38538];

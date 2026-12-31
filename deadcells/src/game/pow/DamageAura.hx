@@ -2,8 +2,6 @@
 package pow;
 
 import level.LevelAudio;
-import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import ui.HUD;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;

@@ -8,7 +8,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_12165;
 
 class AnchorGuy extends en.Mob {
     public static var __eclids: Array<Int> = [20797, 32068, 38538];

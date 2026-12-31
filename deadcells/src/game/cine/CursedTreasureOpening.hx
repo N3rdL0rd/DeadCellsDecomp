@@ -4,8 +4,6 @@ package cine;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_6005;
-import tool.Cooldown.__ClosureCtx_6008;
 
 class CursedTreasureOpening extends GameCinematic {
     public function new(hero: en.Hero, chest: en.inter.CursedChest) {

@@ -11,8 +11,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_13472;
-import tool.Cooldown.__ClosureCtx_13483;
 
 class Mimic extends en.Mob {
     public static var __eclids: Array<Int> = [16616, 32068, 38538];

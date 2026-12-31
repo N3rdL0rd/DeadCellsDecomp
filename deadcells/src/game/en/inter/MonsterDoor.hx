@@ -6,15 +6,12 @@ import level.LevelMap;
 import level.Room;
 import ui.Confirmation;
 import libs.heaps.Emitter;
-import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 import steam.Api;
-import tool.Cooldown.__ClosureCtx_10273;
-import tool.Cooldown.__ClosureCtx_5315;
 
 class MonsterDoor extends en.inter.ZDoor {
     @:generated public static var __eclids: Array<Int> = [32100, 3929, 47977, 38538];

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package tool.weap;
 
-import level.LevelMap;
 import level.Platform;
 
 class SnakeFang extends tool.Cooldown.Weapon {

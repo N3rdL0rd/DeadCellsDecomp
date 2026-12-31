@@ -5,8 +5,6 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_5920;
-import tool.Cooldown.__ClosureCtx_5924;
 
 class BossCellFound extends GameCinematic {
     public function new(hero: en.Hero, c: en.loot.BossCell, onComplete: ((Bool) -> Void)) {

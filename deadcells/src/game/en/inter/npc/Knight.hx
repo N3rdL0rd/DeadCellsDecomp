@@ -8,7 +8,6 @@ import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_11316;
 
 class Knight extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [63758, 151, 47977, 38538];

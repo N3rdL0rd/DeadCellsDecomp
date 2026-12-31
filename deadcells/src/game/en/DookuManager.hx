@@ -1,9 +1,7 @@
 // This file has been completely decompiled.
 package en;
 
-import level.LevelMap;
 import level.LevelTypes.Marker;
-import level.Room;
 import level.disp.DookuArena;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;

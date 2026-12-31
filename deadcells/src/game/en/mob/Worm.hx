@@ -11,7 +11,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_14377;
 
 class Worm extends en.Mob {
     public static var __eclids: Array<Int> = [18959, 32068, 38538];

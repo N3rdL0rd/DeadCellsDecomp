@@ -4,7 +4,6 @@ package en.ltrap;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import tool.skill.OldSkill;
-import level.LevelAudio.Event;
 
 class TumulusTimedShooter extends en.LevelTrap {
     public static var __eclids: Array<Int> = [1621, 41441, 38538];

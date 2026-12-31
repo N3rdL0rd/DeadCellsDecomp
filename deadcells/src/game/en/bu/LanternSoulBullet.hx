@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package en.bu;
 
-import level.LevelAudio;
-
 class LanternSoulBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [2958, 1428, 38538];
 

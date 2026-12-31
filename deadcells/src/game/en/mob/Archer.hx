@@ -7,7 +7,6 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_12219;
 
 class Archer extends en.Mob {
     public static var __eclids: Array<Int> = [57532, 32068, 38538];

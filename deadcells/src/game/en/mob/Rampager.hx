@@ -5,13 +5,10 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
-import level.Room;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_13678;
-import tool.Cooldown.__ClosureCtx_13686;
 
 class Rampager extends en.Mob {
     public static var __eclids: Array<Int> = [23316, 32068, 38538];

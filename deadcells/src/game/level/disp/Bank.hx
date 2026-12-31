@@ -5,7 +5,6 @@ import level.DecoFlag;
 import level.DecoTypes.DecoZone;
 import level.JunkMode;
 import level.LevelMap;
-import level.LevelTypes.Marker;
 import level.Room;
 import level.BiomeDisp;
 import libs.Rand;

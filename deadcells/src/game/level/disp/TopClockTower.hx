@@ -22,7 +22,6 @@ import libs.misc.Tweenie.Tween;
 import light.Scatterer;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_18936;
 import level.BiomeDisp;
 
 class TopClockTower extends BiomeDisp {

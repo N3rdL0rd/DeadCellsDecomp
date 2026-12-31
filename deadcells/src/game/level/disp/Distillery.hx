@@ -24,12 +24,6 @@ import shader.RedirectToDisplace;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_18513;
-import libs.Cooldown.__ClosureCtx_18515;
-import libs.Cooldown.__ClosureCtx_18525;
-import libs.Cooldown.__ClosureCtx_18527;
-import libs.Cooldown.__ClosureCtx_18536;
-import libs.Cooldown.__ClosureCtx_9109;
 import level.BiomeDisp;
 import libs.heaps.Emitter;
 

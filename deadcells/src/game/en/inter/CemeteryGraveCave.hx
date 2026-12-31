@@ -3,7 +3,6 @@ package en.inter;
 
 import level.LevelMap;
 import ui.HUD;
-import ui.LightTip;
 import ui.Saying;
 import libs.data.GetText;
 import libs.misc.TType;
@@ -11,11 +10,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 import ui.icon.Icon;
-import tool.Cooldown.__ClosureCtx_9687;
-import tool.Cooldown.__ClosureCtx_9691;
-import tool.Cooldown.__ClosureCtx_9693;
-import tool.Cooldown.__ClosureCtx_9701;
-import tool.Cooldown.__ClosureCtx_9705;
 import tool.Cooldown.Weapon;
 import en.Active;
 

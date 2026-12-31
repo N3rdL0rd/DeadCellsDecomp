@@ -14,9 +14,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.DefLighted;
 import shader.NormalMap;
-import tool.Cooldown.__ClosureCtx_11391;
-import tool.Cooldown.__ClosureCtx_11399;
-import tool.Cooldown.__ClosureCtx_11401;
 
 class SewerCreature extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [24790, 151, 47977, 38538];

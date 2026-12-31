@@ -1,12 +1,5 @@
 package chroma.effects;
 
-import chroma.ChromaEffect;
-import chroma.ChromaEffect.KeyboardEffectKey;
-import chroma.ChromaEffect.MouseEffectKey;
-import chroma.ChromaEffect.MousepadEffectKey;
-import chroma.ChromaEffect.HeadsetEffectKey;
-import chroma.ChromaEffect.KeypadEffectKey;
-import chroma.ChromaEffect.LinkEffectKey;
 import chroma.Api.KeyboardCustomKeyEffect;
 import chroma.Api.KeypadCustomEffect;
 import chroma.Api.MouseCustomEffect;

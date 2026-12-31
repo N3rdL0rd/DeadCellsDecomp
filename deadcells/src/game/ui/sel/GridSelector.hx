@@ -6,7 +6,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Process;
 import ui.Text;
@@ -14,9 +13,7 @@ import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.Cooldown.__ClosureCtx_24652;
 import libs.Cooldown.__ClosureCtx_24654;
-import libs.Cooldown.__ClosureCtx_24660;
 
 class GridSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;

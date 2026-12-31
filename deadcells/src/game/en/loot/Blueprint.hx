@@ -3,7 +3,6 @@ package en.loot;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import level.Room;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
@@ -12,7 +11,6 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
-import ui.LogManager;
 import ui.icon.Icon;
 
 class Blueprint extends en.Loot {

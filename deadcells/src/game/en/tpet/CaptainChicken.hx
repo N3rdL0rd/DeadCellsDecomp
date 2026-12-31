@@ -3,7 +3,6 @@ package en.tpet;
 
 import level.GameplayMod;
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import level.Platform;
 import level.Room;
 import libs.RandDeck;

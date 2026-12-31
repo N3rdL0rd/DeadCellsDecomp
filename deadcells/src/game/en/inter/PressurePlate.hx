@@ -2,7 +2,6 @@
 package en.inter;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 

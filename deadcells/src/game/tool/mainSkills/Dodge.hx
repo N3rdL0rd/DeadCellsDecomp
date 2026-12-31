@@ -2,7 +2,6 @@
 package tool.mainSkills;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;

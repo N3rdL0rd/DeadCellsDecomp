@@ -36,10 +36,6 @@ import shader.ColorSwapping;
 import ui.LifeBar;
 import ui.LogManager;
 
-enum __ClosureCtx_7971 {
-    Ctx(arg0: { var conf: String; var count: Int; var spriteBatch: Int; var tickRate: Float; var trackerName: String; }, arg1: Emitter, arg2: HSpriteBatch, arg3: en.Mob);
-}
-
 class Mob extends Entity {
     @:generated public static var __eclids: Array<Int> = [32068, 38538];
 
@@ -1146,7 +1142,6 @@ class Mob extends Entity {
 
     public override function initGfx(): Void {
         var activeCond: (Void -> Bool);
-        var closureCtx_7971: __ClosureCtx_7971;
         var onUpdate: (Void -> Void);
         super.initGfx();
         super.set_easeSpritePos(true);

@@ -13,9 +13,6 @@ import ui.Text;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_6078;
-import libs.Cooldown.__ClosureCtx_6081;
-import libs.Cooldown.__ClosureCtx_6088;
 
 class EDBR_Any extends EnterDookuBRCineBase {
     public function new(parent: cine.EnterDookuBossRoom) {

@@ -9,10 +9,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_9656 {
-    Ctx(arg0: en.Hero, arg1: GameCinematic);
-}
-
 class CarmillaMask extends en.Interactive {
     public static var __eclids: Array<Int> = [12763, 47977, 38538];
 

@@ -17,15 +17,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
-import tool.Cooldown.__ClosureCtx_12410;
-import tool.Cooldown.__ClosureCtx_12415;
-import tool.Cooldown.__ClosureCtx_12419;
-import tool.Cooldown.__ClosureCtx_12421;
-import tool.Cooldown.__ClosureCtx_12423;
-import tool.Cooldown.__ClosureCtx_12428;
-import tool.Cooldown.__ClosureCtx_12432;
-import tool.Cooldown.__ClosureCtx_12436;
-import tool.Cooldown.__ClosureCtx_12441;
 
 class BoilerRoom extends en.Mob {
     public static var __eclids: Array<Int> = [36676, 32068, 38538];

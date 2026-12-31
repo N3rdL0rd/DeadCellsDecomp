@@ -2,7 +2,6 @@
 package cine;
 
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_6581;
 import libs.Cooldown.CdInst;
 
 class GotoClockTower extends GameCinematic {

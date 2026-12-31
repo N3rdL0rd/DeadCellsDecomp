@@ -2,7 +2,6 @@
 package tool;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 
 class TargetHelper {
     public var owner: Entity;

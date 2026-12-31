@@ -14,7 +14,6 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_23768;
 
 class Confirmation extends Process {
     public var blackBG: HSprite;

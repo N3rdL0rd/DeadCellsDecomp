@@ -16,8 +16,6 @@ import ui.Process;
 import ui.SynergyUIHandler;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_24242;
-import libs.Cooldown.__ClosureCtx_24252;
 
 class ReplaceItemWithDual extends Process {
     public static var tArrow: Float = 1.0;

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import level.Room;
 import libs.Process;
 import libs.heaps.slib.HSprite;

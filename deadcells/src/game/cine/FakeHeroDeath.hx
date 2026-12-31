@@ -17,8 +17,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.TopFx;
 import ui.GameOver;
-import tool.Cooldown.__ClosureCtx_6477;
-import tool.Cooldown.__ClosureCtx_6484;
 
 class FakeHeroDeath extends GameCinematic {
     public var container: TopFx;

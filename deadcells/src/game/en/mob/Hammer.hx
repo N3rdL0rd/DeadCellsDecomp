@@ -13,7 +13,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_13126;
 
 class Hammer extends en.Mob {
     public static var __eclids: Array<Int> = [38483, 32068, 38538];

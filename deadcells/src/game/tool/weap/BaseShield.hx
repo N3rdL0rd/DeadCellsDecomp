@@ -5,8 +5,6 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import tool.Cooldown.__ClosureCtx_22661;
-import tool.Cooldown.__ClosureCtx_22664;
 import tool.Cooldown.Weapon;
 import en.Active;
 

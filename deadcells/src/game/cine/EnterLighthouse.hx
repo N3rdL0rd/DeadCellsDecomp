@@ -11,9 +11,6 @@ import libs.misc.Tweenie.Tween;
 import ui.Text;
 import libs.Cooldown;
 import Viewport;
-import libs.Cooldown.__ClosureCtx_6270;
-import libs.Cooldown.__ClosureCtx_6297;
-import libs.Cooldown.__ClosureCtx_6303;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 

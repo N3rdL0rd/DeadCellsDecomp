@@ -9,8 +9,6 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_10465;
-import tool.Cooldown.__ClosureCtx_10467;
 
 class ScoringDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [50700, 47977, 38538];

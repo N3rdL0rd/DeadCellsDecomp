@@ -7,7 +7,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.icon.Icon;
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_6751;
 import libs.Cooldown.CdInst;
 
 class MajorItemFound extends GameCinematic {

@@ -34,10 +34,6 @@ import shader.NormalMap;
 import shader.RedirectToDisplace;
 import shader.Reflected;
 
-enum __ClosureCtx_9109 {
-    Ctx(arg0: ((Float, Float, Int) -> Void), arg1: Float, arg2: Float);
-}
-
 class Shipwreck extends DynamicBiomeDisp {
     public var glowShader: GlowKey;
     public var horizonCY: Int;

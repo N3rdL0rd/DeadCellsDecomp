@@ -3,7 +3,6 @@ package en.mob;
 
 import level.LevelMap;
 import level.Platform;
-import level.Room;
 import libs.RandDeck;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;

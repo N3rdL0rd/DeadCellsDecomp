@@ -8,7 +8,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_13886;
 
 class S_ZombieFly extends en.Mob {
     public static var __eclids: Array<Int> = [53100, 32068, 38538];

@@ -8,8 +8,6 @@ import en.inter.Skinner;
 import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.__ClosureCtx_11443;
-import tool.Cooldown.__ClosureCtx_11449;
 import tool.Cooldown.Weapon;
 import en.Active;
 

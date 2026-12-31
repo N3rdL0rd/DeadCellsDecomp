@@ -9,9 +9,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_13756;
-import tool.Cooldown.__ClosureCtx_13761;
-import tool.Cooldown.__ClosureCtx_13763;
 import tool.Cooldown.Weapon;
 import en.Active;
 

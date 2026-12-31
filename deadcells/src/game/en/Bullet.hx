@@ -1,17 +1,13 @@
 // This file has been completely decompiled.
 package en;
 
-import level.LevelAudio;
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.Process;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_7500;
-import tool.Cooldown.__ClosureCtx_7503;
 import tool.Cooldown.Weapon;
 
 class Bullet extends Entity {

@@ -7,8 +7,6 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import level.disp.TopClockTower;
-import libs.Cooldown.__ClosureCtx_6398;
-import libs.Cooldown.__ClosureCtx_6409;
 
 class EnterTimeKeeperRoomFirst extends GameCinematic {
     public var boss: en.mob.boss.TimeKeeper;

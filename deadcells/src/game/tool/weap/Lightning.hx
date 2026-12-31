@@ -4,7 +4,6 @@ package tool.weap;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
-import tool.Cooldown.__ClosureCtx_8229;
 import tool.Cooldown.Weapon;
 import en.Active;
 import UserStats;

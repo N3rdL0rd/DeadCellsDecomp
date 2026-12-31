@@ -9,10 +9,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_14132;
-import tool.Cooldown.__ClosureCtx_14137;
-import tool.Cooldown.__ClosureCtx_14140;
-import tool.Cooldown.__ClosureCtx_14142;
 
 class SpikedSatyr extends en.Mob {
     public static var __eclids: Array<Int> = [8361, 32068, 38538];

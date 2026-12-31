@@ -9,7 +9,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
-import tool.Cooldown.__ClosureCtx_23316;
 import tool.Cooldown.Weapon;
 import en.Active;
 

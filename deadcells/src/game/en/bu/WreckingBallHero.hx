@@ -7,7 +7,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_8858;
 
 class WreckingBallHero extends en.Bullet {
     public static var __eclids: Array<Int> = [54422, 1428, 38538];

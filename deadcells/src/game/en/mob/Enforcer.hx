@@ -10,8 +10,6 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_12944;
-import tool.Cooldown.__ClosureCtx_12948;
 
 class Enforcer extends en.Mob {
     public static var __eclids: Array<Int> = [25112, 32068, 38538];

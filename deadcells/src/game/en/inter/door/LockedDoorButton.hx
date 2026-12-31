@@ -3,7 +3,6 @@ package en.inter.door;
 
 import level.LevelDisp;
 import ui.HUD;
-import ui.LightTip;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
 import ui.icon.Icon;

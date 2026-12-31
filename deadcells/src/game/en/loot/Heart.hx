@@ -1,14 +1,11 @@
 // This file has been completely decompiled.
 package en.loot;
 
-import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import ui.hud.HeartCounter;
 
 class Heart extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, big: Bool = false): en.loot.Heart {

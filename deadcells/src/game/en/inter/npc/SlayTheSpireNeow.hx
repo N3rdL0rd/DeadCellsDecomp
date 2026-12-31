@@ -8,7 +8,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.DirLighted;
-import tool.Cooldown.__ClosureCtx_9656;
 
 class SlayTheSpireNeow extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [13224, 151, 47977, 38538];

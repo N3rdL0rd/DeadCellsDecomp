@@ -18,14 +18,6 @@ import libs.StdUtils.ArrayStd;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Lib;
 import steam.Api;
-import tool.DecisionHelper.__ClosureCtx_18028;
-import tool.DecisionHelper.__ClosureCtx_18033;
-import tool.DecisionHelper.__ClosureCtx_18048;
-import tool.DecisionHelper.__ClosureCtx_18053;
-import tool.DecisionHelper.__ClosureCtx_18056;
-import tool.DecisionHelper.__ClosureCtx_18058;
-import tool.DecisionHelper.__ClosureCtx_18103;
-import tool.DecisionHelper.__ClosureCtx_18106;
 
 class LootGen {
     public static var LAST_LOG: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = [];

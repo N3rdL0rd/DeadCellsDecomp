@@ -18,13 +18,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie;
-import tool.Cooldown.__ClosureCtx_12071;
-import tool.Cooldown.__ClosureCtx_12108;
-import tool.Cooldown.__ClosureCtx_12121;
-import tool.Cooldown.__ClosureCtx_12125;
-import tool.Cooldown.__ClosureCtx_12139;
-import tool.Cooldown.__ClosureCtx_12151;
-import tool.Cooldown.__ClosureCtx_6337;
 
 class AmazonTactic extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [52880, 31269, 32068, 38538];

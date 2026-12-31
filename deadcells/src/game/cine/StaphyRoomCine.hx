@@ -2,14 +2,12 @@
 package cine;
 
 import level.ItemGen;
-import level.LevelAudio;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_6897;
 
 class StaphyRoomCine extends GameCinematic {
     public var hero: en.Hero;

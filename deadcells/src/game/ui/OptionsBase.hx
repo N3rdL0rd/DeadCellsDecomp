@@ -28,13 +28,7 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_23611;
-import libs.Cooldown.__ClosureCtx_23645;
-import libs.Cooldown.__ClosureCtx_23660;
-import libs.Cooldown.__ClosureCtx_23662;
 import libs.Cooldown.__ClosureCtx_23668;
-import libs.Cooldown.__ClosureCtx_23679;
-import libs.Cooldown.__ClosureCtx_23683;
 
 class OptionWidget extends h2d.Flow {
     public var options: Pkg_libs_Cooldown_OptionsBase;

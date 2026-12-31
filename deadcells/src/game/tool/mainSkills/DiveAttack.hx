@@ -4,7 +4,6 @@ package tool.mainSkills;
 import achievements.EAchievement;
 import level.LevelAudio.Event;
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.Delayer;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib.LibGroup;

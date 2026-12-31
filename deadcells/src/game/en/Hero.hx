@@ -8,8 +8,6 @@ import cine.TierItemFoundScoring;
 import cine.TwitchUpItemFound;
 import level.GameplayMod;
 import level.ItemGen;
-import level.LevelAudio;
-import level.LevelAudio.Event;
 import level.LevelMap;
 import level.LevelTypes.MerchantData;
 import level.LevelTypes.SpotFlags;

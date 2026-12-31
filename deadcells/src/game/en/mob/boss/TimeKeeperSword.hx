@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package en.mob.boss;
 
-import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;

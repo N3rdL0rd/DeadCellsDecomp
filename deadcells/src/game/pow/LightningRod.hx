@@ -3,8 +3,6 @@ package pow;
 
 import achievements.EAchievement;
 import level.LevelAudio;
-import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.MLib;
 import libs.gx.MathEx;
 import libs.heaps.HParticle;
@@ -12,7 +10,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 import libs.misc.Color;
 import libs.misc.Lib;
-import tool.Cooldown.__ClosureCtx_20234;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;

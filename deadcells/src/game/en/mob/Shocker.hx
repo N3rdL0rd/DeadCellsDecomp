@@ -6,7 +6,6 @@ import level.LevelMap;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
-import tool.Cooldown.__ClosureCtx_14046;
 
 class Shocker extends en.Mob {
     public static var __eclids: Array<Int> = [15555, 32068, 38538];

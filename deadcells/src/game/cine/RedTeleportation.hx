@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package cine;
 
-import tool.Cooldown.__ClosureCtx_6839;
-
 class RedTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleport: en.inter.RedTeleporter, t: tool.CPoint) {
         super();

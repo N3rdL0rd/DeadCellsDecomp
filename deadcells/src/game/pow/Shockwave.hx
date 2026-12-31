@@ -2,7 +2,6 @@
 package pow;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;

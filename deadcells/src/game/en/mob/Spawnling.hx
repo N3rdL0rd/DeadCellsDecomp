@@ -4,7 +4,6 @@ package en.mob;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_14119;
 
 class Spawnling extends en.Mob {
     public static var __eclids: Array<Int> = [13170, 32068, 38538];

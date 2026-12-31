@@ -10,7 +10,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
-import light.LightedLayers;
 
 class WallEgg extends en.Interactive {
     public static var HATCH_DURATION: Float = 0.7;

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package tool.weap.dual;
 
-import level.Platform;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;

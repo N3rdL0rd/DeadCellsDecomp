@@ -1,9 +1,6 @@
 // This file has been completely decompiled.
 package cine;
 
-import tool.Cooldown.__ClosureCtx_5950;
-import tool.Cooldown.__ClosureCtx_5953;
-
 class CliffEntranceDiscreetDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.inter.exit.RockDoorWithCultistStatues, onWonder: (Void -> Void)) {
         super();

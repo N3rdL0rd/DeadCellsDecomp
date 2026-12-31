@@ -7,8 +7,6 @@ import libs.data.GetText;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
-import tool.Cooldown.__ClosureCtx_6270;
-import tool.Cooldown.__ClosureCtx_6690;
 
 class IntroduceAmazonTactic extends GameCinematic {
     public var servante: en.mob.AmazonTactic;

@@ -1,16 +1,12 @@
 // This file has been completely decompiled.
 package cine;
 
-import level.LevelDisp;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import ui.HUD;
 import level.disp.Lighthouse;
 import libs.misc.Tweenie;
-import tool.Cooldown.__ClosureCtx_6328;
-import tool.Cooldown.__ClosureCtx_6931;
-import tool.Cooldown.__ClosureCtx_6937;
 
 class StartAmazonTacticBossFight extends GameCinematic {
     public var manager: en.AmazonManager;

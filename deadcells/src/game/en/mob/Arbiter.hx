@@ -9,8 +9,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_12192;
-import tool.Cooldown.__ClosureCtx_12199;
 
 class Arbiter extends en.Mob {
     public static var __eclids: Array<Int> = [41524, 32068, 38538];

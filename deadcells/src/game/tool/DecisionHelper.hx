@@ -192,14 +192,6 @@ class DecisionHelper<T> {
     }
 }
 
-enum __ClosureCtx_13641 {
-    Ctx(arg0: en.mob.Pitcher, arg1: Array<Dynamic>, arg2: Array<Int>, arg3: Array<Int>);
-}
-
-enum __ClosureCtx_13649 {
-    Ctx(arg0: en.mob.Pitcher, arg1: Rows.MobSkillRow, arg2: en.bu.ThrownRock);
-}
-
 @:native("tool._DecisionHelper.DecisionElement")
 class DecisionElement<T> {
     public var item: T;
@@ -213,34 +205,3 @@ class DecisionElement<T> {
     }
 }
 
-enum __ClosureCtx_18028 {
-    Ctx(arg0: ((Rows.ItemRow2) -> Bool), arg1: Bool, arg2: level.LootGen);
-}
-
-enum __ClosureCtx_18033 {
-    Ctx(arg0: LevelMap, arg1: Int);
-}
-
-enum __ClosureCtx_18048 {
-    Ctx(arg0: level.LootGen, arg1: Array<Dynamic>);
-}
-
-enum __ClosureCtx_18053 {
-    Ctx(arg0: Array<Dynamic>, arg1: level.LootGen, arg2: Array<Dynamic>, arg3: ((Room) -> Bool), arg4: tool.InventItem);
-}
-
-enum __ClosureCtx_18056 {
-    Ctx(arg0: level.LootGen, arg1: Array<Dynamic>, arg2: Array<Dynamic>, arg3: Array<Int>, arg4: tool.InventItem);
-}
-
-enum __ClosureCtx_18058 {
-    Ctx(arg0: level.LootGen, arg1: Rows.ItemRow2);
-}
-
-enum __ClosureCtx_18103 {
-    Ctx(arg0: String, arg1: Int, arg2: level.LootGen);
-}
-
-enum __ClosureCtx_18106 {
-    Ctx(arg0: String, arg1: level.LootGen);
-}

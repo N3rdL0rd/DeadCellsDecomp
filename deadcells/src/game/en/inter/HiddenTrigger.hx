@@ -33,10 +33,6 @@ import libs.Delayer;
 import libs.data.GetText;
 import steam.Api;
 
-enum __ClosureCtx_6328 {
-    Ctx(arg0: en.Hero, arg1: en.inter.door.BossDoor);
-}
-
 class HiddenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [60264, 47977, 38538];
 

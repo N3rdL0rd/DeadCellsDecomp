@@ -3,8 +3,6 @@ package cine;
 
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.__ClosureCtx_6844;
-import tool.Cooldown.__ClosureCtx_6970;
 
 class SubTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleporter: Entity, t: tool.CPoint, targetIsTeleporter: Bool, onComplete: (Void -> Void), onEnd: (Void -> Void)) {

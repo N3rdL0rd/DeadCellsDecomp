@@ -3,7 +3,6 @@ package en.mob;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import tool.Cooldown.__ClosureCtx_12341;
 
 class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public static var __eclids: Array<Int> = [63499, 12619, 7586, 32068, 38538];

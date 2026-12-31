@@ -5,7 +5,6 @@ import achievements.EAchievement;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.Marker;
-import level.LevelTypes.SpotFlags;
 import level.Platform;
 import level.Room;
 import libs.data.GetText;

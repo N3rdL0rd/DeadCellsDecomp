@@ -16,7 +16,6 @@ import steam.User as Pkg_steam_User;
 import ui.Process;
 import tool.Cooldown.Weapon;
 import en.Active;
-import tool.Cooldown.__ClosureCtx_23782;
 
 class Console extends h2d.Console {
     public static var ME: ui.Console;

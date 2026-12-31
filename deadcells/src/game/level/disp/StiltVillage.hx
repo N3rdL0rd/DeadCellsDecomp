@@ -14,12 +14,10 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import light.Scatterer;
 import light.TopFx;
-import light.Water;
 import shader.Foggy;
 import shader.GlowKey;
 import shader.LScatContrib;
 import shader.Reflected;
-import shader.SSReflection;
 
 class StiltVillage extends BiomeDisp {
     public var waterBounds: h2d.col.Bounds;

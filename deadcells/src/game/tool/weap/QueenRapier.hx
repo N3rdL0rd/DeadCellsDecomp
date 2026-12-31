@@ -12,7 +12,6 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Color;
 import libs.misc.Lib;
 import light.LightedLayers;
-import tool.Cooldown.__ClosureCtx_23041;
 import tool.Cooldown.Weapon;
 import en.Active;
 

@@ -3,14 +3,12 @@ package en.mob;
 
 import achievements.EAchievement;
 import level.LevelMap;
-import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
-import tool.Cooldown.__ClosureCtx_13225;
 
 class Hurler extends en.Mob {
     public static var __eclids: Array<Int> = [47957, 32068, 38538];

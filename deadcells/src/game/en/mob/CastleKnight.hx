@@ -7,7 +7,6 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_12672;
 
 class CastleKnight extends en.Mob {
     public static var __eclids: Array<Int> = [41659, 32068, 38538];

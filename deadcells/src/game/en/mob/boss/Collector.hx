@@ -27,10 +27,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.RewardPopup;
 import pow.Dash;
-import tool.Cooldown.__ClosureCtx_14543;
-import tool.Cooldown.__ClosureCtx_14545;
-import tool.Cooldown.__ClosureCtx_14560;
-import tool.Cooldown.__ClosureCtx_14574;
 
 class Collector extends en.mob.Boss {
     @:generated public static var __eclids: Array<Int> = [24919, 44161, 32068, 38538];

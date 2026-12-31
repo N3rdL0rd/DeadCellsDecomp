@@ -2,7 +2,6 @@
 package en.mob;
 
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.__ClosureCtx_12498;
 
 class BonePillar extends en.Mob {
     public static var __eclids: Array<Int> = [27408, 32068, 38538];

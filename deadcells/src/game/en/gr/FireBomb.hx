@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package en.gr;
 
-import level.LevelMap;
 import libs.misc.Bresenham;
 import tool.Cooldown.Weapon;
 import en.Active;

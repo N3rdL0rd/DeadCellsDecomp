@@ -3,7 +3,6 @@ package level.gen;
 
 import level.ColType;
 import level.LevelMap;
-import level.LevelTypes.Marker;
 import level.LevelTypes.RoomLink;
 import level.LevelTypes.RoomRect;
 import level.Room;
@@ -11,7 +10,6 @@ import level.RoomFlag;
 import level.RoomLinkType;
 import level.RoomNode;
 import level.RoomTemplate.RndBlock;
-import level.RoomTemplate.RoomTemplateLink;
 import libs.Rand;
 
 class MapBuilder {

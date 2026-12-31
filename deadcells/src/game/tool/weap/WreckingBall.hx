@@ -4,8 +4,6 @@ package tool.weap;
 import achievements.EAchievement;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.__ClosureCtx_23283;
-import tool.Cooldown.__ClosureCtx_23287;
 
 class WreckingBall extends tool.Cooldown.Weapon {
     public var chain: tool.Chain;

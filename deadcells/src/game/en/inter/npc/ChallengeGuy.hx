@@ -14,8 +14,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_9656;
-import tool.Cooldown.__ClosureCtx_11199;
 
 class ChallengeGuy extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [33630, 151, 47977, 38538];

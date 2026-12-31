@@ -12,7 +12,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import steam.Api;
-import tool.Cooldown.__ClosureCtx_7437;
 
 class AmazonManager extends Entity {
     @:generated public static var __eclids: Array<Int> = [26020, 38538];

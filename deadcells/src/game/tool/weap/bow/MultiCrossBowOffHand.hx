@@ -7,7 +7,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_23431;
 
 class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     public var minCYhit: Int;

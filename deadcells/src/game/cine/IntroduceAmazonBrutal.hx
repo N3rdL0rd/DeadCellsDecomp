@@ -7,7 +7,6 @@ import libs.data.GetText;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
-import tool.Cooldown.__ClosureCtx_6680;
 
 class IntroduceAmazonBrutal extends GameCinematic {
     public var servante: en.mob.AmazonBrutal;

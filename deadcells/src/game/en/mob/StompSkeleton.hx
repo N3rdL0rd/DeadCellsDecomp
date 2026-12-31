@@ -6,8 +6,6 @@ import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_14185;
-import tool.Cooldown.__ClosureCtx_14183;
 
 class StompSkeleton extends en.Mob {
     public static var N_CONSECUTIVE_STOMPS: Int = 6;

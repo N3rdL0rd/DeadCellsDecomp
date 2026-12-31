@@ -9,10 +9,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GradientHiLo;
 
-enum __ClosureCtx_12071 {
-    Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
-
 class BehemothHammer extends tool.Cooldown.Weapon {
     public var animations: Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>;
     public var animIndex: Int;

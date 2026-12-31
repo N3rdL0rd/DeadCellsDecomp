@@ -9,7 +9,6 @@ import libs.misc.Bresenham;
 import ui.LogManager;
 import ui.hud.Skill;
 import Power;
-import tool.Cooldown.__ClosureCtx_22037;
 import tool.Cooldown.Weapon;
 import en.Active;
 

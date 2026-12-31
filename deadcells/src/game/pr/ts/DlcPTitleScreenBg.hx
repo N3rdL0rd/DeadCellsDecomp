@@ -12,8 +12,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_20564;
-import libs.Cooldown.__ClosureCtx_8229;
 import libs.Cooldown.CdInst;
 
 class DlcPTitleScreenBg extends pr.TitleScreenBgBase {

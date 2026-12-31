@@ -6,7 +6,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.ColorLerpText;
 import ui.PopDamage;
-import ui.Text;
 
 class PopDamageSts extends PopDamage {
     public var dy: Float;

@@ -13,9 +13,6 @@ import ui.Text;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_6188;
-import libs.Cooldown.__ClosureCtx_6190;
-import libs.Cooldown.__ClosureCtx_6192;
 
 class EDBR_HauntedArmor extends EnterDookuBRCineBase {
     public function new(parent: cine.EnterDookuBossRoom) {

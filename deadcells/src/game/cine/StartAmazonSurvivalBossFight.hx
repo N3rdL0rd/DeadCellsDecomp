@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package cine;
 
-import level.LevelDisp;
-import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import ui.HUD;
@@ -12,9 +10,6 @@ import libs.data.GetText;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
-import tool.Cooldown.__ClosureCtx_6270;
-import tool.Cooldown.__ClosureCtx_6328;
-import tool.Cooldown.__ClosureCtx_6916;
 
 class StartAmazonSurvivalBossFight extends GameCinematic {
     public var manager: en.AmazonManager;

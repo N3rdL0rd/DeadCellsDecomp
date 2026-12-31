@@ -13,11 +13,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import tool.Cooldown.__ClosureCtx_13299;
-import tool.Cooldown.__ClosureCtx_13301;
-import tool.Cooldown.__ClosureCtx_13308;
-import tool.Cooldown.__ClosureCtx_13310;
-import tool.Cooldown.__ClosureCtx_13317;
 
 class KunaiMaster extends en.Mob {
     public static var __eclids: Array<Int> = [46303, 32068, 38538];

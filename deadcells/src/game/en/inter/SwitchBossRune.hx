@@ -13,8 +13,6 @@ import ui.FlowBox;
 import ui.Process as Pkg_ui_Process;
 import ui.Text;
 
-import level.LevelMap;
-import level.Room;
 import ui.BossCell;
 import ui.HUD;
 import ui.LightTip;

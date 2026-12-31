@@ -8,7 +8,6 @@ import libs.heaps.slib.SpritePivot;
 import cine.EnterDeathArena;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import light.LightedLayers;
 import level.LevelAudio.Event;
 
 class DeathCustomChain extends tool.Chain {

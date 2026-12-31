@@ -4,7 +4,6 @@ package en.mob;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
@@ -13,8 +12,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
-import tool.DecisionHelper.__ClosureCtx_13641;
-import tool.DecisionHelper.__ClosureCtx_13649;
 
 class Pitcher extends en.Mob {
     public static var __eclids: Array<Int> = [33887, 32068, 38538];

@@ -9,9 +9,6 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_12071;
-import tool.Cooldown.__ClosureCtx_14427;
-import tool.Cooldown.__ClosureCtx_14435;
 
 class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [13045, 44161, 32068, 38538];

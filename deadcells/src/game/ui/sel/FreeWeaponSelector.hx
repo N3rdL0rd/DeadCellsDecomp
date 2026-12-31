@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package ui.sel;
 
-import ui.ControlLabel;
 import ui.sel.TieredItemSelector;
 
 class FreeWeaponSelector extends TieredItemSelector {

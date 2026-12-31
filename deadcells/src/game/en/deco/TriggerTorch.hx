@@ -10,10 +10,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_9109 {
-    Ctx(arg0: ((Float, Float, Int) -> Void), arg1: Float, arg2: Float);
-}
-
 class TriggerTorch extends en.Deco {
     public static var __eclids: Array<Int> = [53202, 56110, 38538];
 

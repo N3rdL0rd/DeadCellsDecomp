@@ -13,7 +13,6 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.Cooldown.__ClosureCtx_6565;
 
 class GiantDeath4 extends GameCinematic {
     public var boss: en.mob.boss.Giant;

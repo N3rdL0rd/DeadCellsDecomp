@@ -1,12 +1,10 @@
 // This file has been completely decompiled.
 package cine;
 
-import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import ui.HUD;
 import libs.misc.Tweenie;
-import tool.Cooldown.__ClosureCtx_6328;
 
 class StartAmazonBrutalBossFight extends GameCinematic {
     public var manager: en.AmazonManager;

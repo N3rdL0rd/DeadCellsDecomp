@@ -8,7 +8,6 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import light.LightedLayers;
 import shader.DirLighted;
 import shader.NormalMap;
 

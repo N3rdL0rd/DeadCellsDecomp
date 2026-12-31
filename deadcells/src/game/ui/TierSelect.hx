@@ -20,7 +20,6 @@ import ui.Process;
 import ui.TierSelect.TierInfo as Pkg_ui_TierSelect_TierInfo;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_24360;
 
 class TierInfo {
     public var hero: en.Hero;

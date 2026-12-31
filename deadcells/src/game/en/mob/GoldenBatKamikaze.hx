@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package en.mob;
 
-import tool.Cooldown.__ClosureCtx_13065;
-
 class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     public static var __eclids: Array<Int> = [5157, 12619, 7586, 32068, 38538];
 

@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package en.deco;
 
-import level.LevelMap;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;

@@ -10,10 +10,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import light.PointLight;
 
-enum __ClosureCtx_8229 {
-    Ctx(arg0: ((Float, Float, Int) -> Void), arg1: Float, arg2: Float, arg3: Int);
-}
-
 class VaniaTorch extends Entity {
     @:generated public static var __eclids: Array<Int> = [61268, 38538];
 

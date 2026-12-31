@@ -4,7 +4,6 @@ package level.struct;
 import level.MerchantType;
 import level.RoomFlag;
 import level.RoomNode;
-import level.ZDoorType;
 import libs.Rand;
 
 class Astrolab extends level.LevelStruct {

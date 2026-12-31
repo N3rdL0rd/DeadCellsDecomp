@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package tool.weap.sh;
 
-import level.LevelMap;
 import libs.misc.Bresenham;
 
 class IceShield extends tool.weap.BaseShield {

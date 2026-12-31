@@ -3,7 +3,6 @@ package level.gen.mapbuilder;
 
 import level.ColType;
 import level.LevelMap;
-import level.LevelTypes.Marker;
 import level.LevelTypes.RoomLink;
 import level.LinkDirection;
 import level.Room;

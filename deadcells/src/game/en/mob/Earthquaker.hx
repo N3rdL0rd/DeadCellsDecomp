@@ -10,7 +10,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Lib;
 import shader.GlowKey;
-import tool.Cooldown.__ClosureCtx_12902;
 
 class Earthquaker extends en.Mob {
     public static var FOOT_GROUND_F0: Int = 10;

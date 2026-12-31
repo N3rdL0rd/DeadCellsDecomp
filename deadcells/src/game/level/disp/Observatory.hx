@@ -3,7 +3,6 @@ package level.disp;
 
 import level.DecoFlag;
 import level.LevelMap;
-import level.LevelTypes.Marker;
 import level.Room;
 import level.disp.Astrolab;
 import libs.heaps.StaticGeometryGroup;

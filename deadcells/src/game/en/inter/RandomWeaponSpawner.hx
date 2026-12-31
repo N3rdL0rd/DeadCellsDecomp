@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import level.LevelMap;
-import level.Room;
 import libs.Delayer;
 import libs.Rand;
 import libs.misc.TType;

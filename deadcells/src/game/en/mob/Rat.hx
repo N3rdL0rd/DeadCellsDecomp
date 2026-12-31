@@ -8,7 +8,6 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_13706;
 
 class Rat extends en.Mob {
     public static var __eclids: Array<Int> = [18174, 32068, 38538];

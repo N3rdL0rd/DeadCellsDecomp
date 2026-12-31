@@ -15,7 +15,6 @@ import shader.ColorMap;
 import shader.DirLighted;
 import shader.GlowKey;
 import shader.NormalMap;
-import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Text;
 import ui.icon.Icon;

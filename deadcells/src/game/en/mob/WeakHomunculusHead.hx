@@ -4,7 +4,6 @@ package en.mob;
 import level.LevelAudio;
 import level.LevelAudio.Event;
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
 import libs.heaps.slib.AnimManager.SpriteLib;

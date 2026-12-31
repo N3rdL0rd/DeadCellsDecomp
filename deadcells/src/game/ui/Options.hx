@@ -14,7 +14,6 @@ import steam.UID.UID;
 import steam.ugc.Item;
 import ui.AssistMode;
 import ui.BG;
-import ui.ControlLabel;
 import ui.OptionsBase.OptionWidget;
 import ui.OptionsSection;
 import ui.Pause;
@@ -24,9 +23,6 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_24168;
-import libs.Cooldown.__ClosureCtx_24180;
-import libs.Cooldown.__ClosureCtx_24182;
 
 class Options extends OptionsBase {
     public static var firstInitDone: Bool = false;

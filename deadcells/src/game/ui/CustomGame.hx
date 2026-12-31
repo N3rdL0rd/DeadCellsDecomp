@@ -29,14 +29,6 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_23812;
-import libs.Cooldown.__ClosureCtx_23816;
-import libs.Cooldown.__ClosureCtx_23828;
-import libs.Cooldown.__ClosureCtx_23835;
-import libs.Cooldown.__ClosureCtx_23843;
-import libs.Cooldown.__ClosureCtx_23859;
-import libs.Cooldown.__ClosureCtx_23870;
-import libs.Cooldown.__ClosureCtx_23873;
 
 class CGWidget extends h2d.Flow {
     public var cg: Pkg_libs_Cooldown_CustomGame;

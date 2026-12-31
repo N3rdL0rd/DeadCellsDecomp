@@ -2,7 +2,6 @@
 package en.mob.boss;
 
 import achievements.EAchievement;
-import level.LevelAudio.Event;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import level.Room;
@@ -20,10 +19,6 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
-
-enum __ClosureCtx_12071 {
-    Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
 
 class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var BREATHE_SPEED: Float = 0.04;

@@ -2,7 +2,6 @@
 package cine.coll;
 
 import level.LevelAudio;
-import level.LevelMap;
 import level.Platform;
 import level.Room;
 import libs.Process;

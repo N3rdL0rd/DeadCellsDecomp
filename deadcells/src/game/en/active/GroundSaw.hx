@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package en.active;
 
-import level.LevelAudio.Event;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;

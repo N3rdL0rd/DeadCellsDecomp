@@ -17,7 +17,6 @@ import ui.hud.LifeBarColorMode;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.Cooldown.__ClosureCtx_24504;
 
 class State {
     public var maxLife: Float;

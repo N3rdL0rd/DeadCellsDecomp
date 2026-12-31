@@ -3,9 +3,6 @@ package cine;
 
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
-import tool.Cooldown.__ClosureCtx_6412;
-import tool.Cooldown.__ClosureCtx_6417;
-import tool.Cooldown.__ClosureCtx_6419;
 
 class EntranceTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleporter: Entity, t: tool.CPoint, map: LevelMap, linkId: Null<Int>) {

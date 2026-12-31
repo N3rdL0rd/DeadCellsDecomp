@@ -6,7 +6,6 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_11276;
 
 class GlitchedKnight extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [39552, 151, 47977, 38538];

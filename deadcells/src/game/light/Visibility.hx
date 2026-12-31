@@ -2,7 +2,6 @@
 package light;
 
 import light.LightGraphics;
-import light.LightGraphics.LightGraphicsContent;
 
 class Visibility {
     public var walls: Array<Wall>;

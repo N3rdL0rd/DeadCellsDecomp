@@ -8,10 +8,6 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_6719;
-import tool.Cooldown.__ClosureCtx_6722;
-import tool.Cooldown.__ClosureCtx_6728;
-import tool.Cooldown.__ClosureCtx_6732;
 
 class LevelTransition extends GameCinematic {
     public var mainId: String;

@@ -15,7 +15,6 @@ import ui.Text;
 
 import cine.FakeKillDooku.SpawnTheBeast as Pkg_cine_FakeKillDooku_SpawnTheBeast;
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_6498;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 

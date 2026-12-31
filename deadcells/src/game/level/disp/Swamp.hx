@@ -41,7 +41,6 @@ import steam.Api;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_18895;
 import level.BiomeDisp;
 import libs.heaps.Emitter;
 

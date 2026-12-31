@@ -7,8 +7,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import shader.NormalMap;
-import shader.Stone;
 import ui.sel.TrainingMobSelector;
 
 class TrainingMobSpawnerStatue extends en.Interactive {

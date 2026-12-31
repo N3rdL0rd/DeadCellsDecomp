@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import level.LevelMap;
 import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;

@@ -17,10 +17,6 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie;
 
-enum __ClosureCtx_12071 {
-    Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
-
 class AmazonSurvival extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [17814, 31269, 32068, 38538];
 

@@ -2,7 +2,6 @@
 package tool.weap;
 
 import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;

@@ -4,7 +4,6 @@ package en.mob.boss.giant;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import libs.RandDeck;
-import tool.Cooldown.__ClosureCtx_14185;
 
 class Hand extends en.mob.boss.giant.HandBase {
     public static var actionDeck1: RandDeck;

@@ -6,7 +6,6 @@ import level.Platform;
 import libs.Delayer;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import tool.Cooldown.__ClosureCtx_12071;
 
 class Minimoth extends en.Mob {
     public static var __eclids: Array<Int> = [12519, 32068, 38538];

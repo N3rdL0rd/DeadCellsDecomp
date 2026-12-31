@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import level.LevelMap;
-import level.Room;
 import ui.LightTip;
 import libs.Delayer;
 import libs.data.GetText;

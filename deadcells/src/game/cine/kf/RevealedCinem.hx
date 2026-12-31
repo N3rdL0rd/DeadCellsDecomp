@@ -7,7 +7,6 @@ import libs.heaps.HParticle;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_7351;
 import libs.Cooldown.CdInst;
 
 class RevealedCinem extends KeyframesCinematic {

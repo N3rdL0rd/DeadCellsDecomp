@@ -3,7 +3,6 @@ package en.mob;
 
 import tool.skill.OldSkill;
 import level.LevelMap;
-import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;

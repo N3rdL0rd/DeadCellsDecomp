@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 package pow;
 
-import level.LevelMap;
-import level.LevelTypes.SpotFlags;
 import libs.data.GetAudio;
 import libs.data.SoundType;
 

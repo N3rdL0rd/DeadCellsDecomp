@@ -3,7 +3,6 @@ package en.inter;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import level.Room;
 import ui.HUD;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;

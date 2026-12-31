@@ -1,9 +1,7 @@
 // This file has been completely decompiled.
 package en.inter;
 
-import level.LevelMap;
 import level.LevelTypes.Marker;
-import level.Room;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;

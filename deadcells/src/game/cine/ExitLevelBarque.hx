@@ -6,7 +6,6 @@ import ui.HUD;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
-import tool.Cooldown.__ClosureCtx_6425;
 
 class ExitLevelBarque extends GameCinematic {
     public var hero: en.Hero;

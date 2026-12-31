@@ -33,11 +33,9 @@ import libs.tilemap.Rectangle;
 import libs.tilemap.SplitMode;
 import light.PointLight;
 import light.TopFx;
-import light.Water;
 import shader.GlowKey;
 import shader.NormalMap;
 import shader.RedirectToDisplace;
-import shader.SSReflection;
 
 class Cliff extends DynamicBiomeDisp {
     public var biome: String;

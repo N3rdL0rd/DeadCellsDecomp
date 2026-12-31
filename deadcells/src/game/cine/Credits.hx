@@ -14,8 +14,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_5987;
-import libs.Cooldown.__ClosureCtx_5995;
 
 class Section extends h2d.Flow {
     public static var BIG_SPACER_SIZE: Int = 10;

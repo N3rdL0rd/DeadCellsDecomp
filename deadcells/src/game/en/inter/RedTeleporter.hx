@@ -11,7 +11,6 @@ import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import shader.GlowKey;
-import ui.hud.MiniMap;
 
 class RedTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [23651, 47977, 38538];

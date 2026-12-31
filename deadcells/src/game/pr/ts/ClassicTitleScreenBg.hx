@@ -10,9 +10,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
-import libs.Cooldown.__ClosureCtx_20547;
-import libs.Cooldown.__ClosureCtx_20550;
-import libs.Cooldown.__ClosureCtx_20553;
 import libs.Cooldown.CdInst;
 
 class ClassicTitleScreenBg extends pr.TitleScreenBgBase {

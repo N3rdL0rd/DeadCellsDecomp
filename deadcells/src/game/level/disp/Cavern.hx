@@ -2,7 +2,6 @@
 package level.disp;
 
 import level.DecoFlag;
-import level.DecoTypes.DecoPlatform;
 import level.DecoTypes.DecoZone;
 import level.LevelMap;
 import level.Room;

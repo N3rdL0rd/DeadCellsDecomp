@@ -6,8 +6,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
-import tool.Cooldown.__ClosureCtx_13935;
-import tool.Cooldown.__ClosureCtx_13941;
 
 class Scorpio extends en.Mob {
     public static var __eclids: Array<Int> = [60688, 32068, 38538];

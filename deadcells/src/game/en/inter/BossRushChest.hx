@@ -20,7 +20,6 @@ import libs.misc.Tweenie;
 import shader.NormalMap;
 import tool.Cooldown.Weapon;
 import en.Active;
-import UserStats;
 
 class BossRushChest extends en.Interactive {
     public static var __eclids: Array<Int> = [28006, 47977, 38538];
