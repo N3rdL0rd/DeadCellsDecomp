@@ -66,15 +66,7 @@ class PrisonBatCine extends Entity {
         var flag: Bool;
         if (Std.is(e, en.Mob) && e.canBeHitBy(this) && e.isOpponent(this._level.game.hero) && e._targetable) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 1113587712 | (e.__uid & 2097151);
-            var frames: Float = 0.2 * this.cd.baseFps;
-            var flag2: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag2 = false;
-            }
+            var flag2: Bool = cd2.hasSetF("hitBatDlcp" + e.__uid, 0.2 * this.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;

@@ -115,43 +115,9 @@ class Splatter {
                     eCd = e.cd;
                     var value4: Float;
                     value4 = value3 * e.cd.baseFps;
-                    var cb = function(): Void {
+                    eCd.setF("delay", value4, function(): Void {
                         e.spr.visible = true;
-                    };
-                    var frames: Float;
-                    frames = Math.ffloor(value4 * 1000.0) / 1000.0;
-                    var getCdObject: CdInst;
-                    getCdObject = eCd._getCdObject(8388608);
-                    if (getCdObject != null && frames < getCdObject.frames && false) {
-                    } else {
-                        if (frames <= 0.0) {
-                            if (getCdObject != null) {
-                                eCd.cdList.remove(getCdObject);
-                                getCdObject.frames = 0.0;
-                                getCdObject.cb = null;
-                                eCd.fastCheck.remove(getCdObject.k);
-                            }
-                        } else {
-                            eCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
-                            if (getCdObject != null) {
-                                getCdObject.frames = frames;
-                            } else {
-                                eCd.cdList.push(new CdInst(8388608, frames));
-                            }
-                        }
-                        if (cb != null) {
-                            if (frames <= 0.0) {
-                                e.spr.visible = true;
-                            } else {
-                                var getCdObject2: CdInst;
-                                getCdObject2 = eCd._getCdObject(8388608);
-                                if (getCdObject2 == null) {
-                                    throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                                }
-                                getCdObject2.cb = cb;
-                            }
-                        }
-                    }
+                    });
                     e.spr.visible = false;
                 }
             }
@@ -194,42 +160,7 @@ class Splatter {
                     e1Cd = e.cd;
                     var value7: Float;
                     value7 = value6 * e.cd.baseFps;
-                    var cb: (Void -> Void);
-                    cb = function(): Void { e.spr.visible = true; };
-                    var frames: Float;
-                    frames = Math.ffloor(value7 * 1000.0) / 1000.0;
-                    var getCdObject: CdInst;
-                    getCdObject = e1Cd._getCdObject(8388608);
-                    if (getCdObject != null && frames < getCdObject.frames && false) {
-                    } else {
-                        if (frames <= 0.0) {
-                            if (getCdObject != null) {
-                                e1Cd.cdList.remove(getCdObject);
-                                getCdObject.frames = 0.0;
-                                getCdObject.cb = null;
-                                e1Cd.fastCheck.remove(getCdObject.k);
-                            }
-                        } else {
-                            e1Cd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
-                            if (getCdObject != null) {
-                                getCdObject.frames = frames;
-                            } else {
-                                e1Cd.cdList.push(new CdInst(8388608, frames));
-                            }
-                        }
-                        if (cb != null) {
-                            if (frames <= 0.0) {
-                                e.spr.visible = true;
-                            } else {
-                                var getCdObject2: CdInst;
-                                getCdObject2 = e1Cd._getCdObject(8388608);
-                                if (getCdObject2 == null) {
-                                    throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                                }
-                                getCdObject2.cb = cb;
-                            }
-                        }
-                    }
+                    e1Cd.setF("delay", value7, function(): Void { e.spr.visible = true; });
                     e.spr.visible = false;
                 }
             }
@@ -252,42 +183,7 @@ class Splatter {
                     e2Cd = e2.cd;
                     var value9: Float;
                     value9 = value8 * e2.cd.baseFps;
-                    var cb2: (Void -> Void);
-                    cb2 = function(): Void { e2.spr.visible = true; };
-                    var frames2: Float;
-                    frames2 = Math.ffloor(value9 * 1000.0) / 1000.0;
-                    var getCdObject3: CdInst;
-                    getCdObject3 = e2Cd._getCdObject(8388608);
-                    if (getCdObject3 != null && frames2 < getCdObject3.frames && false) {
-                    } else {
-                        if (frames2 <= 0.0) {
-                            if (getCdObject3 != null) {
-                                e2Cd.cdList.remove(getCdObject3);
-                                getCdObject3.frames = 0.0;
-                                getCdObject3.cb = null;
-                                e2Cd.fastCheck.remove(getCdObject3.k);
-                            }
-                        } else {
-                            e2Cd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
-                            if (getCdObject3 != null) {
-                                getCdObject3.frames = frames2;
-                            } else {
-                                e2Cd.cdList.push(new CdInst(8388608, frames2));
-                            }
-                        }
-                        if (cb2 != null) {
-                            if (frames2 <= 0.0) {
-                                e2.spr.visible = true;
-                            } else {
-                                var getCdObject4: CdInst;
-                                getCdObject4 = e2Cd._getCdObject(8388608);
-                                if (getCdObject4 == null) {
-                                    throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                                }
-                                getCdObject4.cb = cb2;
-                            }
-                        }
-                    }
+                    e2Cd.setF("delay", value9, function(): Void { e2.spr.visible = true; });
                     e2.spr.visible = false;
                 }
             }
@@ -322,44 +218,9 @@ class Splatter {
                 sCd = s.cd;
                 var value2: Float;
                 value2 = rand * s.cd.baseFps;
-                var cb: (Void -> Void);
-                cb = function(): Void {
+                sCd.setF("delay", value2, function(): Void {
                     s.spr.visible = true;
-                };
-                var frames: Float;
-                frames = Math.ffloor(value2 * 1000.0) / 1000.0;
-                var getCdObject: CdInst;
-                getCdObject = sCd._getCdObject(8388608);
-                if (getCdObject != null && frames < getCdObject.frames && false) {
-                } else {
-                    if (frames <= 0.0) {
-                        if (getCdObject != null) {
-                            sCd.cdList.remove(getCdObject);
-                            getCdObject.frames = 0.0;
-                            getCdObject.cb = null;
-                            sCd.fastCheck.remove(getCdObject.k);
-                        }
-                    } else {
-                        sCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
-                        if (getCdObject != null) {
-                            getCdObject.frames = frames;
-                        } else {
-                            sCd.cdList.push(new CdInst(8388608, frames));
-                        }
-                    }
-                    if (cb != null) {
-                        if (frames <= 0.0) {
-                            s.spr.visible = true;
-                        } else {
-                            var getCdObject2: CdInst;
-                            getCdObject2 = sCd._getCdObject(8388608);
-                            if (getCdObject2 == null) {
-                                throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                            }
-                            getCdObject2.cb = cb;
-                        }
-                    }
-                }
+                });
                 s.spr.visible = false;
             }
         }
@@ -391,44 +252,9 @@ class Splatter {
                 sCd = s.cd;
                 var value2: Float;
                 value2 = rand * s.cd.baseFps;
-                var cb: (Void -> Void);
-                cb = function(): Void {
+                sCd.setF("delay", value2, function(): Void {
                     s.spr.visible = true;
-                };
-                var frames: Float;
-                frames = Math.ffloor(value2 * 1000.0) / 1000.0;
-                var getCdObject: CdInst;
-                getCdObject = sCd._getCdObject(8388608);
-                if (getCdObject != null && frames < getCdObject.frames && false) {
-                } else {
-                    if (frames <= 0.0) {
-                        if (getCdObject != null) {
-                            sCd.cdList.remove(getCdObject);
-                            getCdObject.frames = 0.0;
-                            getCdObject.cb = null;
-                            sCd.fastCheck.remove(getCdObject.k);
-                        }
-                    } else {
-                        sCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
-                        if (getCdObject != null) {
-                            getCdObject.frames = frames;
-                        } else {
-                            sCd.cdList.push(new CdInst(8388608, frames));
-                        }
-                    }
-                    if (cb != null) {
-                        if (frames <= 0.0) {
-                            s.spr.visible = true;
-                        } else {
-                            var getCdObject2: CdInst;
-                            getCdObject2 = sCd._getCdObject(8388608);
-                            if (getCdObject2 == null) {
-                                throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                            }
-                            getCdObject2.cb = cb;
-                        }
-                    }
-                }
+                });
                 s.spr.visible = false;
             }
         }

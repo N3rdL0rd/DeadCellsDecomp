@@ -2793,14 +2793,7 @@ private class Anchor {
         if (tooFar) {
             var bCd: tool.Cooldown = this.b.cd;
             var n17: Int = -1658847232 | (Type.enumIndex(this.pos) & 2097151);
-            var frames: Float = 0.03 * this.b.cd.baseFps;
-            var flag3: Bool;
-            if (bCd.fastCheck.exists(n17)) {
-                flag3 = true;
-            } else {
-                bCd._setF(n17, frames, false);
-                flag3 = false;
-            }
+            var flag3: Bool = bCd._hasSetF(n17, 0.03 * this.b.cd.baseFps, false);
             flag2 = !flag3;
         } else {
             flag2 = false;

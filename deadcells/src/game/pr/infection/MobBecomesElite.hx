@@ -42,11 +42,6 @@ class MobBecomesElite extends pr.InfectionRule {
         var value5: Float;
         var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var cd2: Cooldown;
-        var value6: Float;
-        var onCompleteSpawnElite: (Void -> Void);
-        var frames: Float;
-        var getCdObject: CdInst;
         var getCdObject2: CdInst;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
             var n: Null<Int> = 0;
@@ -116,40 +111,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;
                         mobCd.setF("risingEliteFx", this.infectionDelay * mob.cd.baseFps, false);
-                        cd2 = this.cd;
-                        value6 = this.infectionDelay * this.cd.baseFps;
-                        onCompleteSpawnElite = this.onCompleteSpawnElite;
-                        frames = Math.ffloor(value6 * 1000.0) / 1000.0;
-                        getCdObject = cd2._getCdObject(742391808);
-                        if (getCdObject != null && frames < getCdObject.frames && false) {
-                        } else {
-                            if (frames <= 0.0) {
-                                if (getCdObject != null) {
-                                    cd2.cdList.remove(getCdObject);
-                                    getCdObject.frames = 0.0;
-                                    getCdObject.cb = null;
-                                    cd2.fastCheck.remove(getCdObject.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(libs.Cooldown.getKey("spawnEliteCD"), true);
-                                if (getCdObject != null) {
-                                    getCdObject.frames = frames;
-                                } else {
-                                    cd2.cdList.push(new CdInst(742391808, frames));
-                                }
-                            }
-                            if (onCompleteSpawnElite != null) {
-                                if (frames <= 0.0) {
-                                    onCompleteSpawnElite();
-                                } else {
-                                    getCdObject2 = cd2._getCdObject(742391808);
-                                    if (getCdObject2 == null) {
-                                        throw 'cannot bind onComplete(${742391808}): cooldown ${742391808} isn\'t running';
-                                    }
-                                    getCdObject2.cb = onCompleteSpawnElite;
-                                }
-                            }
-                        }
+                        this.cd.setS("spawnEliteCD", this.infectionDelay, this.onCompleteSpawnElite);
                         super.get_game().curLevel.fx.malaiseEliteSpawn((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 13132599, this.infectionDelay, mob);
                         break;
                     }

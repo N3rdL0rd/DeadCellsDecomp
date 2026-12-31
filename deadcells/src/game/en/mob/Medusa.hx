@@ -743,9 +743,7 @@ class Medusa extends en.mob.Boss {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir != this.dir) {
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("medusaLook"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("medusaLook");
                 flag = frames / this.cd.baseFps > 0.3;
             } else {
                 flag = false;
@@ -777,38 +775,12 @@ class Medusa extends en.mob.Boss {
                     e2.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e2, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("medusaLook"));
-                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames2: Float = this.cd.getF("medusaLook");
                         if (frames2 / this.cd.baseFps > 0.3) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
                             cd4.unset("medusaLook");
-                            var cd5: tool.Cooldown;
-                            cd5 = this.cd;
-                            var frames3: Float;
-                            frames3 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                            var toolCdInst: tool.Cooldown.ToolCdInst;
-                            toolCdInst = cd5.fastCheck.get(cd5.key("medusaLook"));
-                            if (toolCdInst != null && frames3 < toolCdInst.frames && false) {
-                                continue;
-                            }
-                            if (frames3 <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    cd5.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    cd5.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames3;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst;
-                                    cdInst = new tool.Cooldown.ToolCdInst(1694498816, frames3);
-                                    cd5.fastCheck.set(cd5.key("medusaLook"), cdInst);
-                                    cd5.cdList.push(cdInst);
-                                }
-                            }
+                            this.cd.setS("medusaLook", 0.3, false);
                         }
                     }
                 }

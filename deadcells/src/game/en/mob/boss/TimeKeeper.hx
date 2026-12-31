@@ -108,7 +108,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: function(): Bool {
         var value: Float;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst: Float;
         var dx: Float;
         var centerY: Float;
@@ -403,13 +402,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.delayedVolte = null;
             }
             this.levelUpRadiusAttk.playChargeSfx(null, null);
-            var arg0Cd: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("circleShuriken"));
-            if (toolCdInst != null) {
-                arg0Cd.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                arg0Cd.fastCheck.remove(toolCdInst.k);
-            }
+            this.cd.unset("circleShuriken");
             for (ps in this.radiusSwords) {
                 ps.show(this.levelUpRadiusArea.widPx / 24.0 * 24.0 * 0.5);
             }
@@ -419,7 +412,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
         this.levelUpRadiusAttk.dynOnExecute = function(r: Float) {
-            var cdInst: tool.Cooldown.ToolCdInst;
             var fn: (Void -> Float);
             var fn2: ((Float) -> Void);
             var o: tool.Team.TeamIterator;
@@ -429,47 +421,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = speed2;
             }
-            var arg0Cd: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("levelUpRadius"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(1761607680, frames);
-                        arg0Cd.fastCheck.set(arg0Cd.key("levelUpRadius"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("levelUpRadius", 99999.0, false);
             if (this.bossLevel == 2) {
-                var arg0Cd2: tool.Cooldown = this.cd;
-                var framesToSec: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("stopLU"));
-                if (toolCdInst != null && framesToSec < toolCdInst.frames && false) {} else {
-                    if (framesToSec <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            arg0Cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            arg0Cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = framesToSec;
-                        } else {
-                            var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1763704832, framesToSec);
-                            arg0Cd2.fastCheck.set(arg0Cd2.key("stopLU"), cdInst2);
-                            arg0Cd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                this.cd.setS("stopLU", 1., false);
             }
             var viewport: Viewport = this._level.viewport;
             viewport.tw.createMs(viewport.zoom, 0.85, 1000).update(viewport.updateSizes);
@@ -987,9 +941,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hook.onHook = (inf) -> {
             var cd2: tool.Cooldown;
             var cd3: tool.Cooldown;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            var toolCdInst2: tool.Cooldown.ToolCdInst;
-            var cdInst: tool.Cooldown.ToolCdInst;
             inf.cancelVelocities();
             inf.setAffectS(8, cast(inf1.props.stunTime, Float));
             inf.lookAt(this);
@@ -1000,32 +951,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.lastSay != null) {
                     cd2 = this.cd;
                     cd3 = this.cd;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float;
-                    if (toolCdInst == null) {
-                        frames2 = 0.0;
-                    } else {
-                        frames2 = toolCdInst.frames;
-                    }
-                    var frames3: Float = Math.ffloor(frames2 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    toolCdInst2 = cd2.fastCheck.get(cd2.key("keepSaying"));
-                    if (toolCdInst2 != null && frames3 < toolCdInst2.frames && false) {} else {
-                        if (frames3 <= 0.0 && toolCdInst2 != null) {
-                            if (toolCdInst2 != null) {
-                                cd2.cdList.remove(toolCdInst2);
-                                toolCdInst2.frames = 0.0;
-                                cd2.fastCheck.remove(toolCdInst2.k);
-                            }
-                        } else {
-                            if (toolCdInst2 != null) {
-                                toolCdInst2.frames = frames3;
-                            } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(226492416, frames3);
-                                cd2.fastCheck.set(cd2.key("keepSaying"), cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    frames2 = this.cd.getF("keepSaying");
+                    cd2.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -1347,8 +1275,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var nemesisTargetCenterY: Float;
             var cd2: tool.Cooldown;
             var cd3: tool.Cooldown;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            var cdInst: tool.Cooldown.ToolCdInst;
             if (this.get_pf() != null) {
                 this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null);
                 var left2: Int = this.get_pf().left;
@@ -2606,7 +2532,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0) {
                         this.delayer.addS(null, function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var duration: Int = 3;
         new pow.Heal(this, Std.int((this.maxLife - this.life) * this.bossRushModifiers.heal), (duration : Float), null);
         var arg0Cd: tool.Cooldown = this.cd;
@@ -3216,17 +3141,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (flag) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var n: Int;
-                        n = 1786773504 | (e2.__uid & 2097151);
-                        var frames: Float;
-                        frames = 0.15 * this.cd.baseFps;
-                        var flag9: Bool;
-                        if (cd3.fastCheck.exists(n)) {
-                            flag9 = true;
-                        } else {
-                            cd3._setF(n, frames, false);
-                            flag9 = false;
-                        }
+                        var flag9: Bool = cd3.hasSetF("radiusDmg" + e2.__uid, 0.15 * this.cd.baseFps, false);
                         flag8 = !flag9;
                     } else {
                         flag8 = false;
@@ -3547,15 +3462,7 @@ private class RadiusSword {
         var spr4: HSprite = this.spr;
         spr4.rotation += 0.1 * dt;
         var beCd: tool.Cooldown = this.be.cd;
-        var n: Int = 1793064960 | (this.idx & 2097151);
-        var frames: Float = 0.1 * this.be.cd.baseFps;
-        var flag: Bool;
-        if (beCd.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            beCd._setF(n, frames, false);
-            flag = false;
-        }
+        var flag: Bool = beCd.hasSetF("otRadiusSword" + this.idx, 0.1 * this.be.cd.baseFps, false);
         if (!flag && !this.isHidden) {
             var sp: HSprite = null;
             for (o in this.ots) {

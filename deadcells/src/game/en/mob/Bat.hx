@@ -560,15 +560,7 @@ class Bat extends en.Mob {
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e2.__uid & 2097151);
-                var cdBaseFps: Float = this.cd.baseFps;
-                var flag3: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag3 = true;
-                } else {
-                    cd2._setF(n, cdBaseFps, false);
-                    flag3 = false;
-                }
+                var flag3: Bool = cd2.hasSetF("chargeHit" + e2.__uid, this.cd.baseFps, false);
                 flag2 = !flag3;
             } else {
                 flag2 = false;

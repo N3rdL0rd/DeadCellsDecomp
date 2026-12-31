@@ -912,17 +912,7 @@ class Fugitive extends en.Mob {
                 if (flag2) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    var n: Int;
-                    n = 1958739968 | (e2.__uid & 2097151);
-                    var cdBaseFps: Float;
-                    cdBaseFps = this.cd.baseFps;
-                    var flag10: Bool;
-                    if (cd2.fastCheck.exists(n)) {
-                        flag10 = true;
-                    } else {
-                        cd2._setF(n, cdBaseFps, false);
-                        flag10 = false;
-                    }
+                    var flag10: Bool = cd2.hasSetF("chargeAtk" + e2.__uid, this.cd.baseFps, false);
                     flag9 = !flag10;
                 } else {
                     flag9 = false;

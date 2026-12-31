@@ -178,30 +178,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
     public override function initSkills(): Void {
         super.initSkills();
         var playCcAtkBump: ((Rows.MobSkillRow) -> Void) = function(inf) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var speedBump: Null<Float> = inf.props.bump;
         if (this.inBossRoom()) {
             speedBump = cast(inf.props.bump, Float) + 0.4;
-            var arg0Cd: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("onionSkin"));
-            if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(1688207360, frames);
-                        arg0Cd.fastCheck.set(arg0Cd.key("onionSkin"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("onionSkin", 1., false);
         }
         var gameHero: en.Hero = this._level.game.hero;
         var dx: Float = (gameHero.cx + gameHero.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -402,8 +382,6 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.useSoundsFromMob(this.infTeleport);
         s.setTimers(this.infTeleport.charge, this.infTeleport.coolDown, null);
         s.dynOnCharging = function(r: Float) {
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         if (r > 0.3 && !this.onWall) {
             this.spr.get_anim().play(this.infTeleport.chargeAnim, null, null);
         }
@@ -434,7 +412,6 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         s.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
         s.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         this.tpResistance(true);
         this.cd.setF("teleport", (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

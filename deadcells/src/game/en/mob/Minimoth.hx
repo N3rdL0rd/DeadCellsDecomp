@@ -157,14 +157,7 @@ class Minimoth extends en.Mob {
             eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             if ((eX - x2) * (eX - x2) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var n3: Int = 1835008000 | (this.__uid & 2097151);
-                var frames: Float = 0.5 * e.cd.baseFps;
-                if (e1Cd.fastCheck.exists(n3)) {
-                    flag = true;
-                } else {
-                    e1Cd._setF(n3, frames, false);
-                    flag = false;
-                }
+                flag = e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                 flag2 = !flag;
             } else {
                 flag2 = false;

@@ -8387,75 +8387,15 @@ class Hero extends Entity {
     }
 
     public function lockControlsF(frames: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLock"));
-        if (toolCdInst != null && frames2 < toolCdInst.frames) {
-            return;
-        }
-        if (frames2 <= 0.0 && toolCdInst != null) {
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
-        } else {
-            if (toolCdInst != null) {
-                toolCdInst.frames = frames2;
-            } else {
-                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(255852544, frames2);
-                cd2.fastCheck.set(cd2.key("ctrlLock"), cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
+        this.cd.setF("ctrlLock", frames, true);
     }
 
     public function lockControlsS(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLock"));
-        if (toolCdInst != null && frames < toolCdInst.frames) {
-            return;
-        }
-        if (frames <= 0.0 && toolCdInst != null) {
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
-        } else {
-            if (toolCdInst != null) {
-                toolCdInst.frames = frames;
-            } else {
-                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(255852544, frames);
-                cd2.fastCheck.set(cd2.key("ctrlLock"), cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
+        this.cd.setS("ctrlLock", sec, true);
     }
 
     public function lockControlFromSkill(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLockSkill"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(174063616, frames);
-                    cd2.fastCheck.set(cd2.key("ctrlLockSkill"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setS("ctrlLockSkill", sec, true);
     }
 
     public function cancelSkillControlLock(): Void {
@@ -8857,30 +8797,7 @@ class Hero extends Entity {
                 flag3 = false;
             }
             if (flag3) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var frames: Float;
-                frames = Math.ffloor(0.13 * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = cd2.fastCheck.get(cd2.key("delayGrowHitbox"));
-                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(-1835008000, frames);
-                            cd2.fastCheck.set(cd2.key("delayGrowHitbox"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.cd.setS("delayGrowHitbox", 0.13, false);
             }
             this.smallHitbox = false;
             if (!this.cd.has("delayGrowHitbox")) {
@@ -10818,13 +10735,7 @@ class Hero extends Entity {
     }
 
     public function _unsetPerkCooldown(item: tool.InventItem): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("perkCooldown" + item.permanentId));
-        if (toolCdInst != null) {
-            cd2.cdList.remove(toolCdInst);
-            toolCdInst.frames = 0.0;
-            cd2.fastCheck.remove(toolCdInst.k);
-        }
+        this.cd.unset("perkCooldown" + item.permanentId);
     }
 
     public function unsetPerkCooldown(item: tool.InventItem, perkKind: String): Void {
@@ -11673,27 +11584,7 @@ class Hero extends Entity {
     }
 
     public function onCombatAction(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("inCombat"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(44040192, frames);
-                    cd2.fastCheck.set(cd2.key("inCombat"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setS("inCombat", 5.0, true);
         this.invisibilityTimer = 0.0;
         this.cd.setS("combatRun", 5.0, false);
     }
@@ -11709,16 +11600,10 @@ class Hero extends Entity {
         var flag: Bool;
         var flag2: Bool;
         var frames2: Float;
-        var cdInst: tool.Cooldown.ToolCdInst;
         if ((this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.cd.has("inCombat")) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("inCombat"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("inCombat");
             cd3.setF("inCombat", frames / this.cd.baseFps * 0.6 * cd2.baseFps, false);
         }
         if (this.cd.has("inCombat")) {
@@ -11760,34 +11645,10 @@ class Hero extends Entity {
         if (!any) {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("inCombat"));
-            if (toolCdInst == null) {
-                frames2 = 0.0;
-            } else {
-                frames2 = toolCdInst.frames;
-            }
+            frames2 = this.cd.getF("inCombat");
             cd4.setF("inCombat", frames2 / this.cd.baseFps * 0.8 * cd5.baseFps, false);
         } else {
-            var cd6: tool.Cooldown = this.cd;
-            var frames3: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(cd6.key("inCombat"));
-            if (toolCdInst == null || !(frames3 < toolCdInst.frames)) {
-                if (frames3 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd6.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd6.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames3;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(44040192, frames3);
-                        cd6.fastCheck.set(cd6.key("inCombat"), cdInst);
-                        cd6.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("inCombat", 5.0, true);
         }
         return true;
     }
@@ -14983,8 +14844,7 @@ class Hero extends Entity {
                     cd3.setF("wallMaintain", 3.0 * this.cd.baseFps, false);
                     var cd4: tool.Cooldown = this.cd;
                     var cd5: tool.Cooldown = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("wallMaintain"));
-                    cd4.setF("wallGravity", ((toolCdInst==null?0.0:toolCdInst.frames)/this.cd.baseFps-0.9)*cd5.baseFps, false);
+                    cd4.setF("wallGravity", (this.cd.getF("wallMaintain")/this.cd.baseFps-0.9)*cd5.baseFps, false);
                     var controller6: tool.Controller.ControllerAccess = this.controller;
                     var n46: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks3=                controller6.getMovementSticks(true);
@@ -15804,36 +15664,9 @@ class Hero extends Entity {
             var viewport4: Viewport = this._level.viewport;
             if (!viewport4.destroyed) {
                 viewport4.tiltX = viewport4.tiltY = 0.0;
-                var cd26: Cooldown = viewport4.cd;
-                for (item in cd26.cdList) {
-                    if (item.k == 557842432) {
-                        cd26.cdList.remove(item);
-                        item.frames = 0.0;
-                        item.cb = null;
-                        cd26.fastCheck.remove(item.k);
-                        break;
-                    }
-                }
-                var cd27: Cooldown = viewport4.cd;
-                for (item2 in cd27.cdList) {
-                    if (item2.k == 717225984) {
-                        cd27.cdList.remove(item2);
-                        item2.frames = 0.0;
-                        item2.cb = null;
-                        cd27.fastCheck.remove(item2.k);
-                        break;
-                    }
-                }
-                var cd28: Cooldown = viewport4.cd;
-                for (item3 in cd28.cdList) {
-                    if (item3.k == 562036736) {
-                        cd28.cdList.remove(item3);
-                        item3.frames = 0.0;
-                        item3.cb = null;
-                        cd28.fastCheck.remove(item3.k);
-                        break;
-                    }
-                }
+                viewport4.cd.unset("recentTilt");
+                viewport4.cd.unset("recentTiltX");
+                viewport4.cd.unset("recentTiltY");
             }
         }
         var flag56: Bool;
@@ -16972,26 +16805,7 @@ class Hero extends Entity {
             gameHud.goldCombo.setValue(goldCombo, true);
         }
         if (!this._level.game.isGameTimeRunning() || this._level.game.curLevel != null && this._level.game.curLevel.map.infos.group == 3) {
-            var cd40: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd40.fastCheck.get(cd40.key("bloodThirstLock"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd40.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd40.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(673185792, frames);
-                        cd40.fastCheck.set(cd40.key("bloodThirstLock"), cdInst);
-                        cd40.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("bloodThirstLock", 0.2, true);
         }
         if (this._level.game.hasGameplayMod(GameplayMod.BloodThirst) && !this.cd.has("bloodThirstLock") && super.getLifeRatio() >= this.modBloodthirstMinLife) {
             var levelById: haxe.ds.StringMap<Dynamic> = Data.level.byId;

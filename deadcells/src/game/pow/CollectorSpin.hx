@@ -47,12 +47,8 @@ class CollectorSpin extends Power {
             hero = me.hero;
             var heroCd: tool.Cooldown;
             heroCd = me.hero.cd;
-            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck = heroCd.fastCheck;
             if (heroCd.has("collectorSpinning" + i)) {
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = pr.Game.ME.hero.cd.fastCheck.get(pr.Game.ME.hero.cd.key("collectorSpinning" + i));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = pr.Game.ME.hero.cd.getF("collectorSpinning" + i);
                 ret = frames / pr.Game.ME.hero.cd.baseFps;
             }
         }
@@ -218,13 +214,7 @@ class CollectorSpin extends Power {
     });
         } else {
             (cast this.owner : en.Hero).substractCells(pow.CollectorSpin.getCellsNeeded(), true);
-            var ownerCd3: tool.Cooldown = this.owner.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("collectorSpinning" + tierDamage));
-            if (toolCdInst != null) {
-                ownerCd3.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                ownerCd3.fastCheck.remove(toolCdInst.k);
-            }
+            this.owner.cd.unset("collectorSpinning" + tierDamage);
             var itemData13: Rows.ItemRow2;
             if (this.item == null) {
                 itemData13 = null;
@@ -426,17 +416,7 @@ class CollectorSpin extends Power {
         }
         var nextUses: Int = cast(itemData.props.uses, Int) + 1;
         for (i in 1...nextUses) {
-            var ownerCd2: tool.Cooldown;
-            ownerCd2 = this.owner.cd;
-            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck = ownerCd2.fastCheck;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = ownerCd2.fastCheck.get(ownerCd2.key("collectorSpinning" + i));
-            if (toolCdInst != null) {
-                ownerCd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                ownerCd2.fastCheck.remove(toolCdInst.k);
-            }
+            this.owner.cd.unset("collectorSpinning" + i);
         }
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
     }
@@ -1187,44 +1167,10 @@ class CollectorSpin extends Power {
                     baseFps = e1Cd.baseFps;
                     var value73: Float;
                     value73 = propsTick * e1Cd.baseFps;
-                    var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                    fastCheck2 = e1Cd2.fastCheck;
                     if (e1Cd2.has("spinnedThrough")) {
                         flag11 = true;
                     } else {
-                        var ffloor: Float;
-                        ffloor = Math.ffloor(value73 * 1000.0);
-                        var frames: Float;
-                        frames = ffloor / 1000.0;
-                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                        fastCheck3 = e1Cd2.fastCheck;
-                        var get2: Dynamic;
-                        get2 = e1Cd2.fastCheck.get(e1Cd2.key("spinnedThrough"));
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = get2;
-                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        } else {
-                            if (frames <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    var cdList: Array<tool.Cooldown.ToolCdInst>;
-                                    cdList = cast e1Cd2.cdList;
-                                    e1Cd2.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    e1Cd2.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst;
-                                    cdInst = new tool.Cooldown.ToolCdInst(-1790967808, frames);
-                                    var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                    fastCheck4 = e1Cd2.fastCheck;
-                                    e1Cd2.fastCheck.set(e1Cd2.key("spinnedThrough"), cdInst);
-                                    e1Cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        e1Cd2.setF("spinnedThrough", value73, false);
                         flag11 = false;
                     }
                 } else {

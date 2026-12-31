@@ -239,8 +239,7 @@ class Merchant extends en.Interactive {
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -279,8 +278,7 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd4.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -292,8 +290,7 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd6.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }

@@ -60,7 +60,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -71,12 +70,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -91,7 +85,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -102,12 +95,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -119,7 +107,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -130,12 +117,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -150,7 +132,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -161,12 +142,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -180,7 +156,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -191,12 +166,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -210,7 +180,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames2: Float;
         var value2: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -225,12 +194,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames2 = 0.0;
-                } else {
-                    frames2 = toolCdInst.frames;
-                }
+                frames2 = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
@@ -243,7 +207,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames2: Float;
         var value2: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -258,12 +221,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames2 = 0.0;
-                } else {
-                    frames2 = toolCdInst.frames;
-                }
+                frames2 = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
@@ -276,7 +234,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames2: Float;
         var value2: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -291,12 +248,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames2 = 0.0;
-                } else {
-                    frames2 = toolCdInst.frames;
-                }
+                frames2 = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
@@ -312,7 +264,6 @@ class Gardener extends en.Interactive {
         gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -323,12 +274,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
@@ -344,7 +290,6 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
@@ -355,12 +300,7 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);

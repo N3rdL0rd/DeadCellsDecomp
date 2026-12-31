@@ -195,16 +195,7 @@ class EnterDookuBossRoom {
             me.overrideMusic(loop, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
         }
         this.boss._level.viewport.track(this.h, false);
-        var viewportCd: Cooldown = this.boss._level.viewport.cd;
-        for (item in viewportCd.cdList) {
-            if (item.k == 226492416) {
-                viewportCd.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                viewportCd.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        this.boss._level.viewport.cd.unset("turbo");
         HUD.ME.show(null);
         this.boss.setNemesisTarget(this.h);
         this.boss.unlockAi();

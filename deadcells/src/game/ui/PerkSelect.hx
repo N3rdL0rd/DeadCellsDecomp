@@ -4363,17 +4363,7 @@ class PerkSelect extends Process {
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var cd2: Cooldown;
-                    cd2 = this.cd;
-                    for (item in cd2.cdList) {
-                        if (item.k == 75497472) {
-                            cd2.cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd2.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("nopeEffect");
                     var fb2: FlowBox;
                     fb2 = this.perks[this.curPerkId].fb;
                     fb2.x = this.cpBaseX;
@@ -4398,17 +4388,7 @@ class PerkSelect extends Process {
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var cd5: Cooldown;
-                    cd5 = this.cd;
-                    for (item2 in cd5.cdList) {
-                        if (item2.k == 75497472) {
-                            cd5.cdList.remove(item2);
-                            item2.frames = 0.0;
-                            item2.cb = null;
-                            cd5.fastCheck.remove(item2.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("nopeEffect");
                     var fb3: FlowBox;
                     fb3 = this.perks[this.curPerkId].fb;
                     fb3.x = this.cpBaseX;
@@ -4432,17 +4412,7 @@ class PerkSelect extends Process {
                 flag = false;
             }
             if (flag) {
-                var cd8: Cooldown;
-                cd8 = this.cd;
-                for (item3 in cd8.cdList) {
-                    if (item3.k == 218103808) {
-                        cd8.cdList.remove(item3);
-                        item3.frames = 0.0;
-                        item3.cb = null;
-                        cd8.fastCheck.remove(item3.k);
-                        break;
-                    }
-                }
+                this.cd.unset("fast");
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller11.isPressed(22);

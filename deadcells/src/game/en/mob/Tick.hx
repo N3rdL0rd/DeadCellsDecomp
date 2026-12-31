@@ -388,12 +388,7 @@ class Tick extends en.Mob {
         pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.enm.enm_tick_rising, this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        if (toolCdInst == null) {
-            frames = 0.0;
-        } else {
-            frames = toolCdInst.frames;
-        }
+        frames = this.cd.getF("rising");
         cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
     }
 

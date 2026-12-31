@@ -336,28 +336,7 @@ class TimeKeeperSword extends Entity {
                 if (o1Cd.has("recentContactByBS")) {
                     flag9 = true;
                 } else {
-                    var frames: Float;
-                    frames = Math.ffloor(value17 * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = o1Cd.fastCheck.get(o1Cd.key("recentContactByBS"));
-                    if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                o1Cd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                o1Cd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(1782579200, frames);
-                                o1Cd.fastCheck.set(o1Cd.key("recentContactByBS"), cdInst);
-                                o1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    o1Cd.setF("recentContactByBS", value17, false);
                     flag9 = false;
                 }
                 flag8 = !flag9;
@@ -435,27 +414,7 @@ class TimeKeeperSword extends Entity {
         }
         if (this.be.cy < this.cy && !this.cd.has("willDisappear")) {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
-            var cd2: tool.Cooldown = this.cd;
-            var frames2: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("willDisappear"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        var cdInst2: tool.Cooldown.ToolCdInst;
-                        cdInst2 = new tool.Cooldown.ToolCdInst(1784676352, frames2);
-                        cd2.fastCheck.set(cd2.key("willDisappear"), cdInst2);
-                        cd2.cdList.push(cdInst2);
-                    }
-                }
-            }
+            this.cd.setS("willDisappear", 0.5, false);
             this.dy -= this.gravity;
         }
     }

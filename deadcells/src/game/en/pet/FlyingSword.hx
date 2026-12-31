@@ -1334,39 +1334,14 @@ class FlyingSword extends en.Pet {
 
     public function setDepopTimer(time: Float): Void {
         if (this.cd != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("noCombatCD"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(1268776960, frames);
-                        cd2.fastCheck.set(cd2.key("noCombatCD"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("noCombatCD", time, true);
         }
     }
 
     public function getRemainingTime(): Float {
         var frames: Float;
         if (this.cd != null) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("noCombatCD"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("noCombatCD");
         } else {
             return 0.0;
         }
@@ -1484,9 +1459,7 @@ class FlyingSword extends en.Pet {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(textColor2, Int));
@@ -2490,9 +2463,7 @@ class FlyingSword extends en.Pet {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2512,9 +2483,7 @@ class FlyingSword extends en.Pet {
                     cd3 = this.cd;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -2531,9 +2500,7 @@ class FlyingSword extends en.Pet {
                         cd5 = this.cd;
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames2: Float = this.cd.getF("keepSaying");
                         cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -2549,9 +2516,7 @@ class FlyingSword extends en.Pet {
                         cd7 = this.cd;
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames3: Float = this.cd.getF("keepSaying");
                         cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -2569,7 +2534,6 @@ class FlyingSword extends en.Pet {
                 this.spr.get_anim().play("atkB", null, null).onEnd(function() {
         var arg0Cd: tool.Cooldown;
         var arg0Cd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames4: Float;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
@@ -2580,12 +2544,7 @@ class FlyingSword extends en.Pet {
             if (this.lastSay != null) {
                 arg0Cd = this.cd;
                 arg0Cd2 = this.cd;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames4 = 0.0;
-                } else {
-                    frames4 = toolCdInst.frames;
-                }
+                frames4 = this.cd.getF("keepSaying");
                 arg0Cd.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

@@ -15,8 +15,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         }
         this.onSwapCreate();
         if (this.owner.cd.has("snakeSwordCritTime")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("snakeSwordCritTime"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.owner.cd.getF("snakeSwordCritTime");
             super.setCritFeedback(frames / this.owner.cd.baseFps);
         }
     }
@@ -60,15 +59,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var skillsLength: Int = this.skills.length;
         for (i in 0...skillsLength) {
             if (this.owner.cd.has("snakeSwordCycle" + i)) {
-                var ownerCd: tool.Cooldown;
-                ownerCd = this.owner.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = ownerCd.fastCheck.get(ownerCd.key("snakeSwordCycle" + i));
-                if (toolCdInst != null) {
-                    ownerCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    ownerCd.fastCheck.remove(toolCdInst.k);
-                }
+                this.owner.cd.unset("snakeSwordCycle" + i);
                 return i;
             }
         }

@@ -348,10 +348,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         atk.dynOnChargeStart = () -> {
             var levelMap4: LevelMap;
             var levelMap: LevelMap;
-            var cd2: tool.Cooldown;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
             var cd3: tool.Cooldown;
-            var cdInst: tool.Cooldown.ToolCdInst;
             var newPos: { var x: Int; var y: Int; };
             var cdInst2: tool.Cooldown.ToolCdInst;
             if(!this.cd.has("behindDoor")){
@@ -682,13 +679,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                     var teleportTo4: tool.CPoint = this.teleportTo;
                                     teleportTo4.cy--;
                                 }
-                                cd2 = this.cd;
-                                toolCdInst = cd2.fastCheck.get(cd2.key("outOfBossRoomWait"));
-                                if (toolCdInst != null) {
-                                    cd2.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    cd2.fastCheck.remove(toolCdInst.k);
-                                }
+                                this.cd.unset("outOfBossRoomWait");
                                 cd3 = this.cd;
                                 cd3.unset("behindDoor");
                                 this.cd.setF("justTpInsideBossRoom", this.cd.baseFps, false);
@@ -776,8 +767,6 @@ class AmazonTactic extends en.mob.AmazonBase {
         atk.dynOnCharging = (r) -> {
             var hero2: Bool;
             var flag2: Float;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            var cdInst: tool.Cooldown.ToolCdInst;
             if (r > 0.3) {
                 this.spr.get_anim().play(inf.execAnim, null, null);
             }
@@ -1003,7 +992,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             var value13: Float;
             var levelMap4: Float;
             var dir2: Int;
-            var cdInst: tool.Cooldown.ToolCdInst;
             var hero: en.Hero = this._level.game.hero;
             this.spr.get_anim().play(inf4.execAnim, null, null);
             var anim: AnimManager = this.spr.get_anim();
@@ -1095,26 +1083,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16772710, 1.0, 2.0, 0.5);
             killTargetedShootFx();
             this.isChargingTargetedShoot = false;
-            var cd2: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("avoidLookTowardHero"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(4194304, frames);
-                        cd2.fastCheck.set(cd2.key("avoidLookTowardHero"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setF("avoidLookTowardHero", 0.3 * this.cd.baseFps, false);
             return;
         };
         atk1.dynOnInterrupt = (r) -> {
@@ -1172,7 +1141,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             return;
         };
         atk2.dynOnExecute = (inf) -> {
-            var cdInst: tool.Cooldown.ToolCdInst;
             var cdInst2: tool.Cooldown.ToolCdInst;
             var hero: en.Hero = this._level.game.hero;
             this.spr.get_anim().play(inf2.execAnim, null, null);
@@ -1519,30 +1487,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     atkData.addTag(7);
                     tool.atk.AttackUtils.hit(atkData, targetHero);
                     if (atkData.hitResult != HitResult.Miss) {
-                        var targetHeroCd: tool.Cooldown;
-                        targetHeroCd = targetHero.cd;
-                        var frames: Float;
-                        frames = Math.ffloor(cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps * 1000.0) / 1000.0;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = targetHeroCd.fastCheck.get(targetHeroCd.key("hitDiveServant"));
-                        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                            if (frames <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    targetHeroCd.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    targetHeroCd.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst;
-                                    cdInst = new tool.Cooldown.ToolCdInst(-1736441856, frames);
-                                    targetHeroCd.fastCheck.set(targetHeroCd.key("hitDiveServant"), cdInst);
-                                    targetHeroCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        targetHero.cd.setF("hitDiveServant", cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps, false);
                     }
                 }
                 return;
@@ -3162,8 +3107,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             gc.cm.__add(function(): Void { this.manager.fireScroll = false; }, 0, null);
             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
         managerCd.setF("fireRestart", 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);

@@ -765,34 +765,7 @@ class DamageAura extends Power {
                 var props4: Rows.ItemRowProps = itemData3.props;
                 var propsTick: Float = cast(itemData3.props.tick, Float);
                 var baseFps: Float = e1Cd.baseFps;
-                var ffloor: Float = Math.ffloor(propsTick * e1Cd.baseFps * 1000.0);
-                var frames: Float = ffloor / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
-                var toolCdInst: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("dmgAura"));
-                var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
-                if (toolCdInst2 != null && frames < toolCdInst2.frames && false) {
-                    continue;
-                }
-                if (frames <= 0.0 && toolCdInst2 != null) {
-                    if (toolCdInst2 != null) {
-                        var cdList: Array<tool.Cooldown.ToolCdInst>;
-                        cdList = cast e1Cd2.cdList;
-                        e1Cd2.cdList.remove(toolCdInst2);
-                        toolCdInst2.frames = 0.0;
-                        e1Cd2.fastCheck.remove(toolCdInst2.k);
-                    }
-                } else {
-                    if (toolCdInst2 != null) {
-                        toolCdInst2.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(-1986002944, frames);
-                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                        fastCheck3 = e1Cd2.fastCheck;
-                        e1Cd2.fastCheck.set(e1Cd2.key("dmgAura"), cdInst);
-                        e1Cd2.cdList.push(cdInst);
-                    }
-                }
+                e1Cd2.setF("dmgAura", propsTick * e1Cd.baseFps, false);
             }
         }
         var flag2: Bool;

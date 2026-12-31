@@ -233,8 +233,7 @@ class Crow extends Critter {
                     cd2.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpFpscd2.baseFps, true, null);
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = this.cd;
-                    var getCdObject: CdInst = this.cd._getCdObject(348127232);
-                    var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
+                    var frames: Float = this.cd.getF("lookingBack");
                     var value3: Float;
                     cd3.setF("lookBackLock", (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps, true, null);
                 }
@@ -251,8 +250,7 @@ class Crow extends Critter {
                     } else {
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = this.cd;
-                        var getCdObject2: CdInst = this.cd._getCdObject(343932928);
-                        var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
+                        var frames2: Float = this.cd.getF("picking");
                         var value6: Float;
                         cd7.setF("pickLock", (frames2 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps, true, null);
                     }

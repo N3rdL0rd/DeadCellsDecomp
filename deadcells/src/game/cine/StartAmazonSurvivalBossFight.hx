@@ -40,28 +40,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         var spot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossSpot");
         var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
-        var servanteCd: tool.Cooldown = this.servante.cd;
-        var frames: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(servanteCd.key("deactivated"));
-        var cdInst2: tool.Cooldown.ToolCdInst;
-        if (toolCdInst != null && frames < toolCdInst.frames && false) {
-        } else {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    servanteCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    servanteCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, frames);
-                    servanteCd.fastCheck.set(servanteCd.key("deactivated"), cdInst2);
-                    servanteCd.cdList.push(cdInst2);
-                }
-            }
-        }
+        this.servante.cd.setF("deactivated", 99999.0 * this.servante.cd.baseFps, false);
         this.servante.interruptSkills();
         this.servante.setPosCase(((hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).x + spot.cx), (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
         var servante9: en.mob.AmazonSurvival = this.servante;

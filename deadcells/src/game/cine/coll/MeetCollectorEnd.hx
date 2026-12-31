@@ -92,28 +92,10 @@ class MeetCollectorEnd extends GameCinematic {
 
         curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realX; }, function(realX: Dynamic): Void { curLevelViewport.realX = cast(realX, Float); }, false);
         curLevelViewport.tw.terminate_(function(): Dynamic { return curLevelViewport.realY; }, function(realX: Dynamic): Void { curLevelViewport.realY = cast(realX, Float); }, false);
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item2 in cd2.cdList) {
-            if (item2.k == 155189248) {
-                cd2.cdList.remove(item2);
-                item2.frames = 0.0;
-                item2.cb = null;
-                cd2.fastCheck.remove(item2.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("linearMovement");
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport2.customSlowSpeed = -1.0;
-        var cd3: Cooldown = curLevelViewport2.cd;
-        for (item3 in cd3.cdList) {
-            if (item3.k == 159383552) {
-                cd3.cdList.remove(item3);
-                item3.frames = 0.0;
-                item3.cb = null;
-                cd3.fastCheck.remove(item3.k);
-                break;
-            }
-        }
+        curLevelViewport2.cd.unset("slow");
         var curLevelViewport3: Viewport = pr.Game.ME.curLevel.viewport;
 
         curLevelViewport3.tw.createMs(curLevelViewport3.zoom, 1.0, 0).update(curLevelViewport3.updateSizes);
@@ -325,16 +307,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         this.collector.say(Lang.t.get("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?",null), null, null, null);
@@ -422,16 +395,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -551,16 +515,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         this.collector.lookAt(this.hero);
@@ -662,16 +617,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         var value2: Float;
@@ -1001,16 +947,7 @@ class MeetCollectorEnd extends GameCinematic {
             flag = false;
         }
         if (flag) {
-            var cd2: Cooldown = this.cd;
-            for (item in cd2.cdList) {
-                if (item.k == 171966464) {
-                    cd2.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd2.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("waitForGround");
             this.cm.signal("onGround");
         }
         if (this.cd.has("chargeCell")) {

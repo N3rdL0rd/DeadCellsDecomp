@@ -129,26 +129,7 @@ class Morpher extends en.Mob {
         this.lockAiS(99999.0);
         this.phase = 3;
         this.setLocksAround(cast 10);
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suicide"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(664797184, frames);
-                    cd2.fastCheck.set(cd2.key("suicide"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("suicide", cast(inf1.props.duration, Float) * this.cd.baseFps, false);
         return;
     };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
@@ -280,31 +261,7 @@ class Morpher extends en.Mob {
                         eCd = e.cd;
                         eCd.unset("triggerLock");
                     } else {
-                        var eCd2: tool.Cooldown;
-                        eCd2 = e.cd;
-                        var frames: Float;
-                        frames = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = eCd2.fastCheck.get(eCd2.key("triggerLock"));
-                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                            continue;
-                        }
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                eCd2.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                eCd2.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(662700032, frames);
-                                eCd2.fastCheck.set(eCd2.key("triggerLock"), cdInst);
-                                eCd2.cdList.push(cdInst);
-                            }
-                        }
+                        e.cd.setS("triggerLock", sec, false);
                     }
                 }
             }

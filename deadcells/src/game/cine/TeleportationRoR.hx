@@ -58,41 +58,7 @@ class TeleportationRoR extends GameCinematic {
     public function end(): Void {
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use2, null);
         this.hero.visible = true;
-        var cd2: Cooldown = this.cd;
-        var value: Float = 0.2 * this.cd.baseFps;
-        var destroy: (Void -> Void) = this.destroy;
-        var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-        var getCdObject: CdInst = cd2._getCdObject(268435456);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    cd2.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    cd2.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                cd2.fastCheck.set(libs.Cooldown.getKey("destroy"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    cd2.cdList.push(new CdInst(268435456, frames));
-                }
-            }
-            if (destroy != null) {
-                if (frames <= 0.0) {
-                    destroy();
-                } else {
-                    var getCdObject2: CdInst;
-                    getCdObject2 = cd2._getCdObject(268435456);
-                    if (getCdObject2 == null) {
-                        throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
-                    }
-                    getCdObject2.cb = destroy;
-                }
-            }
-        }
+        this.cd.setS("destroy", 0.2, this.destroy);
         HUD.ME.show(null);
     }
 

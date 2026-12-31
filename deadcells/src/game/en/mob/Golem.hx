@@ -204,8 +204,7 @@ class Golem extends en.Mob {
                 this.tw.createMs(this2.fxPunch.alpha, 0.0, 100.0);
                 this.cancelVelocities();
             };
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
-                this.lockAiS(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
+                this.lockAiS((this.cd.getF("dashing")) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
                 this.tw.createMs(this.fxPunch.alpha, 1.0, 100.0);
                 var reset: tool.Team.TeamIterator;

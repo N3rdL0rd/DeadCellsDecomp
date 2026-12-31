@@ -137,14 +137,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (flag) {
                 var dashDir: Int;
                 dashDir = (this.hero.cd.has("dashedRight" + item.permanentId) ? -1 : 1);
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("autoTransformItem" + item.permanentId));
                 var frames: Float;
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = this.hero.cd.getF("autoTransformItem" + item.permanentId);
                 var timeLeft: Float;
                 timeLeft = frames / this.hero.cd.baseFps;
                 var flag2: Bool;
@@ -153,15 +147,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     heroCd = this.hero.cd;
                     var n: Int;
                     n = -1862270976 | (item.permanentId & 2097151);
-                    var frames: Float;
-                    frames = 0.01 * this.hero.cd.baseFps;
-                    var flag3: Bool;
-                    if (heroCd.fastCheck.exists(n)) {
-                        flag3 = true;
-                    } else {
-                        heroCd._setF(n, frames, false);
-                        flag3 = false;
-                    }
+                    var flag3: Bool = heroCd._hasSetF(n, 0.01 * this.hero.cd.baseFps, false);
                     flag2 = !flag3;
                 } else {
                     flag2 = false;

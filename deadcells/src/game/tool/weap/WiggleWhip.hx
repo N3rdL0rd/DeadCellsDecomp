@@ -385,29 +385,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var tick: Float;
                 tick = cast(super.get_curSkillInf().props.tick, Float);
                 tick *= eCd2.baseFps;
-                var frames: Float;
-                frames = Math.ffloor(tick * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = eCd.fastCheck.get(eCd.key("WiggleChainHit"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                    continue;
-                }
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        eCd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        eCd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(1356857344, frames);
-                        eCd.fastCheck.set(eCd.key("WiggleChainHit"), cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
+                eCd.setF("WiggleChainHit", tick, false);
             }
         }
         for (e in (cast this.owner._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {

@@ -262,33 +262,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         if (k == "changeChainFrame") {
             for (c in this.chains) {
                 c.get_anim().setFrame(Std.random(5));
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
-                var frames: Float;
-                frames = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                fastCheck = cd5.fastCheck;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = cd5.fastCheck.get(cd5.key("changeChainFrame"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                    continue;
-                }
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd5.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd5.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(979369984, frames);
-                        cd5.fastCheck.set(cd5.key("changeChainFrame"), cdInst);
-                        cd5.cdList.push(cdInst);
-                    }
-                }
+                this.cd.setS("changeChainFrame", 0.4, false);
             }
         }
         if (k == "charging") {

@@ -63,7 +63,6 @@ class StompSkeleton extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -83,7 +82,6 @@ class StompSkeleton extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -314,15 +312,7 @@ class StompSkeleton extends en.Mob {
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var n: Int = 2084569088 | (this.__uid & 2097151);
-                var frames: Float = 0.5 * e.cd.baseFps;
-                var flag2: Bool;
-                if (e1Cd.fastCheck.exists(n)) {
-                    flag2 = true;
-                } else {
-                    e1Cd._setF(n, frames, false);
-                    flag2 = false;
-                }
+                var flag2: Bool = e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                 flag = !flag2;
             } else {
                 flag = false;

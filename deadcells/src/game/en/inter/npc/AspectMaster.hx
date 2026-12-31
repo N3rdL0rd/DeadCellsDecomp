@@ -65,7 +65,6 @@ class AspectMaster extends en.inter.Npc {
         var user: User;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         super.onActivate(by, lp);
         if (this._level == null) {
@@ -82,12 +81,7 @@ class AspectMaster extends en.inter.Npc {
                 if (this.lastSay != null) {
                     cd3 = this.cd;
                     cd4 = this.cd;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    if (toolCdInst == null) {
-                        frames = 0.0;
-                    } else {
-                        frames = toolCdInst.frames;
-                    }
+                    frames = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -169,9 +163,7 @@ class AspectMaster extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -186,9 +178,7 @@ class AspectMaster extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames2: Float = this.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -203,9 +193,7 @@ class AspectMaster extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames3: Float = this.cd.getF("keepSaying");
                         cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);

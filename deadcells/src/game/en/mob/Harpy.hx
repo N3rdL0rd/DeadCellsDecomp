@@ -50,7 +50,6 @@ class Harpy extends en.Mob {
         var levelMap2: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var loader: LevelMap;
         var groundYr: Float;
@@ -1018,15 +1017,7 @@ class Harpy extends en.Mob {
             var flag2: Bool;
             if (inRange) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e.__uid & 2097151);
-                var frames: Float = 0.35 * this.cd.baseFps;
-                var flag3: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag3 = true;
-                } else {
-                    cd2._setF(n, frames, false);
-                    flag3 = false;
-                }
+                var flag3: Bool = cd2.hasSetF("chargeHit" + e.__uid, 0.35 * this.cd.baseFps, false);
                 flag2 = !flag3;
             } else {
                 flag2 = false;

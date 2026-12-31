@@ -944,25 +944,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.playChargeSfx(null, null);
             this.sprite.lerpGlowColorTo(16759927, 16730441);
             var cd2: tool.Cooldown = this.cd;
-            var frames2: Float = Math.ffloor(this.laserInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("headPreview"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !(false:Bool)) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1614807040, frames2);
-                        cd2.fastCheck.set(cd2.key("headPreview"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("headPreview", this.laserInf.charge * this.cd.baseFps, (false : Bool));
             announced = false;
             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
@@ -993,25 +975,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             {    var cd3: tool.Cooldown = this.cd;
                 var cd2: tool.Cooldown = this.cd;
                 var baseFps:Float=cast(this.laserInf.props.duration,Float)*this.bossRushModifiers.laserDurationMul*(this.get_diffReduc()*1.1)*cd2.baseFps;
-                var frames3: Float = Math.ffloor(baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("headLaser"));
-                if (toolCdInst == null || !(frames3 < toolCdInst.frames) || !(false:Bool)) {
-                    if (frames3 <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd3.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd3.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames3;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(192937984, frames3);
-                            cd3.fastCheck.set(cd3.key("headLaser"), cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }}
+                cd3.setF("headLaser", baseFps, (false : Bool));}
             {    var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
                 var duration=cast(this.laserInf.props.duration,Float)*this.bossRushModifiers.laserDurationMul*this.get_diffReduc();
                 if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
@@ -1315,25 +1279,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.setAffectS(5, sec);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var frames4: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("screenFlight"));
-            if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !(false:Bool)) {
-                if (frames4 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames4;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1642070016, frames4);
-                        cd2.fastCheck.set(cd2.key("screenFlight"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("screenFlight", cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps, (false : Bool));
             this.dx = cast(inf1.props.speed, Float);
             this.dy = 0.0;
             return;
@@ -2596,25 +2542,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var wallDir: Int = this.get_wallDir();
             this.dx = cast(propsSpeed, Float) * wallDir;
             var arg0Cd: tool.Cooldown = this.cd;
-            var frames5: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("fireBall"));
-            if (toolCdInst == null || !(frames5 < toolCdInst.frames) || !(false:Bool)) {
-                if (frames5 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames5;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1637875712, frames5);
-                        arg0Cd.fastCheck.set(arg0Cd.key("fireBall"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd.setF("fireBall", 10.0 * this.cd.baseFps, (false : Bool));
             var arg0Head: en.mob.boss.dooku.DookuHead = this.head;
             arg0Head.setAndlockSpr(this.dir==1?"dookuHeadRightDownOpen":"dookuHeadLeftDownOpen", this.isOnFireballTravel, this.dir==1?65:115);
         };
@@ -4635,25 +4563,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (rpCooldown.has("throwFireBall")) {
                 rpOn = true;
             } else {
-                rpTime = Math.ffloor(rpTime * 1000.0) / 1000.0;
-                var rpEntry = rpCooldown.fastCheck.get(rpCooldown.key("throwFireBall"));
-                if (!(rpEntry != null && rpTime < rpEntry.frames && false)) {
-                    if (rpTime <= 0.0 && rpEntry != null) {
-                        if (rpEntry != null) {
-                            rpCooldown.cdList.remove(rpEntry);
-                            rpEntry.frames = 0.0;
-                            rpCooldown.fastCheck.remove(rpEntry.k);
-                        }
-                    } else {
-                        if (rpEntry != null) {
-                            rpEntry.frames = rpTime;
-                        } else {
-                            var rpNew = new tool.Cooldown.ToolCdInst(1658847232, rpTime);
-                            rpCooldown.fastCheck.set(rpCooldown.key("throwFireBall"), rpNew);
-                            rpCooldown.cdList.push(rpNew);
-                        }
-                    }
-                }
+                rpCooldown.setF("throwFireBall", rpTime, false);
                 rpOn = false;
             }
             if (!rpOn) {
@@ -4683,25 +4593,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (rpCooldown.has("grabHealTick")) {
                     rpOn = true;
                 } else {
-                    rpTime = Math.ffloor(rpTime * 1000.0) / 1000.0;
-                    var rpEntry = rpCooldown.fastCheck.get(rpCooldown.key("grabHealTick"));
-                    if (!(rpEntry != null && rpTime < rpEntry.frames && false)) {
-                        if (rpTime <= 0.0 && rpEntry != null) {
-                            if (rpEntry != null) {
-                                rpCooldown.cdList.remove(rpEntry);
-                                rpEntry.frames = 0.0;
-                                rpCooldown.fastCheck.remove(rpEntry.k);
-                            }
-                        } else {
-                            if (rpEntry != null) {
-                                rpEntry.frames = rpTime;
-                            } else {
-                                var rpNew = new tool.Cooldown.ToolCdInst(1660944384, rpTime);
-                                rpCooldown.fastCheck.set(rpCooldown.key("grabHealTick"), rpNew);
-                                rpCooldown.cdList.push(rpNew);
-                            }
-                        }
-                    }
+                    rpCooldown.setF("grabHealTick", rpTime, false);
                     rpOn = false;
                 }
                 if (!rpOn) {

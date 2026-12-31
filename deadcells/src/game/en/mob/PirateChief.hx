@@ -270,18 +270,14 @@ class PirateChief extends en.Mob {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("slashHit"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("slashHit");
                 cd3.setF("slashHit", frames / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("slashHit"));
-                var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames2: Float = this.cd.getF("slashHit");
                 cd4.setF("slashHit", frames2 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
         }

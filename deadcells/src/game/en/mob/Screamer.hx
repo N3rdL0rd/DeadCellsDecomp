@@ -275,33 +275,13 @@ class Screamer extends en.Mob {
             this._level.fx.chargeCaster(this, r, 16762368);
         };
             atk.dynOnChargeComplete = function() {
-            var cdInst: tool.Cooldown.ToolCdInst;
             var lifeRatio: Float = this.getLifeRatio();
             this.setElite(false);
             this.eliteWakeUp(null);
             this.eliteAnger();
             this.initLife(this.maxLife * lifeRatio, this.maxLife);
             this.lockAiS(2.0);
-            var arg0Cd: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isScreaming"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(654311424, frames);
-                        arg0Cd.fastCheck.set(arg0Cd.key("isScreaming"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("isScreaming", 2.0, false);
             this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_shout, this, null, null, null);
@@ -341,7 +321,6 @@ class Screamer extends en.Mob {
             atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
             atk.dynOnChargeComplete = () -> {
             var dir: Int;
-            var cdInst: tool.Cooldown.ToolCdInst;
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(this.tcx, Int) + 0.5) * 24.0, (cast(this.tcy, Int) + 0.5) * 24.0, 16737792);
             var tcx2: Int = cast(this.tcx, Int);
             if (this.cx < tcx2) {

@@ -260,11 +260,9 @@ class Spinner extends en.Mob {
     };
         atk.dynOnExecute = function(value: Float): Void {
             this.cd.setF("attacking", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
-            this.setAffectS(6, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
+            this.setAffectS(6, this.cd.getF("attacking") / this.cd.baseFps);
             this.spr.get_anim().play("atk", null, null).loop(null);
-            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
-            this.lockAiS((toolCdInst2 == null ? 0.0 : toolCdInst2.frames) / this.cd.baseFps + 0.2);
+            this.lockAiS(this.cd.getF("attacking") / this.cd.baseFps + 0.2);
             this.spinning = true;
             atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
         };

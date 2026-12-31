@@ -121,40 +121,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var getCdObject: CdInst;
-        var cd2: Cooldown = this.cd;
-        var value3: Float = timeToRun * this.cd.baseFps;
-        var signal: (Void -> Void) = () -> this.cm.signal("running");
-        var frames: Float = Math.ffloor(value3 * 1000.0) / 1000.0;
-        var getCdObject2: CdInst = cd2._getCdObject(541065216);
-        if (getCdObject2 != null && frames < getCdObject2.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject2 != null) {
-                    cd2.cdList.remove(getCdObject2);
-                    getCdObject2.frames = 0.0;
-                    getCdObject2.cb = null;
-                    cd2.fastCheck.remove(getCdObject2.k);
-                }
-            } else {
-                cd2.fastCheck.set(libs.Cooldown.getKey("runningShield"), true);
-                if (getCdObject2 != null) {
-                    getCdObject2.frames = frames;
-                } else {
-                    cd2.cdList.push(new CdInst(541065216, frames));
-                }
-            }
-            if (signal != null) {
-                if (frames <= 0.0) {
-                    this.cm.signal("running");
-                } else {
-                    getCdObject = cd2._getCdObject(541065216);
-                    if (getCdObject == null) {
-                        throw 'cannot bind onComplete(${541065216}): cooldown ${541065216} isn\'t running';
-                    }
-                    getCdObject.cb = signal;
-                }
-            }
-        }
+        this.cd.setS("runningShield", timeToRun, () -> this.cm.signal("running"));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "running");

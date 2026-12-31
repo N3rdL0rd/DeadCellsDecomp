@@ -50,29 +50,7 @@ class CustomSocketConnection {
             if (cd2.has("exponentialWait")) {
                 destroyed = true;
             } else {
-                var frames: Float;
-                frames = Math.ffloor(value * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(cd2.key("exponentialWait"));
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = get2;
-                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(822083584, frames);
-                            cd2.fastCheck.set(cd2.key("exponentialWait"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2.setF("exponentialWait", value, false);
                 destroyed = false;
             }
         } else {

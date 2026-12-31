@@ -301,20 +301,10 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var new_item: tool.InventItem = (item != null ? this.hero.transformInventoryItem(item, null) : null);
             var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
             if (skill != null && this.hero.cd.has("cooldownBeforeTransform" + new_item.permanentId)) {
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + new_item.permanentId));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.hero.cd.getF("cooldownBeforeTransform" + new_item.permanentId);
                 var cdSkill: Float;
                 cdSkill = frames / this.hero.cd.baseFps;
-                var heroCd: tool.Cooldown;
-                heroCd = this.hero.cd;
-                var toolCdInst2: tool.Cooldown.ToolCdInst;
-                toolCdInst2 = heroCd.fastCheck.get(heroCd.key("cooldownBeforeTransform" + new_item.permanentId));
-                if (toolCdInst2 != null) {
-                    heroCd.cdList.remove(toolCdInst2);
-                    toolCdInst2.frames = 0.0;
-                    heroCd.fastCheck.remove(toolCdInst2.k);
-                }
+                this.hero.cd.unset("cooldownBeforeTransform" + new_item.permanentId);
                 skill.startCooldown(cdSkill);
             }
             if (item != null && item.hasTag("PassivePower") && item.posID < this.passivePowers.length) {
@@ -624,32 +614,16 @@ class HeroActiveSkillsManager extends tool.HeroManager {
 
     public function onItemTransformDone(oldItem: tool.InventItem, newItem: tool.InventItem): Void {
         if (this.hero.cd.has("autoTransformItem" + oldItem.permanentId)) {
-            var heroCd2: tool.Cooldown = this.hero.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(heroCd2.key("autoTransformItem" + oldItem.permanentId));
-            if (toolCdInst != null) {
-                heroCd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                heroCd2.fastCheck.remove(toolCdInst.k);
-            }
+            this.hero.cd.unset("autoTransformItem" + oldItem.permanentId);
         }
         if (oldItem.hasTag("AutoTransformInto")) {
             var skill: OldSkill = this.getOldSkill(newItem);
             if (skill != null) {
                 if (this.hero.cd.has("cooldownBeforeTransform" + newItem.permanentId)) {
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + newItem.permanentId));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = this.hero.cd.getF("cooldownBeforeTransform" + newItem.permanentId);
                     var cdSkill: Float;
                     cdSkill = frames / this.hero.cd.baseFps;
-                    var heroCd3: tool.Cooldown;
-                    heroCd3 = this.hero.cd;
-                    var toolCdInst2: tool.Cooldown.ToolCdInst;
-                    toolCdInst2 = heroCd3.fastCheck.get(heroCd3.key("cooldownBeforeTransform" + newItem.permanentId));
-                    if (toolCdInst2 != null) {
-                        heroCd3.cdList.remove(toolCdInst2);
-                        toolCdInst2.frames = 0.0;
-                        heroCd3.fastCheck.remove(toolCdInst2.k);
-                    }
+                    this.hero.cd.unset("cooldownBeforeTransform" + newItem.permanentId);
                     skill.startCooldown(cdSkill);
                 } else {
                     skill.resetCoolDown();

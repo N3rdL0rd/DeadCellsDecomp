@@ -1984,9 +1984,7 @@ import ui.hud.MiniMap;
                 cd2 = gameHero.cd;
                 var cd3: tool.Cooldown;
                 cd3 = gameHero.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = gameHero.cd.fastCheck.get(gameHero.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = gameHero.cd.getF("keepSaying");
                 var value: Float;
                 cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
@@ -3635,16 +3633,7 @@ import ui.hud.MiniMap;
                     switch (e.a) {
                         case 88:
                             var levelCd: Cooldown = e.level.cd;
-                            var n32: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames: Float = 0.09 * e.level.cd.baseFps;
-                            var exists2: Bool = levelCd.fastCheck.exists(n32);
-                            var exists: Bool;
-                            if (exists2) {
-                                exists = true;
-                            } else {
-                                levelCd._setF(n32, frames, true, null);
-                                exists = false;
-                            }
+                            var exists: Bool = levelCd.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists) {
                                 var levelMap2: LevelMap = e.level.map;
                                 var bit=5; var index=e.cx+e.cy*levelMap2.wid; var hasSpot:Bool; if(index>=levelMap2.fastSpots.length){hasSpot=false;}else{ var spot=levelMap2.fastSpots[index]; if(spot!=null){if(((bit>31?spot.high:spot.low)&(1<<bit))==0) hasSpot=false;else hasSpot=true;
@@ -3654,7 +3643,7 @@ import ui.hud.MiniMap;
                                 }
                                 var levelFx: Fx = e.level.fx;
                                 levelFx.aoeFire((e.cx+0.5)*24.0,((e.cy+1)*24:Float)-(hasSpot?16.799999999999997:0.0),e.prevAffect==94);
-                                var exists3:Bool = e.level.cd.fastCheck.exists(759169024 | ((e.cx+e.cy*e.level.map.wid)&4194303));
+                                var exists3:Bool = e.level.cd.has("aoeLight" + (e.cx + e.cy * e.level.map.wid));
                                 if (!exists3) {
                                     var levelCd4: Cooldown = e.level.cd;
                                     {var key:Int=759169024 | ((e.cx+e.cy*e.level.map.wid)&4194303);var cd3=e.level.cd;levelCd4._setF(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
@@ -3664,16 +3653,7 @@ import ui.hud.MiniMap;
                             }
                         case 90:
                             var levelCd5: Cooldown = e.level.cd;
-                            var n33: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames2: Float = 0.09 * e.level.cd.baseFps;
-                            var exists4: Bool = levelCd5.fastCheck.exists(n33);
-                            var exists3: Bool;
-                            if (exists4) {
-                                exists3 = true;
-                            } else {
-                                levelCd5._setF(n33, frames2, true, null);
-                                exists3 = false;
-                            }
+                            var exists3: Bool = levelCd5.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists3) {
                                 var value9: Float = e.frames / 60.0;
                                 var levelAreaAffect:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx-1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect2:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx+1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect3:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect4:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
@@ -3682,32 +3662,14 @@ import ui.hud.MiniMap;
                             }
                         case 92:
                             var levelCd7: Cooldown = e.level.cd;
-                            var n34: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames3: Float = 0.09 * e.level.cd.baseFps;
-                            var exists5: Bool = levelCd7.fastCheck.exists(n34);
-                            var exists10: Bool;
-                            if (exists5) {
-                                exists10 = true;
-                            } else {
-                                levelCd7._setF(n34, frames3, true, null);
-                                exists10 = false;
-                            }
+                            var exists10: Bool = levelCd7.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists10) {
                                 var levelFx3: Fx = e.level.fx;
                                 levelFx3.aoeIce((e.cx+0.5)*24.0,(e.cy+0.5)*24.0);
                             }
                         case 93:
                             var levelCd9: Cooldown = e.level.cd;
-                            var n35: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames4: Float = 0.09 * e.level.cd.baseFps;
-                            var exists6: Bool = levelCd9.fastCheck.exists(n35);
-                            var exists11: Bool;
-                            if (exists6) {
-                                exists11 = true;
-                            } else {
-                                levelCd9._setF(n35, frames4, true, null);
-                                exists11 = false;
-                            }
+                            var exists11: Bool = levelCd9.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists11) {
                                 var levelFx4: Fx = e.level.fx;
                                 levelFx4.aoeElectricity((e.cx+0.5)*24.0,(e.cy+0.5)*24.0);
@@ -3718,16 +3680,7 @@ import ui.hud.MiniMap;
                             }
                         case 94:
                             var levelCd11: Cooldown = e.level.cd;
-                            var n36: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames5: Float = 0.09 * e.level.cd.baseFps;
-                            var exists7: Bool = levelCd11.fastCheck.exists(n36);
-                            var exists12: Bool;
-                            if (exists7) {
-                                exists12 = true;
-                            } else {
-                                levelCd11._setF(n36, frames5, true, null);
-                                exists12 = false;
-                            }
+                            var exists12: Bool = levelCd11.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists12) {
                                 var levelMap4:LevelMap=e.level.map;var bit2=5;var index2=e.cx+e.cy*levelMap4.wid;var flag7:Bool;if(index2>=levelMap4.fastSpots.length){flag7=false;}else{var spot2=levelMap4.fastSpots[index2];if(spot2!=null){if(((bit2>31?spot2.high:spot2.low)&(1<<bit2))==0) flag7=false;else flag7=true;}else flag7=false;}
                                 var levelFx6: Fx = e.level.fx;
@@ -3735,16 +3688,7 @@ import ui.hud.MiniMap;
                             }
                         case 119:
                             var levelCd13: Cooldown = e.level.cd;
-                            var n37: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames6: Float = 0.4 * e.level.cd.baseFps;
-                            var exists8: Bool = levelCd13.fastCheck.exists(n37);
-                            var exists13: Bool;
-                            if (exists8) {
-                                exists13 = true;
-                            } else {
-                                levelCd13._setF(n37, frames6, true, null);
-                                exists13 = false;
-                            }
+                            var exists13: Bool = levelCd13.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.4 * e.level.cd.baseFps);
                             if (!exists13) {
                                 var value14: Float = e.frames / 60.0;
                                 var levelAreaAffect5:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx-1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect6:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx+1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect7:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect8:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
@@ -3753,16 +3697,7 @@ import ui.hud.MiniMap;
                             }
                         case 137:
                             var levelCd15: Cooldown = e.level.cd;
-                            var n38: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                            var frames7: Float = 0.09 * e.level.cd.baseFps;
-                            var exists9: Bool = levelCd15.fastCheck.exists(n38);
-                            var exists14: Bool;
-                            if (exists9) {
-                                exists14 = true;
-                            } else {
-                                levelCd15._setF(n38, frames7, true, null);
-                                exists14 = false;
-                            }
+                            var exists14: Bool = levelCd15.hasSetF("aoeFx" + (e.cx + e.cy * e.level.map.wid), 0.09 * e.level.cd.baseFps);
                             if (!exists14) {
                                 var levelFx8: Fx = e.level.fx;
                                 levelFx8.aoeOil((e.cx+0.5)*24.0,(e.cy+1)*24,52977,24045);
@@ -3771,16 +3706,7 @@ import ui.hud.MiniMap;
                     var notExists: Bool;
                     if(e.a==88){
                         var levelCd17: Cooldown = e.level.cd;
-                        var n39: Int = 0 | ((e.cx+e.cy*e.level.map.wid)&4194303);
-                        var frames: Float = 0.15 * e.level.cd.baseFps;
-                        var exists10: Bool = levelCd17.fastCheck.exists(n39);
-                        var exists: Bool;
-                        if (exists10) {
-                            exists = true;
-                        } else {
-                            levelCd17._setF(n39, frames, true, null);
-                            exists = false;
-                        }
+                        var exists: Bool = levelCd17.hasSetF("propag" + (e.cx + e.cy * e.level.map.wid), 0.15 * e.level.cd.baseFps);
                         notExists = !exists;
                     } else {
                         notExists = false;
@@ -4131,28 +4057,7 @@ import ui.hud.MiniMap;
                             value4 = 1.0;
                         }
                         entityB.dx += dx * value4;
-                        var entityBCd: tool.Cooldown = entityB.cd;
-                        var n: Int = 1709178880 | (entityA.__uid & 2097151);
-                        var frames: Float = Math.ffloor(0.1 * entityB.cd.baseFps * 1000.0) / 1000.0;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = entityBCd.fastCheck.get(n);
-                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                            continue;
-                        }
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                entityBCd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                entityBCd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(n, frames);
-                                entityBCd.fastCheck.set(n, cdInst);
-                                entityBCd.cdList.push(cdInst);
-                            }
-                        }
+                        entityB.cd.setF("repeled" + entityA.__uid, 0.1 * entityB.cd.baseFps, false);
                     }
                 }
             }
@@ -5597,26 +5502,8 @@ import ui.hud.MiniMap;
                                         if(bossRushDookuBeast||trainingDookuBeast){
                                             this.delayer.addF(null, function() {
                                                 for (dookuManager in (cast this.entitiesByClass.get(23126) : Array<en.DookuManager>)) {
-                                                    var dookuManagerCd: tool.Cooldown = dookuManager.cd;
-                                                    var cdTime:Float=0.0;        var frames: Float = Math.ffloor(cdTime * 1000.0) / 1000.0;
-                                                    var toolCdInst: tool.Cooldown.ToolCdInst = dookuManagerCd.fastCheck.get(dookuManagerCd.key("dookuNextPhaseInstant"));
-                                                    if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
-                                                        if (frames <= 0.0 && toolCdInst != null) {
-                                                            if (toolCdInst != null) {
-                                                                dookuManagerCd.cdList.remove(toolCdInst);
-                                                                toolCdInst.frames = 0.0;
-                                                                dookuManagerCd.fastCheck.remove(toolCdInst.k);
-                                                            }
-                                                        } else {
-                                                            if (toolCdInst != null) {
-                                                                toolCdInst.frames = frames;
-                                                            } else {
-                                                                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(799014912, frames);
-                                                                dookuManagerCd.fastCheck.set(dookuManagerCd.key("dookuNextPhaseInstant"), cdInst);
-                                                                dookuManagerCd.cdList.push(cdInst);
-                                                            }
-                                                        }
-                                                    }}
+                                                    var cdTime:Float=0.0;        
+                                                    dookuManager.cd.setF("dookuNextPhaseInstant", cdTime, false);}
                                             }, 1.0);
                                         }else{                                        if (cineTrans != null) {                                            cineTrans.entranceWalk(this.lastHeroCX, r.x + m.cx, null);                                        }}
                                     case "fall":

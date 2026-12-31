@@ -182,8 +182,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         super.fixedUpdate();
         var flag: Bool;
         if (this.owner.cd.has("perfectHalberdHitDelay")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("perfectHalberdHitDelay"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.owner.cd.getF("perfectHalberdHitDelay");
             flag = frames / this.owner.cd.baseFps < 0.5;
         } else {
             flag = false;

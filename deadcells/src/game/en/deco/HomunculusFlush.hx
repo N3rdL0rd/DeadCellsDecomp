@@ -275,34 +275,7 @@ class HomunculusFlush extends en.Deco {
                 rand2 = 2.0 + Math.random() * 4.0;
                 var baseFps: Float;
                 baseFps = e2Cd2.baseFps;
-                var ffloor: Float;
-                ffloor = Math.ffloor(rand2 * e2Cd2.baseFps * 1000.0);
-                var frames: Float;
-                frames = ffloor / 1000.0;
-                var fastCheck: haxe.ds.IntMap<Dynamic>;
-                fastCheck = e2Cd.fastCheck;
-                var get5: Dynamic;
-                get5 = e2Cd.fastCheck.get(e2Cd.key("alive"));
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = get5;
-                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            e2Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            e2Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
-                            e2Cd.fastCheck.set(e2Cd.key("alive"), cdInst);
-                            e2Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                e2Cd.setF("alive", rand2 * e2Cd2.baseFps, false);
                 e.isAlwaysUpdated = true;
             }
         }

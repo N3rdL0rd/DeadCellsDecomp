@@ -118,14 +118,7 @@ class Boomerang extends Entity {
         }
         var cd2: tool.Cooldown = this.cd;
         var n: Int = -1681915904 | (e.__uid & 2097151);
-        var frames: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, false);
-            flag = false;
-        }
+        var flag: Bool = cd2._hasSetF(n, cast(this.inf.props.tick, Float) * this.cd.baseFps, false);
         if (!flag && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("blood", 99999.0 * this.cd.baseFps, false);

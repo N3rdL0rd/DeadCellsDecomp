@@ -122,16 +122,8 @@ class Flail extends Entity {
                 cd2 = this.cd;
                 var n: Int;
                 n = -1600126976 | (e.__uid & 2097151);
-                var frames: Float;
                 var checkedCd470 = this.cd;
-                frames = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
-                var flag: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag = true;
-                } else {
-                    cd2._setF(n, frames, false);
-                    flag = false;
-                }
+                var flag: Bool = cd2._hasSetF(n, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps, false);
                 if (!flag) {
                     var owner3: en.mob.OrbLauncher;
                     owner3 = this.owner;
@@ -225,16 +217,8 @@ class Flail extends Entity {
                         cd3 = this.cd;
                         var n2: Int;
                         n2 = -1600126976 | (e.__uid & 2097151);
-                        var frames: Float;
                         var checkedCd5660 = this.cd;
-                        frames = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
-                        var flag4: Bool;
-                        if (cd3.fastCheck.exists(n2)) {
-                            flag4 = true;
-                        } else {
-                            cd3._setF(n2, frames, false);
-                            flag4 = false;
-                        }
+                        var flag4: Bool = cd3._hasSetF(n2, cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps, false);
                         flag3 = !flag4;
                     } else {
                         flag3 = false;

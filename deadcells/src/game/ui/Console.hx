@@ -478,30 +478,7 @@ class Console extends h2d.Console {
                 heroCd2 = hero3.cd;
                 var baseFps: Float;
                 baseFps = heroCd2.baseFps;
-                var frames: Float;
-                frames = Math.ffloor(s * baseFps * 1000.0) / 1000.0;
-                var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                fastCheck = heroCd.fastCheck;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = fastCheck.get(n5);
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                } else
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        heroCd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        heroCd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(n5, frames);
-                        heroCd.fastCheck.set(n5, cdInst);
-                        heroCd.cdList.push(cdInst);
-                    }
-                }
+                heroCd._setF(n5, s * baseFps, false);
             }
         });
         super.addAlias("testCd", "testCooldown");

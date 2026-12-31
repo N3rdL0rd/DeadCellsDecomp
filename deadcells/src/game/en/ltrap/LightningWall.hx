@@ -381,8 +381,7 @@ class LightningWall extends en.LevelTrap {
         }
         var flag: Bool;
         if (this.cd.has("charging")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
-            var frames: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
+            var frames: Float = this.cd.getF("charging");
             flag = frames / this.cd.baseFps <= (cast 0) * 0.5;
         } else {
             flag = false;

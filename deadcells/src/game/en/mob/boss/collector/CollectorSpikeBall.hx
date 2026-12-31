@@ -289,14 +289,7 @@ class CollectorSpikeBall extends Entity {
             if (flag) {
                 var o1Cd: tool.Cooldown = o.cd;
                 var n: Int = -1583349760 | (this.__uid & 2097151);
-                var frames: Float = 0.5 * o.cd.baseFps;
-                var flag9: Bool;
-                if (o1Cd.fastCheck.exists(n)) {
-                    flag9 = true;
-                } else {
-                    o1Cd._setF(n, frames, false);
-                    flag9 = false;
-                }
+                var flag9: Bool = o1Cd._hasSetF(n, 0.5 * o.cd.baseFps, false);
                 flag8 = !flag9;
             } else {
                 flag8 = false;

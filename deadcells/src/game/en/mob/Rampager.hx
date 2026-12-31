@@ -49,12 +49,7 @@ class Rampager extends en.Mob {
         this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("teleJumping");
         } else {
             return false;
         }

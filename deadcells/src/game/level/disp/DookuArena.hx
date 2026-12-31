@@ -623,16 +623,7 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function stopThunder(): Void {
-        var cd2: Cooldown = this.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 654311424) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        this.cd.unset("thunderSoundDelay");
         var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuLightningFlashes"));
         var values: Array<Float> = (truelleData == null ? null : truelleData.value0);
         var n: Int = Std.int(values[1] * 2.0);

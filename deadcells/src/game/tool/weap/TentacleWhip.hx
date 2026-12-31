@@ -269,13 +269,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
-        if (toolCdInst != null) {
-            ownerCd.cdList.remove(toolCdInst);
-            toolCdInst.frames = 0.0;
-            ownerCd.fastCheck.remove(toolCdInst.k);
-        }
+        this.owner.cd.unset("tentacleWhipPulling" + this.item.permanentId);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.get_cycle() == 0) {
             this.launchTentacle(super.get_curSkillInf());
@@ -1148,13 +1142,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.hookX = null;
         this.owner.removeAllAffects(4);
         this.owner.spr.get_anim().stopWithStateAnims();
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
-        if (toolCdInst != null) {
-            ownerCd.cdList.remove(toolCdInst);
-            toolCdInst.frames = 0.0;
-            ownerCd.fastCheck.remove(toolCdInst.k);
-        }
+        this.owner.cd.unset("tentacleWhipPulling" + this.item.permanentId);
         if (super.get_cycle() != 2) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var n: Int = 1455423488 | (this.item.permanentId & 2097151);

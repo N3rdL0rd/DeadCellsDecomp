@@ -167,9 +167,7 @@ class SewerCreature extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames: Float = this.cd.getF("keepSaying");
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -194,9 +192,7 @@ class SewerCreature extends en.inter.Npc {
                             cd4 = this.cd;
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
-                            var toolCdInst: tool.Cooldown.ToolCdInst;
-                            toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                            var frames2: Float = this.cd.getF("keepSaying");
                             cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -214,9 +210,7 @@ class SewerCreature extends en.inter.Npc {
                     cd6 = h2.cd;
                     var cd7: tool.Cooldown;
                     cd7 = h2.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                    var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames3: Float = h2.cd.getF("keepSaying");
                     cd6.setF("keepSaying", frames3 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
                     h2.lastSay.hideBg();
                     h2.lastSay.tf.set_textColor(16777215);
@@ -278,9 +272,7 @@ class SewerCreature extends en.inter.Npc {
                         cd4 = h2.cd;
                         var cd5: tool.Cooldown;
                         cd5 = h2.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames2: Float = h2.cd.getF("keepSaying");
                         cd4.setF("keepSaying", frames2 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);

@@ -645,25 +645,7 @@ class Spiker extends en.Mob {
         if (arg0Cd.has("landFx")) {
             value = true;
         } else {
-            var frames: Float = Math.ffloor(value2 * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("landFx"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, frames);
-                        arg0Cd.fastCheck.set(arg0Cd.key("landFx"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd.setF("landFx", value2, false);
             value = false;
         }
         if (!value) {

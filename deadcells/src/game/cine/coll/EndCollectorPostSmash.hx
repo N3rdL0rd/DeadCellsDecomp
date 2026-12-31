@@ -327,16 +327,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.onDisposeCb = function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (centerFactorX in cd2.cdList) {
-            if (centerFactorX.k == 159383552) {
-                cd2.cdList.remove(centerFactorX);
-                centerFactorX.frames = 0.0;
-                centerFactorX.cb = null;
-                cd2.fastCheck.remove(centerFactorX.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         var arg0EndMask: h2d.Graphics = this.endMask;
         if (arg0EndMask != null && arg0EndMask.parent != null) {
             arg0EndMask.parent.removeChild(arg0EndMask);

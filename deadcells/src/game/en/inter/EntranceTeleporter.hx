@@ -100,9 +100,7 @@ class EntranceTeleporter extends en.Interactive {
                 hCd = h.cd;
                 var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = h.cd.fastCheck.get(h.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = h.cd.getF("keepSaying");
                 hCd.setF("keepSaying", frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);

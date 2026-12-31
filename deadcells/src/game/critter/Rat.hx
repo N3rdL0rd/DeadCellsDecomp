@@ -309,17 +309,7 @@ class Rat extends Critter {
                     var n7: Int = (this : Critter).dir * -1;
                     @:bypassAccessor (this : Critter).dir = n7 > 0 ? 1 : (n7 < 0 ? -1 : (this : Critter).dir);
                     }
-                    var cd9: Cooldown = this.cd;
-                    for (item in cd9.cdList) {
-                        if (item.k == 373293056) {
-                            var cdList: Array<CdInst> = cast cd9.cdList;
-                            cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd9.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("moving");
                 } else {
                     if (!this.cd.has("switchDir")) {
                     {
@@ -339,8 +329,7 @@ class Rat extends Critter {
                 cd11.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpCd.baseFps, true, null);
                 var cd12: Cooldown = this.cd;
                 var cd13: Cooldown = this.cd;
-                var getCdObject: CdInst = this.cd._getCdObject(348127232);
-                var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
+                var frames: Float = this.cd.getF("lookingBack");
                 var value10: Float;
                 cd12.setF("lookBackLock", (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, true, null);
             }
@@ -350,8 +339,7 @@ class Rat extends Critter {
                 cd14.setF("sitting", (0.5 + Math.random() * 1.5) * rpCd.baseFps, true, null);
                 var cd15: Cooldown = this.cd;
                 var cd16: Cooldown = this.cd;
-                var getCdObject2: CdInst = this.cd._getCdObject(377487360);
-                var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
+                var frames2: Float = this.cd.getF("sitting");
                 var value11: Float;
                 cd15.setF("sitLock", (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, true, null);
             }
@@ -362,14 +350,12 @@ class Rat extends Critter {
                 cd17.setF("moving", (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, true, null);
                 var cd18: Cooldown = this.cd;
                 var cd19: Cooldown = this.cd;
-                var getCdObject3: CdInst = this.cd._getCdObject(373293056);
-                var frames3: Float = (getCdObject3 == null ? 0.0 : getCdObject3.frames);
+                var frames3: Float = this.cd.getF("moving");
                 var value12: Float;
                 cd18.setF("moveLock", (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, true, null);
                 var cd20: Cooldown = this.cd;
                 var cd21: Cooldown = this.cd;
-                var getCdObject4: CdInst = this.cd._getCdObject(373293056);
-                var frames4: Float = (getCdObject4 == null ? 0.0 : getCdObject4.frames);
+                var frames4: Float = this.cd.getF("moving");
                 var value13: Float;
                 cd20.setF("sitLock", (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, true, null);
             }

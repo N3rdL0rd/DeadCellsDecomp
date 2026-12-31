@@ -154,16 +154,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         var cdInst: CdInst;
@@ -502,16 +493,7 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.viewport.cancelShake();
     }, 0, null);
         this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (dir in arg0Cd.cdList) {
-            if (dir.k == 830472192) {
-                arg0Cd.cdList.remove(dir);
-                dir.frames = 0.0;
-                dir.cb = null;
-                arg0Cd.fastCheck.remove(dir.k);
-                break;
-            }
-        }
+        this.cd.unset("dash");
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 600, null);
@@ -666,13 +648,7 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
             var cd3: Cooldown = this.cd;
             var flag2: Bool;
-            var frames: Float = 0.06 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(#if deadcells_windows 845152256 #else 843055104 #end)) {
-                flag2 = true;
-            } else {
-                cd3._setF(#if deadcells_windows 845152256 #else 843055104 #end, frames, true, null);
-                flag2 = false;
-            }
+            flag2 = cd3._hasSetF(#if deadcells_windows 845152256 #else 843055104 #end, 0.06 * this.cd.baseFps);
             if (flag2) {
                 tool.OnionSkin.fromEntity(this.hero, null, 16711680, 0.15);
                 tool.OnionSkin.fromEntity(this.king, null, 16711680, 0.15);

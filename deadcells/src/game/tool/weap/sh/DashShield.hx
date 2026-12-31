@@ -1225,39 +1225,12 @@ class DashShield extends tool.weap.BaseShield {
                     var value84: Float;
                     value84 = 0.6 * this.owner.cd.baseFps;
                     var exists: Bool;
-                    exists = ownerCd.fastCheck.exists(n56);
+                    exists = ownerCd.has("dashShieldHit" + e2.__uid);
                     var exists2: Bool;
                     if (exists) {
                         exists2 = true;
                     } else {
-                        var ffloor: Float;
-                        ffloor = Math.ffloor(value84 * 1000.0);
-                        var frames: Float;
-                        frames = ffloor / 1000.0;
-                        var get2: Dynamic;
-                        get2 = ownerCd.fastCheck.get(n56);
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = get2;
-                        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                            if (frames <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    var cdList: Array<tool.Cooldown.ToolCdInst>;
-                                    cdList = cast ownerCd.cdList;
-                                    ownerCd.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    ownerCd.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst;
-                                    cdInst = new tool.Cooldown.ToolCdInst(n56, frames);
-                                    ownerCd.fastCheck.set(n56, cdInst);
-                                    ownerCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        ownerCd._setF(n56, value84, false);
                         exists2 = false;
                     }
                     if (!exists2) {

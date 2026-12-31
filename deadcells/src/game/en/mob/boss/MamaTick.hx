@@ -779,7 +779,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var curDir: Int = this.dir;
         if (this.cd.has("harvest")) {
-            var frames: Float;
             if (!super.moveBlocked()) {
                 var prevX: Float = (this.cx + this.xr) * 24.0;
                 var x = (this.cx + this.xr) * 24.0 + this.dir * cast(this.harvestInf.props.distance, Float) * 24.0 / cast(this.harvestInf.props.duration, Float) / 30.0 * super.getMoveSpeedMul();
@@ -1033,32 +1032,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     harvestInfProps = harvestInf2.props;
                     var tick: Null<Float> = harvestInfProps.tick;
                     var value5: Float = cast(tick, Float) * e.cd.baseFps;
-                        var frames: Float;
                     var flag3: Bool;
                     if (e1Cd2.has("MamaTickHarvest")) {
                         flag3 = true;
                     } else {
-                        frames = Math.ffloor(value5 * 1000.0) / 1000.0;
-                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = fastCheck3.get(1816133632);
-                        if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
-                            if (frames <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    e1Cd2.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    e1Cd2.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1816133632, frames);
-                                    var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
-                                    fastCheck4.set(1816133632, cdInst);
-                                    e1Cd2.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        e1Cd2.setF("MamaTickHarvest", value5, false);
                         flag3 = false;
                     }
                     flag2 = !flag3;

@@ -52,41 +52,7 @@ class Teleportation extends GameCinematic {
         this.hero.setPosCase(this.to.cx, this.to.cy - 1, null, null);
         this.hero.onTeleportation();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
-        var cd2: Cooldown = this.cd;
-        var value: Float = 0.35 * this.cd.baseFps;
-        var end: (Void -> Void) = this.end;
-        var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-        var getCdObject: CdInst = cd2._getCdObject(805306368);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    cd2.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    cd2.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                cd2.fastCheck.set(libs.Cooldown.getKey("end"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    cd2.cdList.push(new CdInst(805306368, frames));
-                }
-            }
-            if (end != null) {
-                if (frames <= 0.0) {
-                    end();
-                } else {
-                    var getCdObject2: CdInst;
-                    getCdObject2 = cd2._getCdObject(805306368);
-                    if (getCdObject2 == null) {
-                        throw 'cannot bind onComplete(${805306368}): cooldown ${805306368} isn\'t running';
-                    }
-                    getCdObject2.cb = end;
-                }
-            }
-        }
+        this.cd.setS("end", 0.35, this.end);
         for (e in (cast this.hero._level.entitiesByClass.get(584) : Array<en.TwitchPet>)) {
             e.onHeroTeleport();
         }
@@ -95,46 +61,12 @@ class Teleportation extends GameCinematic {
     }
 
     public function end(): Void {
-        var getCdObject: CdInst;
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use2, null);
         this.hero.visible = true;
         if (Std.is(this.to, en.inter.Teleport)) {
             pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);
         }
-        var cd2: Cooldown = this.cd;
-        var value: Float = 0.2 * this.cd.baseFps;
-        var destroy: (Void -> Void) = this.destroy;
-        var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-        var getCdObject2: CdInst = cd2._getCdObject(268435456);
-        if (getCdObject2 != null && frames < getCdObject2.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject2 != null) {
-                    cd2.cdList.remove(getCdObject2);
-                    getCdObject2.frames = 0.0;
-                    getCdObject2.cb = null;
-                    cd2.fastCheck.remove(getCdObject2.k);
-                }
-            } else {
-                cd2.fastCheck.set(libs.Cooldown.getKey("destroy"), true);
-                if (getCdObject2 != null) {
-                    getCdObject2.frames = frames;
-                } else {
-                    cd2.cdList.push(new CdInst(268435456, frames));
-                }
-            }
-            if (destroy != null) {
-                if (frames <= 0.0) {
-                    destroy();
-                } else {
-                    getCdObject = cd2._getCdObject(268435456);
-                    if (getCdObject == null) {
-                        throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
-                    }
-                    getCdObject.cb = destroy;
-                }
-            }
-        }
+        this.cd.setS("destroy", 0.2, this.destroy);
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, false);

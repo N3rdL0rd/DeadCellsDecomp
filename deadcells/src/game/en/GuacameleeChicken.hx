@@ -26,26 +26,7 @@ class GuacameleeChicken extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var rand: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
-        var frames: Float = Math.ffloor(rand * cd3.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("chickenJumpOffScreen"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 845152256 #else 843055104 #end, frames);
-                    cd2.fastCheck.set(cd2.key("chickenJumpOffScreen"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2.setF("chickenJumpOffScreen", rand * cd3.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_jump, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

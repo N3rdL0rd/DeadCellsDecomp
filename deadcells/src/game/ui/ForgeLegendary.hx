@@ -673,17 +673,7 @@ class ForgeLegendary extends Process {
             }
             if (isPressedDir) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var cd2: Cooldown;
-                    cd2 = this.cd;
-                    for (item in cd2.cdList) {
-                        if (item.k == 75497472) {
-                            cd2.cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd2.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("nopeEffect");
                     var flowBox: FlowBox;
                     flowBox = this.choices[this.currentIdx].f;
                     flowBox.x = this.cpBaseX;
@@ -708,17 +698,7 @@ class ForgeLegendary extends Process {
             }
             if (isPressedDir2) {
                 if (!Math.isNaN(this.cpBaseX)) {
-                    var cd5: Cooldown;
-                    cd5 = this.cd;
-                    for (item2 in cd5.cdList) {
-                        if (item2.k == 75497472) {
-                            cd5.cdList.remove(item2);
-                            item2.frames = 0.0;
-                            item2.cb = null;
-                            cd5.fastCheck.remove(item2.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("nopeEffect");
                     var flowBox: FlowBox;
                     flowBox = this.choices[this.currentIdx].f;
                     flowBox.x = this.cpBaseX;
@@ -742,17 +722,7 @@ class ForgeLegendary extends Process {
                 flag = false;
             }
             if (flag) {
-                var cd8: Cooldown;
-                cd8 = this.cd;
-                for (item3 in cd8.cdList) {
-                    if (item3.k == 218103808) {
-                        cd8.cdList.remove(item3);
-                        item3.frames = 0.0;
-                        item3.cb = null;
-                        cd8.fastCheck.remove(item3.k);
-                        break;
-                    }
-                }
+                this.cd.unset("fast");
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller10.isDown(14);
@@ -762,28 +732,8 @@ class ForgeLegendary extends Process {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isDown2: Bool = controller3.isDown(14);
             if (!isDown2 && !this.isPush) {
-                var cd9: Cooldown;
-                cd9 = this.cd;
-                for (item4 in cd9.cdList) {
-                    if (item4.k == 494927872) {
-                        cd9.cdList.remove(item4);
-                        item4.frames = 0.0;
-                        item4.cb = null;
-                        cd9.fastCheck.remove(item4.k);
-                        break;
-                    }
-                }
-                var cd10: Cooldown;
-                cd10 = this.cd;
-                for (item5 in cd10.cdList) {
-                    if (item5.k == 499122176) {
-                        cd10.cdList.remove(item5);
-                        item5.frames = 0.0;
-                        item5.cb = null;
-                        cd10.fastCheck.remove(item5.k);
-                        break;
-                    }
-                }
+                this.cd.unset("selectLock");
+                this.cd.unset("sFast");
                 this.invests = 0;
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;

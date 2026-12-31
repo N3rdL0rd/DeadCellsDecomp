@@ -98,7 +98,6 @@ class Librarian extends en.Mob {
         var framesToSec: Float;
         var flag: Bool;
         var flag2: Bool;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var value: Float;
         var relativeTo2: Entity;
         var value2: Float;
@@ -125,25 +124,7 @@ class Librarian extends en.Mob {
         if (cd2.has("chargeLaserBeam")) {
             flag2 = true;
         } else {
-            var frames: Float = Math.ffloor(value3 * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("chargeLaserBeam"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(2080374784, frames);
-                        cd2.fastCheck.set(cd2.key("chargeLaserBeam"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("chargeLaserBeam", value3, false);
             flag2 = false;
         }
         if (!flag2) {
@@ -180,7 +161,6 @@ class Librarian extends en.Mob {
         this._level.fx.attachToEntity(p, this, null, null);
     };
         this.laserBeamSkill.dynOnExecute = (r) -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
 
         var value6: Float;

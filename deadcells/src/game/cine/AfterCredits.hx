@@ -64,16 +64,7 @@ class AfterCredits extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hom, null);

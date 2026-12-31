@@ -77,12 +77,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var frames: Float = 1.0 - this.cd._getRatio(this.cd.key("active"));
         var flag: Bool;
         if (frames > 0.2) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("active");
             frames /= this.cd.baseFps;
             flag = frames > 0.05;
         } else {

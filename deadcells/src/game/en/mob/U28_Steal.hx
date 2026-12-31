@@ -400,26 +400,7 @@ class U28_Steal extends en.Mob {
         this.get_mvWalk().hJump(cast(this.jumpBack.data, Int) * cast(inf5.props.move, Float), cast(inf5.props.height, Float), 3.0 / (cast(inf5.props.move, Float) / 5.0), true);
         this.jumpBack.playReleaseSfx(null, null);
         this.setAffectS(63, 0.6);
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("wait"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(618659840, frames);
-                    cd2.fastCheck.set(cd2.key("wait"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("wait", 0.8 * this.cd.baseFps, false);
         this.cd.setF("jump", 0.8 * this.cd.baseFps, false);
         this.comboHit = false;
         this.nextIsJumpBack = false;

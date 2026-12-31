@@ -531,12 +531,7 @@ class Crusher extends en.Active {
                         cd4.setF("charging", cast(itemData3.props.effectCharge, Float) * cd5.baseFps, false);
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
-                        if (toolCdInst == null) {
-                            frames = 0.0;
-                        } else {
-                            frames = toolCdInst.frames;
-                        }
+                        frames = this.cd.getF("charging");
                         var value2: Float = frames / this.cd.baseFps;
                         if (this.item == null) {
                             itemData4 = null;

@@ -92,16 +92,7 @@ class Revealed extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.cd.has("waitForFall") && this.hero.dy > 0.0) {
-            var cd2: Cooldown = this.cd;
-            for (item in cd2.cdList) {
-                if (item.k == 591396864) {
-                    cd2.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd2.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("waitForFall");
             this.cm.signal("startFall");
         }
         var flag: Bool;
@@ -152,16 +143,7 @@ class Revealed extends GameCinematic {
             flag = false;
         }
         if (flag) {
-            var cd3: Cooldown = this.cd;
-            for (item2 in cd3.cdList) {
-                if (item2.k == 171966464) {
-                    cd3.cdList.remove(item2);
-                    item2.frames = 0.0;
-                    item2.cb = null;
-                    cd3.fastCheck.remove(item2.k);
-                    break;
-                }
-            }
+            this.cd.unset("waitForGround");
             this.cm.signal("touchGround");
         }
     }

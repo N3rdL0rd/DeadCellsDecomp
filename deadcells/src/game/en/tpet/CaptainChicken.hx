@@ -61,8 +61,7 @@ class CaptainChicken extends en.TwitchPet {
         if (this.lastSay != null) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("keepSaying");
             cd2.setF("keepSaying", (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }
@@ -339,8 +338,7 @@ class CaptainChicken extends en.TwitchPet {
             var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1.setF("chickPicking", (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("chickPicking"));
-            cd3.setF("chickPickLock", ((toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
+            cd3.setF("chickPickLock", (this.cd.getF("chickPicking") / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
         }
         if (!this.cd.has("aiLocked")) {
             if (this.cd.has("flying")) {

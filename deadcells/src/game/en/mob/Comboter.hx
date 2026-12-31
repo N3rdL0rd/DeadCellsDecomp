@@ -1334,7 +1334,6 @@ class Comboter extends en.Mob {
         };
         slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         var shockWaveHit: ((Float, Float) -> Void) = (inf, y) -> {
-            var cdInst: tool.Cooldown.ToolCdInst;
             var propsDuration: Float;
             this._level.fx.groundExplosion(inf, y, 13117457, cast 0);
             var e: tool.Team.TeamIterator;
@@ -1350,25 +1349,7 @@ class Comboter extends en.Mob {
                 if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && y >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0 && y - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0) <= 72.0 && !e.cd.has("slash2Hit" + this.__uid)) {
                     var e1Cd: tool.Cooldown = e.cd;
                     var n58: Int = -2084569088 | (this.__uid & 2097151);
-                    var frames: Float = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = e1Cd.fastCheck.get(n58);
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                e1Cd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                e1Cd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(n58, frames);
-                                e1Cd.fastCheck.set(n58, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd._setF(n58, 0.5 * e.cd.baseFps, false);
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (a.isSuccess()) {
                         e.setAffectS(8, cast(inf2.props.duration, Float), true);
@@ -1498,7 +1479,6 @@ class Comboter extends en.Mob {
             var n42: Int;
             var n44: Int;
             var n55: Int;
-            var cdInst: tool.Cooldown.ToolCdInst;
             var levelMap7: level.LevelMap;
             var levelMap8: level.LevelMap;
             var levelMap9: level.LevelMap;

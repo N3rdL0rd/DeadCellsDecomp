@@ -1089,8 +1089,6 @@ class LoreManager implements hxbit.Serializable {
                     if (speech) {
                         this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
                         this.gc.cm.__add(() -> {
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var label: String = Lang.t.get(s, null);
         var life: Int = e.life;
         if (life > 0 && !e.destroyed) {
@@ -1098,13 +1096,8 @@ class LoreManager implements hxbit.Serializable {
             if (e.lastSay != null) {
                 var cd2: tool.Cooldown = e.cd;
                 var cd3: tool.Cooldown = e.cd;
-                toolCdInst = e.cd.fastCheck.get(e.cd.key("keepSaying"));
                 var frames: Float;
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = e.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
                 e.lastSay.hideBg();
                 e.lastSay.tf.set_textColor(16777215);
@@ -1199,7 +1192,6 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
         this.gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
         this.gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         by.cd.setS("jumpLock", 0.15, false);
     }, 0, null);
         this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
@@ -1434,33 +1426,7 @@ class LoreManager implements hxbit.Serializable {
                     }
                     this.get_fx().customMask(16744616, cast(value5, Float), 0.04, cast(value6, Float), cast(value6, Float) * 1.5, null);
                     altar.setGlitch(true);
-                    var altarCd: tool.Cooldown;
-                    altarCd = altar.cd;
-                    var frames: Float;
-                    frames = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: Dynamic;
-                    get2 = altarCd.fastCheck.get(altarCd.key("fadePulse"));
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = get2;
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        continue;
-                    }
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            altarCd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            altarCd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, frames);
-                            altarCd.fastCheck.set(altarCd.key("fadePulse"), cdInst);
-                            altarCd.cdList.push(cdInst);
-                        }
-                    }
+                    altar.cd.setS("fadePulse", 10.0, false);
                 }
                 this.level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_glitch2, 1.0, null, null);
                 this.level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_glitch3, 1.0, null, null);

@@ -265,27 +265,7 @@ class AlucardShield extends tool.weap.BaseShield {
 
     public override function onShieldBlock(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
         super.onShieldBlock(sourceAtk, fullParry);
-        var ownerCd: tool.Cooldown = this.owner.cd;
-        var frames: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("alucardShieldCrit"));
-        if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    ownerCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    ownerCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(1346371584, frames);
-                    ownerCd.fastCheck.set(ownerCd.key("alucardShieldCrit"), cdInst);
-                    ownerCd.cdList.push(cdInst);
-                }
-            }
-        }
+        this.owner.cd.setF("alucardShieldCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
     }
 
     public override function counterGrenade(source: en.Grenade): Void {

@@ -52,8 +52,7 @@ class DeathSickle extends Entity {
             this.spr.alpha = 0.0;
             super.set_sprAlpha(0.0);
             var tw = this.tw;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("appearing"));
-            tw.createS(this.sprAlpha, 1.0, TType.TEaseOut, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
+            tw.createS(this.sprAlpha, 1.0, TType.TEaseOut, this.cd.getF("appearing") / this.cd.baseFps);
         }
     }
 
@@ -109,15 +108,7 @@ class DeathSickle extends Entity {
         var flag: Bool;
         if (e._targetable && super.isOpponent(e) && this.canHit(e)) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 402653184 | (e.__uid & 2097151);
-            var cdBaseFps: Float = this.cd.baseFps;
-            var flag2: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, cdBaseFps, false);
-                flag2 = false;
-            }
+            var flag2: Bool = cd2.hasSetF("hit" + e.__uid, this.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;

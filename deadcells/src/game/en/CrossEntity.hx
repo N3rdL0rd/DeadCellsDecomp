@@ -479,15 +479,7 @@ class CrossEntity extends Entity {
         }
         var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.has("stay") ? 0.5 : 1.0);
         var cd2: tool.Cooldown = this.cd;
-        var n: Int = 956301312 | (opponent.__uid & 2097151);
-        var frames: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, false);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("ignore" + opponent.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false);
         if (!flag) {
             var attackData: tool.atk.AttackData = this.attackData;
             var atk: tool.atk.AttackData = tool.atk.AttackData._create(attackData.source, attackData.baseDmg, attackData.sourceTier);

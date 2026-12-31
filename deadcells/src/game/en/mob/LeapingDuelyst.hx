@@ -45,7 +45,6 @@ class LeapingDuelyst extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -65,7 +64,6 @@ class LeapingDuelyst extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -404,7 +402,6 @@ class LeapingDuelyst extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
         var flag5: Bool;
-        var n: Int;
         var levelMap5: LevelMap;
         var flag6: Bool;
         var fastSpot: LevelMap;
@@ -1302,17 +1299,7 @@ class LeapingDuelyst extends en.Mob {
                 if (flag) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    var n: Int;
-                    n = 1728053248 | (e2.__uid & 2097151);
-                    var cdBaseFps: Float;
-                    cdBaseFps = this.cd.baseFps;
-                    var flag9: Bool;
-                    if (cd4.fastCheck.exists(n)) {
-                        flag9 = true;
-                    } else {
-                        cd4._setF(n, cdBaseFps, false);
-                        flag9 = false;
-                    }
+                    var flag9: Bool = cd4.hasSetF("jumpAtk" + e2.__uid, this.cd.baseFps, false);
                     flag8 = !flag9;
                 } else {
                     flag8 = false;

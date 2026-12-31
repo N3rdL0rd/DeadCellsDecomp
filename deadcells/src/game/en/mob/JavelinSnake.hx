@@ -1523,26 +1523,7 @@ class JavelinSnake extends en.Mob {
             if (atk.isSuccess() && e2.life > 0 && !e2.destroyed) {
                 var bump: Float = this.dir * e.props.bump;
                 e2.bump(bump, 0.0, null);
-                var this_Cd: tool.Cooldown = e2.cd;
-                var frames: Float = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = this_Cd.fastCheck.get(this_Cd.key("snakeTeleportAttack"));
-                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            this_Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            this_Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1920991232, frames);
-                            this_Cd.fastCheck.set(this_Cd.key("snakeTeleportAttack"), cdInst);
-                            this_Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                e2.cd.setS("snakeTeleportAttack", 1., false);
             }
         }
         return;

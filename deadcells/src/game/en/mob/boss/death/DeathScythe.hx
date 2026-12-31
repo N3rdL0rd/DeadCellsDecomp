@@ -87,15 +87,7 @@ class DeathScythe extends Entity {
             var flag: Bool;
             if (e2._targetable && this.canHit(e2)) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 402653184 | (e2.__uid & 2097151);
-                var cdBaseFps: Float = this.cd.baseFps;
-                var flag2: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag2 = true;
-                } else {
-                    cd2._setF(n, cdBaseFps, false);
-                    flag2 = false;
-                }
+                var flag2: Bool = cd2.hasSetF("hit" + e2.__uid, this.cd.baseFps, false);
                 flag = !flag2;
             } else {
                 flag = false;

@@ -60,12 +60,7 @@ class MariaCat extends en.Mob {
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("teleJumping");
         } else {
             return false;
         }
@@ -127,9 +122,7 @@ class MariaCat extends en.Mob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

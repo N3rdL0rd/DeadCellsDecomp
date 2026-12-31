@@ -36,7 +36,6 @@ class Zombie extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -56,7 +55,6 @@ class Zombie extends en.Mob {
         var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
@@ -143,15 +141,13 @@ class Zombie extends en.Mob {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("jumping");
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("land");
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
         if (this.cd.has("jumpingAttack")) {
             var cd3: tool.Cooldown = this.cd;
             cd3.unset("jumpingAttack");
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames2: Float = this.cd.getF("land");
             super.lockAiS(frames2 / this.cd.baseFps + 0.5);
         }
     }
@@ -420,15 +416,7 @@ class Zombie extends en.Mob {
             var flag8: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1728053248 | (e.__uid & 2097151);
-                var cdBaseFps: Float = this.cd.baseFps;
-                var flag9: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag9 = true;
-                } else {
-                    cd2._setF(n, cdBaseFps, false);
-                    flag9 = false;
-                }
+                var flag9: Bool = cd2.hasSetF("jumpAtk" + e.__uid, this.cd.baseFps, false);
                 flag8 = !flag9;
             } else {
                 flag8 = false;

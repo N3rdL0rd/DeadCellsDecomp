@@ -117,31 +117,7 @@ item.getItemData().props.power2; }, this.owner.getRelevantTierFor(this.item)) * 
                     e.setAffectS(8, (cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null)));
                     e.bump(-this.owner.dir * cast(this.wInfos.strikeChain[1].props.bump, Float), -0.4, null);
                     this.owner._level.fx.tailLineFree((e.cx + e.xr) * 24.0 - this.owner.dir * 24, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (e.cx + e.xr) * 24.0 - this.owner.dir * 206, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16717848, 0.6, 1.5, 0.6);
-                    var eCd: tool.Cooldown;
-                    eCd = e.cd;
-                    var frames: Float;
-                    frames = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = eCd.fastCheck.get(eCd.key("handHooked"));
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        continue;
-                    }
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            eCd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            eCd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(593494016, frames);
-                            eCd.fastCheck.set(eCd.key("handHooked"), cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
+                    e.cd.setS("handHooked", 0.5, false);
                 }
             }
             var enemiesToDrag: Array<Entity> = cast this.enemiesToDrag;

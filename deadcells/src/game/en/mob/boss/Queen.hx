@@ -724,7 +724,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lungeAttack.dynOnExecute = (r) -> {
                 var value4: Bool;
                 var newCx2: Int;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 if (this._infos == null) {
                     var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
                     this._infos = mobData;
@@ -746,46 +745,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbQueenFx, DynamicLoadAtlas.FxQueen, "fxCollectorDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
                 this._level.fx.attachToEntity(p, this, null, null);
-                var cd2: tool.Cooldown = this.cd;
-                var frames: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("lungeAttack"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(33554432, frames);
-                            cd2.fastCheck.set(cd2.key("lungeAttack"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var cd3: tool.Cooldown = this.cd;
-                var frames2: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("lungeAttackCanHit"));
-                if (toolCdInst2 != null && frames2 < toolCdInst2.frames && false) {} else {
-                    if (frames2 <= 0.0 && toolCdInst2 != null) {
-                        if (toolCdInst2 != null) {
-                            cd3.cdList.remove(toolCdInst2);
-                            toolCdInst2.frames = 0.0;
-                            cd3.fastCheck.remove(toolCdInst2.k);
-                        }
-                    } else {
-                        if (toolCdInst2 != null) {
-                            toolCdInst2.frames = frames2;
-                        } else {
-                            var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1533018112, frames2);
-                            cd3.fastCheck.set(cd3.key("lungeAttackCanHit"), cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                this.cd.setF("lungeAttack", cast(inf.props.duration, Float) * this.cd.baseFps, false);
+                this.cd.setF("lungeAttackCanHit", cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 this.spr.get_anim().stopWithStateAnims();
                 this.bump(this.dir * cast(inf.props.speed, Float), 0.0, true);
                 this.checkDashHit();
@@ -861,9 +822,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var e: tool.Team.TeamIterator;
                 var eX: Float;
                 var eCenterY: Float;
-                var frames3: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var n54: Bool;
                 this._level.fx.behemothAttack(r, y);
                 if (this._team == null) {
@@ -878,33 +836,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     if ((eX - r) * (eX - r) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                         var e1Cd: tool.Cooldown = e.cd;
-                        var value12: Int = 1835008000 | (this.__uid & 2097151);
-                        var value14: Float = 0.5 * e.cd.baseFps;
-                        var flag14: Bool;
-                        if (e1Cd.fastCheck.exists(value12)) {
-                            flag14 = true;
-                        } else {
-                            frames3 = Math.ffloor(value14 * 1000.0) / 1000.0;
-                            toolCdInst = e1Cd.fastCheck.get(value12);
-                            if (toolCdInst != null && frames3 < toolCdInst.frames && false) {} else {
-                                if (frames3 <= 0.0 && toolCdInst != null) {
-                                    if (toolCdInst != null) {
-                                        e1Cd.cdList.remove(toolCdInst);
-                                        toolCdInst.frames = 0.0;
-                                        e1Cd.fastCheck.remove(toolCdInst.k);
-                                    }
-                                } else {
-                                    if (toolCdInst != null) {
-                                        toolCdInst.frames = frames3;
-                                    } else {
-                                        cdInst = new tool.Cooldown.ToolCdInst(value12, frames3);
-                                        e1Cd.fastCheck.set(value12, cdInst);
-                                        e1Cd.cdList.push(cdInst);
-                                    }
-                                }
-                            }
-                            flag14 = false;
-                        }
+                        var flag14: Bool = e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                         n54 = !flag14;
                     } else {
                         n54 = false;
@@ -1774,13 +1706,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.grabbedHero.setPosPixel(newPosX, newPosY);
             this.grabbedHero = null;
             if (this.cd.has("noThrowDmgOnce")) {
-                var cd2: tool.Cooldown = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("noThrowDmgOnce"));
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
+                this.cd.unset("noThrowDmgOnce");
             }
             return;
         };
@@ -2405,7 +2331,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.shockWaveAtk.dynOnChargeComplete = () -> {
                 var dir7: Bool;
-                var value14: Int;
                 var dir: Float;
                 if (this._infos == null) {
                     var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
@@ -2680,31 +2605,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             this.parrySkill.dynOnCharging = (r) -> {
                 var n2: Bool;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var cd2: tool.Cooldown = this.cd;
                 var value16: Float = 0.03 * this.cd.baseFps;
                 if (cd2.has("parryFx")) {
                     n2 = true;
                 } else {
-                    var frames: Float = Math.ffloor(value16 * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("parryFx"));
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                cd2.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                cd2.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(1740636160, frames);
-                                cd2.fastCheck.set(cd2.key("parryFx"), cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2.setF("parryFx", value16, false);
                     n2 = false;
                 }
                 if (!n2) {
@@ -2769,14 +2675,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var bullet: en.Bullet;
                 var cx2: Int;
                 var queen: en.mob.boss.Queen;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var value18: Array<Int>;
                 var x: Float;
                 var y2: Float;
-                var toolCdInst2: tool.Cooldown.ToolCdInst;
                 var value19: Bool;
-                var cdInst2: tool.Cooldown.ToolCdInst;
                 var p: HParticle;
                 var pT: h2d.Tile;
                 var width: Int;
@@ -2919,13 +2821,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     for(i in 0...capturedBullets.length){var bullet=capturedBullets[i];
                         if (bullet==null || bullet.destroyed) continue;
-                        var bulletCd2: tool.Cooldown = bullet.cd;
-                        toolCdInst2 = bulletCd2.fastCheck.get(bulletCd2.key("postFall"));
-                        if (toolCdInst2 != null) {
-                            bulletCd2.cdList.remove(toolCdInst2);
-                            toolCdInst2.frames = 0.0;
-                            bulletCd2.fastCheck.remove(toolCdInst2.k);
-                        }
+                        bullet.cd.unset("postFall");
                         var bulletCd3: tool.Cooldown = bullet.cd;
                         bulletCd3.unset("postDisable");
                         var newCoords: h2d.col.Point = points[i];
@@ -2945,25 +2841,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (bulletCd4.has("captureSmokeFxTick")) {
                             value19 = true;
                         } else {
-                            var frames2: Float = Math.ffloor(value25 * 1000.0) / 1000.0;
-                            var toolCdInst: tool.Cooldown.ToolCdInst = bulletCd4.fastCheck.get(bulletCd4.key("captureSmokeFxTick"));
-                            if (toolCdInst != null && frames2 < toolCdInst.frames && false) {} else {
-                                if (frames2 <= 0.0 && toolCdInst != null) {
-                                    if (toolCdInst != null) {
-                                        bulletCd4.cdList.remove(toolCdInst);
-                                        toolCdInst.frames = 0.0;
-                                        bulletCd4.fastCheck.remove(toolCdInst.k);
-                                    }
-                                } else {
-                                    if (toolCdInst != null) {
-                                        toolCdInst.frames = frames2;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.ToolCdInst(-1528823808, frames2);
-                                        bulletCd4.fastCheck.set(bulletCd4.key("captureSmokeFxTick"), cdInst2);
-                                        bulletCd4.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            bulletCd4.setF("captureSmokeFxTick", value25, false);
                             value19 = false;
                         }
                         if (!value19) {
@@ -3139,7 +3017,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             };
             var slowTimeF: Float = 60.0 * cast(inf.props.delay, Float);
             this.disableGrenadeSkill.dynOnChargeStart = () -> {
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var dir4: Int;
                 var newFootX: Float;
                 this.removeAllAffects(9);
@@ -3148,26 +3025,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.focusedGrenade.disableAllPhysics(true);
                 this.focusedGrenade.hasGravity = true;
                 var focusedGrenade2: en.Grenade = this.focusedGrenade;
-                var cd2: tool.Cooldown = focusedGrenade2.cd;
-                var frames3: Float = Math.ffloor(99999.0 * focusedGrenade2.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("gTimer"));
-                if (toolCdInst != null && frames3 < toolCdInst.frames && false) {} else {
-                    if (frames3 <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames3;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(369098752, frames3);
-                            cd2.fastCheck.set(cd2.key("gTimer"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                focusedGrenade2.cd.setF("gTimer", 99999.0 * focusedGrenade2.cd.baseFps, false);
                 var focusedGrenade3: en.Grenade = this.focusedGrenade;
                 if (focusedGrenade3 == null) {
                     dir4 = this.dir;
@@ -3497,7 +3355,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var dir19: SpotFlags;
                 var n11: Int;
                 var levelMap4: LevelMap;
-                var toolCdInst: LevelMap;
                 var levelMap5: LevelMap;
                 var n12: Int;
                 var dispellAOESkill: Int;
@@ -3515,7 +3372,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var n21: Int;
                 var n7: Int;
                 var value57: Int;
-                var frames3: Int;
                 var levelMap6: LevelMap;
                 var wid2: Int;
                 var wid3: Int;
@@ -4070,34 +3926,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 return play.stopOnLastFrame();
             };
             this.destroyTurretAttack.dynOnCharging = (r) -> {
-                var frames4: Int;
-                var frames4: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 if (this.focusedActive != null) {
                     var focusedActive: en.Active = this.focusedActive;
                     if (!focusedActive.destroyed) {
                         this.fxChargeEntity(this.focusedActive, r, inf.charge);
-                        var focusedActiveCd: tool.Cooldown = this.focusedActive.cd;
-                        frames4 = Math.ffloor(this.focusedActive.cd.baseFps * 1000.0) / 1000.0;
-                        toolCdInst = focusedActiveCd.fastCheck.get(focusedActiveCd.key("disableShoot"));
-                        if (toolCdInst != null && frames4 < toolCdInst.frames && false) {} else {
-                            if (frames4 <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    focusedActiveCd.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    focusedActiveCd.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames4;
-                                } else {
-                                    cdInst = new tool.Cooldown.ToolCdInst(1872756736, frames4);
-                                    focusedActiveCd.fastCheck.set(focusedActiveCd.key("disableShoot"), cdInst);
-                                    focusedActiveCd.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        this.focusedActive.cd.setF("disableShoot", this.focusedActive.cd.baseFps, false);
                     }
                 }
                 return;
@@ -4206,11 +4039,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var focusedPet3: Entity;
                 var repelBulletSkill4: Bool;
                 var value16: Bool;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var chargeMaxF2_3: Float;
                 var value44: Bool;
                 var value: Bool;
-                var cdInst2: tool.Cooldown.ToolCdInst;
                 var lifeS: Float;
                 var p: HParticle;
                 var pT: h2d.Tile;

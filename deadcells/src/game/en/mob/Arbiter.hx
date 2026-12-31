@@ -143,10 +143,6 @@ class Arbiter extends en.Mob {
         var dx: Float;
         var centerY: Float;
         var flag2: Bool;
-        var eCd: tool.Cooldown;
-        var frames: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -225,26 +221,7 @@ class Arbiter extends en.Mob {
                 flag2 = false;
             }
             if (flag2) {
-                eCd = e.cd;
-                frames = Math.ffloor(cast(inf.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                toolCdInst = eCd.fastCheck.get(eCd.key("shootLock"));
-                if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            eCd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            eCd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(-2128609280, frames);
-                            eCd.fastCheck.set(eCd.key("shootLock"), cdInst);
-                            eCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                e.cd.setF("shootLock", cast(inf.props.lock, Float) * e.cd.baseFps, false);
             }
         }
         this.setAffectS(16, 1.0);
@@ -576,9 +553,6 @@ class Arbiter extends en.Mob {
         g.explodeSound = hxd.Res.sfx.enm.enm_arbiter_grenade;
         g.onFixedUpdate = () -> {
         var flag: Bool;
-        var this2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         var ang: Float;
         var grenade: en.Grenade;
@@ -598,8 +572,7 @@ class Arbiter extends en.Mob {
         var value2: Float;
         var grenade6: en.Grenade;
         var hei: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst = g.cd.fastCheck.get(g.cd.key("gTimer"));
-        var frames: Float = (toolCdInst2 == null ? 0.0 : toolCdInst2.frames);
+        var frames: Float = g.cd.getF("gTimer");
         var value3: Float = frames / g.cd.baseFps;
         if (t >= value3) {
             var cd2: tool.Cooldown = g.cd;
@@ -607,25 +580,7 @@ class Arbiter extends en.Mob {
             if (cd2.has("grenadeWarn")) {
                 flag = true;
             } else {
-                this2 = Math.ffloor(value4 * 1000.0) / 1000.0;
-                toolCdInst = cd2.fastCheck.get(cd2.key("grenadeWarn"));
-                if (toolCdInst == null || !(this2 < toolCdInst.frames) || !false) {
-                    if (this2 <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = this2;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(-2124414976, this2);
-                            cd2.fastCheck.set(cd2.key("grenadeWarn"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2.setF("grenadeWarn", value4, false);
                 flag = false;
             }
             flag2 = !flag;

@@ -1597,14 +1597,7 @@ if (t <= 0.0) {
         var flag: Bool;
         if (e._targetable && super.isOpponent(e)) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 1365245952 | (e.__uid & 2097151);
-            var frames: Float = this.hitFrequency * this.cd.baseFps;
-            if (cd2.fastCheck.exists(n)) {
-                flag = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag = false;
-            }
+            flag = cd2.hasSetF("hit_" + e.__uid, this.hitFrequency * this.cd.baseFps, false);
         } else {
             flag = true;
         }

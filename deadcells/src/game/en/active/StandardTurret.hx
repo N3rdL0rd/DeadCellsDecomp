@@ -327,8 +327,7 @@ class StandardTurret extends en.active.Turret {
             cd4.setF("shoot", cast(itemData6.props.effectCharge, Float) * cd5.baseFps, false);
             var cd6: tool.Cooldown = this.cd;
             var cd7: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("shoot"));
-            frames = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            frames = this.cd.getF("shoot");
             cd6.setF("depleted", frames / this.cd.baseFps * 0.7 * cd7.baseFps, false);
         }
     }

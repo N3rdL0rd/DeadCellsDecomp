@@ -233,27 +233,7 @@ class PolloPower extends Entity {
             g.setPosPixel((g.cx + g.xr - this.dir * cast(this.baseInf.props.offsetX, Float)) * 24.0, (g.cy + g.yr - cast(this.baseInf.props.offsetY, Float)) * 24.0);
         }
         g.bump(-this.dir * 0.65, -0.25);
-        var gCd: tool.Cooldown = g.cd;
-        var frames: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(gCd.key("gTimer"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    gCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    gCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(369098752, frames);
-                    gCd.fastCheck.set(gCd.key("gTimer"), cdInst);
-                    gCd.cdList.push(cdInst);
-                }
-            }
-        }
+        g.cd.setF("gTimer", cast(this.baseInf.props.duration2, Float) * g.cd.baseFps, false);
         g.onTrigger = () -> {
         var propsPower: Dynamic = this.baseInf.props.power;
         var rand: libs.Rand = null;
@@ -483,8 +463,7 @@ class PolloPower extends Entity {
         this.pHero.removeAllAffects(5);
         tool.atk.AttackUtils.hit(heroAtk, this.pHero);
         var pHero: en.Hero = this.pHero;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(this.pHero.cd.key("imAChickenNow"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.pHero.cd.getF("imAChickenNow");
         pHero.setAffectS(5, frames / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {
             this._level.fx.chickenHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);

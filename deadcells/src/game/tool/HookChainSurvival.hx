@@ -233,16 +233,7 @@ class HookChainSurvival extends Process {
         a.addTag(10);
         this.atkType = _atkType;
         this.lastCheck = null;
-        var cd2: Pkg_libs_Cooldown = this.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 666894336) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        this.cd.unset("retract");
         this.isBack = false;
         var handLeftX: Float;
         if (this.hand == "left") {
@@ -265,46 +256,14 @@ class HookChainSurvival extends Process {
         this.dx = handLeftX;
         this.dy = 15.0 * Math.sin(ang);
         this.enableOnionTrail = true;
-        var cd3: Pkg_libs_Cooldown = this.cd;
-        for (item2 in cd3.cdList) {
-            if (item2.k == 620756992) {
-                cd3.cdList.remove(item2);
-                item2.frames = 0.0;
-                item2.cb = null;
-                cd3.fastCheck.remove(item2.k);
-                break;
-            }
-        }
-        var cd4: Pkg_libs_Cooldown = this.cd;
-        for (item3 in cd4.cdList) {
-            if (item3.k == 624951296) {
-                cd4.cdList.remove(item3);
-                item3.frames = 0.0;
-                item3.cb = null;
-                cd4.fastCheck.remove(item3.k);
-                break;
-            }
-        }
-        var cd5: Pkg_libs_Cooldown = this.cd;
-        for (item4 in cd5.cdList) {
-            if (item4.k == 629145600) {
-                cd5.cdList.remove(item4);
-                item4.frames = 0.0;
-                item4.cb = null;
-                cd5.fastCheck.remove(item4.k);
-                break;
-            }
-        }
+        this.cd.unset("reachCbOnce");
+        this.cd.unset("retractStartCbOnce");
+        this.cd.unset("retractCompCbOnce");
         var cd6: Pkg_libs_Cooldown = this.cd;
         cd6.setF("extending", 0.5 * this.cd.baseFps, true, null);
         var cd7: Pkg_libs_Cooldown = this.cd;
         var cd8: Pkg_libs_Cooldown = this.cd;
-        var getCdObject: CdInst = this.cd._getCdObject(633339904);
-        if (getCdObject == null) {
-            handLeftX = 0.0;
-        } else {
-            handLeftX = getCdObject.frames;
-        }
+        handLeftX = this.cd.getF("extending");
         handLeftX /= this.cd.baseFps;
         handLeftX += 0.2;
         handLeftX *= cd8.baseFps;
@@ -568,17 +527,7 @@ class HookChainSurvival extends Process {
                     eCd.setF("hitBallServante", 0.5 * e.cd.baseFps, false);
                 } else {
                     this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, x, y, null, null, null);
-                    var cd2: Pkg_libs_Cooldown;
-                    cd2 = this.cd;
-                    for (item in cd2.cdList) {
-                        if (item.k == 633339904) {
-                            cd2.cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd2.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("extending");
                     var cd3: Pkg_libs_Cooldown;
                     cd3 = this.cd;
                     cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
@@ -775,17 +724,7 @@ class HookChainSurvival extends Process {
                         cd3 = this.cd;
                         cd3.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
-                    var cd4: Pkg_libs_Cooldown;
-                    cd4 = this.cd;
-                    for (item in cd4.cdList) {
-                        if (item.k == 633339904) {
-                            cd4.cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd4.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("extending");
                 }
             } else {
                 var tooFar: Bool;

@@ -190,13 +190,7 @@ class Ninja extends en.Mob {
         return;
     };
         a2.dynOnExecute = function(_arg: Float) {
-        var arg0Cd: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
-        if (toolCdInst != null) {
-            arg0Cd.cdList.remove(toolCdInst);
-            toolCdInst.frames = 0.0;
-            arg0Cd.fastCheck.remove(toolCdInst.k);
-        }
+        this.cd.unset("opportunity");
     };
         a2.dynOnTouchEntity = (inf) -> {
         var power: Dynamic = inf1.power;
@@ -209,28 +203,7 @@ class Ninja extends en.Mob {
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnChargeStart = function() {
         for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
-            var eCd: tool.Cooldown = e.cd;
-            var frames: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
-            var fastCheck: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
-            var toolCdInst: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("crawlLock"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                continue;
-            }
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    eCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    eCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2101346304, frames);
-                    eCd.fastCheck.set(eCd.key("crawlLock"), cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
+            e.cd.setS("crawlLock", 1.2, false);
         }
     };
         s.setTimers(inf2.charge, inf2.coolDown, null);
@@ -257,26 +230,7 @@ class Ninja extends en.Mob {
             var dir2: Int = (arg0ATarget2 == null ? this.dir : ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.dx = dir2 * 1.2;
             this.crawlX = tcx;
-            var arg0Cd: tool.Cooldown = this.cd;
-            var frames2: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2103443456, frames2);
-                        arg0Cd.fastCheck.set(arg0Cd.key("opportunity"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("opportunity", 1.33, false);
         }
     };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
@@ -285,27 +239,8 @@ class Ninja extends en.Mob {
         s.dynOnChargeStart = () -> {
         this.spr.get_anim().play("stun", null, null).loop(null);
         s.playChargeSfx(null, null);
-        var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var frames3: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("avoiding"));
-        if (toolCdInst == null || !(frames3 < toolCdInst.frames) || !false) {
-            if (frames3 <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames3;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2099249152, frames3);
-                    cd2.fastCheck.set(cd2.key("avoiding"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("avoiding", (0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps, false);
         return;
     };
         s.dynOnExecute = (e) -> {
@@ -728,31 +663,7 @@ class Ninja extends en.Mob {
                                 inRange = false;
                             }
                             if (inRange) {
-                                var eCd: tool.Cooldown;
-                                eCd = e.cd;
-                                var frames: Float;
-                                frames = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
-                                var toolCdInst: tool.Cooldown.ToolCdInst;
-                                toolCdInst = eCd.fastCheck.get(eCd.key("jumpLock"));
-                                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                                    continue;
-                                }
-                                if (frames <= 0.0 && toolCdInst != null) {
-                                    if (toolCdInst != null) {
-                                        eCd.cdList.remove(toolCdInst);
-                                        toolCdInst.frames = 0.0;
-                                        eCd.fastCheck.remove(toolCdInst.k);
-                                    }
-                                } else {
-                                    if (toolCdInst != null) {
-                                        toolCdInst.frames = frames;
-                                    } else {
-                                        var cdInst: tool.Cooldown.ToolCdInst;
-                                        cdInst = new tool.Cooldown.ToolCdInst(538968064, frames);
-                                        eCd.fastCheck.set(eCd.key("jumpLock"), cdInst);
-                                        eCd.cdList.push(cdInst);
-                                    }
-                                }
+                                e.cd.setS("jumpLock", 1., false);
                             }
                         }
                         super.getOldSkill("jumpBack").prepare(null);

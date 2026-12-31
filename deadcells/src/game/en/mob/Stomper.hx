@@ -40,12 +40,7 @@ class Stomper extends en.Mob {
         var frames: Float;
         var flag: Bool;
         if (this.cd.has("jumping")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("jumping"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("jumping");
             flag = frames / this.cd.baseFps > 0.1;
         } else {
             flag = false;
@@ -53,12 +48,7 @@ class Stomper extends en.Mob {
         if (!flag) {
             var frames2: Float;
             if (this.cd.has("teleJumping")) {
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-                if (toolCdInst == null) {
-                    frames2 = 0.0;
-                } else {
-                    frames2 = toolCdInst.frames;
-                }
+                frames2 = this.cd.getF("teleJumping");
             } else {
                 return false;
             }
@@ -947,13 +937,8 @@ class Stomper extends en.Mob {
             }
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("idling"));
             var frames: Float;
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("idling");
             cd4.setF("randIdleLock", (frames / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps, false);
             this.move.stop();
             this.useIdleA = Std.random(2) == 0;

@@ -139,32 +139,8 @@ class ParryShield extends tool.weap.BaseShield {
                 cd2 = grenade.cd;
                 var cd3: tool.Cooldown;
                 cd3 = grenade.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = grenade.cd.fastCheck.get(grenade.cd.key("gTimer"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
-                var frames2: Float;
-                frames2 = Math.ffloor((frames / grenade.cd.baseFps + rand) * cd3.baseFps * 1000.0) / 1000.0;
-                var toolCdInst2: tool.Cooldown.ToolCdInst;
-                toolCdInst2 = cd2.fastCheck.get(cd2.key("gTimer"));
-                if (toolCdInst2 != null && frames2 < toolCdInst2.frames && false) {
-                    continue;
-                }
-                if (frames2 <= 0.0 && toolCdInst2 != null) {
-                    if (toolCdInst2 != null) {
-                        cd2.cdList.remove(toolCdInst2);
-                        toolCdInst2.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst2.k);
-                    }
-                } else {
-                    if (toolCdInst2 != null) {
-                        toolCdInst2.frames = frames2;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(369098752, frames2);
-                        cd2.fastCheck.set(cd2.key("gTimer"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
+                var frames: Float = grenade.cd.getF("gTimer");
+                cd2.setF("gTimer", (frames / grenade.cd.baseFps + rand) * cd3.baseFps, false);
             }
         }
     }

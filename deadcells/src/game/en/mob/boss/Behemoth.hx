@@ -499,14 +499,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             if ((shockWaveHit3 - inf) * (shockWaveHit3 - inf) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var n3: Int = 1835008000 | (this.__uid & 2097151);
-                var frames: Float = 0.5 * e.cd.baseFps;
-                if (e1Cd.fastCheck.exists(n3)) {
-                    flag = true;
-                } else {
-                    e1Cd._setF(n3, frames, false);
-                    flag = false;
-                }
+                flag = e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                 flag2 = !flag;
             } else {
                 flag2 = false;
@@ -759,15 +752,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var flag: Bool;
         if (this.bossRushModifiers.bossRushClone != null && e == this.bossRushModifiers.bossRushClone) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 1728053248 | (e.__uid & 2097151);
-            var cdBaseFps: Float = this.cd.baseFps;
-            var flag2: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, cdBaseFps, false);
-                flag2 = false;
-            }
+            var flag2: Bool = cd2.hasSetF("jumpAtk" + e.__uid, this.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;
@@ -796,15 +781,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var flag3: Bool;
         if (e._targetable && super.isOpponent(e) && this.isJumping) {
             var cd3: tool.Cooldown = this.cd;
-            var n3: Int = 1728053248 | (e.__uid & 2097151);
-            var cdBaseFps2: Float = this.cd.baseFps;
-            var flag4: Bool;
-            if (cd3.fastCheck.exists(n3)) {
-                flag4 = true;
-            } else {
-                cd3._setF(n3, cdBaseFps2, false);
-                flag4 = false;
-            }
+            var flag4: Bool = cd3.hasSetF("jumpAtk" + e.__uid, this.cd.baseFps, false);
             flag3 = !flag4;
         } else {
             flag3 = false;

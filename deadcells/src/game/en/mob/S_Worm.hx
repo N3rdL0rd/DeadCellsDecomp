@@ -191,10 +191,6 @@ class S_Worm extends en.Mob {
         var dx: Float;
         var centerY: Float;
         var inRange: Bool;
-        var eCd: tool.Cooldown;
-        var frames: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -217,28 +213,8 @@ class S_Worm extends en.Mob {
                 inRange = false;
             }
             if (inRange) {
-                eCd = e.cd;
                 var rtSaved = e.cd;
-                frames = Math.ffloor(cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * rtSaved.baseFps * 1000.0) / 1000.0;
-                toolCdInst = eCd.fastCheck.get(eCd.key("blockTeleport"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                    continue;
-                }
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        eCd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        eCd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(-2097152000, frames);
-                        eCd.fastCheck.set(eCd.key("blockTeleport"), cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
+                e.cd.setF("blockTeleport", cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * rtSaved.baseFps, false);
             }
         }
         return;

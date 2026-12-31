@@ -109,15 +109,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         var flag: Bool;
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var n: Int = 1308622848 | (e.__uid & 2097151);
-            var frames: Float = 0.2 * this.owner.cd.baseFps;
-            var flag2: Bool;
-            if (ownerCd.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                ownerCd._setF(n, frames, false);
-                flag2 = false;
-            }
+            var flag2: Bool = ownerCd.hasSetF("spinHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;
@@ -152,7 +144,6 @@ class KingScepter extends tool.Cooldown.Weapon {
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
         var fastSpot: SpotFlags;
-        var n: Int;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
         var levelMap7: LevelMap;
@@ -578,15 +569,7 @@ class KingScepter extends tool.Cooldown.Weapon {
                 tool.atk.AttackUtils.hit(a, e);
             } else {
                 var ownerCd: tool.Cooldown = this.owner.cd;
-                var n55: Int = 1371537408 | (e.__uid & 2097151);
-                var frames: Float = 0.2 * this.owner.cd.baseFps;
-                var flag18: Bool;
-                if (ownerCd.fastCheck.exists(n55)) {
-                    flag18 = true;
-                } else {
-                    ownerCd._setF(n55, frames, false);
-                    flag18 = false;
-                }
+                var flag18: Bool = ownerCd.hasSetF("dashHit" + e.__uid, 0.2 * this.owner.cd.baseFps, false);
                 if (!flag18) {
                     this.jumpAndStartSpin(e);
                 }

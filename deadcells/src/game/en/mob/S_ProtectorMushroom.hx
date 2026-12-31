@@ -54,12 +54,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("teleJumping");
             return frames / this.cd.baseFps >= 0.1;
         }
         return false;
@@ -70,7 +65,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var frames2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var levelMap2: LevelMap;
@@ -88,12 +82,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var frames2: Float;
         var frames: Bool;
         if (this.cd.has("drifting")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("drifting"));
-            if (toolCdInst == null) {
-                frames2 = 0.0;
-            } else {
-                frames2 = toolCdInst.frames;
-            }
+            frames2 = this.cd.getF("drifting");
             frames = frames2 / this.cd.baseFps > 0.15;
         } else {
             frames = false;
@@ -110,7 +99,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
-        var frames2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var levelMap2: LevelMap;
@@ -466,7 +454,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         };
         this.chargingSkill.dynOnChargeComplete = function() {
             var dir2: Int;
-            var cdInst: tool.Cooldown.ToolCdInst;
             if (this.chargingTarget != null && this.chargingTarget.life > 0) {
                 var arg0ChargingTarget: en.Mob = this.chargingTarget;
                 if (arg0ChargingTarget == null) {
@@ -480,26 +467,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }
                 @:bypassAccessor this.dir = dir3;
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
-                var arg0Cd: tool.Cooldown = this.cd;
-                var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("charging"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            arg0Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            arg0Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(134217728, frames);
-                            arg0Cd.fastCheck.set(arg0Cd.key("charging"), cdInst);
-                            arg0Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.cd.setS("charging", 99999.0, false);
                 this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
                 this.spr.get_anim().stopWithStateAnims();
                 this.chargingSkill.playReleaseSfx(null, null);
@@ -519,7 +487,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         };
         this.teleJump.dynOnExecute = function(ratio: Float) {
-            var cdInst: tool.Cooldown.ToolCdInst;
             var arg0Parent: Entity = this.parent;
             var dist: Float;
             if (arg0Parent == null) {
@@ -548,26 +515,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 var col: Int = cast(this._infos.flesh1, Int);
-                var arg0Cd: tool.Cooldown = this.cd;
-                var frames2: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
-                if (toolCdInst == null || !(frames2 < toolCdInst.frames)) {
-                    if (frames2 <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            arg0Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            arg0Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames2;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(377487360, frames2);
-                            arg0Cd.fastCheck.set(arg0Cd.key("tail"), cdInst);
-                            arg0Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.cd.setS("tail", 99999.0, true);
                 var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2.unset("tailDelay");
                 var pet:en.pet.PetMob = this;        this.tailUpdate = () -> {
@@ -593,7 +541,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var dir2: LevelMap;
             var n2: Int;
             var n3: Int;
-            var frames: Int;
             var n4: Int;
             var n5: Int;
             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
@@ -629,7 +576,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var value30: Float;
             var seed5: Float;
             var value31: Float;
-            var cdInst: tool.Cooldown.ToolCdInst;
             var range: Float = inf.radius;
             var fullDist: Int = 3;
             this.hei = 48.0;
@@ -1633,9 +1579,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -1652,9 +1596,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

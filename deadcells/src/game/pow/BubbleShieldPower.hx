@@ -1496,13 +1496,8 @@ class BubbleShieldPower extends Power {
         if (a.hitResult != HitResult.Block) {
             return;
         }
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
         var frames: Float;
-        if (toolCdInst == null) {
-            frames = 0.0;
-        } else {
-            frames = toolCdInst.frames;
-        }
+        frames = this.cd.getF("duration");
         var value: Float = frames / this.cd.baseFps;
         var itemData: Rows.ItemRow2;
         if (this.item == null) {

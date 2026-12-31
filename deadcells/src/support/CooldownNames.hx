@@ -26,6 +26,10 @@ class CooldownNames {
         return macro $cd._getF(${index(name)}) / $cd.baseFps;
     }
 
+    public static macro function getF(cd:ExprOf<tool.Cooldown>, name:ExprOf<String>):ExprOf<Float> {
+        return macro $cd._getF(${index(name)});
+    }
+
     public static macro function setF(cd:ExprOf<tool.Cooldown>, name:ExprOf<String>, frames:ExprOf<Float>, onlyIfLonger:ExprOf<Bool>):ExprOf<Void> {
         return macro $cd._setF(${index(name)}, $frames, $onlyIfLonger);
     }

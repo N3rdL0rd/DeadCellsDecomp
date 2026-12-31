@@ -113,9 +113,7 @@ class Taunt extends Power {
                 cd2 = owner3.cd;
                 var cd3: tool.Cooldown;
                 cd3 = owner3.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = owner3.cd.fastCheck.get(owner3.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = owner3.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
                 owner3.lastSay.hideBg();
                 owner3.lastSay.tf.set_textColor(cast(n, Int));
@@ -151,26 +149,7 @@ class Taunt extends Power {
             var item5: tool.InventItem = this.item;
             itemData3 = (cast item5.getItemData());
         }
-        var frames: Float = Math.ffloor(cast(itemData3.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
-                    cd2.fastCheck.set(cd2.key("prepare"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2.setF("prepare", cast(itemData3.props.duration, Float) * cd3.baseFps, true);
         if (this.item.hasAffix("Grenade")) {
             (cast this.owner : en.Hero).createGrenadeFromAffix(this.item);
         }
@@ -192,33 +171,7 @@ class Taunt extends Power {
             duration = super.getModifiedDuration(cast(itemData.props.duration2, Float));
             m.setAffectS(85, duration);
             m.addAllAffixesFrom(this.item, duration);
-            var mCd: tool.Cooldown;
-            mCd = m.cd;
-            var frames: Float;
-            frames = Math.ffloor(duration * m.cd.baseFps * 1000.0) / 1000.0;
-            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck = mCd.fastCheck;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = mCd.fastCheck.get(mCd.key("taunted"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {
-            } else {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        mCd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        mCd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(58720256, frames);
-                        mCd.fastCheck.set(mCd.key("taunted"), cdInst);
-                        mCd.cdList.push(cdInst);
-                    }
-                }
-            }
+            m.cd.setS("taunted", duration, false);
             m.setNemesisTarget(this.owner);
             this.owner._level.fx.eliteWakeUp((m.cx + m.xr) * 24.0, (m.cy + m.yr) * 24.0 - m.hei * 0.5, null, null);
         }

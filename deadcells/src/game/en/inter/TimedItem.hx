@@ -874,13 +874,8 @@ class TimedItem extends en.Interactive {
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown = by.cd;
                 var byCd2: tool.Cooldown = by.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 var frames: Float;
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = by.cd.getF("keepSaying");
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);

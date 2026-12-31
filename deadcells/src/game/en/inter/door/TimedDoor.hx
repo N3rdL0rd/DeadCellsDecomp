@@ -166,9 +166,7 @@ class TimedDoor extends en.inter.Door {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = by.cd.getF("keepSaying");
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);

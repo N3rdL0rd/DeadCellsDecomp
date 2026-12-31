@@ -888,17 +888,7 @@ class RichterPause extends Pause {
                 notIsDownDir = false;
             }
             if (notIsDownDir) {
-                var cd6: Cooldown = this.cd;
-                for (item in cd6.cdList) {
-                    if (item.k == 218103808) {
-                        var cdList: Array<CdInst> = cast cd6.cdList;
-                        cdList.remove(item);
-                        item.frames = 0.0;
-                        item.cb = null;
-                        cd6.fastCheck.remove(item.k);
-                        break;
-                    }
-                }
+                this.cd.unset("fast");
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller12.isDown(27);

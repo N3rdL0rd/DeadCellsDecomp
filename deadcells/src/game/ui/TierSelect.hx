@@ -3410,16 +3410,7 @@ class TierSelect extends Process {
             isDownDir = rtMotionDefault;
         }
         if (isDownDir) {
-            var cd2: Cooldown = this.cd;
-            for (item in cd2.cdList) {
-                if (item.k == 218103808) {
-                    cd2.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd2.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("fast");
         }
     }
 

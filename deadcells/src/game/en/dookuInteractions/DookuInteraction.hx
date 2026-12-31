@@ -171,9 +171,7 @@ class DookuInteraction {
                     cd2 = parent4.cd;
                     var cd3: tool.Cooldown;
                     cd3 = parent4.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = parent4.cd.fastCheck.get(parent4.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = parent4.cd.getF("keepSaying");
                     cd2.setF("keepSaying", frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);

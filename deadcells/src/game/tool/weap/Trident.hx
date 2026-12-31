@@ -533,15 +533,7 @@ class Trident extends tool.Cooldown.Weapon {
                 var infProps: Rows.StrikeRowProps = inf.props;
                 var propsTick: Float = cast(infProps.tick, Float);
                 var e1Cd2: tool.Cooldown = e.cd;
-                var frames: Float = propsTick * e1Cd2.baseFps;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd.fastCheck;
-                var flag11: Bool;
-                if (fastCheck2.exists(1415577600)) {
-                    flag11 = true;
-                } else {
-                    e1Cd.setF("tridentBump", frames, false);
-                    flag11 = false;
-                }
+                var flag11: Bool = e1Cd.hasSetF("tridentBump", propsTick * e1Cd2.baseFps, false);
                 flag10 = !flag11;
             } else {
                 flag10 = false;
@@ -626,15 +618,7 @@ class Trident extends tool.Cooldown.Weapon {
                         infProps5 = inf.props;
                         var value29: Float = cast(infProps5.tick, Float) * 2.0;
                         var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = value29 * cd3.baseFps;
-                        var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd2.fastCheck;
-                        var flag13: Bool;
-                        if (fastCheck5.exists(1417674752)) {
-                            flag13 = true;
-                        } else {
-                            cd2.setF("tridentHitFx", frames, false);
-                            flag13 = false;
-                        }
+                        var flag13: Bool = cd2.hasSetF("tridentHitFx", value29 * cd3.baseFps, false);
                         flag12 = !flag13;
                     } else {
                         flag12 = false;

@@ -413,15 +413,7 @@ class HandBase extends en.Mob {
             var flag: Bool;
             if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var n: Int = 2084569088 | (this.__uid & 2097151);
-                var frames: Float = 0.5 * e.cd.baseFps;
-                var flag2: Bool;
-                if (e1Cd.fastCheck.exists(n)) {
-                    flag2 = true;
-                } else {
-                    e1Cd._setF(n, frames, false);
-                    flag2 = false;
-                }
+                var flag2: Bool = e1Cd.hasSetF("giantNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                 flag = !flag2;
             } else {
                 flag = false;
@@ -462,13 +454,7 @@ class HandBase extends en.Mob {
             if (this.right) {
                 atk2.playChargeSfx(null, null);
             }
-            var cd2: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepareDoubleStomp"));
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
+            this.cd.unset("prepareDoubleStomp");
             return;
         };
             atk2.dynOnExecute = (atk) -> {
@@ -782,14 +768,7 @@ class HandBase extends en.Mob {
             if (flag) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1614807040 | (this.__uid & 2097151);
-                var cdBaseFps: Float = e.cd.baseFps;
-                var flag3: Bool;
-                if (e1Cd.fastCheck.exists(n)) {
-                    flag3 = true;
-                } else {
-                    e1Cd._setF(n, cdBaseFps, false);
-                    flag3 = false;
-                }
+                var flag3: Bool = e1Cd._hasSetF(n, e.cd.baseFps, false);
                 flag2 = !flag3;
             } else {
                 flag2 = false;
@@ -851,14 +830,7 @@ class HandBase extends en.Mob {
             if (flag) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1612709888 | (this.__uid & 2097151);
-                var cdBaseFps: Float = e.cd.baseFps;
-                var flag3: Bool;
-                if (e1Cd.fastCheck.exists(n)) {
-                    flag3 = true;
-                } else {
-                    e1Cd._setF(n, cdBaseFps, false);
-                    flag3 = false;
-                }
+                var flag3: Bool = e1Cd._hasSetF(n, e.cd.baseFps, false);
                 flag2 = !flag3;
             } else {
                 flag2 = false;

@@ -295,33 +295,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
         atk.ignoreInterrupt = true;
         atk.addSurroundingCircle(inf.radius);
         atk.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var teleportTo: tool.CPoint;
         var chaseFleeSpotX: Int;
         var chaseFleeSpotY: Int;
         var d: Float;
         this.tpResistance(true);
         this.killWreckingBallAtq();
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("teleport"));
-        if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    cdInst = new tool.Cooldown.ToolCdInst(1061158912, frames);
-                    cd2.fastCheck.set(cd2.key("teleport"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("teleport", this.cd.baseFps, false);
         this.hasGravity = true;
         this.baseWeight = 1.0;
         this.frict = 0.3;
@@ -578,9 +558,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var levelMap: Float;
         var eCenterY: Float;
         var flag: Bool;
-        var frames2: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         this._level.fx.behemothAttack(x, y);
         if (this._team == null) {
@@ -595,32 +572,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             if ((levelMap - x) * (levelMap - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
-                var n: Int = 1835008000 | (this.__uid & 2097151);
-                var value8: Float = 0.5 * e.cd.baseFps;
-                if (e1Cd.fastCheck.exists(n)) {
-                    flag = true;
-                } else {
-                    frames2 = Math.ffloor(value8 * 1000.0) / 1000.0;
-                    toolCdInst = e1Cd.fastCheck.get(n);
-                    if (toolCdInst != null && frames2 < toolCdInst.frames && false) {} else {
-                        if (frames2 <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                e1Cd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                e1Cd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames2;
-                            } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(n, frames2);
-                                e1Cd.fastCheck.set(n, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    flag = false;
-                }
+                flag = e1Cd.hasSetF("beheNova" + this.__uid, 0.5 * e.cd.baseFps, false);
                 flag2 = !flag;
             } else {
                 flag2 = false;
@@ -813,7 +765,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return;
     };
         a.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var enumIndex: Int = Type.enumIndex(this.atkType);
         switch (enumIndex) {
             case 0:
@@ -845,7 +796,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
     };
         this.chainHookLeft.onRetractComplete = function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
         if (this.tryToPreventDeathBool == false) {
             var enumIndex2: Int = Type.enumIndex(this.atkType);
             switch (enumIndex2) {
@@ -1882,8 +1832,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             gc.cm.__add(function(): Void { this.manager.fireScroll = false; }, 0, null);
             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
         managerCd.setF("fireRestart", 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);

@@ -533,13 +533,7 @@ class Decoy extends en.Mob {
         if (inRange) {
             var cd2: tool.Cooldown = this.cd;
             var n: Int = -1874853888 | (e.__uid & 2097151);
-            var frames: Float = 0.6 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag2 = false;
-            }
+            flag2 = cd2._hasSetF(n, 0.6 * this.cd.baseFps, false);
             flag3 = !flag2;
         } else {
             flag3 = false;
@@ -1743,9 +1737,7 @@ class Decoy extends en.Mob {
                     cd3 = this.cd;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

@@ -56,22 +56,19 @@ class VoteWindowManager extends Process {
             if (!v.cd.hasSetS("introTween", 99999.0, false)) {
                 v.cd.setS("isArriving", 0.45, false);
                 var n: Int;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
                 if (Main.ME.options.twitchUIIsOnRight) {
                     var tw2: Tweenie = this.tw;
                     var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
                     var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
                     var windowBox: UIBox = v.window.box;
                     n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
-                    toolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, (toolCdInst == null ? 0.0 : toolCdInst.frames) / v.cd.baseFps);
+                    tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, v.cd.getF("isArriving") / v.cd.baseFps);
                 } else {
                     var tw3: Tweenie = this.tw;
                     var windowBox2: UIBox = v.window.box;
                     var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
                     var pixelScale: Int = Std.int(this.get_pixelScale());
-                    var toolCdInst: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, (toolCdInst == null ? 0.0 : toolCdInst.frames) / v.cd.baseFps);
+                    tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, v.cd.getF("isArriving") / v.cd.baseFps);
                 }
                 var vWindow2: FlowBox = v.window;
                 vWindow2.y = Std.int(y);

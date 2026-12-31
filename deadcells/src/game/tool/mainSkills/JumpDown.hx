@@ -240,13 +240,8 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
                             var frames: Float;
-                            if (toolCdInst == null) {
-                                frames = 0.0;
-                            } else {
-                                frames = toolCdInst.frames;
-                            }
+                            frames = this.hero.cd.getF("diveAttackOrJumpDownHeld");
                             if (frames / this.hero.cd.baseFps <= 0.1) {
                                 return true;
                             }

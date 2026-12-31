@@ -65,16 +65,7 @@ class StartCollectorFight extends GameCinematic {
                     2000;
                 });
                 this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject in arg0Cd.cdList) {
-            if (getCdObject.k == 163577856) {
-                arg0Cd.cdList.remove(getCdObject);
-                getCdObject.frames = 0.0;
-                getCdObject.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject.k);
-                break;
-            }
-        }
+        this.cd.unset("collectorElectric");
     }, 0, null);
                 this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
@@ -219,16 +210,7 @@ class StartCollectorFight extends GameCinematic {
                     2000;
                 });
                 this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject in arg0Cd.cdList) {
-            if (getCdObject.k == 163577856) {
-                arg0Cd.cdList.remove(getCdObject);
-                getCdObject.frames = 0.0;
-                getCdObject.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject.k);
-                break;
-            }
-        }
+        this.cd.unset("collectorElectric");
     }, 0, null);
                 this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;

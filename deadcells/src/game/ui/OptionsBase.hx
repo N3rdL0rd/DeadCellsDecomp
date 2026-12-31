@@ -1515,16 +1515,7 @@ class OptionsBase extends Process {
             cd7.setF("sliderFast", 0.3 * this.cd.baseFps, true, null);
         }
         if (!this.controller.isDownDir(13) && !this.controller.isDownDir(11)) {
-            var cd8: Cooldown = this.cd;
-            for (item in cd8.cdList) {
-                if (item.k == 301989888) {
-                    cd8.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd8.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("sliderFast");
         }
         @:privateAccess {
             var l: SpriteLib = null;
@@ -2302,19 +2293,7 @@ class OptionsBase extends Process {
                     flag6 = false;
                 }
                 if (flag6) {
-                    var cd6: Cooldown;
-                    cd6 = this.cd;
-                    for (item in cd6.cdList) {
-                        if (item.k == 218103808) {
-                            var cdList: Array<CdInst>;
-                            cdList = cast cd6.cdList;
-                            cdList.remove(item);
-                            item.frames = 0.0;
-                            item.cb = null;
-                            cd6.fastCheck.remove(item.k);
-                            break;
-                        }
-                    }
+                    this.cd.unset("fast");
                 }
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;

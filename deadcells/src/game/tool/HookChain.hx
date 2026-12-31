@@ -234,42 +234,14 @@ class HookChain extends Process {
         } else {
             @:bypassAccessor this.dir = (cast(dir, Int) < 0 ? -1 : 1);
         }
-        var cd2: Pkg_libs_Cooldown = this.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 620756992) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
-        var cd3: Pkg_libs_Cooldown = this.cd;
-        for (item2 in cd3.cdList) {
-            if (item2.k == 624951296) {
-                cd3.cdList.remove(item2);
-                item2.frames = 0.0;
-                item2.cb = null;
-                cd3.fastCheck.remove(item2.k);
-                break;
-            }
-        }
-        var cd4: Pkg_libs_Cooldown = this.cd;
-        for (item3 in cd4.cdList) {
-            if (item3.k == 629145600) {
-                cd4.cdList.remove(item3);
-                item3.frames = 0.0;
-                item3.cb = null;
-                cd4.fastCheck.remove(item3.k);
-                break;
-            }
-        }
+        this.cd.unset("reachCbOnce");
+        this.cd.unset("retractStartCbOnce");
+        this.cd.unset("retractCompCbOnce");
         var cd5: Pkg_libs_Cooldown = this.cd;
         cd5.setF("extending", 0.2 * this.cd.baseFps, true, null);
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
-        var getCdObject: CdInst = this.cd._getCdObject(633339904);
-        cd6.setF("maintaining", ((getCdObject == null ? 0.0 : getCdObject.frames) / this.cd.baseFps + 0.2) * cd7.baseFps, true, null);
+        cd6.setF("maintaining", (this.cd.getF("extending") / this.cd.baseFps + 0.2) * cd7.baseFps, true, null);
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
@@ -497,16 +469,7 @@ class HookChain extends Process {
             if (this.audible) {
                 this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), 0.75, null, null);
             }
-            var cd2: Pkg_libs_Cooldown = this.cd;
-            for (item in cd2.cdList) {
-                if (item.k == 633339904) {
-                    cd2.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd2.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("extending");
             var cd3: Pkg_libs_Cooldown = this.cd;
             cd3.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
             this.onReachWall();
@@ -629,16 +592,7 @@ class HookChain extends Process {
                     tool.atk.AttackUtils.hit(atkData, e);
                     this.oscil = 1.0;
                     if (e.affects[6].length <= 0 && this.atkData.isSuccess() && this.atkData.hitResult != HitResult.Partial) {
-                        var cd7: Pkg_libs_Cooldown = this.cd;
-                        for (item2 in cd7.cdList) {
-                            if (item2.k == 633339904) {
-                                cd7.cdList.remove(item2);
-                                item2.frames = 0.0;
-                                item2.cb = null;
-                                cd7.fastCheck.remove(item2.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("extending");
                         var cd8: Pkg_libs_Cooldown = this.cd;
                         cd8.setF("maintaining", 0.25 * this.cd.baseFps, true, null);
                         if (this.visible) {
@@ -657,16 +611,7 @@ class HookChain extends Process {
                         if (this.audible) {
                             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
                         }
-                        var cd10: Pkg_libs_Cooldown = this.cd;
-                        for (item3 in cd10.cdList) {
-                            if (item3.k == 633339904) {
-                                cd10.cdList.remove(item3);
-                                item3.frames = 0.0;
-                                item3.cb = null;
-                                cd10.fastCheck.remove(item3.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("extending");
                         var cd11: Pkg_libs_Cooldown = this.cd;
                         cd11.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                     }

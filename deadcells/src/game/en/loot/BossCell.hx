@@ -478,39 +478,8 @@ class BossCell extends en.Loot {
         if (this.cd.has("startAutopick") && !pr.Game.ME.hasCinematic() && !this.cd.hasSetS("autopickStarted", 99999.0, false)) {
             var gc: GameCinematic = new GameCinematic();
             var hero: en.Hero = pr.Game.ME.hero;
-            var gcCd: Cooldown = gc.cd;
-            var frames: Float = 5.0 * gc.cd.baseFps;
             var onComplete: Void -> Void = null;
-            var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-            var getCdObject: CdInst = gcCd._getCdObject(213909504);
-            if (!(getCdObject != null && frames2 < getCdObject.frames && false)) {
-                if (frames2 <= 0.0) {
-                    if (getCdObject != null) {
-                        gcCd.cdList.remove(getCdObject);
-                        getCdObject.frames = 0.0;
-                        getCdObject.cb = null;
-                        gcCd.fastCheck.remove(getCdObject.k);
-                    }
-                } else {
-                    gcCd.fastCheck.set(libs.Cooldown.getKey("noFailSafe"), true);
-                    if (getCdObject != null) {
-                        getCdObject.frames = frames2;
-                    } else {
-                        gcCd.cdList.push(new CdInst(213909504, frames2));
-                    }
-                }
-                if (onComplete != null) {
-                    if (frames2 <= 0.0) {
-                        onComplete();
-                    } else {
-                        var getCdObject2: CdInst = gcCd._getCdObject(213909504);
-                        if (getCdObject2 == null) {
-                            throw 'cannot bind onComplete(${213909504}): cooldown ${213909504} isn\'t running';
-                        }
-                        getCdObject2.cb = null;
-                    }
-                }
-            }
+            gc.cd.setS("noFailSafe", 5.0);
             gc.cm.create({
                 gc.heroWalkUntilEntity(hero, this, cast 24, 2.0, null);
                 end("walk");

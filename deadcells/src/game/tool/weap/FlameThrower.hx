@@ -1533,13 +1533,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             var n: Int = 1287651328 | (e.__uid & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var frames: Float = cast(super.get_curSkillInf().props.limit, Float) * ownerCd2.baseFps;
-            var flag2: Bool;
-            if (ownerCd.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                ownerCd._setF(n, frames, false);
-                flag2 = false;
-            }
+            var flag2: Bool = ownerCd._hasSetF(n, frames, false);
             flag = !flag2;
         } else {
             flag = false;

@@ -36,15 +36,7 @@ class FireAreaEmitter extends en.Deco {
     public function doFireTick(posX: Float, posY: Float, i: Int): Void {
         this._level.fx.aoeFire(posX, posY, this.blue);
         var cd2: tool.Cooldown = this.cd;
-        var n: Int = 922746880 | (i & 2097151);
-        var rand: Float = (0.2 + Math.random() * 0.2) * cd2.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, rand, false);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetS("light" + i, 0.2 + Math.random() * 0.2, false);
         if (!flag) {
             var color: Int = (this.blue ? 7809494 : 14823709);
             FlashLight.create(this._level, posX, posY - 12.0 - Math.random() * 20.0, color, 70.0 + Math.random() * 30.0, 1.5 + Math.random() * 0.5, 0.6 + Math.random() * 0.4, null);

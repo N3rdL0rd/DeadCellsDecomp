@@ -263,10 +263,8 @@ class CastleKnight extends en.Mob {
             atk.dynOnExecute = function(r: Float): Void {
                 this.spr.get_anim().stopWithStateAnims();
                 this.cd.setF("spinning", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-                var spin = this.cd.fastCheck.get(this.cd.key("spinning"));
-                this.setAffectS(6, (spin == null ? 0.0 : spin.frames) / this.cd.baseFps);
-                var lock = this.cd.fastCheck.get(this.cd.key("spinning"));
-                this.lockAiS((lock == null ? 0.0 : lock.frames) / this.cd.baseFps + 0.2);
+                this.setAffectS(6, this.cd.getF("spinning") / this.cd.baseFps);
+                this.lockAiS(this.cd.getF("spinning") / this.cd.baseFps + 0.2);
                 this.spinning = true;
                 atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
             };
@@ -1819,38 +1817,7 @@ class CastleKnight extends en.Mob {
                             value90 = frames2 / e1_2.cd.baseFps - 0.1;
                             var baseFps: Float;
                             baseFps = cd2.baseFps;
-                            var ffloor: Float;
-                            ffloor = Math.ffloor(value90 * cd2.baseFps * 1000.0);
-                            var frames3: Float;
-                            frames3 = ffloor / 1000.0;
-                            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                            fastCheck2 = cd7.fastCheck;
-                            var get4: Dynamic;
-                            get4 = cd7.fastCheck.get(cd7.key("wallMaintain"));
-                            var toolCdInst2: tool.Cooldown.ToolCdInst;
-                            toolCdInst2 = get4;
-                            if (toolCdInst2 == null || !(frames3 < toolCdInst2.frames) || !false) {
-                                if (frames3 <= 0.0 && toolCdInst2 != null) {
-                                    if (toolCdInst2 != null) {
-                                        var cdList2: Array<tool.Cooldown.ToolCdInst>;
-                                        cdList2 = cast cd7.cdList;
-                                        cd7.cdList.remove(toolCdInst2);
-                                        toolCdInst2.frames = 0.0;
-                                        cd7.fastCheck.remove(toolCdInst2.k);
-                                    }
-                                } else {
-                                    if (toolCdInst2 != null) {
-                                        toolCdInst2.frames = frames3;
-                                    } else {
-                                        var cdInst: tool.Cooldown.ToolCdInst;
-                                        cdInst = new tool.Cooldown.ToolCdInst(-1830813696, frames3);
-                                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                        fastCheck3 = cd7.fastCheck;
-                                        cd7.fastCheck.set(cd7.key("wallMaintain"), cdInst);
-                                        cd7.cdList.push(cdInst);
-                                    }
-                                }
-                            }
+                            cd7.setF("wallMaintain", value90 * cd2.baseFps, false);
                         }
                     }
                     var hitArea: tool.Area;
@@ -2534,38 +2501,7 @@ class CastleKnight extends en.Mob {
                         propsTick = cast(inf.props.tick, Float);
                         var cd10: tool.Cooldown;
                         cd10 = this.cd;
-                        var ffloor2: Float;
-                        ffloor2 = Math.ffloor(propsTick * this.cd.baseFps * 1000.0);
-                        var frames4: Float;
-                        frames4 = ffloor2 / 1000.0;
-                        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                        fastCheck4 = cd9.fastCheck;
-                        var get5: Dynamic;
-                        get5 = cd9.fastCheck.get(cd9.key("atkTick"));
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = get5;
-                        if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !false) {
-                            if (frames4 <= 0.0 && toolCdInst != null) {
-                                if (toolCdInst != null) {
-                                    var cdList3: Array<tool.Cooldown.ToolCdInst>;
-                                    cdList3 = cast cd9.cdList;
-                                    cd9.cdList.remove(toolCdInst);
-                                    toolCdInst.frames = 0.0;
-                                    cd9.fastCheck.remove(toolCdInst.k);
-                                }
-                            } else {
-                                if (toolCdInst != null) {
-                                    toolCdInst.frames = frames4;
-                                } else {
-                                    var cdInst2: tool.Cooldown.ToolCdInst;
-                                    cdInst2 = new tool.Cooldown.ToolCdInst(-2086666240, frames4);
-                                    var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                    fastCheck5 = cd9.fastCheck;
-                                    cd9.fastCheck.set(cd9.key("atkTick"), cdInst2);
-                                    cd9.cdList.push(cdInst2);
-                                }
-                            }
-                        }
+                        cd9.setF("atkTick", propsTick * this.cd.baseFps, false);
                         tool.atk.AttackUtils.hit(atk, e2);
                         if (atk.isSuccess()) {
                             var dir: Int;

@@ -776,26 +776,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         }
         if (inRange) {
             var eCd: tool.Cooldown = e.cd;
-            var frames: Float = Math.ffloor((0.7 + Math.random() * 0.20000000000000007) * eCd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("wakeLock"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                continue;
-            }
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    eCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    eCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2126512128, frames);
-                    eCd.fastCheck.set(eCd.key("wakeLock"), cdInst);
-                    eCd.cdList.push(cdInst);
-                }
-            }
+            eCd.setS("wakeLock", 0.7 + Math.random() * 0.20000000000000007, false);
         }
     }
 }

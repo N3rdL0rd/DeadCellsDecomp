@@ -120,7 +120,6 @@ class CryptDemon extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var self = this;
         var cd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         super.onActivate(by, lp);
         if (this.cd.has("chatted")) {
@@ -130,12 +129,7 @@ class CryptDemon extends en.inter.Npc {
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown = this.cd;
                     cd2 = this.cd;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    if (toolCdInst == null) {
-                        frames = 0.0;
-                    } else {
-                        frames = toolCdInst.frames;
-                    }
+                    frames = this.cd.getF("keepSaying");
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

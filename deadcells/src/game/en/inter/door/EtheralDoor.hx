@@ -88,31 +88,7 @@ class EtheralDoor extends en.inter.Door {
             rand = 1.0 + Math.random() * 2.0;
             var baseFps: Float;
             baseFps = cd3.baseFps;
-            var frames: Float;
-            frames = Math.ffloor(rand * cd3.baseFps * 1000.0) / 1000.0;
-            var fastCheck: haxe.ds.IntMap<Dynamic>;
-            fastCheck = cd2.fastCheck;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = cd2.fastCheck.get(cd2.key("destructionByQueen"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                continue;
-            }
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(-1983905792, frames);
-                    cd2.fastCheck.set(cd2.key("destructionByQueen"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
+            cd2.setF("destructionByQueen", rand * cd3.baseFps, false);
         }
     }
 

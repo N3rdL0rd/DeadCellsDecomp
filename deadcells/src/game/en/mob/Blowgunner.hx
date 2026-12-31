@@ -72,8 +72,7 @@ class Blowgunner extends en.Mob {
         super.setGlowColor(16744448, 16711680, null, null);
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("teleJumping");
                 return frames / this.cd.baseFps >= 0.1;
             }
             return false;

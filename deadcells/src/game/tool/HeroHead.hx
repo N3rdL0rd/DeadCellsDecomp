@@ -763,8 +763,7 @@ class HeroHead implements hxbit.Serializable {
         }
         if (flag && this.hero.cd.has("headMode")) {
             var lastModeDuration: Float = lastMode.duration;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("headMode"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.hero.cd.getF("headMode");
             lastMode.duration = lastModeDuration - frames / this.hero.cd.baseFps;
         }
         for (hm in this.headModes) {
@@ -1251,15 +1250,7 @@ class HeroHead implements hxbit.Serializable {
                 continue;
             }
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 1025507328 | (i & 2097151);
-            var frames: Float = particleEffect.tickRate * this.cd.baseFps;
-            var flag: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag = false;
-            }
+            var flag: Bool = cd2.hasSetF("particleTick" + i, particleEffect.tickRate * this.cd.baseFps, false);
             if (!flag) {
                 var sb: HSpriteBatch = (particleEffect.blendMode == 1 ? this.headAddSb : this.headNormalSb);
                 for (j in 0...(this.isMoving ? particleEffect.movingCount : particleEffect.staticCount)) {

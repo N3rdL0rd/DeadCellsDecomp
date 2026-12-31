@@ -399,9 +399,7 @@ class SewerTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("endStroke"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("endStroke");
                 this.timeLeftOffGround = frames / this.cd.baseFps;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

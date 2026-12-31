@@ -131,8 +131,7 @@ class BibleBullet extends en.Bullet {
             this.rotSpeed *= cast(this.itemInf.props.prct, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("destroy"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("destroy");
             cd2.setF("destroy", (frames / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
         }
     }

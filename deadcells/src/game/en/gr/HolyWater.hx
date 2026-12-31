@@ -171,27 +171,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 1.0;
             }
-            var cd2: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
-                        cd2.fastCheck.set(cd2.key("prepare"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setS("prepare", 0.4, true);
         } else {
             this.explodeSound = hxd.Res.sfx.weapon.purpleDLC_HolyWater;
             (cast this.parent : en.Hero).tryToPlayAtkSound();

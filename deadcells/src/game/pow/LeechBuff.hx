@@ -169,13 +169,11 @@ class LeechBuff extends PassivePower {
             this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = (cast this.owner : en.Hero).cd.getF("LeechBuffEnd");
             cd3.setF("LeechBuffEnd", (frames / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps, false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("checkEternalHunger"));
-            var frames2: Float = (toolCdInst2 == null ? 0.0 : toolCdInst2.frames);
+            var frames2: Float = this.cd.getF("checkEternalHunger");
             cd4.setF("checkEternalHunger", (frames2 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
             var owner2: Entity = this.owner;
             var owner3: Entity = this.owner;

@@ -348,8 +348,7 @@ class RollingBomb extends en.Grenade {
         }
         var flag: Bool;
         if (!this.announced) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("explode");
             flag = frames / this.cd.baseFps <= this.announcedTime;
         } else {
             flag = false;
@@ -499,13 +498,11 @@ class RollingBomb extends en.Grenade {
         var reflectLight: HSprite = this.reflectLight;
         reflectLight.x = this.spr.x;
         reflectLight.y = this.spr.y;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("explode");
         if (frames / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd.hasSetS("blink", 0.1, false)) {
             super.colorBlink(16777215, null, null);
         } else {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames2: Float = this.cd.getF("explode");
             if (frames2 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd.hasSetS("blink", 0.3, false)) {
                 super.colorBlink(16777215, null, null);
             }

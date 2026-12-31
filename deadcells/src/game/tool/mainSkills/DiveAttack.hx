@@ -94,8 +94,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
-                            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                            var frames: Float = this.hero.cd.getF("diveAttackOrJumpDownHeld");
                             if (frames / this.hero.cd.baseFps <= 0.1) {
                                 this.hero.cd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
                                 return true;
@@ -1432,15 +1431,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
 	var flag3: Bool;
 	if (flag) {
 		var cd2: tool.Cooldown = this.cd;
-		var n: Int = 727711744 | (e.__uid & 2097151);
-		var cdBaseFps: Float = this.cd.baseFps;
-		var flag4: Bool;
-		if (cd2.fastCheck.exists(n)) {
-			flag4 = true;
-		} else {
-			cd2._setF(n, cdBaseFps, false);
-			flag4 = false;
-		}
+		var flag4: Bool = cd2.hasSetF("diveHit" + e.__uid, this.cd.baseFps, false);
 		flag3 = !flag4;
 	} else {
 		flag3 = false;

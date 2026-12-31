@@ -45,8 +45,7 @@ class LightningRod extends Power {
             return;
         }
         item.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("duration");
         return { i: Std.int(frames / this.cd.baseFps), max: null };
     };
         var flag: Bool = ((runningPowers.length != 1 && (runningPowers.length < 2 || runningPowers[0].first)) ? false : true);
@@ -1839,13 +1838,8 @@ class LightningRod extends Power {
         var item: tool.InventItem;
         if (this.nextPow != null) {
             var nextPow: pow.LightningRod = this.nextPow;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
             var frames: Float;
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("duration");
             var value: Float = frames / this.cd.baseFps;
             if (this.item == null) {
                 itemData = null;

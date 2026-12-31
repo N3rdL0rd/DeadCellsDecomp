@@ -299,62 +299,23 @@ class DeathMage extends en.Mob {
         return (dir < 0.0 ? -dir : dir) >= cast(inf.props.triggerDistance, Float);
     };
         atk.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         this.lookAt(this.aTarget);
         atk.playChargeSfx(null, null);
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bookShaking"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    cdInst = new tool.Cooldown.ToolCdInst(-2141192192, frames);
-                    cd2.fastCheck.set(cd2.key("bookShaking"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("bookShaking", inf.charge * this.cd.baseFps, false);
         return;
     };
         atk.dynOnCharging = function(r: Float) {
         var flag: Bool;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         if (arg0Cd.has("chargeFx")) {
             flag = true;
         } else {
-            var frames2: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("chargeFx"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        arg0Cd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        arg0Cd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(987758592, frames2);
-                        arg0Cd.fastCheck.set(arg0Cd.key("chargeFx"), cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
+            arg0Cd.setF("chargeFx", value, false);
             flag = false;
         }
         if (!flag) {
@@ -369,7 +330,6 @@ class DeathMage extends en.Mob {
         return;
     };
         atk.dynOnExecute = (e) -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         atk.playReleaseSfx(null, null);
         this.createSkull(this.dir);
         this.createSkull(-this.dir);
@@ -484,7 +444,6 @@ class DeathMage extends en.Mob {
     };
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         this.cd.setS("blinking", 3.0, false);
         var dir3: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir3) {

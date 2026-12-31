@@ -48,26 +48,7 @@ class FaceFlask extends Power {
             var item5: tool.InventItem = this.item;
             itemData3 = (cast item5.getItemData());
         }
-        var frames: Float = Math.ffloor(cast(itemData3.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
-                    cd2.fastCheck.set(cd2.key("prepare"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2.setF("prepare", cast(itemData3.props.duration, Float) * cd3.baseFps, true);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkBlasphemousFlaskA", null, null).onEnd(function() {
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         var arg0Owner2: en.Hero = (cast this.owner : en.Hero);

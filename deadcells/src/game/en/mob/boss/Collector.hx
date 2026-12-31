@@ -537,8 +537,7 @@ class Collector extends en.mob.Boss {
                     this.cd.setF("tired", ({
                     var frameCd: tool.Cooldown = this.cd;
                     var secCd: tool.Cooldown = this.cd;
-                    var inst: tool.Cooldown.ToolCdInst = secCd.fastCheck.get(secCd.key("globalCD"));
-                    (inst == null ? 0.0 : inst.frames) / secCd.baseFps * frameCd.baseFps;
+                    secCd.getF("globalCD") / secCd.baseFps * frameCd.baseFps;
                 }), false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -702,7 +701,6 @@ class Collector extends en.mob.Boss {
         var announced6: Float;
         var flag: Bool;
         var speed: Bool;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var levelMap: LevelMap;
         var collY2: Int;
         var announced7: Bool = announced1001;
@@ -726,25 +724,7 @@ class Collector extends en.mob.Boss {
         if (cd2.has("bigStompSkillChargeFx")) {
             speed = true;
         } else {
-            var left: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bigStompSkillChargeFx"));
-            if (!(toolCdInst != null && left < toolCdInst.frames && false)) {
-                if (left <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = left;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(-1581252608, left);
-                        cd2.fastCheck.set(cd2.key("bigStompSkillChargeFx"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("bigStompSkillChargeFx", value, false);
             speed = false;
         }
         if (!speed) {
@@ -787,22 +767,15 @@ class Collector extends en.mob.Boss {
         var value3: Float;
         var levelMap7: LevelMap;
         var delayer: Delayer;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
         var value4: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var value5: Float;
-        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var value6: Float;
         var toolCdInst4: tool.Cooldown.ToolCdInst;
         var cdInst6: tool.Cooldown.ToolCdInst;
-        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var frames: Float;
-        var toolCdInst6: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var this9: en.mob.boss.Collector;
         var randomSay: Array<Dynamic>;
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_stomp_release, null, null, null);
@@ -971,12 +944,7 @@ class Collector extends en.mob.Boss {
                 }
                 var cd7: tool.Cooldown = this.cd;
                 var cd8: tool.Cooldown = this.cd;
-                toolCdInst5 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                if (toolCdInst5 == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst5.frames;
-                }
+                frames = this.cd.getF("globalCD");
                 cd7.setF("tired", frames / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this9 = this;
@@ -992,15 +960,11 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.bigStompSkill.dynOnInterrupt = function(_arg: Float) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var value9: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var arg0Cd4: tool.Cooldown;
         var levelMap2: Float;
-        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var arg0Cd5: tool.Cooldown;
         var value10: Float;
@@ -1008,12 +972,9 @@ class Collector extends en.mob.Boss {
         var cdInst6: tool.Cooldown.ToolCdInst;
         var arg0Cd6: tool.Cooldown;
         var levelMap4: Float;
-        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var cdInst7: tool.Cooldown.ToolCdInst;
-        var toolCdInst6: tool.Cooldown.ToolCdInst;
         var frames2: Float;
         var toolCdInst7: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
             value7 = cast -1;
@@ -1046,12 +1007,7 @@ class Collector extends en.mob.Boss {
                     }
                     var arg0Cd7: tool.Cooldown = this.cd;
                     var arg0Cd8: tool.Cooldown = this.cd;
-                    toolCdInst6 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    if (toolCdInst6 == null) {
-                        frames2 = 0.0;
-                    } else {
-                        frames2 = toolCdInst6.frames;
-                    }
+                    frames2 = this.cd.getF("globalCD");
                     arg0Cd7.setF("tired", frames2 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -1107,13 +1063,7 @@ class Collector extends en.mob.Boss {
         this.get_mvWalk().cancelJump();
         this.cancelVelocities();
         if (this.cd.has("firstDash")) {
-            var cd2: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("firstDash"));
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
+            this.cd.unset("firstDash");
             this.get_mvWalk().hJump(-this.dir * 3, 1.0, 2.0, false);
         }
         return;
@@ -1140,60 +1090,16 @@ class Collector extends en.mob.Boss {
         return;
     };
         this.smallDashSkill.dynOnExecute = function(r: Float) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var frames3: Float;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         this.smallDashSkill.playReleaseSfx(null, null);
         var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxCollector, "fxCollectorDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
         this._level.fx.attachToEntity(p, this, null, null);
         this.spr.get_anim().stopWithStateAnims();
-        var arg0Cd: tool.Cooldown = this.cd;
-        var frames4: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("smallDash"));
-        if (!(toolCdInst != null && frames4 < toolCdInst.frames && false)) {
-            if (frames4 <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    arg0Cd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    arg0Cd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames4;
-                } else {
-                    cdInst = new tool.Cooldown.ToolCdInst(27262976, frames4);
-                    arg0Cd.fastCheck.set(arg0Cd.key("smallDash"), cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("smallDash", 0.4 * this.cd.baseFps, false);
         var arg0Cd2: tool.Cooldown = this.cd;
         var arg0Cd3: tool.Cooldown = this.cd;
-        var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("smallDash"));
-        if (toolCdInst2 == null) {
-            frames3 = 0.0;
-        } else {
-            frames3 = toolCdInst2.frames;
-        }
-        var frames5: Float = Math.ffloor(frames3 / this.cd.baseFps * arg0Cd3.baseFps * 1000.0) / 1000.0;
-        var toolCdInst3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("smallDashAttack"));
-        if (!(toolCdInst3 != null && frames5 < toolCdInst3.frames && false)) {
-            if (frames5 <= 0.0 && toolCdInst3 != null) {
-                if (toolCdInst3 != null) {
-                    arg0Cd2.cdList.remove(toolCdInst3);
-                    toolCdInst3.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(toolCdInst3.k);
-                }
-            } else {
-                if (toolCdInst3 != null) {
-                    toolCdInst3.frames = frames5;
-                } else {
-                    cdInst2 = new tool.Cooldown.ToolCdInst(-1577058304, frames5);
-                    arg0Cd2.fastCheck.set(arg0Cd2.key("smallDashAttack"), cdInst2);
-                    arg0Cd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        frames3 = this.cd.getF("smallDash");
+        arg0Cd2.setF("smallDashAttack", frames3 / this.cd.baseFps * arg0Cd3.baseFps, false);
         this.bump(this.dir * 1.5, 0.0, true);
         this.checkDashHit();
     };
@@ -1216,23 +1122,17 @@ class Collector extends en.mob.Boss {
             var value2: Float = cast(inf2.props.duration, Float) + 0.01;
             value2 *= this.cd.baseFps;
             cd2.setF("spinning", value2, false);
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
-            this.setAffectS(6, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
-            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
-            this.lockAiS((toolCdInst2 == null ? 0.0 : toolCdInst2.frames) / this.cd.baseFps + 0.2);
+            this.setAffectS(6, this.cd.getF("spinning") / this.cd.baseFps);
+            this.lockAiS(this.cd.getF("spinning") / this.cd.baseFps + 0.2);
             this.spinSkill.playReleaseSfx(1.0, () -> this.cd.has("spinning"), true, 0.1, null);
             this.spr.get_anim().stopWithStateAnims();
         };
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var value9: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var arg0Cd4: tool.Cooldown;
         var levelMap2: Float;
-        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var arg0Cd5: tool.Cooldown;
         var value10: Float;
@@ -1240,12 +1140,9 @@ class Collector extends en.mob.Boss {
         var cdInst6: tool.Cooldown.ToolCdInst;
         var arg0Cd6: tool.Cooldown;
         var levelMap4: Float;
-        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var cdInst7: tool.Cooldown.ToolCdInst;
-        var toolCdInst6: tool.Cooldown.ToolCdInst;
         var frames2: Float;
         var toolCdInst7: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
             value7 = cast -1;
@@ -1278,12 +1175,7 @@ class Collector extends en.mob.Boss {
                     }
                     var arg0Cd7: tool.Cooldown = this.cd;
                     var arg0Cd8: tool.Cooldown = this.cd;
-                    toolCdInst6 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    if (toolCdInst6 == null) {
-                        frames2 = 0.0;
-                    } else {
-                        frames2 = toolCdInst6.frames;
-                    }
+                    frames2 = this.cd.getF("globalCD");
                     arg0Cd7.setF("tired", frames2 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -1314,7 +1206,6 @@ class Collector extends en.mob.Boss {
         var framesToSec3: Float;
         var flag: Bool;
         var speed: Bool;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var n3: Float;
         var relativeTo2: Entity;
         var value13: Float;
@@ -1342,25 +1233,7 @@ class Collector extends en.mob.Boss {
         if (cd2.has("collectorChargeLaserBeam")) {
             speed = true;
         } else {
-            var frames6: Float = Math.ffloor(value14 * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("collectorChargeLaserBeam"));
-            if (!(toolCdInst != null && frames6 < toolCdInst.frames && false)) {
-                if (frames6 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames6;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(-1572864000, frames6);
-                        cd2.fastCheck.set(cd2.key("collectorChargeLaserBeam"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("collectorChargeLaserBeam", value14, false);
             speed = false;
         }
         if (!speed) {
@@ -1402,7 +1275,6 @@ class Collector extends en.mob.Boss {
         this._level.fx.attachToEntity(p, this, null, null);
     };
         this.laserBeamSkill.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
         var o2: Entity;
         var frames5: Float;
@@ -1441,26 +1313,7 @@ class Collector extends en.mob.Boss {
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         this.laserBeamSkill.playReleaseSfx(null, null);
-        var cd2: tool.Cooldown = this.cd;
-        var frames4: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("laserBeam"));
-        if (!(toolCdInst != null && frames4 < toolCdInst.frames && false)) {
-            if (frames4 <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames4;
-                } else {
-                    cdInst = new tool.Cooldown.ToolCdInst(23068672, frames4);
-                    cd2.fastCheck.set(cd2.key("laserBeam"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("laserBeam", cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugArea(this.laserBeamArea, 16711680);
         }
@@ -1848,8 +1701,6 @@ class Collector extends en.mob.Boss {
         this.switchRoomSkill = super.createOldSkill("switchRoom", null);
         this.switchRoomSkill.setTimers(inf5.charge, 0.0, null);
         this.switchRoomSkill.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var rtClock = this.cd;
         rtClock.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
@@ -1885,9 +1736,6 @@ class Collector extends en.mob.Boss {
         var levelMap5: Room;
         var levelMap15: LevelMap;
         var value8: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
         var roomAt5: Room;
         var levelMap2: LevelMap;
@@ -2585,13 +2433,8 @@ class Collector extends en.mob.Boss {
                         }
                         var cd8: tool.Cooldown = this.cd;
                         var cd9: tool.Cooldown = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
                         var frames: Float;
-                        if (toolCdInst == null) {
-                            frames = 0.0;
-                        } else {
-                            frames = toolCdInst.frames;
-                        }
+                        frames = this.cd.getF("globalCD");
                         cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
                         this.currentSay++;
@@ -2624,13 +2467,8 @@ class Collector extends en.mob.Boss {
                     }
                     var cd15: tool.Cooldown = this.cd;
                     var cd16: tool.Cooldown = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
                     var frames2: Float;
-                    if (toolCdInst == null) {
-                        frames2 = 0.0;
-                    } else {
-                        frames2 = toolCdInst.frames;
-                    }
+                    frames2 = this.cd.getF("globalCD");
                     cd15.setF("tired", frames2 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -2679,8 +2517,7 @@ class Collector extends en.mob.Boss {
                 }
                 var cd8: tool.Cooldown = this.cd;
                 var cd9: tool.Cooldown = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("globalCD");
                 cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -2831,9 +2668,7 @@ class Collector extends en.mob.Boss {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames: Float = this.cd.getF("globalCD");
                         cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
                         this.currentSay++;
@@ -2868,9 +2703,7 @@ class Collector extends en.mob.Boss {
                     cd15 = this.cd;
                     var cd16: tool.Cooldown;
                     cd16 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames2: Float = this.cd.getF("globalCD");
                     cd15.setF("tired", frames2 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -2921,9 +2754,7 @@ class Collector extends en.mob.Boss {
                 cd8 = this.cd;
                 var cd9: tool.Cooldown;
                 cd9 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("globalCD");
                 cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -2969,9 +2800,7 @@ class Collector extends en.mob.Boss {
                 cd7 = this.cd;
                 var cd8: tool.Cooldown;
                 cd8 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("globalCD");
                 cd7.setF("tired", frames / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -3567,8 +3396,7 @@ class Collector extends en.mob.Boss {
             }
             var cd7: tool.Cooldown = this.cd;
             var cd8: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-            cd7.setF("tired", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * cd8.baseFps, false);
+            cd7.setF("tired", this.cd.getF("globalCD") / this.cd.baseFps * cd8.baseFps, false);
             this.say(this.randomSay[this.currentSay], null, null, null);
             this.currentSay++;
             if (this.currentSay >= this.randomSay.length) {

@@ -838,26 +838,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 if (parentCd.has("poisonAffixAdd")) {
                     flag2 = true;
                 } else {
-                    var ffloor: Float = Math.ffloor(value * 1000.0);
-                    ffloor /= 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd.fastCheck.get(parentCd.key("poisonAffixAdd"));
-                    if (!(toolCdInst != null && ffloor < toolCdInst.frames && false)) {
-                        if (ffloor <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                parentCd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                parentCd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = ffloor;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1923088384, ffloor);
-                                parentCd.fastCheck.set(parentCd.key("poisonAffixAdd"), cdInst);
-                                parentCd.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    parentCd.setF("poisonAffixAdd", value, false);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -878,26 +859,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 if (parentCd3.has("bleedAffixAdd")) {
                     flag4 = true;
                 } else {
-                    var ffloor2: Float = Math.ffloor(value2 * 1000.0);
-                    ffloor2 /= 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd3.fastCheck.get(parentCd3.key("bleedAffixAdd"));
-                    if (!(toolCdInst != null && ffloor2 < toolCdInst.frames && false)) {
-                        if (ffloor2 <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                parentCd3.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                parentCd3.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = ffloor2;
-                            } else {
-                                var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1920991232, ffloor2);
-                                parentCd3.fastCheck.set(parentCd3.key("bleedAffixAdd"), cdInst2);
-                                parentCd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    parentCd3.setF("bleedAffixAdd", value2, false);
                     flag4 = false;
                 }
                 flag3 = !flag4;
@@ -918,26 +880,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 if (parentCd5.has("fireAffixAdd")) {
                     flag6 = true;
                 } else {
-                    var ffloor3: Float = Math.ffloor(value3 * 1000.0);
-                    ffloor3 /= 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd5.fastCheck.get(parentCd5.key("fireAffixAdd"));
-                    if (!(toolCdInst != null && ffloor3 < toolCdInst.frames && false)) {
-                        if (ffloor3 <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                parentCd5.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                parentCd5.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = ffloor3;
-                            } else {
-                                var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1918894080, ffloor3);
-                                parentCd5.fastCheck.set(parentCd5.key("fireAffixAdd"), cdInst3);
-                                parentCd5.cdList.push(cdInst3);
-                            }
-                        }
-                    }
+                    parentCd5.setF("fireAffixAdd", value3, false);
                     flag6 = false;
                 }
                 flag5 = !flag6;

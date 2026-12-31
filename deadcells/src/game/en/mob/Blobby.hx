@@ -818,7 +818,6 @@ class Blobby extends en.Mob {
             var n38: Int;
             var n39: Int;
             var fn6: ((Int, Int) -> Bool);
-            var toolCdInst: tool.Cooldown.ToolCdInst;
             var flag5: Bool;
             var tr0_var361_2: Bool;
             var levelMap: level.LevelMap;
@@ -1216,25 +1215,7 @@ class Blobby extends en.Mob {
                 if (cd2.has("oneBodySlamSFX")) {
                     flag31 = true;
                 } else {
-                    var frames: Float = Math.ffloor(value25 * 1000.0) / 1000.0;
-                    toolCdInst = cd2.fastCheck.get(cd2.key("oneBodySlamSFX"));
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                cd2.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                cd2.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1950351360, frames);
-                                cd2.fastCheck.set(cd2.key("oneBodySlamSFX"), cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    cd2.setF("oneBodySlamSFX", value25, false);
                     flag31 = false;
                 }
                 if (!flag31) {

@@ -18,8 +18,7 @@ class Spawnling extends en.Mob {
         this.hei = 30.0;
         this.radius = 16.799999999999997;
         this.cd.setS("poping", 0.3, false);
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("poping"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("poping");
         super.lockAiS(frames / this.cd.baseFps);
         this.oldDir = this.dir;
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_spawner_pop, this, null, null, null);

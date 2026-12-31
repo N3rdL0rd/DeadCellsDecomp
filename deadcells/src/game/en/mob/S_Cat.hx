@@ -77,8 +77,7 @@ class S_Cat extends en.pet.PetMob {
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-                return (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps >= 0.1;
+                return this.cd.getF("teleJumping") / this.cd.baseFps >= 0.1;
             }
             return false;
         });
@@ -170,9 +169,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2606,9 +2603,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = parent.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
@@ -2626,9 +2621,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

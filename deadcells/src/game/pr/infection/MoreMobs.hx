@@ -238,9 +238,7 @@ class MoreMobs extends pr.InfectionRule {
                         mobCd4 = mob.cd;
                         var mobCd5: tool.Cooldown;
                         mobCd5 = mob.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = mob.cd.fastCheck.get(mob.cd.key("keepSaying"));
-                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                        var frames: Float = mob.cd.getF("keepSaying");
                         var value: Float;
                         mobCd4.setF("keepSaying", frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
                         mob.lastSay.hideBg();

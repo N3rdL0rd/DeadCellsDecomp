@@ -97,8 +97,7 @@ class Mimic extends en.Mob {
             if (!this.cd.has("teleJumping")) {
                 return false;
             }
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("teleJumping");
             return frames / this.cd.baseFps >= 0.1;
         });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
@@ -688,8 +687,7 @@ class Mimic extends en.Mob {
         this.spr.get_anim().play("appear", null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("rising");
         cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
         this.hideSpr = null;
@@ -871,30 +869,7 @@ class Mimic extends en.Mob {
                 this.explode.prepare(null);
             } else {
                 if (!this.cd.has("countdown")) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var ffloor: Float = Math.ffloor(cast(this.explodeInf.props.duration, Float) * this.cd.baseFps * 1000.0);
-                    ffloor /= 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = cd2.fastCheck.get(cd2.key("countdown"));
-                    if (!(toolCdInst != null && ffloor < toolCdInst.frames && false)) {
-                        if (ffloor <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                cd2.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                cd2.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = ffloor;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(1931476992, ffloor);
-                                cd2.fastCheck.set(cd2.key("countdown"), cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    this.cd.setF("countdown", cast(this.explodeInf.props.duration, Float) * this.cd.baseFps, false);
                     super.setGlowColor(16711680, 16711680, null, null);
                 }
             }

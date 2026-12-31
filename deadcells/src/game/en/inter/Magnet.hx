@@ -44,26 +44,7 @@ class Magnet extends en.Interactive {
         if (cd2.has("ballFx")) {
             flag = true;
         } else {
-            var ffloor: Float = Math.ffloor(value * 1000.0);
-            ffloor /= 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ballFx"));
-            if (toolCdInst == null || !(ffloor < toolCdInst.frames) || !false) {
-                if (ffloor <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = ffloor;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1866465280, ffloor);
-                        cd2.fastCheck.set(cd2.key("ballFx"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("ballFx", value, false);
             flag = false;
         }
         if (!flag) {

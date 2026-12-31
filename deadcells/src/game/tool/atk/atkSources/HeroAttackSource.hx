@@ -360,14 +360,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var flag: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
                 var cd3: tool.Cooldown = this.parent.cd;
                 var n: Int = -1776287744 | (target.__uid & 2097151);
-                var frames: Float = cast(inf.props.duration, Float) * this.parent.cd.baseFps;
-                var flag2: Bool;
-                if (cd3.fastCheck.exists(n)) {
-                    flag2 = true;
-                } else {
-                    cd3._setF(n, frames, false);
-                    flag2 = false;
-                }
+                var flag2: Bool = cd3._hasSetF(n, cast(inf.props.duration, Float) * this.parent.cd.baseFps, false);
                 flag2;
             });
             if (flag) {

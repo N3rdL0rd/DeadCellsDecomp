@@ -149,14 +149,7 @@ class DiverseDeckLightningBall extends Entity {
         var nextHei: Float;
         super.onTouch(e);
         var eCd: tool.Cooldown = e.cd;
-        var n: Int = 352321536 | (this.__uid & 2097151);
-        var frames: Float = 0.1 * e.cd.baseFps;
-        if (eCd.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            eCd._setF(n, frames, false);
-            flag = false;
-        }
+        flag = eCd.hasSetF("DDTouch" + this.__uid, 0.1 * e.cd.baseFps, false);
         if (flag) {
             return;
         }

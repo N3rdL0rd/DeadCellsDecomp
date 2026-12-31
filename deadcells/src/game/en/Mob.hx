@@ -1446,8 +1446,7 @@ class Mob extends Entity {
         this.cd.setS("rising", this.revealDurationS, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("rising");
         cd3.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd4.baseFps, false);
     }
 
@@ -1852,8 +1851,6 @@ class Mob extends Entity {
         this.aggrTeleport.dynOnCharging = (r) -> {
             var n63_2: Bool;
             var value: Float;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            var cdInst: tool.Cooldown.ToolCdInst;
             var flag: Bool;
             if (r >= 0.4 && !this.cd.hasSetF("aggrTeleportArrivalOnion", this.cd.baseFps, false)) {
                 var this2: en.Mob = this;
@@ -1929,8 +1926,6 @@ class Mob extends Entity {
             this.necroTeleport.dynOnCharging = (inf) -> {
                 var n63_2: Bool;
                 var value: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var flag: Bool;
                 if(inf>=0.4 && !this.cd.hasSetF("aggrTeleportArrivalOnion", this.cd.baseFps, false)){
                     var this2: en.Mob = this;
@@ -1960,7 +1955,6 @@ class Mob extends Entity {
             };
             this.necroTeleport.dynOnExecute = (inf) -> {
                 var dir: Int;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var levelMap2: LevelMap;
                 ui.Console.ME.flags.exists("aggTel");
                 var btTargetCx: Int = this.btTarget.cx;
@@ -2055,9 +2049,6 @@ class Mob extends Entity {
                     var value4: Float;
                     var value5: Float;
                     var a: tool.atk.AttackData;
-                    var e1Cd: tool.Cooldown;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     if (!this.cd.has("rotorRunning")) {
                         return;
                     }
@@ -2193,7 +2184,6 @@ class Mob extends Entity {
                 };
                 this.eSpecialAtkUpdate = () -> {
                     var n63_2: Bool;
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     var e: tool.Team.TeamIterator;
                     var e2: Entity;
                     var dist: Float;
@@ -2209,9 +2199,6 @@ class Mob extends Entity {
                     var a: tool.atk.AttackData;
                     var ang: Float;
                     var cellToRoom2: Float;
-                    var e1Cd: tool.Cooldown;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     if (!this.cd.has("aoeShockRunning")) {
                         return;
                     }
@@ -2303,27 +2290,7 @@ class Mob extends Entity {
                                         var dy: Float = Math.sin(ang) * cast(inf.props.bump, Float);
                                         e2.bump(cellToRoom2, dy, null);
                                     }
-                                    e1Cd = e2.cd;
-                                    var frames2: Float = Math.ffloor(cast(inf.props.tick, Float) * e2.cd.baseFps * 1000.0) / 1000.0;
-                                    toolCdInst = e1Cd.fastCheck.get(e1Cd.key("eliteAoeShockHit"));
-                                    if (toolCdInst != null && frames2 < toolCdInst.frames && false) {
-                                        continue;
-                                    }
-                                    if (frames2 <= 0.0 && toolCdInst != null) {
-                                        if (toolCdInst != null) {
-                                            e1Cd.cdList.remove(toolCdInst);
-                                            toolCdInst.frames = 0.0;
-                                            e1Cd.fastCheck.remove(toolCdInst.k);
-                                        }
-                                    } else {
-                                        if (toolCdInst != null) {
-                                            toolCdInst.frames = frames2;
-                                        } else {
-                                            cdInst2 = new tool.Cooldown.ToolCdInst(81788928, frames2);
-                                            e1Cd.fastCheck.set(e1Cd.key("eliteAoeShockHit"), cdInst2);
-                                            e1Cd.cdList.push(cdInst2);
-                                        }
-                                    }
+                                    e2.cd.setF("eliteAoeShockHit", cast(inf.props.tick, Float) * e2.cd.baseFps, false);
                                 }
                             }
                         }
@@ -2380,7 +2347,6 @@ class Mob extends Entity {
                     var levelMap3: LevelMap;
                     var wid3: Int;
                     var flag2: Bool;
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     var e: tool.Team.TeamIterator;
                     var e2: Entity;
                     var e1Cx: Int;
@@ -2462,7 +2428,6 @@ class Mob extends Entity {
                     var n26: Int;
                     var n27: Int;
                     var n28: Int;
-                    var frames: Int;
                     var cy6: Int;
                     var flag10: Bool;
                     var n29: Int;
@@ -2533,11 +2498,9 @@ class Mob extends Entity {
                     var a: tool.atk.AttackData;
                     var mobSkill2: Rows.MobSkillRow;
                     var props6: Rows.MobSkillRowProps;
-                    var e1Cd: tool.Cooldown;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     var get3: Dynamic;
                     var cdList: Array<Dynamic>;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     if (!this.cd.has("groundShockRunning")) {
                         return;
@@ -3091,10 +3054,6 @@ class Mob extends Entity {
                 this.eSpecialAtkUpdate = () -> {
                     var flag24: Bool;
                     var cell3: Bool;
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    var frames: Float;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     if (this.aTarget != null) {
                         var aTarget2: Entity = this.aTarget;
                         flag24 = !(aTarget2.life > 0 && !aTarget2.destroyed);
@@ -3110,26 +3069,7 @@ class Mob extends Entity {
                             e = new en.inter.FireflyElite(this._level, this.cx, this.cy, this, inf);
                             e.init();
                             e.bump(0.0, -0.6, null);
-                            var eCd: tool.Cooldown = e.cd;
-                            frames = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
-                            toolCdInst = eCd.fastCheck.get(eCd.key("lockAi"));
-                            if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-                                if (frames <= 0.0 && toolCdInst != null) {
-                                    if (toolCdInst != null) {
-                                        eCd.cdList.remove(toolCdInst);
-                                        toolCdInst.frames = 0.0;
-                                        eCd.fastCheck.remove(toolCdInst.k);
-                                    }
-                                } else {
-                                    if (toolCdInst != null) {
-                                        toolCdInst.frames = frames;
-                                    } else {
-                                        cdInst2 = new tool.Cooldown.ToolCdInst(92274688, frames);
-                                        eCd.fastCheck.set(eCd.key("lockAi"), cdInst2);
-                                        eCd.cdList.push(cdInst2);
-                                    }
-                                }
-                            }
+                            e.cd.setF("lockAi", 0.4 * e.cd.baseFps, false);
                         }
                     }
                     return;
@@ -3165,7 +3105,6 @@ class Mob extends Entity {
                     var n138: Int;
                     var flag26: Bool;
                     var cd3: tool.Cooldown;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
                     var e: tool.Team.TeamIterator;
                     var e2: Entity;
                     var e1Cx: Int;
@@ -3192,14 +3131,12 @@ class Mob extends Entity {
                     var get3: Dynamic;
                     var cdList: Array<Dynamic>;
                     var mobSkill6: Rows.MobSkillRow;
-                    var cd2: tool.Cooldown;
                     var spotFlags4: SpotFlags;
                     var spotFlags4: Float;
                     var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     var get4: Dynamic;
                     var n72: Int;
                     var toolCdInst2: tool.Cooldown.ToolCdInst;
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     var levelMap: LevelMap;
                     var cx3: Int;
                     var yr2: Float;
@@ -3245,7 +3182,6 @@ class Mob extends Entity {
                     var levelMap20: LevelMap;
                     var n82: Int;
                     var n83: Int;
-                    var frames: Bool;
                     var spotFlags5: SpotFlags;
                     var n84: Int;
                     var flag28: Bool;
@@ -3333,7 +3269,6 @@ class Mob extends Entity {
                     var n130: Int;
                     var flag38: Bool;
                     var n131: Int;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     var cdInst3: tool.Cooldown.ToolCdInst;
                     if (this.aTarget != null) {
                         var aTarget2: Entity = this.aTarget;
@@ -3819,7 +3754,6 @@ class Mob extends Entity {
                     return;
                 };
                 this.eSpecialAtkInterrupt = () -> {
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     var cd2: tool.Cooldown = this.cd;
                     cd2.unset("eCageRunning");
                     this.cd.setF("eCageLock", (inf.coolDown) * this.cd.baseFps, false);
@@ -3839,7 +3773,6 @@ class Mob extends Entity {
                 this.eSpecialAtkUpdate = () -> {
                     var flag23: Bool;
                     var cell3: Bool;
-                    var cdInst: tool.Cooldown.ToolCdInst;
                     var n138: Int;
                     var cellX: Float;
                     var value19: Int;
@@ -3848,7 +3781,6 @@ class Mob extends Entity {
                     var eCellX: Float;
                     var this3: Int;
                     var value30: Float;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     if (this.aTarget != null) {
                         var aTarget2: Entity = this.aTarget;
                         flag23 = !(aTarget2.life > 0 && !aTarget2.destroyed);
@@ -3953,7 +3885,6 @@ class Mob extends Entity {
             }
             skillList.add(fn8, value24);
             var fn9: (Void -> Void) = function() {
-                var cdInst: tool.Cooldown.ToolCdInst;
                 this.cd.setF("eTeleportLock", (99999.0) * this.cd.baseFps, false);
                 var inf: Rows.MobSkillRow = this.getEliteSkillInfos("shieldPylon");
                 this.eSpecialInfos = inf;
@@ -4048,7 +3979,6 @@ class Mob extends Entity {
                                 e.init();
                                 e.initLife(cast(inf.props.life, Float), null);
                                 e.onPyloneDestroyed = function() {
-                                    var cd2: tool.Cooldown;
                                     var cd3: tool.Cooldown;
                                     var aTarget2: Float;
                                     if(this.life<=0||this.destroyed)return;
@@ -4087,8 +4017,6 @@ class Mob extends Entity {
                     var values2: Float;
                     var levelMap29: Bool;
                     var levelMap30: Bool;
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    var cdInst2: tool.Cooldown.ToolCdInst;
                     var cdInst3: tool.Cooldown.ToolCdInst;
                     var e: tool.Team.TeamIterator;
                     var e2: Entity;
@@ -4103,8 +4031,6 @@ class Mob extends Entity {
                     var n140: Float;
                     var a: tool.atk.AttackData;
                     var propsBump: Float;
-                    var e1Cd: tool.Cooldown;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
                     var toolCdInst2: tool.Cooldown.ToolCdInst;
                     if (!this.cd.has("eHorizLock") && this.aTarget != null) {
                         var aTarget2: Entity = this.aTarget;
@@ -4703,17 +4629,7 @@ class Mob extends Entity {
             if (this.lockAttackAngleDelay >= framesToSec) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var n: Int;
-                n = 1713373184 | (atk.index & 2097151);
-                var cdBaseFps: Float;
-                cdBaseFps = this.cd.baseFps;
-                var flag: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag = true;
-                } else {
-                    cd2._setF(n, cdBaseFps, false);
-                    flag = false;
-                }
+                var flag: Bool = cd2.hasSetF("angLock" + atk.index, this.cd.baseFps, false);
                 return !flag;
             }
         }
@@ -6293,7 +6209,6 @@ class Mob extends Entity {
         var dx2: Float;
         var centerY2: Float;
         var flag: Bool;
-        var n: Int;
         var ang: Float;
         var flag2: Bool;
         var flag3: Bool;
@@ -8052,28 +7967,8 @@ class Mob extends Entity {
     }
 
     public function onHorizontalStep(): Void {
-        var cd2: tool.Cooldown = this.cd;
         var cooldown = this.cd;
-        var frames: Float = Math.ffloor(this.moveWalkPause * this.getMovePauseMul() * cooldown.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("stepIdle"));
-        if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(1686110208, frames);
-                    cd2.fastCheck.set(cd2.key("stepIdle"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setF("stepIdle", this.moveWalkPause * this.getMovePauseMul() * cooldown.baseFps, false);
     }
 
     public function fallSplashDamage(dmg: Float, radius: Float): Void {
@@ -8713,39 +8608,9 @@ class Mob extends Entity {
             }
             if (flag2) {
                 tool.atk.AttackUtils.createFromHeroAndHit(this, dmg, null, e);
-                var eCd: tool.Cooldown;
-                eCd = e.cd;
                 var eCd2: tool.Cooldown;
                 eCd2 = e.cd;
-                var frames: Float;
-                frames = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                fastCheck2 = eCd.fastCheck;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = eCd.fastCheck.get(eCd.key("land"));
-                if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                    continue;
-                }
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        var cdList: Array<tool.Cooldown.ToolCdInst>;
-                        cdList = cast eCd.cdList;
-                        eCd.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        eCd.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(65011712, frames);
-                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                        fastCheck3 = eCd.fastCheck;
-                        eCd.fastCheck.set(eCd.key("land"), cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
+                e.cd.setS("land", 0.1, false);
             }
         }
     }
@@ -8825,15 +8690,12 @@ class Mob extends Entity {
             tool.atk.AttackUtils.hit(a, this);
             this.fallSplashDamage(a.finalDmg * this.fallSplashDamageFactor, 24.0 * this.fallSplashDamageRange);
             this.cd.setS("land", 1.5, false);
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            this.lockAiS(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + 0.5);
+            this.lockAiS((this.cd.getF("land")) / this.cd.baseFps + 0.5);
         } else {
             if (floors >= 0.75) {
                 super.removeAllAffects(65);
                 this.cd.setS("land", 0.3, false);
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-                this.lockAiS(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + 0.5);
+                this.lockAiS((this.cd.getF("land")) / this.cd.baseFps + 0.5);
                 a = tool.atk.AttackUtils.createFromHero(null, this.fallMobLowDamage * totalMult, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                 a.dmgType = DamageType.Fall;
                 tool.atk.AttackUtils.hit(a, this);
@@ -8842,8 +8704,7 @@ class Mob extends Entity {
                 if (this.affects[65].length > 0 || this.affects[46].length > 0) {
                     super.removeAllAffects(65);
                     this.cd.setS("land", 0.3, false);
-                    var fastCheck: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-                    this.lockAiS(((fastCheck == null ? 0.0 : fastCheck.frames)) / this.cd.baseFps + 0.5);
+                    this.lockAiS((this.cd.getF("land")) / this.cd.baseFps + 0.5);
                     a = tool.atk.AttackUtils.createFromHero(null, this.fallMobForceDamage * totalMult, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     a.dmgType = DamageType.Fall;
                     tool.atk.AttackUtils.hit(a, this);
@@ -8880,57 +8741,16 @@ class Mob extends Entity {
         if (this.life <= 0 || this.destroyed) {
             return 0.0;
         }
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("ai"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("ai");
         return frames / this.cd.baseFps;
     }
 
     public function lockAiF(frames: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-        if (toolCdInst != null && frames2 < toolCdInst.frames) {
-            return;
-        }
-        if (frames2 <= 0.0 && toolCdInst != null) {
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
-        } else {
-            if (toolCdInst != null) {
-                toolCdInst.frames = frames2;
-            } else {
-                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(54525952, frames2);
-                cd2.fastCheck.set(cd2.key("ai"), cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
+        this.cd.setF("ai", frames, true);
     }
 
     public function lockAiS(sec: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-        if (toolCdInst != null && frames < toolCdInst.frames) {
-            return;
-        }
-        if (frames <= 0.0 && toolCdInst != null) {
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
-        } else {
-            if (toolCdInst != null) {
-                toolCdInst.frames = frames;
-            } else {
-                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(54525952, frames);
-                cd2.fastCheck.set(cd2.key("ai"), cdInst);
-                cd2.cdList.push(cdInst);
-            }
-        }
+        this.cd.setS("ai", sec, true);
     }
 
     public function unlockAi(): Void {

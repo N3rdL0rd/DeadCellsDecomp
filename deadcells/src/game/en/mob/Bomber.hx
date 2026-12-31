@@ -777,7 +777,6 @@ class Bomber extends en.Mob {
         atk2.canUseOn = (inf) -> {
             var n6: Int;
             var n7: Int;
-            var frames: Bool;
             var spotFlags: Bool;
             var this6: SpotFlags;
             var n19: Int;
@@ -1256,31 +1255,11 @@ class Bomber extends en.Mob {
             return;
         };
         atk2.dynOnExecute = (inf) -> {
-            var cdInst: tool.Cooldown.ToolCdInst;
             atk2.playReleaseSfx(null, null);
             this.stopFlight(true);
             this.cancelVelocities();
             this.bump(0.0, cast(inf2.props.bump, Float), true);
-            var cd2: tool.Cooldown = this.cd;
-            var frames: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("diving"));
-            if (toolCdInst!=null && frames<toolCdInst.frames && false) {} else {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        cdInst = new tool.Cooldown.ToolCdInst(-1556086784, frames);
-                        cd2.fastCheck.set(cd2.key("diving"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            this.cd.setF("diving", 4.0 * this.cd.baseFps, false);
             this.disableRepellingForS(3.0, true);
             var cd3: tool.Cooldown = this.cd;
             cd3.unset("targetTracking");
@@ -1302,8 +1281,6 @@ class Bomber extends en.Mob {
             var spotFlags: Float;
             var value20: Float;
             var value21: Float;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            var cdInst: tool.Cooldown.ToolCdInst;
             for (e in (cast this._level.entitiesByClass.get(33982) : Array<en.mob.Bomber>)) {
                 var flag7: Bool;
                 if (e != this && e.life > 0 && !e.destroyed) {
@@ -1325,27 +1302,7 @@ class Bomber extends en.Mob {
                     flag7 = false;
                 }
                 if (flag7) {
-                    var eCd: tool.Cooldown = e.cd;
-                    var frames2: Float = Math.ffloor(cast(inf3.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                    toolCdInst = eCd.fastCheck.get(eCd.key("alliesFlightLock"));
-                    if (toolCdInst != null && frames2 < toolCdInst.frames && false) {
-                    }else {
-                        if (frames2 <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                eCd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                eCd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames2;
-                            } else {
-                                cdInst = new tool.Cooldown.ToolCdInst(-2036334592, frames2);
-                                eCd.fastCheck.set(eCd.key("alliesFlightLock"), cdInst);
-                                eCd.cdList.push(cdInst);
-                            }
-                        }
-                    }}
+                    e.cd.setF("alliesFlightLock", cast(inf3.props.lock, Float) * e.cd.baseFps, false);}
             }
             s.playChargeSfx(null, null);
             return;
@@ -2483,35 +2440,7 @@ class Bomber extends en.Mob {
                         n = -1539309568 | (this.__uid & 2097151);
                         var e1Cd2: tool.Cooldown;
                         e1Cd2 = e2.cd;
-                        var frames: Float;
-                        frames = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
-                        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                        fastCheck2 = e1Cd.fastCheck;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = e1Cd.fastCheck.get(n);
-                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                            continue;
-                        }
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                var cdList: Array<tool.Cooldown.ToolCdInst>;
-                                cdList = cast e1Cd.cdList;
-                                e1Cd.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                e1Cd.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(n, frames);
-                                var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                fastCheck3 = e1Cd.fastCheck;
-                                e1Cd.fastCheck.set(n, cdInst);
-                                e1Cd.cdList.push(cdInst);
-                            }
-                        }
+                        e1Cd._setF(n, e2.cd.baseFps, false);
                     }
                 }
             }

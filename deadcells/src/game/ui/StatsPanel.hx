@@ -7666,8 +7666,6 @@ class StatsPanel extends Process {
                 cd6 = this.cd;
                 for (item in cd6.cdList) {
                     if (item.k == 218103808) {
-                        var cdList: Array<CdInst>;
-                        cdList = cast cd6.cdList;
                         cd6.cdList.remove(item);
                         item.frames = 0.0;
                         item.cb = null;

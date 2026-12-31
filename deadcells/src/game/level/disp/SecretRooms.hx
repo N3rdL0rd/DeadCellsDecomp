@@ -377,8 +377,6 @@ class SecretRooms extends BiomeDisp {
     public override function updateBiomeFx(): Void {
         var g: { var delay: Float; var hbe: HSpriteBE; };
         var cd2: Cooldown;
-        var n: Int;
-        var frames: Float;
         var fastCheck: haxe.ds.IntMap<Dynamic>;
         var flag: Bool;
         var gHbe: HSpriteBE;
@@ -393,15 +391,8 @@ class SecretRooms extends BiomeDisp {
         for (i in 0...this.gears.length) {
             g = this.gears[i];
             cd2 = this.cd;
-            n = 411041792 | (i & 4194303);
-            frames = g.delay * this.cd.baseFps;
             fastCheck = cd2.fastCheck;
-            if (cd2.fastCheck.exists(n)) {
-                flag = true;
-            } else {
-                cd2._setF(n, frames, true, null);
-                flag = false;
-            }
+            flag = cd2.hasSetF("gear" + i, g.delay * this.cd.baseFps);
             if (!flag) {
                 gHbe = g.hbe;
                 if (gHbe._animManager == null) {

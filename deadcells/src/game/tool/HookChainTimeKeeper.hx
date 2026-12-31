@@ -284,16 +284,7 @@ class HookChainTimeKeeper extends Process {
         var owner2: en.Mob = this.owner;
         var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
         e.holdWhile(this.isExtending, false, 0.1, null);
-        var cd3: Pkg_libs_Cooldown = this.cd;
-        for (item in cd3.cdList) {
-            if (item.k == 666894336) {
-                cd3.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd3.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        this.cd.unset("retract");
     }
 
     public function isExtending(): Bool {
@@ -453,17 +444,7 @@ class HookChainTimeKeeper extends Process {
                             this.onHook(this.hooked);
                         } else {
                             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, null, null, null);
-                            var cd2: Pkg_libs_Cooldown;
-                            cd2 = this.cd;
-                            for (item in cd2.cdList) {
-                                if (item.k == 633339904) {
-                                    cd2.cdList.remove(item);
-                                    item.frames = 0.0;
-                                    item.cb = null;
-                                    cd2.fastCheck.remove(item.k);
-                                    break;
-                                }
-                            }
+                            this.cd.unset("extending");
                             var cd3: Pkg_libs_Cooldown;
                             cd3 = this.cd;
                             cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
@@ -530,17 +511,7 @@ class HookChainTimeKeeper extends Process {
                         cd6.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                 }
-                var cd7: Pkg_libs_Cooldown;
-                cd7 = this.cd;
-                for (item2 in cd7.cdList) {
-                    if (item2.k == 633339904) {
-                        cd7.cdList.remove(item2);
-                        item2.frames = 0.0;
-                        item2.cb = null;
-                        cd7.fastCheck.remove(item2.k);
-                        break;
-                    }
-                }
+                this.cd.unset("extending");
             }
         } else {
             if (!this.cd.has("maintaining") && this.canRetract) {

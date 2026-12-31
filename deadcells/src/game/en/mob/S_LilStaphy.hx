@@ -345,7 +345,6 @@ class S_LilStaphy extends en.pet.PetMob {
             var value10: Float;
             var fn2: (Void -> Float);
             var fn3: ((Float) -> Void);
-            var cdInst: tool.Cooldown.ToolCdInst;
             var arg0TJumpTarget: Entity = this.tJumpTarget;
             if (arg0TJumpTarget == null) {
                 dist = 99999.0;
@@ -374,26 +373,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 var col: Int = cast(this._infos.flesh1, Int);
-                var arg0Cd: tool.Cooldown = this.cd;
-                var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
-                if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            arg0Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            arg0Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(377487360, frames);
-                            arg0Cd.fastCheck.set(arg0Cd.key("tail"), cdInst);
-                            arg0Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.cd.setS("tail", 99999.0, true);
                 var arg0Cd2: tool.Cooldown = this.cd;
                 arg0Cd2.unset("tailDelay");
                 var pet:en.pet.PetMob = this;
@@ -1916,33 +1896,7 @@ class S_LilStaphy extends en.pet.PetMob {
             pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
             paw.moveFrom = paw.anchoredPoint;
             paw.state = en.mob.PawState.Moving;
-            var pawCd: tool.Cooldown;
-            pawCd = paw.cd;
-            var frames: Float;
-            frames = Math.ffloor(0.05 * paw.cd.baseFps * 1000.0) / 1000.0;
-            var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck = pawCd.fastCheck;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = pawCd.fastCheck.get(pawCd.key("movingCD"));
-            if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                continue;
-            }
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    pawCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    pawCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(945815552, frames);
-                    pawCd.fastCheck.set(pawCd.key("movingCD"), cdInst);
-                    pawCd.cdList.push(cdInst);
-                }
-            }
+            paw.cd.setS("movingCD", 0.05, false);
         }
     }
 
@@ -2723,9 +2677,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = parent.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
@@ -2743,9 +2695,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = parent.cd.getF("keepSaying");
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);

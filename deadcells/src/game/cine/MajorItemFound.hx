@@ -36,38 +36,7 @@ class MajorItemFound extends GameCinematic {
         });
         this.cm.__add(function() {
         var getCdObject: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var getCdObject2: CdInst = arg0Cd._getCdObject(192937984);
-        if (getCdObject2 != null && frames < getCdObject2.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject2 != null) {
-                    arg0Cd.cdList.remove(getCdObject2);
-                    getCdObject2.frames = 0.0;
-                    getCdObject2.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject2.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("shake"), true);
-                if (getCdObject2 != null) {
-                    getCdObject2.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(192937984, frames));
-                }
-            }
-            if (null != null) {
-                if (frames <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    getCdObject = arg0Cd._getCdObject(192937984);
-                    if (getCdObject == null) {
-                        throw 'cannot bind onComplete(${192937984}): cooldown ${192937984} isn\'t running';
-                    }
-                    getCdObject.cb = null;
-                }
-            }
-        }
+        this.cd.setS("shake", 99999.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -83,16 +52,7 @@ class MajorItemFound extends GameCinematic {
         hero.spr.get_anim().unsuspend();
     }, 0, null);
         this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject2 in arg0Cd.cdList) {
-            if (getCdObject2.k == 192937984) {
-                arg0Cd.cdList.remove(getCdObject2);
-                getCdObject2.frames = 0.0;
-                getCdObject2.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject2.k);
-                break;
-            }
-        }
+        this.cd.unset("shake");
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 4477883, 0.9);

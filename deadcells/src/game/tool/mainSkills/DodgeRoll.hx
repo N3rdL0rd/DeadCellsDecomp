@@ -322,26 +322,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             if (value2 == null) {
                 value2 = 0.0;
             }
-            var cd3: tool.Cooldown = hero12.cd;
-            var frames: Float = Math.ffloor(this.duration * hero12.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("tail"));
-            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-                if (frames <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd3.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd3.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(377487360, frames);
-                        cd3.fastCheck.set(cd3.key("tail"), cdInst);
-                        cd3.cdList.push(cdInst);
-                    }
-                }
-            }
+            hero12.cd.setS("tail", this.duration, true);
             if (cast(value2, Float) > 0.0) {
                 hero12.cd.setS("tailDelay", cast(value2, Float), false);
             } else {
@@ -356,26 +337,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             };
         } else {
             var hero13: en.Hero = this.hero;
-            var cd6: tool.Cooldown = hero13.cd;
-            var frames2: Float = Math.ffloor(this.duration * hero13.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(cd6.key("tail"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames)) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd6.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd6.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(377487360, frames2);
-                        cd6.fastCheck.set(cd6.key("tail"), cdInst3);
-                        cd6.cdList.push(cdInst3);
-                    }
-                }
-            }
+            hero13.cd.setS("tail", this.duration, true);
             var cd7: tool.Cooldown = hero13.cd;
             cd7.unset("tailDelay");
             hero13.tailUpdate = function(): Void {

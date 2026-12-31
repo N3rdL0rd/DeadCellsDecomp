@@ -122,9 +122,7 @@ class TriggeredDoor extends en.inter.Door {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    byCd.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -152,9 +150,7 @@ class TriggeredDoor extends en.inter.Door {
                         byCd3 = by.cd;
                         var byCd4: tool.Cooldown;
                         byCd4 = by.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst;
-                        toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                        byCd3.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
+                        byCd3.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
                         by.lastSay.tf.set_textColor(16777215);
                     }
@@ -182,9 +178,7 @@ class TriggeredDoor extends en.inter.Door {
                             byCd5 = by.cd;
                             var byCd6: tool.Cooldown;
                             byCd6 = by.cd;
-                            var toolCdInst: tool.Cooldown.ToolCdInst;
-                            toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                            byCd5.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
+                            byCd5.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
@@ -204,9 +198,7 @@ class TriggeredDoor extends en.inter.Door {
                             byCd7 = by.cd;
                             var byCd8: tool.Cooldown;
                             byCd8 = by.cd;
-                            var toolCdInst: tool.Cooldown.ToolCdInst;
-                            toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                            byCd7.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
+                            byCd7.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }

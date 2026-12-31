@@ -84,15 +84,7 @@ class GroundPart extends Entity {
         var flag: Bool;
         if (this.canDamage) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 402653184 | (e.__uid & 2097151);
-            var frames: Float = 0.5 * this.cd.baseFps;
-            var flag2: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag2 = false;
-            }
+            var flag2: Bool = cd2.hasSetF("hit" + e.__uid, 0.5 * this.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;

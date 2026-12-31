@@ -764,8 +764,7 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        arg0Cd.setF("risingImmunity", ((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
+        arg0Cd.setF("risingImmunity", (this.cd.getF("rising")) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
         this._level.cm.__add(function(): Void { this.isAwake = true; }, 0, null);
         this._level.cm.__add(() -> this.enablePhysics(), 0, null);

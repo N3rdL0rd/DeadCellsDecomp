@@ -3516,12 +3516,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function spriteUpdate(): Void {
         var flag: Bool;
         var value: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         var value2: Float;
         var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst2: tool.Cooldown.ToolCdInst;
         var iPoint: h2d.col.IPoint;
         var pivot: SpritePivot;
         var lib3: SpriteLib;
@@ -5674,50 +5671,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function disableRepellingForS(d: Float, includeContactAtk: Null<Bool> = false): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var frames: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("circCollIgnore"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    cd2.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    cd2.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(67108864, frames);
-                    cd2.fastCheck.set(cd2.key("circCollIgnore"), cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        this.cd.setS("circCollIgnore", d, true);
         this.hasRepelling = false;
         if (cast(includeContactAtk, Bool)) {
-            var cd3: tool.Cooldown = this.cd;
-            var frames2: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("contactHit"));
-            if (toolCdInst == null || !(frames2 < toolCdInst.frames)) {
-                if (frames2 <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd3.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd3.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = frames2;
-                    } else {
-                        var cdInst2: tool.Cooldown.ToolCdInst;
-                        cdInst2 = new tool.Cooldown.ToolCdInst(69206016, frames2);
-                        cd3.fastCheck.set(cd3.key("contactHit"), cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            this.cd.setS("contactHit", d, true);
         }
     }
 

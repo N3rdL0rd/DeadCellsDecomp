@@ -972,8 +972,7 @@ class Wings extends Power {
             cd2.setF("wingsJump", 0.6 * this.cd.baseFps, false);
         }
         var owner: Entity = this.owner;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-        owner.setAffectS(61, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
+        owner.setAffectS(61, this.cd.getF("duration") / this.cd.baseFps);
         this.shootGround();
     }
 
@@ -1620,26 +1619,7 @@ class Wings extends Power {
                         }
                         itemData5 = (cast item7._itemData);
                     }
-                    var frames: Float = Math.ffloor(cast(itemData5.props.effectCD, Float) * 0.5 * eCd.baseFps * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst = eCd2.fastCheck.get(eCd2.key("wingHit"));
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        continue;
-                    }
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            eCd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            eCd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1096810496, frames);
-                            eCd2.fastCheck.set(eCd2.key("wingHit"), cdInst);
-                            eCd2.cdList.push(cdInst);
-                        }
-                    }
+                    eCd2.setF("wingHit", cast(itemData5.props.effectCD, Float) * 0.5 * eCd.baseFps, false);
                 }
             } else {
                 var tries: Int = 30;
@@ -1989,8 +1969,7 @@ class Wings extends Power {
         var dodgeSkill: tool.mainSkills.Dodge = (cast ((cast this.owner : en.Hero).mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Dodge)) : tool.mainSkills.Dodge);
         var flag12: Bool;
         if (dodgeSkill != null && dodgeSkill.isActive()) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = dodgeSkill.cd.fastCheck.get(dodgeSkill.cd.key("active"));
-            flag12 = (((toolCdInst == null ? 0.0 : toolCdInst.frames)) : Float) / dodgeSkill.cd.baseFps > 0.25;
+            flag12 = ((dodgeSkill.cd.getF("active")) : Float) / dodgeSkill.cd.baseFps > 0.25;
         } else {
             flag12 = false;
         }

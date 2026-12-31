@@ -536,14 +536,7 @@ class Cliff extends DynamicBiomeDisp {
                             e.onUpdate = () -> {
                                 var flag3: Bool;
                                 var cd2: Cooldown = scene.cd;
-                                var n5: Int = 440401920 | (cuveId & 4194303);
-                                var frames: Float = 0.03 * scene.cd.baseFps;
-                                if (cd2.fastCheck.exists(n5)) {
-                                    flag3 = true;
-                                } else {
-                                    cd2._setF(n5, frames, true, null);
-                                    flag3 = false;
-                                }
+                                flag3 = cd2.hasSetF("cliffBigCuveBubbles" + cuveId, 0.03 * scene.cd.baseFps);
                                 if (!flag3) {
                                     scene.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, true, scene.sbFxBack, scene.sbDisplaceBack);
                                 }
@@ -775,14 +768,7 @@ class Cliff extends DynamicBiomeDisp {
                         e.onUpdate = () -> {
                             var flag3: Bool;
                             var cd2: Cooldown = self.cd;
-                            var n5: Int = 444596224 | (cuveId & 4194303);
-                            var frames: Float = 0.03 * self.cd.baseFps;
-                            if (cd2.fastCheck.exists(n5)) {
-                                flag3 = true;
-                            } else {
-                                cd2._setF(n5, frames, true, null);
-                                flag3 = false;
-                            }
+                            flag3 = cd2.hasSetF("cliffCuveBubbles" + cuveId, 0.03 * self.cd.baseFps);
                             if (!flag3) {
                                 self.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, false, self.sbFxBack, self.sbDisplaceBack);
                             }
@@ -1923,72 +1909,9 @@ class Cliff extends DynamicBiomeDisp {
             var seed8: Float = (rng9.seed * 16807.0) % 2147483647.0;
             rng9.seed = seed8;
             var bind: (Void -> Void) = parallaxFlash.bind(((Std.int(seed8) & 1073741823) : Int) % ((prevLightningParallaxCount + 1) : Int));
-            var frames: Float = Math.ffloor(value11 * 1000.0) / 1000.0;
-            var getCdObject: CdInst = cd2._getCdObject(432013312);
-            if (getCdObject == null || !(frames < getCdObject.frames) || !false) {
-                if (frames <= 0.0) {
-                    if (getCdObject != null) {
-                        cd2.cdList.remove(getCdObject);
-                        getCdObject.frames = 0.0;
-                        getCdObject.cb = null;
-                        cd2.fastCheck.remove(getCdObject.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(libs.Cooldown.getKey("parallaxFlash"), true);
-                    if (getCdObject != null) {
-                        getCdObject.frames = frames;
-                    } else {
-                        cd2.cdList.push(new CdInst(432013312, frames));
-                    }
-                }
-                if (bind != null) {
-                    if (frames <= 0.0) {
-                        bind();
-                    } else {
-                        var getCdObject2: CdInst;
-                        getCdObject2 = cd2._getCdObject(432013312);
-                        if (getCdObject2 == null) {
-                            throw 'cannot bind onComplete(${432013312}): cooldown ${432013312} isn\'t running';
-                        }
-                        getCdObject2.cb = bind;
-                    }
-                }
-            }
+            cd2.setF("parallaxFlash", value11, bind);
         } else {
-            var cd3: Cooldown = this.cd;
-            var value12: Float = time * this.cd.baseFps;
-            var lightningFlash2: (Void -> Void) = this.lightningFlash;
-            var frames2: Float = Math.ffloor(value12 * 1000.0) / 1000.0;
-            var getCdObject3: CdInst = cd3._getCdObject(436207616);
-            if (getCdObject3 == null || !(frames2 < getCdObject3.frames) || !false) {
-                if (frames2 <= 0.0) {
-                    if (getCdObject3 != null) {
-                        cd3.cdList.remove(getCdObject3);
-                        getCdObject3.frames = 0.0;
-                        getCdObject3.cb = null;
-                        cd3.fastCheck.remove(getCdObject3.k);
-                    }
-                } else {
-                    cd3.fastCheck.set(libs.Cooldown.getKey("lightningFlash"), true);
-                    if (getCdObject3 != null) {
-                        getCdObject3.frames = frames2;
-                    } else {
-                        cd3.cdList.push(new CdInst(436207616, frames2));
-                    }
-                }
-                if (lightningFlash2 != null) {
-                    if (frames2 <= 0.0) {
-                        lightningFlash2();
-                    } else {
-                        var getCdObject4: CdInst;
-                        getCdObject4 = cd3._getCdObject(436207616);
-                        if (getCdObject4 == null) {
-                            throw 'cannot bind onComplete(${436207616}): cooldown ${436207616} isn\'t running';
-                        }
-                        getCdObject4.cb = lightningFlash2;
-                    }
-                }
-            }
+            this.cd.setS("lightningFlash", time, this.lightningFlash);
         }
     }
 
@@ -2113,37 +2036,7 @@ class Cliff extends DynamicBiomeDisp {
         var cd2: Cooldown = this.cd;
         var value11: Float = time * this.cd.baseFps;
         var bind: (Void -> Void) = this.parallaxFlash.bind(nextIndex);
-        var frames: Float = Math.ffloor(value11 * 1000.0) / 1000.0;
-        var getCdObject: CdInst = cd2._getCdObject(432013312);
-        if (getCdObject == null || !(frames < getCdObject.frames) || !false) {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    cd2.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    cd2.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                cd2.fastCheck.set(libs.Cooldown.getKey("parallaxFlash"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    cd2.cdList.push(new CdInst(432013312, frames));
-                }
-            }
-            if (bind != null) {
-                if (frames <= 0.0) {
-                    bind();
-                } else {
-                    var getCdObject2: CdInst;
-                    getCdObject2 = cd2._getCdObject(432013312);
-                    if (getCdObject2 == null) {
-                        throw 'cannot bind onComplete(${432013312}): cooldown ${432013312} isn\'t running';
-                    }
-                    getCdObject2.cb = bind;
-                }
-            }
-        }
+        cd2.setF("parallaxFlash", value11, bind);
     }
 
     public function lightningFx(spriteBatch: HSpriteBatch, inf: Rows.LevelParallaxRow): Void {

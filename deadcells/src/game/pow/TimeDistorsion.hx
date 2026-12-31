@@ -102,8 +102,7 @@ class TimeDistorsion extends Power {
             this.owner._level.fx.timeDistorsion(this.owner, 5272137, 4414582);
         }
         if (!this.endSfxLaunched) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("duration");
             var remaining: Float = frames / this.cd.baseFps;
             var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().get_duration();
             if (duration >= remaining) {

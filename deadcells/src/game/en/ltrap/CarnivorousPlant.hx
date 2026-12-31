@@ -192,7 +192,6 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         var bump: Float = -0.5;
         var a: tool.atk.AttackData;
-        var cdInst: tool.Cooldown.ToolCdInst;
         for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var hitArea2: tool.Area = this.hitArea;
             var flag: Bool;
@@ -631,34 +630,9 @@ class CarnivorousPlant extends en.LevelTrap {
                 e.setAffectS(8, 0.5);
                 e.cancelVelocities();
                 e.bump(0.0, bump, null);
-                var eCd2: tool.Cooldown = e.cd;
                 var uid: Int = this.__uid;
-                var n: Int = 1960837120 | (this.__uid & 2097151);
                 var eCd: tool.Cooldown = e.cd;
-                var ffloor: Float = Math.ffloor(e.cd.baseFps * 1000.0);
-                var frames: Float = ffloor / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
-                var toolCdInst: Dynamic = eCd2.fastCheck.get(n);
-                var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
-                if (toolCdInst2 == null || !(frames < toolCdInst2.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst2 != null) {
-                        if (toolCdInst2 != null) {
-                            var cdList: Array<tool.Cooldown.ToolCdInst> = cast eCd2.cdList;
-                            eCd2.cdList.remove(toolCdInst2);
-                            toolCdInst2.frames = 0.0;
-                            eCd2.fastCheck.remove(toolCdInst2.k);
-                        }
-                    } else {
-                        if (toolCdInst2 != null) {
-                            toolCdInst2.frames = frames;
-                        } else {
-                            cdInst = new tool.Cooldown.ToolCdInst(n, frames);
-                            var fastCheck3: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
-                            eCd2.fastCheck.set(n, cdInst);
-                            eCd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                e.cd.setS("carnivorousPlantHit" + this.__uid, 1., false);
                 e.setAffectS(45, 0.25);
             }
         }
@@ -926,8 +900,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var fn3: (Void -> Tween) = function(): Tween {
         var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("open"));
-        return arg0Tw.createS(this.plantStretch, 1.2, TType.TEase, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
+        return arg0Tw.createS(this.plantStretch, 1.2, TType.TEase, this.cd.getF("open") / this.cd.baseFps);
     };
         fn = fn3;
         _tween.end(fn);
@@ -1071,15 +1044,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var flag2: Bool;
         if (this.cd.has("open")) {
             var eCd: tool.Cooldown = e.cd;
-            var n2: Int = 1962934272 | (this.__uid & 2097151);
-            var frames: Float = 0.5 * e.cd.baseFps;
-            var flag3: Bool;
-            if (eCd.fastCheck.exists(n2)) {
-                flag3 = true;
-            } else {
-                eCd._setF(n2, frames, false);
-                flag3 = false;
-            }
+            var flag3: Bool = eCd.hasSetF("carnivorousPlantBump" + this.__uid, 0.5 * e.cd.baseFps, false);
             flag2 = !flag3;
         } else {
             flag2 = false;
@@ -1168,8 +1133,7 @@ class CarnivorousPlant extends en.LevelTrap {
         super.postUpdate();
         var flag: Bool;
         if (!this.announced && this.cd.has("close")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("close"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("close");
             flag = frames / this.cd.baseFps <= 0.32;
         } else {
             flag = false;

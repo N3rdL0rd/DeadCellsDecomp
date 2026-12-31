@@ -498,8 +498,7 @@ class Richter extends en.Hero {
             }
         }
         if (this.cd.has("runStart") && !this.cd.hasSetS("speedOnion", 0.06, false)) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("runStart"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("runStart");
             var timeLeft: Float = frames / this.cd.baseFps;
             this.createRichterOnionSkin(0.3, (timeLeft * 0.7 < 0.3 ? timeLeft * 0.7 : 0.3));
         }

@@ -155,9 +155,7 @@ class ForceField extends en.Interactive {
                     cd4 = gameHero2.cd;
                     var cd5: tool.Cooldown;
                     cd5 = gameHero2.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = gameHero2.cd.fastCheck.get(gameHero2.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = gameHero2.cd.getF("keepSaying");
                     cd4.setF("keepSaying", frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);

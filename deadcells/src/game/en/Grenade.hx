@@ -805,8 +805,7 @@ if (t <= 0.0) {
     }
 
     public function isAboutToExplode(): Bool {
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("gTimer"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.cd.getF("gTimer");
         return frames / this.cd.baseFps <= 0.7;
     }
 

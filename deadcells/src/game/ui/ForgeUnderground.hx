@@ -1116,8 +1116,6 @@ class ForgeUnderground extends Process {
                         cd2 = this.cd;
                         for (item in cd2.cdList) {
                             if (item.k == 75497472) {
-                                var cdList2: Array<CdInst>;
-                                cdList2 = cast cd2.cdList;
                                 cd2.cdList.remove(item);
                                 item.frames = 0.0;
                                 item.cb = null;
@@ -1168,8 +1166,6 @@ class ForgeUnderground extends Process {
                         cd5 = this.cd;
                         for (item2 in cd5.cdList) {
                             if (item2.k == 75497472) {
-                                var cdList3: Array<CdInst>;
-                                cdList3 = cast cd5.cdList;
                                 cd5.cdList.remove(item2);
                                 item2.frames = 0.0;
                                 item2.cb = null;
@@ -1220,8 +1216,6 @@ class ForgeUnderground extends Process {
                     cd8 = this.cd;
                     for (item3 in cd8.cdList) {
                         if (item3.k == 218103808) {
-                            var cdList4: Array<CdInst>;
-                            cdList4 = cast cd8.cdList;
                             cd8.cdList.remove(item3);
                             item3.frames = 0.0;
                             item3.cb = null;

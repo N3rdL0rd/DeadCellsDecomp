@@ -453,15 +453,7 @@ class BatDasher extends en.mob.Bat {
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e2.__uid & 2097151);
-                var frames: Float = 0.35 * this.cd.baseFps;
-                var flag3: Bool;
-                if (cd2.fastCheck.exists(n)) {
-                    flag3 = true;
-                } else {
-                    cd2._setF(n, frames, false);
-                    flag3 = false;
-                }
+                var flag3: Bool = cd2.hasSetF("chargeHit" + e2.__uid, 0.35 * this.cd.baseFps, false);
                 flag2 = !flag3;
             } else {
                 flag2 = false;

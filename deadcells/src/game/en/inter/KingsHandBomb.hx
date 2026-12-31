@@ -122,9 +122,8 @@ class KingsHandBomb extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.lastTimer != Std.int(({ var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (toolCdInst == null ? 0.0 : toolCdInst.frames); }) / this.cd.baseFps + 1.0)) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-            this.lastTimer = Std.int(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + 1.0);
+        if (this.lastTimer != Std.int(({  this.cd.getF("alive"); }) / this.cd.baseFps + 1.0)) {
+            this.lastTimer = Std.int((this.cd.getF("alive")) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
         var flag: Bool;
@@ -153,8 +152,7 @@ class KingsHandBomb extends en.Interactive {
             var cy2: Int = this.cy;
             this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(this.cd.key("wait")));
         }
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-        if (((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps <= 3.0) {
+        if ((this.cd.getF("alive")) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
             var y3: Float = spr3.y;
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
@@ -164,7 +162,7 @@ class KingsHandBomb extends en.Interactive {
             }
             var hasSetF: Bool = this.cd.hasSetS("warnCircle", 0.03, false);
             if (!hasSetF && this._level.fx != null && this.inf != null) {
-                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
+                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({  this.cd.getF("alive"); }) / this.cd.baseFps / 3.0), (({  this.cd.getF("alive"); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }
     }

@@ -108,16 +108,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         Main.ME.writeSave();
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        for (item in cd2.cdList) {
-            if (item.k == 159383552) {
-                cd2.cdList.remove(item);
-                item.frames = 0.0;
-                item.cb = null;
-                cd2.fastCheck.remove(item.k);
-                break;
-            }
-        }
+        curLevelViewport.cd.unset("slow");
         cine.LevelTransition.gotoNoLoading("Throne").onLoad = function() {
         var arg0EndMask: h2d.Graphics = this.endMask;
         if (arg0EndMask != null && arg0EndMask.parent != null) {

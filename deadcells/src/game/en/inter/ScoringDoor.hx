@@ -315,7 +315,6 @@ class ScoringDoor extends en.Interactive {
         var user: User;
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         super.onActivate(by, longPress);
         if (this._level == null) {
             user = null;
@@ -388,8 +387,7 @@ class ScoringDoor extends en.Interactive {
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;
-                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    byCd.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

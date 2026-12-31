@@ -52,8 +52,7 @@ class RootTrap extends en.Active {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.victim != null) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("alive");
             if (frames / this.cd.baseFps <= 2.0 && !this.cd.hasSetS("blink", 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
@@ -616,28 +615,8 @@ class RootTrap extends en.Active {
                         var affectResist: Float = this.victim.getAffectResist(15);
                         var value5: Float = propsDuration * (1.0 - affectResist) * f;
 
-                        var ffloor: Float = Math.ffloor(value5 * cd2.baseFps * 1000.0);
-                        var frames: Float = ffloor / 1000.0;
 
-                        var toolCdInst: Dynamic = cd3.fastCheck.get(cd3.key("alive"));
-                        var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
-                        if (toolCdInst2 == null || !(frames < toolCdInst2.frames) || !false) {
-                            if (frames <= 0.0 && toolCdInst2 != null) {
-                                if (toolCdInst2 != null) {
-                                    cd3.cdList.remove(toolCdInst2);
-                                    toolCdInst2.frames = 0.0;
-                                    cd3.fastCheck.remove(toolCdInst2.k);
-                                }
-                            } else {
-                                if (toolCdInst2 != null) {
-                                    toolCdInst2.frames = frames;
-                                } else {
-                                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
-                                    cd3.fastCheck.set(cd3.key("alive"), cdInst);
-                                    cd3.cdList.push(cdInst);
-                                }
-                            }
-                        }
+                        cd3.setF("alive", value5 * cd2.baseFps, false);
 
                         var lAudio: LevelAudio = this._level.lAudio;
                         lAudio.playEventAt(hxd.Res.sfx.active.active_trap_root, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);

@@ -354,7 +354,6 @@ class ThrowingAxeEntity extends Entity {
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
         var fastSpot: SpotFlags;
-        var n: Int;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
         var levelMap7: LevelMap;
@@ -762,15 +761,7 @@ class ThrowingAxeEntity extends Entity {
         var flag: Bool;
         if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable) {
             var cd2: tool.Cooldown = this.cd;
-            var n: Int = 956301312 | (e.__uid & 2097151);
-            var frames: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
-            var flag2: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag2 = true;
-            } else {
-                cd2._setF(n, frames, false);
-                flag2 = false;
-            }
+            var flag2: Bool = cd2.hasSetF("ignore" + e.__uid, cast(this.infos.props.tick, Float) * this.cd.baseFps, false);
             flag = !flag2;
         } else {
             flag = false;

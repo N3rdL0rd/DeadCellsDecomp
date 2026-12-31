@@ -2410,16 +2410,7 @@ class CustomGame extends Process {
             flag = false;
         }
         if (flag) {
-            var cd8: Cooldown = this.cd;
-            for (item in cd8.cdList) {
-                if (item.k == 276824064) {
-                    cd8.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd8.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("fastH");
         }
         return;
     };
@@ -3594,19 +3585,7 @@ class CustomGame extends Process {
                 flag = false;
             }
             if (flag) {
-                var cd6: Cooldown;
-                cd6 = this.cd;
-                for (item in cd6.cdList) {
-                    if (item.k == 218103808) {
-                        var cdList: Array<CdInst>;
-                        cdList = cast cd6.cdList;
-                        cdList.remove(item);
-                        item.frames = 0.0;
-                        item.cb = null;
-                        cd6.fastCheck.remove(item.k);
-                        break;
-                    }
-                }
+                this.cd.unset("fast");
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller11.isPressed(14);

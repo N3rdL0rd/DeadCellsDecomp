@@ -605,22 +605,8 @@ class HiddenTrigger extends en.Interactive {
                                         e.destroy();
                                     } else {
                                         if (e.customId == "hole") {
-                                            var e1Cd: tool.Cooldown = e.cd;
-                                            var toolCdInst: Dynamic = e1Cd.fastCheck.get(e1Cd.key("autoUse"));
-                                            var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
-                                            if (toolCdInst2 != null) {
-                                                e1Cd.cdList.remove(toolCdInst2);
-                                                toolCdInst2.frames = 0.0;
-                                                e1Cd.fastCheck.remove(toolCdInst2.k);
-                                            }
-                                            var e1Cd2: tool.Cooldown = e.cd;
-                                            var toolCdInst3: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("noTip"));
-                                            var toolCdInst4: tool.Cooldown.ToolCdInst = toolCdInst3;
-                                            if (toolCdInst4 != null) {
-                                                e1Cd2.cdList.remove(toolCdInst4);
-                                                toolCdInst4.frames = 0.0;
-                                                e1Cd2.fastCheck.remove(toolCdInst4.k);
-                                            }
+                                            e.cd.unset("autoUse");
+                                            e.cd.unset("noTip");
                                         }
                                     }
                                 }

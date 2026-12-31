@@ -127,8 +127,7 @@ class Shielder extends en.Mob {
             this.cd.setS("active", 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("active");
             cd3.setF("coolDown", (frames / this.cd.baseFps + 1.5) * cd4.baseFps, false);
         }
         if (!super.isUnconscious()) {

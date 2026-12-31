@@ -349,15 +349,7 @@ class Fx extends Process {
             1.0;
         }
         var cd2: Cooldown = this.cd;
-        var n: Int = 205520896 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.4 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("refusal" + (Std.int(x + y)), 0.4 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -4082,15 +4074,7 @@ class Fx extends Process {
 
     public function bigChestDust(x: Float, y: Float, ceilY: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 473956352 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.05 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("bigChest" + (Std.int(x + y)), 0.05 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -4124,15 +4108,7 @@ class Fx extends Process {
 
     public function skinnerDust(x: Float, y: Float, ceilY: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 578813952 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.1 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("skinnerDust" + (Std.int(x + y)), 0.1 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -4166,15 +4142,7 @@ class Fx extends Process {
 
     public function exitDust(x: Float, y: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 469762048 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.025 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("exitDust" + (Std.int(x + y)), 0.025 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -4206,15 +4174,7 @@ class Fx extends Process {
 
     public function bossFlagDust(x: Float, y: Float, h: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 113246208 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.25 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("bossFlag" + (Std.int(x + y)), 0.25 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -4246,15 +4206,7 @@ class Fx extends Process {
 
     public function collectorDust(x: Float, y: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 478150656 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.2 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("collector" + (Std.int(x + y)), 0.2 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -5395,15 +5347,7 @@ class Fx extends Process {
 
     public function tailFrost(e: Entity, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n2: Int = 641728512 | (e.__uid & 4194303);
-        var frames: Float = 0.03 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n2)) {
-            flag = true;
-        } else {
-            cd2._setF(n2, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("tailFrost" + e.__uid, 0.03 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -5764,15 +5708,7 @@ class Fx extends Process {
 
     public function tailDots(e: Entity, ang: Float, c: Int, n: Null<Int> = 3): Void {
         var cd2: Cooldown = this.cd;
-        var n2: Int = 490733568 | (e.__uid & 4194303);
-        var frames: Float = 0.03 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n2)) {
-            flag = true;
-        } else {
-            cd2._setF(n2, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("tailDots" + e.__uid, 0.03 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -17591,15 +17527,7 @@ class Fx extends Process {
 
     public function hydraSpellTail(e: Entity, c: Int, p: Float): Void {
         var cd2: Cooldown = this.cd;
-        var n2: Int = 616562688 | (e.__uid & 4194303);
-        var frames: Float = 0.03 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n2)) {
-            flag = true;
-        } else {
-            cd2._setF(n2, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("hydraSpellTail" + e.__uid, 0.03 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -19731,15 +19659,7 @@ class Fx extends Process {
         p.dsFrict = 0.93;
         p.set_lifeS(0.3 + Math.random() * 0.2);
         var cd2: Cooldown = this.cd;
-        var n: Int = 486539264 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.3 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("touch" + (Std.int(x + y)), 0.3 * this.cd.baseFps);
         if (!flag) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxSideRing[Std.random(assetsFxTile3._fxSideRing.length)], x, y);
@@ -23669,15 +23589,7 @@ class Fx extends Process {
 
     public function forgeHoverPuff(x: Float, y: Float, radiusP: Float, col: Int, id: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 104857600 | (id & 4194303);
-        var rand: Float = (0.01 + Math.random() * 0.04) * cd2.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, rand, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetS("forgeHoverPuff" + id, 0.01 + Math.random() * 0.04);
         if (flag) {
             return;
         }
@@ -24170,15 +24082,7 @@ class Fx extends Process {
 
     public function shieldBeholder(b: en.mob.boss.Beholder): Void {
         var cd2: Cooldown = this.cd;
-        var n2: Int = 784334848 | (b.__uid & 4194303);
-        var frames: Float = 0.03 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n2)) {
-            flag = true;
-        } else {
-            cd2._setF(n2, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("gshield" + b.__uid, 0.03 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -29687,15 +29591,7 @@ class Fx extends Process {
                 value2 = (aRelativeTo3.cy + aRelativeTo3.yr) * 24.0 - aRelativeTo3.hei * 0.5 + a.y;
             }
         }
-        var n: Int = 671088640 | (Std.int(value + value2) & 4194303);
-        var frames: Float = d * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("area" + (Std.int(value + value2)), d * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30162,15 +30058,7 @@ class Fx extends Process {
 
     public function chargeExplosion(x: Float, y: Float, f: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 700448768 | (Std.int(x + y) & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("chargeWeap" + (Std.int(x + y)), 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30216,15 +30104,7 @@ class Fx extends Process {
 
     public function chargeDashBeholder(b: en.mob.boss.Beholder, f: Float, radius: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 700448768 | (Std.int((b.cx + b.xr) * 24.0 + ((b.cy + b.yr) * 24.0 - b.hei * 0.5)) & 4194303);
-        var frames: Float = 0.01 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("chargeWeap" + (Std.int((b.cx + b.xr) * 24.0 + ((b.cy + b.yr) * 24.0 - b.hei * 0.5))), 0.01 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30277,15 +30157,7 @@ class Fx extends Process {
 
     public function chargePunchGolem(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 184549376 | (uid & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("chargePunchGolem_" + uid, 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30319,15 +30191,7 @@ class Fx extends Process {
 
     public function chargeMage360(e: en.mob.Mage360, f: Float, core: Int, outer: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 822083584 | (e.__uid & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("charge360_" + e.__uid, 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30497,15 +30361,7 @@ class Fx extends Process {
 
     public function chargeCaster(e: Entity, f: Float, c: Int, scale: Float = 1.0): Void {
         var cd2: Cooldown = this.cd;
-        var n: Int = 12582912 | (e.__uid & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("chargeCast" + e.__uid, 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30558,15 +30414,7 @@ class Fx extends Process {
 
     public function chargeJavelinSnakeTP(e: Entity, f: Float, c: Int): Void {
         var cd2: Cooldown = this.cd;
-        var n2: Int = 704643072 | (e.__uid & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n2)) {
-            flag = true;
-        } else {
-            cd2._setF(n2, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("chargeJavelinSnakeTP" + e.__uid, 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -30769,14 +30617,7 @@ class Fx extends Process {
         var eCenterY: Float;
         var eCenterY2: Float;
         var cd2: Cooldown = this.cd;
-        var n: Int = 708837376 | (e.__uid & 4194303);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        flag = cd2.hasSetF("warningLancer" + e.__uid, 0.02 * this.cd.baseFps);
         if (flag) {
             return;
         }
@@ -41429,15 +41270,7 @@ class Fx extends Process {
     public function elite(e: Entity, angry: Bool): Void {
         var c: Int = (angry ? 16711680 : 9726645);
         var cd2: Cooldown = this.cd;
-        var n: Int = 142606336 | (e.__uid & 4194303);
-        var frames: Float = 0.1 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, true, null);
-            flag = false;
-        }
+        var flag: Bool = cd2.hasSetF("eliteGrad" + e.__uid, 0.1 * this.cd.baseFps);
         var p: HParticle;
         if (!flag) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;

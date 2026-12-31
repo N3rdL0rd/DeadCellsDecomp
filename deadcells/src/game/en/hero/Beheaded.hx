@@ -525,29 +525,10 @@ class Beheaded extends en.Hero {
             var cd2: tool.Cooldown = this.cd;
             var value = 0.06 * this.cd.baseFps;
             var flag3: Bool;
-            var frames: Float;
             if (cd2.has("speedOnion")) {
                 flag3 = true;
             } else {
-                frames = Math.ffloor(value * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("speedOnion"));
-                if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            cd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            cd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1577058304, frames);
-                            cd2.fastCheck.set(cd2.key("speedOnion"), cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
+                cd2.setF("speedOnion", value, false);
                 flag3 = false;
             }
             flag2 = !flag3;

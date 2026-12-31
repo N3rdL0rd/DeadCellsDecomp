@@ -88,8 +88,7 @@ class Rampart extends tool.weap.BaseShield {
             flag = false;
         }
         if (flag) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("warnEndRampartBubble"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.owner.cd.getF("warnEndRampartBubble");
             var value2: Float = frames / this.owner.cd.baseFps;
             var item3: tool.InventItem = this.item;
             var lastWarning: Bool = value2 < cast(item3.getItemData().props.tick, Float);

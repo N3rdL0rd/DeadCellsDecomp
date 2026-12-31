@@ -250,8 +250,7 @@ class Shield extends en.Mob {
         }
         this.cd.setF("dashing", 0.5 * this.cd.baseFps, false);
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
-        this.lockAiS((toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps + cast(inf.props.duration, Float));
+        this.lockAiS(this.cd.getF("dashing") / this.cd.baseFps + cast(inf.props.duration, Float));
         atk.playReleaseSfx(null, null);
         return;
     };

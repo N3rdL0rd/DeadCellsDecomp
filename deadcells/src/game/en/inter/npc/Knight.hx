@@ -86,8 +86,7 @@ class Knight extends en.inter.Npc {
                     if (h2.lastSay != null) {
                         var cd2: tool.Cooldown = h2.cd;
                         var cd3: tool.Cooldown = h2.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", h2.cd.getF("keepSaying") / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
@@ -99,8 +98,7 @@ class Knight extends en.inter.Npc {
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown = this.cd;
                         var cd3: tool.Cooldown = this.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -292,7 +290,6 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
                 var value: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Et c'est récent...",null);
@@ -301,8 +298,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", arg0H.cd.getF("keepSaying") / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -345,7 +341,6 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 800, null);
             gc3.cm.__add(function() {
                 var value: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Oh... Intéressant !",null);
@@ -354,8 +349,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", arg0H.cd.getF("keepSaying") / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }

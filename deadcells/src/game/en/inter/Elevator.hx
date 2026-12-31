@@ -823,31 +823,7 @@ class Elevator extends en.Interactive {
             }
             for (e in (cast this._level.entitiesByClass.get(35936) : Array<en.pet.PetMob>)) {
                 if (Std.is(e, en.mob.S_LilStaphy) && e.cx >= this.xLeft && this.xRight >= e.cx && e.cy == this.lastCy + 1) {
-                    var e2Cd: tool.Cooldown;
-                    e2Cd = e.cd;
-                    var frames: Float;
-                    frames = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = e2Cd.fastCheck.get(e2Cd.key("overlapElevator"));
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        continue;
-                    }
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            e2Cd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            e2Cd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(939524096, frames);
-                            e2Cd.fastCheck.set(e2Cd.key("overlapElevator"), cdInst);
-                            e2Cd.cdList.push(cdInst);
-                        }
-                    }
+                    e.cd.setS("overlapElevator", 0.4, false);
                 }
             }
         }
@@ -878,31 +854,7 @@ class Elevator extends en.Interactive {
             }
             e.cy = this.cy;
             e.yr = this.yr;
-            var eCd: tool.Cooldown;
-            eCd = e.cd;
-            var frames2: Float;
-            frames2 = Math.ffloor(0.06 * e.cd.baseFps * 1000.0) / 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = eCd.fastCheck.get(eCd.key("onElevator"));
-            if (toolCdInst != null && frames2 < toolCdInst.frames && false) {
-                continue;
-            }
-            if (frames2 <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    eCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    eCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames2;
-                } else {
-                    var cdInst2: tool.Cooldown.ToolCdInst;
-                    cdInst2 = new tool.Cooldown.ToolCdInst(941621248, frames2);
-                    eCd.fastCheck.set(eCd.key("onElevator"), cdInst2);
-                    eCd.cdList.push(cdInst2);
-                }
-            }
+            e.cd.setS("onElevator", 0.06, false);
         }
     }
 

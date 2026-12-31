@@ -379,17 +379,7 @@ class DebugPopUp extends Window {
                 flag = false;
             }
             if (flag) {
-                var cd6: Cooldown;
-                cd6 = this.cd;
-                for (item in cd6.cdList) {
-                    if (item.k == 218103808) {
-                        cd6.cdList.remove(item);
-                        item.frames = 0.0;
-                        item.cb = null;
-                        cd6.fastCheck.remove(item.k);
-                        break;
-                    }
-                }
+                this.cd.unset("fast");
             }
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller14.isPressed(22);

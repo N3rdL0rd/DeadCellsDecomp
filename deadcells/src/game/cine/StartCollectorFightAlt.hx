@@ -108,38 +108,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var getCdObject: CdInst = arg0Cd._getCdObject(507510784);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    arg0Cd.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("heroElectric"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(507510784, frames));
-                }
-            }
-            if (null != null) {
-                if (frames <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    langT = arg0Cd._getCdObject(507510784);
-                    if (langT == null) {
-                        throw 'cannot bind onComplete(${507510784}): cooldown ${507510784} isn\'t running';
-                    }
-                    langT.cb = null;
-                }
-            }
-        }
+        this.cd.setS("heroElectric", 99999.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.has("heroElectric"), true, 0.25, null);
@@ -176,16 +145,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 400, null);
                 this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject in arg0Cd.cdList) {
-            if (getCdObject.k == 507510784) {
-                arg0Cd.cdList.remove(getCdObject);
-                getCdObject.frames = 0.0;
-                getCdObject.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject.k);
-                break;
-            }
-        }
+        this.cd.unset("heroElectric");
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("idleAbsorb", null, null).reverse();
@@ -228,38 +188,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var getCdObject: CdInst = arg0Cd._getCdObject(167772160);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    arg0Cd.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(167772160, frames));
-                }
-            }
-            if (null != null) {
-                if (frames <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    langT = arg0Cd._getCdObject(167772160);
-                    if (langT == null) {
-                        throw 'cannot bind onComplete(${167772160}): cooldown ${167772160} isn\'t running';
-                    }
-                    langT.cb = null;
-                }
-            }
-        }
+        this.cd.setS("fxSwitchPhase", 2.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.spr.get_anim().stopWithStateAnims();
@@ -285,16 +214,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject in arg0Cd.cdList) {
-            if (getCdObject.k == 163577856) {
-                arg0Cd.cdList.remove(getCdObject);
-                getCdObject.frames = 0.0;
-                getCdObject.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject.k);
-                break;
-            }
-        }
+        this.cd.unset("collectorElectric");
     }, 0, null);
                 this.cm.__add(function() {
         this.boss.cd.unset("flyTeleport");
@@ -430,38 +350,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 });
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var getCdObject: CdInst = arg0Cd._getCdObject(167772160);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    arg0Cd.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(167772160, frames));
-                }
-            }
-            if (null != null) {
-                if (frames <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    langT = arg0Cd._getCdObject(167772160);
-                    if (langT == null) {
-                        throw 'cannot bind onComplete(${167772160}): cooldown ${167772160} isn\'t running';
-                    }
-                    langT.cb = null;
-                }
-            }
-        }
+        this.cd.setS("fxSwitchPhase", 2.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.spr.get_anim().stopWithStateAnims();
@@ -487,16 +376,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function() {
-        var arg0Cd: Cooldown = this.cd;
-        for (getCdObject in arg0Cd.cdList) {
-            if (getCdObject.k == 163577856) {
-                arg0Cd.cdList.remove(getCdObject);
-                getCdObject.frames = 0.0;
-                getCdObject.cb = null;
-                arg0Cd.fastCheck.remove(getCdObject.k);
-                break;
-            }
-        }
+        this.cd.unset("collectorElectric");
     }, 0, null);
                 this.cm.__add(function() {
         this.boss.cd.unset("flyTeleport");

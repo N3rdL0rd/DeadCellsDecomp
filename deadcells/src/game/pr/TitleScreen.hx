@@ -1441,16 +1441,7 @@ class TitleScreen extends Pkg_ui_Process {
             flag = false;
         }
         if (flag) {
-            var cd6: Cooldown = this.cd;
-            for (item in cd6.cdList) {
-                if (item.k == 218103808) {
-                    cd6.cdList.remove(item);
-                    item.frames = 0.0;
-                    item.cb = null;
-                    cd6.fastCheck.remove(item.k);
-                    break;
-                }
-            }
+            this.cd.unset("fast");
         }
         var controller11: tool.Controller.ControllerAccess = this.controller;
         var isPressed: Bool = controller11.isPressed(16);

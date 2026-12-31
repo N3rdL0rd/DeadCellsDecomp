@@ -1267,19 +1267,7 @@ class CollectorPanel extends Process {
                     var isNaN: Bool;
                     isNaN = Math.isNaN(this.cpBaseX);
                     if (!isNaN) {
-                        var cd2: Cooldown;
-                        cd2 = this.cd;
-                        for (item in cd2.cdList) {
-                            if (item.k == 75497472) {
-                                var cdList2: Array<CdInst>;
-                                cdList2 = cast cd2.cdList;
-                                cd2.cdList.remove(item);
-                                item.frames = 0.0;
-                                item.cb = null;
-                                cd2.fastCheck.remove(item.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("nopeEffect");
                         var metaList2: MetaList;
                         metaList2 = this.metaList;
                         var listEntry: ListEntry;
@@ -1335,19 +1323,7 @@ class CollectorPanel extends Process {
                     var isNaN2: Bool;
                     isNaN2 = Math.isNaN(this.cpBaseX);
                     if (!isNaN2) {
-                        var cd5: Cooldown;
-                        cd5 = this.cd;
-                        for (item2 in cd5.cdList) {
-                            if (item2.k == 75497472) {
-                                var cdList3: Array<CdInst>;
-                                cdList3 = cast cd5.cdList;
-                                cd5.cdList.remove(item2);
-                                item2.frames = 0.0;
-                                item2.cb = null;
-                                cd5.fastCheck.remove(item2.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("nopeEffect");
                         var metaList3: MetaList;
                         metaList3 = this.metaList;
                         var listEntry2: ListEntry;
@@ -1380,19 +1356,7 @@ class CollectorPanel extends Process {
                         flag3 = false;
                     }
                     if (flag3) {
-                        var cd8: Cooldown;
-                        cd8 = this.cd;
-                        for (item3 in cd8.cdList) {
-                            if (item3.k == 58720256) {
-                                var cdList4: Array<CdInst>;
-                                cdList4 = cast cd8.cdList;
-                                cd8.cdList.remove(item3);
-                                item3.frames = 0.0;
-                                item3.cb = null;
-                                cd8.fastCheck.remove(item3.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("moveFast");
                     }
                 }
                 var isPressed2: Bool = this.controller.isPressed(14);
@@ -1421,19 +1385,7 @@ class CollectorPanel extends Process {
                         listEntry3 = entry3;
                     }
                     if (!listEntry3.isPush) {
-                        var cd9: Cooldown;
-                        cd9 = this.cd;
-                        for (item4 in cd9.cdList) {
-                            if (item4.k == 67108864) {
-                                var cdList5: Array<CdInst>;
-                                cdList5 = cast cd9.cdList;
-                                cd9.cdList.remove(item4);
-                                item4.frames = 0.0;
-                                item4.cb = null;
-                                cd9.fastCheck.remove(item4.k);
-                                break;
-                            }
-                        }
+                        this.cd.unset("investFast");
                         this.adds = 0;
                     }
                 }

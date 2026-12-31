@@ -693,7 +693,6 @@ class CursedChest extends en.Interactive {
         var distSq: Float;
         var dx: Float;
         var centerY: Float;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var flag: Bool;
         var top3: HSprite;
@@ -770,12 +769,7 @@ class CursedChest extends en.Interactive {
                 this.cd.setS("afraidFx", 99999.0, false);
             }
             if (!afraid) {
-                toolCdInst = this.cd.fastCheck.get(this.cd.key("afraidFx"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
+                frames = this.cd.getF("afraidFx");
                 flag = frames / this.cd.baseFps > 2.0;
             } else {
                 flag = false;
@@ -2288,9 +2282,7 @@ class CursedChest extends en.Interactive {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = this.cd.getF("keepSaying");
                     cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -2311,9 +2303,7 @@ class CursedChest extends en.Interactive {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                    var frames: Float = this.cd.getF("keepSaying");
                     cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

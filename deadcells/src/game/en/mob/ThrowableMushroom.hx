@@ -115,12 +115,7 @@ class ThrowableMushroom extends en.Mob {
         var frames: Float;
         var flag3: Bool;
         if (this.cd.has("drifting")) {
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("drifting"));
-            if (toolCdInst == null) {
-                frames = 0.0;
-            } else {
-                frames = toolCdInst.frames;
-            }
+            frames = this.cd.getF("drifting");
             flag3 = frames / this.cd.baseFps > 0.15;
         } else {
             flag3 = false;

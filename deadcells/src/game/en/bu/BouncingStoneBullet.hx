@@ -293,48 +293,8 @@ class BouncingStoneBullet extends en.Bullet {
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;
         b.splitCount = this.splitCount + 1;
-        var bCd: tool.Cooldown = b.cd;
-        var frames: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(bCd.key("justSplitted"));
-        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-            if (frames <= 0.0 && toolCdInst != null) {
-                if (toolCdInst != null) {
-                    bCd.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    bCd.fastCheck.remove(toolCdInst.k);
-                }
-            } else {
-                if (toolCdInst != null) {
-                    toolCdInst.frames = frames;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(-1996488704, frames);
-                    bCd.fastCheck.set(bCd.key("justSplitted"), cdInst);
-                    bCd.cdList.push(cdInst);
-                }
-            }
-        }
-        var bCd2: tool.Cooldown = b.cd;
-        var frames2: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
-        var toolCdInst2: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(bCd2.key("preventCatch"));
-        if (toolCdInst2 == null || !(frames2 < toolCdInst2.frames) || !false) {
-            if (frames2 <= 0.0 && toolCdInst2 != null) {
-                if (toolCdInst2 != null) {
-                    bCd2.cdList.remove(toolCdInst2);
-                    toolCdInst2.frames = 0.0;
-                    bCd2.fastCheck.remove(toolCdInst2.k);
-                }
-            } else {
-                if (toolCdInst2 != null) {
-                    toolCdInst2.frames = frames2;
-                } else {
-                    var cdInst2: tool.Cooldown.ToolCdInst;
-                    cdInst2 = new tool.Cooldown.ToolCdInst(-1998585856, frames2);
-                    bCd2.fastCheck.set(bCd2.key("preventCatch"), cdInst2);
-                    bCd2.cdList.push(cdInst2);
-                }
-            }
-        }
+        b.cd.setS("justSplitted", 0.5, false);
+        b.cd.setS("preventCatch", 1., false);
         var value3: Float;
         if (this.spr != null) {
             value3 = this.spr.x;

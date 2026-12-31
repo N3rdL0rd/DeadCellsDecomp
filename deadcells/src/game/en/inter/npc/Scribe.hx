@@ -62,13 +62,7 @@ class Scribe extends en.inter.Npc {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var frames: Float;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    if (toolCdInst == null) {
-                        frames = 0.0;
-                    } else {
-                        frames = toolCdInst.frames;
-                    }
+                    frames = this.cd.getF("keepSaying");
                     cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -89,14 +83,8 @@ class Scribe extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float;
-                    if (toolCdInst == null) {
-                        frames2 = 0.0;
-                    } else {
-                        frames2 = toolCdInst.frames;
-                    }
+                    frames2 = this.cd.getF("keepSaying");
                     cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

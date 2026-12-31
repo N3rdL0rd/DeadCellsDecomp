@@ -342,8 +342,7 @@ class UnstableGround extends en.LevelTrap {
         spr2.y -= 24.0 + this.sprOffsetY;
         if (this.cd.has("pfOpen")) {
             var beforeOpenS2: Float = this.beforeOpenS;
-            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("pfOpen"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = this.cd.getF("pfOpen");
             var q: Float = (beforeOpenS2 - frames / this.cd.baseFps) / this.beforeOpenS;
             var spr3: HSprite = this.spr;
             var y: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);

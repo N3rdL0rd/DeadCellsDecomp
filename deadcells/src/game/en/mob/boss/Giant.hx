@@ -1504,14 +1504,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
         var cd2: tool.Cooldown = this.cd;
         var n: Int = -1631584256 | (uid & 2097151);
-        var frames: Float = 0.02 * this.cd.baseFps;
-        var flag: Bool;
-        if (cd2.fastCheck.exists(n)) {
-            flag = true;
-        } else {
-            cd2._setF(n, frames, false);
-            flag = false;
-        }
+        var flag: Bool = cd2._hasSetF(n, 0.02 * this.cd.baseFps, false);
         if (flag) {
             return;
         }

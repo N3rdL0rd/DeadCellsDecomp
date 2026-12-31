@@ -482,38 +482,7 @@ class GameCinematic extends Process {
                             } else {
                                 skipped = 1;
                             }
-                            var cd2: Cooldown = this.cd;
-                            var frames: Float = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                            var getCdObject: CdInst = cd2._getCdObject(37748736);
-                            if (getCdObject != null && frames < getCdObject.frames && false) {
-                                continue;
-                            }
-                            if (frames <= 0.0) {
-                                if (getCdObject != null) {
-                                    cd2.cdList.remove(getCdObject);
-                                    getCdObject.frames = 0.0;
-                                    getCdObject.cb = null;
-                                    cd2.fastCheck.remove(getCdObject.k);
-                                }
-                            } else {
-                                cd2.fastCheck.set(libs.Cooldown.getKey("skipBlock"), true);
-                                if (getCdObject != null) {
-                                    getCdObject.frames = frames;
-                                } else {
-                                    cd2.cdList.push(new CdInst(37748736, frames));
-                                }
-                            }
-                            if (omitted != null) {
-                                if (frames <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var getCdObject2: CdInst = cd2._getCdObject(37748736);
-                                    if (getCdObject2 == null) {
-                                        throw 'cannot bind onComplete(${37748736}): cooldown ${37748736} isn\'t running';
-                                    }
-                                    getCdObject2.cb = null;
-                                }
-                            }
+                            this.cd.setS("skipBlock", 0.25);
                         }
                     }
                     if (skipped == 0 || skipped >= 2) {

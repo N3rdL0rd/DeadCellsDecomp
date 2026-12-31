@@ -656,8 +656,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.cd.has("twitchBossAction")) {
             var langT: GetText = Lang.t;
             var dataTwitchBossDisplayName: String = this.data.twitchBossDisplayName;
-            var getCdObject: CdInst = this.cd._getCdObject(251658240);
-            var value: Float = (((getCdObject == null ? 0.0 : getCdObject.frames)) : Float) / this.cd.baseFps + 1.0;
+            var value: Float = ((this.cd.getF("twitchBossAction")) : Float) / this.cd.baseFps + 1.0;
             var n2:Int = if(value>0.0){
                 var value2 = Std.int(value + 0.5);
                 value2<value ? value2+1 : value2;
@@ -1329,8 +1328,7 @@ class Game extends Process implements hxbit.Serializable {
         heroCd.setF("newSubscriber", (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
-        var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("newSubscriber"));
-        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+        var frames: Float = this.hero.cd.getF("newSubscriber");
         heroCd2.setF("parallelNewSubscriber", (frames / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps, false);
     }
 
@@ -1938,16 +1936,7 @@ class Game extends Process implements hxbit.Serializable {
             this.data.twitchBossUser = null;
             this.data.twitchBossDisplayName = null;
             if (Main.ME.cd.has("justDied")) {
-                var cd2: Cooldown = Main.ME.cd;
-                for (item6 in cd2.cdList) {
-                    if (item6.k == 243269632) {
-                        cd2.cdList.remove(item6);
-                        item6.frames = 0.0;
-                        item6.cb = null;
-                        cd2.fastCheck.remove(item6.k);
-                        break;
-                    }
-                }
+                Main.ME.cd.unset("justDied");
                 if (Main.ME.options.twitchCommentary) {
                     new tool.vote.DeathTaunt(Lang.t.get("Notre héros est mort(e) !",null));
                 }
@@ -2012,8 +2001,7 @@ class Game extends Process implements hxbit.Serializable {
                             fastCheck2.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(673185792, frames);
-                            var fastCheck: haxe.ds.IntMap<Dynamic> = e1Cd2.fastCheck;
-                            fastCheck.set(673185792, cdInst);
+                            e1Cd2.fastCheck.set(673185792, cdInst);
                             e1Cd2.cdList.push(cdInst);
                         }
                     }}
@@ -2498,9 +2486,7 @@ class Game extends Process implements hxbit.Serializable {
             if (skill == null) {
                 continue;
             }
-            var toolCdInst: tool.Cooldown.ToolCdInst;
-            toolCdInst = pet.cd.fastCheck.get(pet.cd.key("buffed"));
-            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+            var frames: Float = pet.cd.getF("buffed");
             buffed = frames / pet.cd.baseFps;
             oldCd = skill.framesToSec(skill.coolDownF);
             savedStates.push({ skill: skill, item: item, buffed: buffed, oldCd: oldCd });

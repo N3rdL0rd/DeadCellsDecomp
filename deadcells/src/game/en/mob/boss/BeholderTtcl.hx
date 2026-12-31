@@ -215,8 +215,7 @@ class BeholderTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("offGround"));
-                this.timeLeftOffGround = (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps;
+                this.timeLeftOffGround = this.cd.getF("offGround") / this.cd.baseFps;
                 this.cd.unset("offGround");
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {

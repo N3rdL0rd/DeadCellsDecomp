@@ -47,27 +47,11 @@ class Dash extends Power {
             @:bypassAccessor this.dir = o.dir;
         } else {
             if (o.cd.has("dashedRight" + id)) {
-                var oCd3: tool.Cooldown;
-                oCd3 = o.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = oCd3.fastCheck.get(oCd3.key("dashedRight" + id));
-                if (toolCdInst != null) {
-                    oCd3.cdList.remove(toolCdInst);
-                    toolCdInst.frames = 0.0;
-                    oCd3.fastCheck.remove(toolCdInst.k);
-                }
+                o.cd.unset("dashedRight" + id);
                 @:bypassAccessor this.dir = -1;
             } else {
                 if (o.cd.has("dashedLeft" + id)) {
-                    var oCd4: tool.Cooldown;
-                    oCd4 = o.cd;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = oCd4.fastCheck.get(oCd4.key("dashedLeft" + id));
-                    if (toolCdInst != null) {
-                        oCd4.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        oCd4.fastCheck.remove(toolCdInst.k);
-                    }
+                    o.cd.unset("dashedLeft" + id);
                     @:bypassAccessor this.dir = 1;
                 } else {
                     @:bypassAccessor this.dir = o.dir;
@@ -1025,35 +1009,7 @@ class Dash extends Power {
                     n2 = -1941962752 | (this.item.permanentId & 2097151);
                     var e1Cd: tool.Cooldown;
                     e1Cd = e2.cd;
-                    var frames: Float;
-                    frames = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
-                    var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                    fastCheck2 = e1Cd2.fastCheck;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = e1Cd2.fastCheck.get(n2);
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                    } else {
-                        if (frames <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                var cdList2: Array<tool.Cooldown.ToolCdInst>;
-                                cdList2 = cast e1Cd2.cdList;
-                                e1Cd2.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                e1Cd2.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames;
-                            } else {
-                                var cdInst: tool.Cooldown.ToolCdInst;
-                                cdInst = new tool.Cooldown.ToolCdInst(n2, frames);
-                                var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                fastCheck3 = e1Cd2.fastCheck;
-                                e1Cd2.fastCheck.set(n2, cdInst);
-                                e1Cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
+                    e1Cd2._setF(n2, e2.cd.baseFps, false);
                 } else {
                     var e1Cd3: tool.Cooldown;
                     e1Cd3 = e2.cd;
@@ -1063,35 +1019,7 @@ class Dash extends Power {
                     n3 = -1944059904 | (this.item.permanentId & 2097151);
                     var e1Cd4: tool.Cooldown;
                     e1Cd4 = e2.cd;
-                    var frames2: Float;
-                    frames2 = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
-                    var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                    fastCheck4 = e1Cd3.fastCheck;
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = e1Cd3.fastCheck.get(n3);
-                    if (toolCdInst != null && frames2 < toolCdInst.frames && false) {
-                    } else {
-                        if (frames2 <= 0.0 && toolCdInst != null) {
-                            if (toolCdInst != null) {
-                                var cdList3: Array<tool.Cooldown.ToolCdInst>;
-                                cdList3 = cast e1Cd3.cdList;
-                                e1Cd3.cdList.remove(toolCdInst);
-                                toolCdInst.frames = 0.0;
-                                e1Cd3.fastCheck.remove(toolCdInst.k);
-                            }
-                        } else {
-                            if (toolCdInst != null) {
-                                toolCdInst.frames = frames2;
-                            } else {
-                                var cdInst2: tool.Cooldown.ToolCdInst;
-                                cdInst2 = new tool.Cooldown.ToolCdInst(n3, frames2);
-                                var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                                fastCheck5 = e1Cd3.fastCheck;
-                                e1Cd3.fastCheck.set(n3, cdInst2);
-                                e1Cd3.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    e1Cd3._setF(n3, e2.cd.baseFps, false);
                 }
                 e2.cancelVelocities();
                 var owner6: Entity = this.owner;
@@ -1319,28 +1247,7 @@ class Dash extends Power {
         if (cd2.has("fxOnionSkin")) {
             flag = true;
         } else {
-            var ffloor: Float = Math.ffloor(value * 1000.0);
-            ffloor /= 1000.0;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("fxOnionSkin"));
-            if (toolCdInst != null && ffloor < toolCdInst.frames && false) {
-            } else {
-                if (ffloor <= 0.0 && toolCdInst != null) {
-                    if (toolCdInst != null) {
-                        cd2.cdList.remove(toolCdInst);
-                        toolCdInst.frames = 0.0;
-                        cd2.fastCheck.remove(toolCdInst.k);
-                    }
-                } else {
-                    if (toolCdInst != null) {
-                        toolCdInst.frames = ffloor;
-                    } else {
-                        var cdInst: tool.Cooldown.ToolCdInst;
-                        cdInst = new tool.Cooldown.ToolCdInst(-1939865600, ffloor);
-                        cd2.fastCheck.set(cd2.key("fxOnionSkin"), cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2.setF("fxOnionSkin", value, false);
             flag = false;
         }
         if (!flag) {

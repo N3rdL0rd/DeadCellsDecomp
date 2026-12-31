@@ -461,40 +461,11 @@ class TombstoneEntity extends Entity {
         super.removeAllAffects(5);
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
-            var cd2: tool.Cooldown = this.cd;
-            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("kill"));
-            if (toolCdInst != null) {
-                cd2.cdList.remove(toolCdInst);
-                toolCdInst.frames = 0.0;
-                cd2.fastCheck.remove(toolCdInst.k);
-            }
+            this.cd.unset("kill");
             this.doWeaponGlas();
         } else {
             if (this.parent != null && !this.parent.destroyed) {
-                var parentCd: tool.Cooldown;
-                parentCd = this.parent.cd;
-                var frames: Float;
-                frames = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                toolCdInst = parentCd.fastCheck.get(parentCd.key("checkTombstoneStatuses"));
-                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            parentCd.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            parentCd.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(1432354816, frames);
-                            parentCd.fastCheck.set(parentCd.key("checkTombstoneStatuses"), cdInst);
-                            parentCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.parent.cd.setS("checkTombstoneStatuses", 0.3, false);
             }
         }
     }

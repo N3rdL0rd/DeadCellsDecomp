@@ -177,8 +177,7 @@ class Tailor extends en.inter.Npc {
             if (this.lastSay != null) {
                 var cd4: tool.Cooldown = this.cd;
                 var cd5: tool.Cooldown = this.cd;
-                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
+                var frames: Float = this.cd.getF("keepSaying");
                 cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

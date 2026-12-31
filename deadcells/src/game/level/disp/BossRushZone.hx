@@ -413,16 +413,7 @@ class BossRushZone extends BiomeDisp {
         for (i in 0...gearsLength) {
             var g: { var delay: Float; var hbe: HSpriteBE; } = this.gears[i];
             var cd2: Cooldown = this.cd;
-            var n: Int = 411041792 | (i & 4194303);
-            var frames: Float = g.delay * this.cd.baseFps;
-            var fastCheck: haxe.ds.IntMap<Dynamic> = cd2.fastCheck;
-            var flag: Bool;
-            if (cd2.fastCheck.exists(n)) {
-                flag = true;
-            } else {
-                cd2._setF(n, frames, true, null);
-                flag = false;
-            }
+            var flag: Bool = cd2.hasSetF("gear" + i, g.delay * this.cd.baseFps);
             var flag2: Bool;
             if (!flag) {
                 var gHbe: HSpriteBE = g.hbe;

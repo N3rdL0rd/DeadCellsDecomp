@@ -2122,39 +2122,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     propsTick = cast(inf.props.tick, Float);
                     var lastHitCd: tool.Cooldown;
                     lastHitCd = lastHit.cd;
-                    var ffloor: Float;
-                    ffloor = Math.ffloor(propsTick * lastHit.cd.baseFps * 1000.0);
-                    var frames: Float;
-                    frames = ffloor / 1000.0;
-                    var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                    fastCheck2 = lastHitCd2.fastCheck;
-                    var get3: Dynamic;
-                    get3 = lastHitCd2.fastCheck.get(lastHitCd2.key("holdShieldHit"));
-                    var toolCdInst: tool.Cooldown.ToolCdInst;
-                    toolCdInst = get3;
-                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
-                        continue;
-                    }
-                    if (frames <= 0.0 && toolCdInst != null) {
-                        if (toolCdInst != null) {
-                            var cdList: Array<tool.Cooldown.ToolCdInst>;
-                            cdList = cast lastHitCd2.cdList;
-                            lastHitCd2.cdList.remove(toolCdInst);
-                            toolCdInst.frames = 0.0;
-                            lastHitCd2.fastCheck.remove(toolCdInst.k);
-                        }
-                    } else {
-                        if (toolCdInst != null) {
-                            toolCdInst.frames = frames;
-                        } else {
-                            var cdInst: tool.Cooldown.ToolCdInst;
-                            cdInst = new tool.Cooldown.ToolCdInst(1478492160, frames);
-                            var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-                            fastCheck3 = lastHitCd2.fastCheck;
-                            lastHitCd2.fastCheck.set(lastHitCd2.key("holdShieldHit"), cdInst);
-                            lastHitCd2.cdList.push(cdInst);
-                        }
-                    }
+                    lastHitCd2.setF("holdShieldHit", propsTick * lastHit.cd.baseFps, false);
                 }
             }
             var dist: Float = 1.0;

@@ -821,15 +821,7 @@ class TopClockTower extends BiomeDisp {
             n3 = i & 4194303;
             var n4: Int;
             n4 = 411041792 | n3;
-            var frames: Float;
-            frames = g.delay * this.cd.baseFps;
-            var flag3: Bool;
-            if (cd3.fastCheck.exists(n4)) {
-                flag3 = true;
-            } else {
-                cd3._setF(n4, frames, true, null);
-                flag3 = false;
-            }
+            var flag3: Bool = cd3._hasSetF(n4, g.delay * this.cd.baseFps);
             var flag4: Bool;
             if (!flag3) {
                 var gHbe: HSpriteBE;
