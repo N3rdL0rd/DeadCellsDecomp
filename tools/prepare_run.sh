@@ -26,13 +26,14 @@ if [ ! -x "$HL_DIR/hl" ]; then
 fi
 
 mkdir -p "$RUN"
-cp -r "$GAME/lang" "$RUN"/
+# --remove-destination replaces files instead of writing into them, so a game
+# still running from this directory keeps the ones it has loaded.
+cp -r --remove-destination "$GAME/lang" "$RUN"/
 # The game's native libraries match the signatures the bytecode declares;
 # current upstream builds of them do not. Only libhl comes from upstream.
 find "$GAME" -maxdepth 1 \( -name '*.hdll' -o -name '*.so*' \) ! -name 'libhl.so*' \
-  -exec cp {} "$RUN"/ \;
-rm -f "$RUN"/libhl.so*
-cp -a "$HL_DIR"/hl "$HL_DIR"/libhl.so* "$RUN"/
+  -exec cp --remove-destination {} "$RUN"/ \;
+cp -a --remove-destination "$HL_DIR"/hl "$HL_DIR"/libhl.so* "$RUN"/
 ln -sfn "$GAME/res.pak" "$RUN/res.pak"
 
 # The launcher for the debugger: the game runs from this directory, while the
