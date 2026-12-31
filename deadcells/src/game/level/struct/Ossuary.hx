@@ -98,7 +98,7 @@ class Ossuary extends level.LevelStruct {
                 sRooms.push(item2);
             }
         }
-        var sn: RoomNode = super.createNode(null, "OssSecret", null, null).addBefore(this.rng.arrayPick((cast sRooms : Array<Dynamic>)), null);
+        var sn: RoomNode = super.createNode(null, "OssSecret", null, null).addBefore(this.rng.arrayPick(cast sRooms), null);
         super.createNode("Corridor", null, 3, null).addBefore(sn, null);
         var story: tool.StoryManager = pr.Game.ME.user.story;
         var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;

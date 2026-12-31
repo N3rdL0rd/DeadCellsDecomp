@@ -15,7 +15,7 @@ import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -633,7 +633,7 @@ class AlucardNpc extends en.inter.Npc {
             var p: ModalPopUp = new ModalPopUp(true, null);
             p.text(GetText.inlineL113(Lang.t, "DLCP_ALUCARD_POPUP", null), null, true);
             var pCd: Cooldown = p.cd;
-            pCd._setCd(33554432, 0.5 * p.cd.baseFps, false, null);
+            pCd._setF(33554432, 0.5 * p.cd.baseFps, true, null);
         }
         if (this.progress == 1) {
             for (elev in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {

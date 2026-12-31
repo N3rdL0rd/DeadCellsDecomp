@@ -232,7 +232,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        this.cd._setCd(163577856, 99999.0 * this.cd.baseFps, false, null);
+        this.cd._setF(163577856, 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -466,7 +466,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        this.cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
+        this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -683,7 +683,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setCd(574619648, value, false, null);
+                cd2._setF(574619648, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -708,7 +708,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 flag4 = true;
             } else {
                 var value4: Float;
-                cd3._setCd(180355072, value3, false, null);
+                cd3._setF(180355072, value3, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;

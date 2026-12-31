@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui.popd;
 
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.ColorLerpText;

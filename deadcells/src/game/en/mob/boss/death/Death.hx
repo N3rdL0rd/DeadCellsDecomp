@@ -14,7 +14,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.Weapon;
@@ -1097,11 +1097,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
             var tw3: Tweenie = this._level.tw;
-            var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic {
+            var _tween: Tween = tw3.create_(function(): Dynamic {
                 return this._level.scroller.lightningAmount;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this._level.scroller.lightningAmount = cast(_setV, Float);
-            }, cast 1, 0.0, 600.0);
+            },cast 1,0.0, null,600.0);
             HUD.ME.show(null);
             for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
                 pet.depop();
@@ -1992,7 +1992,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (ar.length == 0) {
             return this.getRandomDest(distMin * 0.5);
         }
-        return this.rseed.arrayPick((cast ar : Array<Dynamic>));
+        return this.rseed.arrayPick(cast ar);
     }
 
     public function movementUpdate(): Void {
@@ -2037,10 +2037,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cPoints2.length == 0) {
                         destMove = this.getRandomDest(1.25);
                     } else {
-                        destMove = this.rseed.arrayPick((cast cPoints2 : Array<Dynamic>));
+                        destMove = this.rseed.arrayPick(cast cPoints2);
                     }
                 } else {
-                    destMove = this.rseed.arrayPick((cast cPoints : Array<Dynamic>));
+                    destMove = this.rseed.arrayPick(cast cPoints);
                 }
                 this.move.goto(destMove.cx, destMove.cy);
                 this.move.speed = 2.0;
@@ -2287,7 +2287,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.lockAiS(99999.0);
                 return;
             }
-            var usableActions: RandList = new RandList(Std.random, cast null);
+            var usableActions: RandList<en.mob.boss.death.DeathAction> = new RandList(Std.random, cast null);
             if (this.scytheCombo.isReady()) {
                 usableActions.add(en.mob.boss.death.DeathAction.ScytheCombo, 3);
             } else {

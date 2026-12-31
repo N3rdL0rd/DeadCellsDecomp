@@ -1105,7 +1105,7 @@ class MobsGen {
                                 if (this.lInfos.group == 4 && r.rType == "Boss") {
                                     var ar: Array<String>;
                                     ar = ["Hammer", "Archer", "Grenader", "Hooker", "AxeThrower", "PirateChief", "Mage360"];
-                                    id = this.rseed.arrayPick((cast ar : Array<Dynamic>));
+                                    id = this.rseed.arrayPick(cast ar);
                                 }
                                 if (id == null) {
                                     var levelMobses: Array<Rows.LevelMobsRow>;
@@ -1136,7 +1136,7 @@ class MobsGen {
                                     if (all.length == 0) {
                                         return;
                                     }
-                                    id = (cast this.rseed.arrayPick((cast all : Array<Dynamic>)) : Rows.MobRow).id;
+                                    id = (cast this.rseed.arrayPick(cast all) : Rows.MobRow).id;
                                 }
                                 cx = r.x + m.cx + (m.width >> 1);
                                 cy = r.y + m.cy + m.height - 1;

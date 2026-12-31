@@ -223,7 +223,7 @@ class Rat extends Critter {
                 flag4 = true;
             } else {
                 var value2: Float;
-                cd2._setCd(385875968, value, false, null);
+                cd2._setF(385875968, value, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -242,10 +242,10 @@ class Rat extends Critter {
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = cd3;
                     var value7: Float;
-                    cd3._setCd(373293056, d * this.cd.baseFps, false, null);
+                    cd3._setF(373293056, d * this.cd.baseFps, true, null);
                     var cd5: Cooldown = this.cd;
                     var cd6: Cooldown = cd5;
-                    cd5._setCd(381681664, d * this.cd.baseFps, true, null);
+                    cd5._setF(381681664, d * this.cd.baseFps, false, null);
                     {
                     var foe: Entity = this.foe;
                     var value8 = -(((foe.cx + foe.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
@@ -274,7 +274,7 @@ class Rat extends Critter {
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = cd7;
                         var value9: Float;
-                        cd7._setCd(381681664, 1.5 * this.cd.baseFps, false, null);
+                        cd7._setF(381681664, 1.5 * this.cd.baseFps, true, null);
                     }
                     break;
                 }
@@ -328,7 +328,7 @@ class Rat extends Critter {
                     }
                         var cd10: Cooldown = this.cd;
                     var rpCd = this.cd;
-                        cd10._setCd(335544320, (2.0 + Math.random() * 4.0) * rpCd.baseFps, false, null);
+                        cd10._setF(335544320, (2.0 + Math.random() * 4.0) * rpCd.baseFps, true, null);
                     }
                 }
             }
@@ -336,42 +336,42 @@ class Rat extends Critter {
             if (!this.cd.fastCheck.exists(360710144)) {
                 var cd11: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd11._setCd(348127232, (0.3 + Math.random() * 0.3) * rpCd.baseFps, false, null);
+                cd11._setF(348127232, (0.3 + Math.random() * 0.3) * rpCd.baseFps, true, null);
                 var cd12: Cooldown = this.cd;
                 var cd13: Cooldown = this.cd;
                 var getCdObject: CdInst = this.cd._getCdObject(348127232);
                 var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
                 var value10: Float;
-                cd12._setCd(360710144, (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, false, null);
+                cd12._setF(360710144, (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, true, null);
             }
             if (!this.cd.fastCheck.exists(390070272)) {
                 var cd14: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd14._setCd(377487360, (0.5 + Math.random() * 1.5) * rpCd.baseFps, false, null);
+                cd14._setF(377487360, (0.5 + Math.random() * 1.5) * rpCd.baseFps, true, null);
                 var cd15: Cooldown = this.cd;
                 var cd16: Cooldown = this.cd;
                 var getCdObject2: CdInst = this.cd._getCdObject(377487360);
                 var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
                 var value11: Float;
-                cd15._setCd(390070272, (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, false, null);
+                cd15._setF(390070272, (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, true, null);
             }
             if (!this.cd.fastCheck.exists(54525952)) {
                 this.spd = 0.6 + Math.random() * 0.7000000000000001;
                 var cd17: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd17._setCd(373293056, (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, false, null);
+                cd17._setF(373293056, (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, true, null);
                 var cd18: Cooldown = this.cd;
                 var cd19: Cooldown = this.cd;
                 var getCdObject3: CdInst = this.cd._getCdObject(373293056);
                 var frames3: Float = (getCdObject3 == null ? 0.0 : getCdObject3.frames);
                 var value12: Float;
-                cd18._setCd(54525952, (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, false, null);
+                cd18._setF(54525952, (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, true, null);
                 var cd20: Cooldown = this.cd;
                 var cd21: Cooldown = this.cd;
                 var getCdObject4: CdInst = this.cd._getCdObject(373293056);
                 var frames4: Float = (getCdObject4 == null ? 0.0 : getCdObject4.frames);
                 var value13: Float;
-                cd20._setCd(390070272, (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, false, null);
+                cd20._setF(390070272, (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, true, null);
             }
         }
     }

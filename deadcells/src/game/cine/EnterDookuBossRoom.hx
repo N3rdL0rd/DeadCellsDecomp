@@ -159,7 +159,7 @@ class EnterDookuBossRoom {
         this.boss.spr.set_visible(true);
         if (this.nameBossTxt != null) {
             var tw2: Tweenie = pr.Game.ME.tw;
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.nameBossTxt.alpha; }, function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, 600.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.nameBossTxt.alpha; },function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); },null,0.0, null,600.0);
             _tween.end(this.nameBossTxt.remove);
         }
         if (!this.fakeDooku.destroyed) {

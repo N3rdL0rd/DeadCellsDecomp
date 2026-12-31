@@ -15,13 +15,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
-    public static var actionDeck1: RandDeck;
-    public static var actionDeck2: RandDeck;
+    public static var actionDeck1: RandDeck<en.mob.boss.ActionDeck>;
+    public static var actionDeck2: RandDeck<en.mob.boss.ActionDeck>;
     @:generated public static var __eclids: Array<Int> = [65130, 44161, 32068, 38538];
 
     @:s public var action: en.mob.boss.BossAction;

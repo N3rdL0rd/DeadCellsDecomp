@@ -25,9 +25,9 @@ import shader.LScatContrib;
 
 class Cavern extends BiomeDisp {
     public var biome: String;
-    public var groundFoliageDeck: RandDeck;
-    public var rockDeck: RandDeck;
-    public var rockCeilingDeck: RandDeck;
+    public var groundFoliageDeck: RandDeck<h2d.Tile>;
+    public var rockDeck: RandDeck<h2d.Tile>;
+    public var rockCeilingDeck: RandDeck<h2d.Tile>;
     public var glowShader: GlowKey;
     public var scrollerBgs: Array<h2d.Tile>;
     public var scrollerFgs: Array<h2d.Tile>;
@@ -371,7 +371,7 @@ class Cavern extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         var nframes: Int = (this.level.slib.groups.get("alcove") : LibGroup).anim.length;
-        var frameDeck: RandDeck = new RandDeck(this.rng.random);
+        var frameDeck: RandDeck<Int> = new RandDeck(this.rng.random);
         for (i in 0...nframes) {
             frameDeck.push(i);
         }

@@ -14,7 +14,7 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.sel.BossSelector;
@@ -303,7 +303,7 @@ class BossRushDoor extends en.Interactive {
             var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
             viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, value2, null, 500.0);
             viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, value3, null, 500.0);
-            viewport2.cd._setCd(155189248, 0.5 * viewport2.cd.baseFps, false, null);
+            viewport2.cd._setF(155189248, 0.5 * viewport2.cd.baseFps, true, null);
             viewport2.goTo(value2, value3, true);
             this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
             this.isCustomBossRushUIOpen = true;

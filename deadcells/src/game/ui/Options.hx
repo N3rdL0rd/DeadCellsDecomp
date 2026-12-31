@@ -1458,7 +1458,7 @@ class Options extends OptionsBase {
             }
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(306184192, 99999.0 * this.cd.baseFps, false, null);
+        cd2._setF(306184192, 99999.0 * this.cd.baseFps, true, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }
@@ -1983,7 +1983,7 @@ class Options extends OptionsBase {
 
     public function refreshStreamStatus(): Void {
         this.autoRefreshStreamStatus = true;
-        this.cd._setCd(310378496, 5.0 * this.cd.baseFps, true, function() {
+        this.cd._setF(310378496, 5.0 * this.cd.baseFps, false, function() {
             if (this.curSection != OptionsSection.S_Stream) {
                 return;
             }

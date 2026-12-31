@@ -7,7 +7,7 @@ import libs.data.GetText.LocaleString;
 import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.AssistMode;
@@ -67,7 +67,7 @@ class RichterPause extends Pause {
         var controller: tool.Controller = Boot.ME.controller;
         this.controller = controller.createAccess("pause", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.1 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.1 * this.cd.baseFps, true, null);
         pr.Game.ME.hud.hide(true);
         pr.Game.ME.modalPause();
         this.bg = new BG(this, false);
@@ -816,9 +816,9 @@ class RichterPause extends Pause {
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4273 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4273.baseFps, false, null);
+                cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4273.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curOptionId > 0) {
@@ -876,9 +876,9 @@ class RichterPause extends Pause {
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8653 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8653.baseFps, false, null);
+                cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8653.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(12);

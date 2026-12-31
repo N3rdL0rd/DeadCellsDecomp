@@ -119,7 +119,7 @@ class CritterGen {
                 rseed5.seed = seed7;
                 var pfCount: Int = ((Std.int(seed7) & 1073741823) : Int) % 4;
                 while (pfCount > 0 && all.length > 0) {
-                    var pf: Platform = this.rseed.arraySplice((cast all : Array<Dynamic>));
+                    var pf: Platform = this.rseed.arraySplice(cast all);
                     var levelMap6: LevelMap = this.level.map;
                     var rpBitvar255: Int = 5;
                     var n7: Int = pf.left + pf.walkY * levelMap6.wid;
@@ -212,7 +212,7 @@ class CritterGen {
             CritterGen.LAST_LOG.push({ str: Std.string(nests + " bat nest(s)"), c: cast(n12, Int) });
             var spots: Array<tool.CPoint> = this.level.map.getSpots(11).copy();
             while (nests > 0 && spots.length > 0) {
-                var pt: tool.CPoint = this.rseed.arraySplice((cast spots : Array<Dynamic>));
+                var pt: tool.CPoint = this.rseed.arraySplice(cast spots);
                 var ptCx: Int = pt.cx;
                 var ptCy: Int = pt.cy;
                 var levelMap9: LevelMap = this.level.map;
@@ -308,7 +308,7 @@ class CritterGen {
                 var i = 0;
                 while (i < rpBatN) {
                     i++;
-                    var pt1: h2d.col.IPoint = this.rseed.arrayPick((cast pts : Array<Dynamic>));
+                    var pt1: h2d.col.IPoint = this.rseed.arrayPick(cast pts);
                     new Bat(this.level, pt1.x, pt1.y);
                 }
                 rpBatCount += rpBatN;

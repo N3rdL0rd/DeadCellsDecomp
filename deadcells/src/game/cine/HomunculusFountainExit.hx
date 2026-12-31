@@ -62,7 +62,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 800, null);
@@ -164,7 +164,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
@@ -210,7 +210,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);
@@ -251,7 +251,7 @@ class HomunculusFountainExit extends GameCinematic {
         var loaderTmp = hxd.Res.get_loader();
         var e: Event = audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.06, null, null);
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return e.volume; }, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return e.volume; },function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); },null,0.0, null,fadeOutS * 1000.0);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {
@@ -260,7 +260,7 @@ class HomunculusFountainExit extends GameCinematic {
         bytes.setF64(0 << 3, (hom3.cy + hom3.yr) * 24.0);
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hy[0]; }, function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); }, null, y, ms);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hy[0]; },function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); },null,y, null,ms);
         var t: Tween = _tween;
         _tween.onUpdate = () -> {
         var hom2: en.Homunculus = this.hom;

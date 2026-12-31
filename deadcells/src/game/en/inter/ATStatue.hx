@@ -306,7 +306,7 @@ class ATStatue extends Entity {
         this._level.cm.__add(() -> this._level.viewport.shakeS(0.0, 0.5, 0.3), 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null), 0, null);
         this._level.cm.__add(function() {
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, 200.0);
+        this.tw.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },null,0.0, null,200.0);
     }, 0, null);
         this._level.cm.__add(function() {
         this.isReleased = true;

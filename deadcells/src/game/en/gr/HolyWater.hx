@@ -5,7 +5,7 @@ import level.LevelAudio.Event;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

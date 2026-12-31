@@ -545,7 +545,7 @@ class Blueprint extends en.Loot {
             h.popError(GetText.inlineL113(Lang.t, "Schéma déjà obtenu (::name::)", { _name: Lang.t.get((cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).name, null) }), null);
         }
         if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
-            this._level.game.cd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, false, null);
+            this._level.game.cd._setF(125829120, 3.0 * this._level.game.cd.baseFps, true, null);
         }
         super.destroy();
     }

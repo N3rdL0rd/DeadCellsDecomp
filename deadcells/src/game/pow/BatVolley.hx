@@ -310,7 +310,7 @@ class BatVolley extends Power {
         for (i in 0...cast(propsCount3, Int)) {
             this.spawnOrder[i] = i;
         }
-        Lib.shuffleVector((cast this.spawnOrder : Array<Dynamic>), Std.random);
+        Lib.shuffleVector(cast this.spawnOrder, Std.random);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var itemData6: Rows.ItemRow2;

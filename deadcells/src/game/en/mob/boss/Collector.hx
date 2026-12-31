@@ -2747,16 +2747,16 @@ class Collector extends en.mob.Boss {
         this._level.fx.collectorPortalStart(this.ringPortal.x, this.ringPortal.y, 8450041, 16301458);
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.ringPortal.scaleX; }, function(_setV: Dynamic) {
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.ringPortal.scaleX; },function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
         arg0RingPortal.scaleX = cast(_setV, Float);
-    }, cast 0, 1.0, 200.0);
+    },cast 0,1.0, null,200.0);
         var tw3: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.ringPortal.scaleY; }, function(_setV: Dynamic) {
+        _tween = tw3.create_(function(): Dynamic { return this.ringPortal.scaleY; },function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
         arg0RingPortal.scaleY = cast(_setV, Float);
-    }, cast 0, 1.0, 200.0);
+    },cast 0,1.0, null,200.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1587544064, 0.2 * this.cd.baseFps, false);
     }
@@ -2766,7 +2766,7 @@ class Collector extends en.mob.Boss {
             this.initPopSpikeBall();
             return;
         }
-        var arraySplice: Null<Float> = this.rseed.arraySplice((cast this.arSBAngle : Array<Dynamic>));
+        var arraySplice: Null<Float> = this.rseed.arraySplice(cast this.arSBAngle);
         var rseed: Rand = this.rseed;
         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = seed;
@@ -2774,11 +2774,11 @@ class Collector extends en.mob.Boss {
         csb.init();
         csb.setPosPixel(this.ringPortal.x, this.ringPortal.y + 25.0);
         csb.spr.alpha = 0.0;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return csb.sprAlpha;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             csb.set_sprAlpha(cast(_setV, Float));
-        }, cast 0, 1.0, 200.0);
+        },cast 0,1.0, null,200.0);
         this._level.fx.collectorPortalEnd(this.ringPortal.x, this.ringPortal.y, 8450041);
         this.ringPortal.set_visible(false);
         var numSB: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 40219) : Array<en.mob.boss.collector.CollectorSpikeBall>).length;
@@ -3407,7 +3407,7 @@ class Collector extends en.mob.Boss {
 
     public function spawnMob(): Void {
         this.cameraTrackingDisabled = true;
-        var mobs: Array<String> = this.rseed.arrayPick((cast (this.stepPhase2 == 1 ? this.arMobLevel1 : this.stepPhase2 == 2 ? this.arMobLevel2 : this.arMobLevel3) : Array<Dynamic>));
+        var mobs: Array<String> = this.rseed.arrayPick(cast (this.stepPhase2 == 1 ? this.arMobLevel1 : this.stepPhase2 == 2 ? this.arMobLevel2 : this.arMobLevel3));
         Lib.shuffleArray((cast mobs : Array<Dynamic>), this.rseed.random);
         if (mobs[0] != null) {
             var user: Room;
@@ -3451,7 +3451,7 @@ class Collector extends en.mob.Boss {
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
                             var tw2: Tweenie = this.tw;
-                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3501,7 +3501,7 @@ class Collector extends en.mob.Boss {
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
                             var tw2: Tweenie = this.tw;
-                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3551,7 +3551,7 @@ class Collector extends en.mob.Boss {
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
                             var tw2: Tweenie = this.tw;
-                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3562,7 +3562,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function spawnBomb(): Void {
-        var x: Null<Int> = this.rseed.arrayPick((cast this.cxsBomb : Array<Dynamic>));
+        var x: Null<Int> = this.rseed.arrayPick(cast this.cxsBomb);
         new en.mob.boss.collector.CollectorBomb(this, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + cast(x, Int), (this._level == null ? null : this._level.map).getCeilY(cast(x, Int), this.cyBomb)).init();
     }
 

@@ -17,7 +17,7 @@ class Infection extends Process {
     public var heroDamageBonus: { var isActive: Bool; var value: Float; };
     public var mobsDamageBonus: { var isActive: Bool; var value: Float; };
     public var mobTpWithNeighbourRange: { var isActive: Bool; var value: Float; };
-    public var mobDeck: RandDeck;
+    public var mobDeck: RandDeck<String>;
 
     public function new(game: pr.Game) {
         this.game = game;

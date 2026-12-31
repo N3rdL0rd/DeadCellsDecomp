@@ -202,7 +202,7 @@ class Credits extends GameCinematic {
     public var lastFadeSection: Pkg_cine_Credits_Section;
     public var bullshitCredits: Bool;
     public var waitAndStop: Bool;
-    public var roleDeck: RandDeck;
+    public var roleDeck: RandDeck<String>;
     public var kind: EndRunKind;
 
     public function new(kind: EndRunKind) {
@@ -420,7 +420,7 @@ class Credits extends GameCinematic {
             this.roleDeck.push(r);
         }
         this.roleDeck.shuffle();
-        pr.Game.ME.cd._setCd(583008256, 99999.0 * pr.Game.ME.cd.baseFps, false, null);
+        pr.Game.ME.cd._setF(583008256, 99999.0 * pr.Game.ME.cd.baseFps, true, null);
         this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
         pr.Game.ME.user.endMainGame();
         Main.ME.writeSave();
@@ -662,7 +662,7 @@ class Credits extends GameCinematic {
     public function stop(): Void {
         this.fg.set_visible(true);
         var tw2: Tweenie = Main.ME.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fg.alpha; }, function(_setV: Dynamic): Void { this.fg.alpha = cast(_setV, Float); }, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fg.alpha; },function(_setV: Dynamic): Void { this.fg.alpha = cast(_setV, Float); },cast 1,0.0, null,Credits.FADE_TIME * 1000.0);
         _tween.end(this.fg.remove);
         Audio.ME.stopMusic(Credits.FADE_TIME);
         this.giveAchievements();
@@ -696,11 +696,11 @@ class Credits extends GameCinematic {
         this.activeSections.push(s);
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(_setV: Dynamic): Void { s.alpha = cast(_setV, Float); }, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return s.alpha; },function(_setV: Dynamic): Void { s.alpha = cast(_setV, Float); },cast 0,1.0, null,Credits.FADE_TIME * 1000.0);
         this.delayer.addS(null, function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(this_: Dynamic): Void { s.alpha = cast(this_, Float); }, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return s.alpha; },function(this_: Dynamic): Void { s.alpha = cast(this_, Float); },cast 1,0.0, null,Credits.FADE_TIME * 1000.0);
         _tween.end(function() {
         if (!this.nextFadeSection()) {
             var kind2: EndRunKind = this.kind;

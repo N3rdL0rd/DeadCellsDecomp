@@ -5,7 +5,7 @@ import libs.Rand;
 import libs.RandList;
 
 class ItemGen {
-    public var affixes: RandList;
+    public var affixes: RandList<Rows.AffixRow>;
     public var seed: Int;
     public var rseed: Rand;
     public var isScoringMode: Bool;
@@ -219,7 +219,7 @@ class ItemGen {
         if (!i.canReceiveAffix("SurvivalUp") && !i.canReceiveAffix("BrutalityUp") && !i.canReceiveAffix("TacticUp")) {
             return false;
         }
-        var affixes: RandList = new RandList(this.rseed.random, cast null);
+        var affixes: RandList<String> = new RandList(this.rseed.random, cast null);
         if (i.canReceiveAffix("BrutalityUp")) {
             affixes.add("BrutalityUp", 10);
         }

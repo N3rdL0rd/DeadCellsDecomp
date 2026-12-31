@@ -8,7 +8,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.FlowBox;
@@ -70,7 +70,7 @@ class ForgeUnderground extends Process {
         this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.15 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
@@ -170,10 +170,10 @@ class ForgeUnderground extends Process {
         _tween.onEnd = function() {
         var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fCount.alpha; },function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); },null,1.0, null,100.0);
         var arg0Tw2: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        _tween = arg0Tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
@@ -853,10 +853,10 @@ class ForgeUnderground extends Process {
             var boxScroller: UIBox = this.boxScroller;
             var hei: Int = boxScroller.hei;
             var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+            _tween = tw5.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
+    },null,boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), null,200.0);
         }
     }
 
@@ -887,7 +887,7 @@ class ForgeUnderground extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
             if (!this.cd.fastCheck.exists(75497472)) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
-                this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
+                this.cd._setF(75497472, 0.4 * this.cd.baseFps, true, function(): Float {
         var f2: FlowBox = this.choices[this.currentIdx].f;
         var arg0CBaseX: Float = this.cBaseX;
         f2.x = arg0CBaseX;
@@ -1169,8 +1169,8 @@ class ForgeUnderground extends Process {
                     }
                     var cdRecv1 = this.cd;
                     var cdFps1 = this.cd;
-                    cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                    this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                    cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                    this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
                 }
                 var isPressedDir2: Bool;
                 if (!this.currentIsFirst()) {
@@ -1221,8 +1221,8 @@ class ForgeUnderground extends Process {
                     }
                     var cdRecv2 = this.cd;
                     var cdFps2 = this.cd;
-                    cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                    this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                    cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                    this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
                 }
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;

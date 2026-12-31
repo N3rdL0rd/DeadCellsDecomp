@@ -743,7 +743,7 @@ class LevelStruct {
     }
 
     public function pickRandomLoreRoom(a: Array<Rows.LoreRoomRow>): Rows.LoreRoomRow {
-        var rlist: RandList = new RandList(this.rng.random, cast null);
+        var rlist: RandList<Rows.LoreRoomRow> = new RandList(this.rng.random, cast null);
         var n: Int = 0;
         while (n < a.length) {
             var n2: Int = n;
@@ -794,7 +794,7 @@ class LevelStruct {
                 roomNodes.push(item);
             }
         }
-        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
+        return rng.arrayPick(cast roomNodes);
     }
 
     public function getInsideLoreRoomSpot(): RoomNode {
@@ -806,7 +806,7 @@ class LevelStruct {
                 roomNodes.push(item);
             }
         }
-        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
+        return rng.arrayPick(cast roomNodes);
     }
 
     public function allowLoreRoomBefore(r: RoomNode): Bool {
@@ -980,7 +980,7 @@ class LevelStruct {
         var cross: RoomNode;
         var i: Int;
         if (combatRooms == null) {
-            var rlist: RandList = new RandList(this.rng.random, cast null);
+            var rlist: RandList<Int> = new RandList(this.rng.random, cast null);
             rlist.add(0, 15);
             rlist.add(1, 8);
             rlist.add(2, 1);
@@ -1119,7 +1119,7 @@ class LevelStruct {
                     if (exits.length <= 0) {
                         break;
                     }
-                    (this.rng.arraySplice((cast exits : Array<Dynamic>)) : RoomNode).addGenData({ locked: true });
+                    (this.rng.arraySplice(cast exits) : RoomNode).addGenData({ locked: true });
                     n--;
                 }
             }

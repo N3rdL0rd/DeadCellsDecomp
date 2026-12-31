@@ -2376,9 +2376,9 @@ class CustomGame extends Process {
             v = v + step;
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, false, null);
+            cd3._setF(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4._setCd(276824064, 0.3 * this.cd.baseFps, false, null);
+            cd4._setF(276824064, 0.3 * this.cd.baseFps, true, null);
             updatePos();
         }
         var isPressedDir2: Bool;
@@ -2394,9 +2394,9 @@ class CustomGame extends Process {
             v = v - step;
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, false, null);
+            cd5._setF(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7._setCd(276824064, 0.3 * this.cd.baseFps, false, null);
+            cd7._setF(276824064, 0.3 * this.cd.baseFps, true, null);
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
@@ -3253,7 +3253,7 @@ class CustomGame extends Process {
         this.root.addChildAt(fl, 999);
         fl.alpha = 0.1;
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return fl.alpha; }, function(_setV: Dynamic): Void { fl.alpha = cast(_setV, Float); }, null, 0.0, 500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return fl.alpha; },function(_setV: Dynamic): Void { fl.alpha = cast(_setV, Float); },null,0.0, null,500.0);
         _tween.onEnd = function() {
         if (fl != null && fl.parent != null) {
             fl.parent.removeChild(fl);
@@ -3356,19 +3356,19 @@ class CustomGame extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var wid: Int = boxScroller2.wid;
         var value: Float = boxScroller2.padH * boxScroller2.get_pixelScale();
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.x = cast(_setV, Float);
-    }, null, boxScrollerX + (wid + Std.int(value) * 2 >> 1), 200.0);
+    },null,boxScrollerX + (wid + Std.int(value) * 2 >> 1), null,200.0);
         var tw3: Tweenie = this.tw;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
         var n: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
         var value2: Float = -(this.mainFlow.y / (this.mainFlow.get_outerHeight() - this.mask.height));
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        _tween = tw3.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + n * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), 200.0);
+    },null,boxScrollerY + n * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), null,200.0);
         this.fControlLabel.reflow();
         if (this.waitingForSeed) {
             this.selection.set_visible(this.selectionSG.set_visible(false));
@@ -3565,10 +3565,10 @@ class CustomGame extends Process {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var rtTimer911 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer911.baseFps, false, null);
+                cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer911.baseFps, true, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curWidgetId > 0) {
@@ -3587,10 +3587,10 @@ class CustomGame extends Process {
                 var cd4: Cooldown;
                 cd4 = this.cd;
                 var rtTimer1935 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1935.baseFps, false, null);
+                cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1935.baseFps, true, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller10.isDownDir(12);

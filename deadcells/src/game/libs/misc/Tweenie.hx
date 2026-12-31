@@ -1,294 +1,457 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/Tweenie.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.misc;
 
-import libs.misc.TType;
+import libs.MLib;
 
-class Tweenie {
-    public static var DEFAULT_DURATION: Float = 1000.0;
+#if macro
+import haxe.macro.Expr;
+import haxe.macro.ExprTools;
+import haxe.macro.Context;
+#end
 
-    public var tlist: Array<Tween>;
-    public var baseFps: Float;
-
-    public function new(fps: Float) {
-        this.baseFps = fps;
-        this.tlist = new Array();
-    }
-
-    public function terminate_(getter: (Void -> Float), setter: ((Float) -> Void), withCallbacks: Bool): Void {
-        if (this.tlist == null) {
-            return;
-        }
-        var v: Float = getter();
-        for (t in this.tlist) {
-            if (t.done) {
-                continue;
-            }
-            var old: Float;
-            old = t.getter();
-            t.setter(old + 1.0);
-            if (getter() != v) {
-                t.setter(old);
-                if (withCallbacks) {
-                    t.ln = 1.0;
-                    t.complete(false);
-                } else {
-                    t.endWithoutCallbacks();
-                }
-            } else {
-                t.setter(old);
-            }
-        }
-    }
-
-    public function create_(getter: (Void -> Float), setter: ((Float) -> Void), from: Null<Float>, to: Float, tp: TType, duration_ms: Null<Float>, allowDuplicates: Bool = false): Tween {
-        if (duration_ms == null) {
-            duration_ms = Tweenie.DEFAULT_DURATION;
-        }
-        if (!allowDuplicates) {
-            this.terminate_(getter, setter, false);
-        }
-        var t: Tween = new Tween(this);
-        t.getter = getter;
-        t.setter = setter;
-        var getter2: Float = (from == null ? getter() : cast(from, Float));
-        t.from = getter2;
-        t.speed = 1.0 / (cast(duration_ms, Float) * this.baseFps / 1000.0);
-        t.to = to;
-        if (tp != null) {
-            t.set_type(tp);
-        }
-        if (from != null) {
-            setter(cast(from, Float));
-        }
-        this.tlist.push(t);
-        return t;
-    }
-
-    public function destroy(): Void {
-        this.tlist = null;
-    }
-
-    public function completeAll(): Void {
-        for (t in this.tlist) {
-            t.ln = 1.0;
-        }
-        this.update();
-    }
-
-    public function update(dt: Float = 1.0): Void {
-        for (t in this.tlist) {
-            if (t.internalUpdate(dt)) {
-                this.tlist.remove(t);
-            }
-        }
-    }
-
-    public static inline function inlineL357(v0: Tweenie, v1: (Void -> Float), v2: ((Float) -> Void), v3: Null<Float>, v4: Float, v5: Null<Float>): Tween {
-        return v0.create_(v1, v2, v3, v4, null, v5);
-    }
-
-    public static inline function inlineL288(v0: Tweenie, v1: (Void -> Float), v2: ((Float) -> Void)): Void {
-        return v0.terminate_(v1, v2, false);
-    }
-
-    public static inline function inlineL395(v0: Tweenie, v1: (Void -> Float), v2: ((Float) -> Void), v3: Null<Float>, v4: Float): Tween {
-        return v0.create_(v1, v2, v3, v4, null, cast 1000);
-    }
+enum TType {
+	TLinear;
+	TLoop; // loop : valeur initiale -> valeur finale -> valeur initiale
+	TLoopEaseIn; // loop avec départ lent
+	TLoopEaseOut; // loop avec fin lente
+	TEase;
+	TEaseIn; // départ lent, fin linéaire
+	TEaseOut; // départ linéaire, fin lente
+	TBurn; // départ rapide, milieu lent, fin rapide,
+	TBurnIn; // départ rapide, fin lente,
+	TBurnOut; // départ lente, fin rapide
+	TZigZag; // une oscillation et termine sur Fin
+	TRand; // progression chaotique de début -> fin. ATTENTION : la durée ne sera pas respectée (plus longue)
+	TShake; // variation aléatoire de la valeur entre Début et Fin, puis s'arrête sur Début (départ rapide)
+	TShakeBoth; // comme TShake, sauf que la valeur tremble aussi en négatif
+	TJump; // saut de Début -> Fin
+	TElasticEnd; // léger dépassement à la fin, puis réajustment
+	TElasticStart;
+	TElasticBoth;
+	TBackOut;
 }
 
+// GoogleDoc pour tester les valeurs de Bézier
+// ->	https://spreadsheets.google.com/ccc?key=0ArnbjvQe8cVJdGxDZk1vdE50aUxvM1FlcDAxNWRrZFE&hl=en&authkey=CLCwp8QO
+
+
 class Tween {
-    public var tw: Tweenie;
-    public var done: Bool;
-    public var paused: Bool;
-    public var getter: (Void -> Float);
-    public var setter: ((Float) -> Void);
-    public var n: Float;
-    public var ln: Float;
-    public var speed: Float;
-    public var from: Float;
-    public var to: Float;
-    public var type: TType;
-    public var plays: Int;
-    public var backAndForth: Bool;
-    public var pixelSnap: Bool;
-    public var delay: Int;
+	var tw					: Tweenie;
+	public var done(default,null)	: Bool;
+	public var paused		: Bool;
 
-    public function new(tw: Tweenie) {
-        this.tw = tw;
-        this.paused = false;
-        this.done = false;
-        this.n = this.ln = 0.0;
-        this.delay = 0;
-        this.speed = 1.0;
-        this.set_type(TType.TEase);
-        this.plays = 1;
-        this.pixelSnap = false;
-    }
+	public var getter 		: Void->Float;
+	public var setter 		: Float->Void;
+	public var n			: Float;
+	public var ln			: Float;
+	public var speed		: Float;
+	public var from			: Float;
+	public var to			: Float;
+	public var type(default,set): TType;
+	public var plays		: Int; // -1 = infini, 1 et plus = nombre d'exécutions (1 par défaut)
+	public var backAndForth	: Bool;
+	var pixelSnap			: Bool; // arrondi toutes les valeurs si TRUE (utile pour les anims pixelart)
+	public var delay		: Int; // frame based
 
-    public function set_type(t: TType): TType {
-        this.type = t;
-        var interpolate: ((Float) -> Float);
-        switch (this.type) {
-            case TLinear: interpolate = (step) -> step;
-            case TLoop: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.33 + 3.0 * (step * step) * (1.0 - step) * 1.33 + step * step * step * 0.0; };
-            case TLoopEaseIn: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 2.25 + step * step * step * 0.0; };
-            case TLoopEaseOut: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.25 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step * 0.0; };
-            case TEase: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
-            case TEaseIn: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.5 + step * step * step; };
-            case TEaseOut: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.5 + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
-            case TBurn: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step; };
-            case TBurnIn: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) + step * step * step; };
-            case TBurnOut: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step; };
-            case TZigZag: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.5 + 3.0 * (step * step) * (1.0 - step) * -1.5 + step * step * step; };
-            case TRand: interpolate = (step) -> step;
-            case TShake: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0; };
-            case TShakeBoth: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0; };
-            case TJump: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.0 + 3.0 * (step * step) * (1.0 - step) * 2.79 + step * step * step; };
-            case TElasticEnd: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.7 + 3.0 * (step * step) * (1.0 - step) * 1.5 + step * step * step; };
-            case TElasticStart: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.5 + 3.0 * (step * step) * (1.0 - step) * 0.7 + step * step * step; };
-            case TElasticBoth: interpolate = function(step) { var value: Float = 1.0 - step; return value * value * value * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.62 + 3.0 * (step * step) * (1.0 - step) + step * step * step * 1.59; };
-            case TBackOut: interpolate = function(step) { var s: Float = 1.70158; step = step / 1.0 - 1.0; return step * step * ((s + 1.0) * step + s) + 1.0; };
-        }
-        this.interpolate = interpolate;
-        return this.type;
-    }
+	public function new(tw) {
+		this.tw = tw;
+		paused = false;
+		done = false;
+		n = ln = 0;
+		delay = 0;
+		speed = 1;
+		type = TEase;
+		plays = 1;
+		pixelSnap = false;
+	}
 
-    public function end(cb: (Void -> Void)): Tween {
-        this.onEnd = cb;
-        return this;
-    }
+	public inline function toString() {
+		return '$from => $to ($type): ${ln*100}%';
+	}
 
-    public function start(cb: (Void -> Void)): Tween {
-        this.onStart = cb;
-        return this;
-    }
+	function set_type(t:TType) {
+		type = t;
+		interpolate = switch(type) {
+			case TLinear		: function(step) return step;
+			case TRand			: function(step) return step;
+			case TEase			: function(step) return bezier(step, 0,		0,		1,		1);
+			case TEaseIn		: function(step) return bezier(step, 0,		0,		0.5,	1);
+			case TEaseOut		: function(step) return bezier(step, 0,		0.5,	1,		1);
+			case TBurn			: function(step) return bezier(step, 0,		1,	 	0,		1);
+			case TBurnIn		: function(step) return bezier(step, 0,		1,	 	1,		1);
+			case TBurnOut		: function(step) return bezier(step, 0,		0,		0,		1);
+			case TZigZag		: function(step) return bezier(step, 0,		2.5,	-1.5,	1);
+			case TLoop			: function(step) return bezier(step, 0,		1.33,	1.33,	0);
+			case TLoopEaseIn	: function(step) return bezier(step, 0,		0,		2.25,	0);
+			case TLoopEaseOut	: function(step) return bezier(step, 0,		2.25,	0,		0);
+			case TShake			: function(step) return bezier(step, 0.5,	1.22,	1.25,	0);
+			case TShakeBoth		: function(step) return bezier(step, 0.5,	1.22,	1.25,	0);
+			case TJump			: function(step) return bezier(step, 0,		2,		2.79,	1);
+			case TElasticEnd	: function(step) return bezier(step, 0,		0.7,	1.5,	1);
+			case TElasticStart	: function(step) return bezier(step, 0,		-0.5,	0.7,	1);
+			case TElasticBoth	: function(step) return bezier(step, 0,		-0.62,	1,		1.59);
 
-    public function update(cb: (Void -> Void)): Tween {
-        this.onUpdate = cb;
-        return this;
-    }
+			case TBackOut : function(step) {
 
-    public function updateT(cb: ((Float) -> Void)): Tween {
-        this.onUpdateT = cb;
-        return this;
-    }
+				            var s = 1.70158;
+				            return (step=step/1-1)*step*((s+1)*step + s) + 1 ;
 
-    public function delayMs(d: Float): Void {
-        var value: Float = d * this.tw.baseFps / 1000.0;
-        this.delay = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-    }
+                        }
+		}
+		return type;
+	}
 
-    public function chainMs(to: Float, ease: TType, duration_ms: Null<Float>): Tween {
-        var t: Tween = this.tw.create_(this.getter, this.setter, null, to, ease, duration_ms, true);
-        t.paused = true;
-        this.chainedEvent = function() {
-        t.paused = false;
-        t.from = t.getter();
-    };
-        return t;
-    }
+	public dynamic function onUpdate() {}
+	public dynamic function onUpdateT(t:Float) {}
+	public dynamic function onEnd() {}
+	public dynamic function onStart() {}
 
-    public function endWithoutCallbacks(): Void {
-        this.done = true;
-    }
+	public function end(cb:Void->Void) {
+		onEnd = cb;
+		return this;
+	}
 
-    public function complete(fl_allowLoop: Bool = false): Void {
-        var v: Float = this.from + (this.to - this.from) * this.interpolate(1.0);
-        if (this.pixelSnap) {
-            var value: Float = (v > 0.0 ? v + 0.5 : (v < 0.0 ? v - 0.5 : 0.0));
-            v = Std.int(value);
-        }
-        this.setter(v);
-        this.onUpdate();
-        this.onUpdateT(1.0);
-        this.onEnd();
-        this.chainedEvent();
-        if (fl_allowLoop && (this.plays == -1 || this.plays > 1)) {
-            if (this.plays != -1) {
-                this.plays--;
-            }
-            if (this.backAndForth) {
-                var tmp: Float;
-                tmp = this.from;
-                this.from = this.to;
-                this.to = tmp;
-            }
-            this.n = this.ln = 0.0;
-        } else {
-            this.done = true;
-        }
-    }
+	public function start(cb:Void->Void) {
+		onStart = cb;
+		return this;
+	}
 
-    public function internalUpdate(dt: Float): Bool {
-        if (this.done) {
-            return true;
-        }
-        if (this.paused) {
-            return false;
-        }
-        if (this.delay > 0) {
-            this.delay--;
-            return false;
-        }
-        if (this.onStart != null) {
-            var cb: (Void -> Void) = this.onStart;
-            this.onStart = null;
-            cb();
-        }
-        var dist: Float = this.to - this.from;
-        if (this.type == TType.TRand) {
-            this.ln += (Std.random(100) < 33 ? this.speed * dt : 0.0);
-        } else {
-            this.ln += this.speed * dt;
-        }
-        this.n = this.interpolate(this.ln);
-        if (this.ln < 1.0) {
-            var val: Float;
-            if (this.type != TType.TShake && this.type != TType.TShakeBoth) {
-                val = this.from + this.n * dist;
-            } else {
-                if (this.type == TType.TShake) {
-                    var from: Float;
-                    from = this.from;
-                    var random: Float;
-                    random = Math.random();
-                    var value: Float;
-                    value = this.n * dist;
-                    val = from + random * (value < 0.0 ? -value : value) * (dist > 0.0 ? 1 : -1);
-                } else {
-                    val = this.from + Math.random() * this.n * dist * (Std.random(2) * 2 - 1);
-                }
-            }
-            if (this.pixelSnap) {
-                var value2: Float;
-                value2 = (val > 0.0 ? val + 0.5 : (val < 0.0 ? val - 0.5 : 0.0));
-                val = Std.int(value2);
-            }
-            this.setter(val);
-            this.onUpdate();
-            this.onUpdateT(this.ln);
-        } else {
-            this.complete(true);
-        }
-        return this.done;
-    }
+	public function update(cb:Void->Void) {
+		onUpdate = cb;
+		return this;
+	}
 
-    public dynamic function onUpdate(): Void {
-    }
+	public function updateT(cb:Float->Void) {
+		onUpdateT = cb;
+		return this;
+	}
 
-    public dynamic function onUpdateT(t: Float): Void {
-    }
+	dynamic function chainedEvent() {}
+	dynamic function interpolate(v:Float) :Float { return v; }
 
-    public dynamic function onEnd(): Void {
-    }
+	public function pixel() {
+		pixelSnap = true;
+		return this;
+	}
 
-    public dynamic function onStart(): Void {
-    }
+	inline function bezier(t:Float, p0:Float, p1:Float,p2:Float, p3:Float) {
+		return
+			fastPow3(1-t)*p0 +
+			3*t*fastPow2(1-t)*p1 +
+			3*fastPow2(t)*(1-t)*p2 +
+			fastPow3(t)*p3;
+	}
 
-    public dynamic function chainedEvent(): Void {
-    }
+	inline function fastPow2(n:Float):Float {
+		return n*n;
+	}
+	inline function fastPow3(n:Float):Float {
+		return n*n*n;
+	}
 
-    public dynamic function interpolate(v: Float): Float {
-        return v;
-    }
+	public function delayFrames(d:Int) {
+		delay = d;
+	}
+
+	public function delayMs(d:Float) {
+		delay = MLib.round( d*tw.baseFps/1000 );
+	}
+
+	public function chainMs(to:Float, ?ease:TType, ?duration_ms:Float) {
+		var t = @:privateAccess tw.create_(getter, setter, null, to, ease, duration_ms, true);
+		t.paused = true;
+		chainedEvent = function() {
+			t.paused = false;
+			t.from = t.getter();
+		}
+		return t;
+	}
+
+	public function endWithoutCallbacks() {
+		done = true;
+	}
+
+	@:allow(libs.misc.Tweenie) function complete(fl_allowLoop=false) {
+		var v = from + (to-from)*interpolate(1);
+		if( pixelSnap )
+			v = MLib.round(v);
+		setter( v );
+		onUpdate();
+		onUpdateT(1);
+		onEnd();
+		chainedEvent();
+		if( fl_allowLoop && ( plays==-1 || plays>1 ) ) {
+			if( plays!=-1 )
+				plays--;
+			if( backAndForth ) {
+				var tmp = from;
+				from = to;
+				to = tmp;
+			}
+			n = ln = 0;
+		}
+		else
+			done = true;
+	}
+
+	@:allow(libs.misc.Tweenie) function internalUpdate(dt:Float) : Bool { // returns true if complete
+		if( done )
+			return true;
+
+		if( paused )
+			return false;
+
+		if( delay>0 ) {
+			delay--;
+			return false;
+		}
+
+		if( onStart!=null ) {
+			var cb = onStart;
+			onStart = null;
+			cb();
+		}
+
+		var dist = to-from;
+		if (type==TRand)
+			ln+=if(Std.random(100)<33) speed * dt else 0;
+		else
+			ln+=speed * dt;
+		n = interpolate(ln);
+		if ( ln<1 ) {
+			// en cours...
+			var val =
+				if( type!=TShake && type!=TShakeBoth )
+					from + n*dist ;
+				else if ( type==TShake )
+					from + Math.random() * MLib.fabs(n*dist) * (dist>0?1:-1);
+				else
+					from + Math.random() * n*dist * (Std.random(2)*2-1);
+			if( pixelSnap )
+				val = MLib.round(val);
+			setter( val );
+			onUpdate();
+			onUpdateT(ln);
+		}
+		else // fini !
+			complete(true);
+
+		return done;
+	}
+}
+
+class Tweenie {
+	static var DEFAULT_DURATION = DateTools.seconds(1);
+
+	var tlist						: Array<Tween>;
+	public var baseFps(default,null): Float;
+
+	public function new(fps:Float) {
+		baseFps = fps;
+		tlist = new Array();
+	}
+
+	public inline function count() {
+		return tlist.length;
+	}
+
+
+	#if macro
+	static function getGetterSetter(field:ExprOf<Dynamic>) {
+		var tdynamic : ComplexType = TPath({ pack:[], name:"Dynamic" });
+
+		return {
+			getter :
+				{
+					pos:field.pos,
+					expr:EFunction(null, {
+						args		: [],
+						ret			: tdynamic,
+						expr		: {pos: field.pos, expr: EReturn(field)},
+					})
+				},
+
+			setter :
+				{
+					pos:field.pos,
+					expr:EFunction(null, {
+						args		: [{name:"_setV", type:tdynamic}],
+						ret			: null,
+						expr		: {pos: field.pos, expr: EBinop(OpAssign,field,macro _setV)},
+					})
+				},
+		}
+	}
+	#end
+
+	public macro function terminateWithoutCallbacks(ethis:Expr, field:ExprOf<Dynamic>) {
+		var gs = getGetterSetter(field);
+		return macro @:privateAccess $ethis.terminate_( ${gs.getter}, ${gs.setter}, false );
+	}
+
+	public macro function complete(ethis:Expr, field:ExprOf<Dynamic>) {
+		var gs = getGetterSetter(field);
+		return macro @:privateAccess $ethis.terminate_( ${gs.getter}, ${gs.setter}, true );
+	}
+
+
+	function terminate_(getter:Void->Float, setter:Float->Void, withCallbacks:Bool) {
+		if( tlist==null )
+			return;
+
+		var v = getter();
+		for(t in tlist) {
+			if( t.done )
+				continue;
+			var old = t.getter();
+			t.setter(old+1);
+			if( getter()!=v ) {
+				t.setter(old);
+				if( withCallbacks ) {
+					t.ln = 1;
+					t.complete(false);
+				}
+				else
+					t.endWithoutCallbacks();
+			}
+			else
+				t.setter(old);
+		}
+	}
+
+
+
+	#if macro
+	static function buildCreateExpr(ethis:Expr, field:ExprOf<Dynamic>, toExpr:ExprOf<Float>, ?tp:ExprOf<TType>, ?ms:ExprOf<Float>) {
+		var gs = getGetterSetter(field);
+
+		var p = Context.currentPos();
+		var delay : Expr = null;
+		var from : Expr = null;
+		var to = toExpr;
+		switch( toExpr.expr ) {
+			case EBinop(OpGt, e1, e2) :
+				switch( e1.expr ) {
+					case EBinop(OpOr, d,f) :
+						delay = d;
+						from = f;
+						to = e2;
+
+					default :
+						from = e1;
+						to = e2;
+				}
+
+			case EBinop(OpOr, d,t) :
+				delay = d;
+				to = t;
+
+			case EBinop(_), EField(_), EConst(_), EParenthesis(_), ECall(_), EUnop(_), ETernary(_) :
+
+			default:
+				Context.error("Invalid tweening expression ("+toExpr.expr.getName()+"). Please ask Seb :)", toExpr.pos);
+		}
+
+		var blockContent : Array<Expr> = [];
+
+		if( from==null )
+			from = macro null;
+
+		switch( Context.typeExpr(tp).t ) {
+			case TEnum(_) :
+				blockContent.push( macro var _tween = @:privateAccess $ethis.create_( ${gs.getter}, ${gs.setter}, $from, $to, $tp, $ms) );
+
+			case TAbstract(a,_):
+			 	var ar = a.get();
+			 	if( ar.name == "Int" || ar.name == "Float" )
+			 		blockContent.push( macro var _tween = @:privateAccess $ethis.create_( ${gs.getter}, ${gs.setter}, $from, $to, null, $tp) );
+				else
+					blockContent.push( macro var _tween = @:privateAccess $ethis.create_( ${gs.getter}, ${gs.setter}, $from, $to, $tp, $ms) );
+
+			default:
+				blockContent.push( macro var _tween = @:privateAccess $ethis.create_( ${gs.getter}, ${gs.setter}, $from, $to, null, $tp) );
+		}
+
+		if( delay!=null )
+			blockContent.push( macro _tween.delayMs($delay) );
+
+		blockContent.push( macro _tween );
+
+		return { pos:p, expr:EBlock(blockContent) }
+	}
+
+	static function isNull(e:Expr) {
+		return switch( e.expr ) {
+			case EConst(CIdent(v)) : v=="null";
+			default : false;
+		}
+	}
+	#end
+
+	#if display
+	public function createS(fieldRef:Dynamic, toExpr:Dynamic, tweenType:TType, ?sec:Float) : Tween { return null; }
+	#else
+	public macro function createS(ethis:Expr, field:ExprOf<Dynamic>, toExpr:ExprOf<Float>, ?tp:ExprOf<TType>, ?sec:ExprOf<Float>) {
+		var ms = {
+			expr : EBinop(OpMult, isNull(sec) ? tp : sec, macro 1000),
+			pos : sec.pos,
+		}
+		if( isNull(sec) )
+			return buildCreateExpr(ethis, field, toExpr, ms);
+		else
+			return buildCreateExpr(ethis, field, toExpr, tp, ms);
+	}
+	#end
+
+	#if display
+	public function createMs(fieldRef:Dynamic, toExpr:Dynamic, tweenType:TType, ?ms:Float) : Tween { return null; }
+	#else
+	public macro function createMs(ethis:Expr, field:ExprOf<Dynamic>, toExpr:ExprOf<Float>, ?tp:ExprOf<TType>, ?ms:ExprOf<Float>) {
+		return buildCreateExpr(ethis, field, toExpr, tp, ms);
+	}
+	#end
+
+
+	function create_(getter:Void->Float, setter:Float->Void, from:Null<Float>, to:Float, tp:TType, duration_ms:Null<Float>, allowDuplicates=false) {
+		if ( duration_ms==null )
+			duration_ms = DEFAULT_DURATION;
+
+		if( !allowDuplicates )
+			@:privateAccess terminate_(getter, setter, false);
+
+		var t = new Tween(this);
+		t.getter = getter;
+		t.setter = setter;
+		t.from = from==null ? getter() : from;
+		t.speed = 1 / ( duration_ms*baseFps/1000 ); // 1 sec
+		t.to = to;
+		if( tp!=null )
+			t.type = tp;
+
+		if( from!=null )
+			setter(from);
+		tlist.push(t);
+
+		return t;
+	}
+
+
+	public function destroy() {
+		tlist = null;
+	}
+
+
+	public function completeAll() {
+		for(t in tlist)
+			t.ln = 1;
+		update();
+	}
+
+
+	public function update(dt=1.0) {
+		for (t in tlist)
+			if( t.internalUpdate(dt) )
+				tlist.remove(t);
+	}
 }

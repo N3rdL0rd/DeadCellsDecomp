@@ -10,7 +10,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.slider.ColorHueSlider;
@@ -449,9 +449,9 @@ class OptionsBase extends Process {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
+                _tween = tw2.create_(function(): Dynamic { return f.y; },function(_setV: Dynamic) {
         f.y = cast(_setV, Float);
-    }, null, value2, 200.0);
+    },null,value2, null,200.0);
                 this.updateSelectionPos(true, prevWid);
             } else {
                 if (newY + this.widgets[this.curWidgetId].y < this.cbmpScroller.height * 0.25 && newY < 0.0) {
@@ -465,9 +465,9 @@ class OptionsBase extends Process {
                     var tw3: Tweenie;
                     tw3 = this.tw;
 
-                    _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
+                    _tween = tw3.create_(function(): Dynamic { return f.y; },function(_setV: Dynamic) {
         f.y = cast(_setV, Float);
-    }, null, value3, 200.0);
+    },null,value3, null,200.0);
                     this.updateSelectionPos(true, prevWid);
                 } else {
                     this.updateSelectionPos(true, prevWid);
@@ -479,10 +479,10 @@ class OptionsBase extends Process {
             var hei: Int = boxScroller.hei;
             var value4: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+            _tween = tw4.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
+    },null,boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), null,200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(f.get_outerHeight() > this.cbmpScroller.height));
         } else {
             this.updateSelectionPos(true, prevWid);
@@ -706,10 +706,10 @@ class OptionsBase extends Process {
             var hei: Int = arg0BoxScroller.hei;
             var value4: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
 
-            var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-        }, null, boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
+        },null,boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), null,200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
         } else {
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
@@ -1116,7 +1116,7 @@ class OptionsBase extends Process {
         ow.onValidate = () -> {
         if (!this.cd.fastCheck.exists(285212672)) {
             var cd2: Cooldown = this.cd;
-            cd2._setCd(285212672, 99999.0, false, null);
+            cd2._setF(285212672, 99999.0, true, null);
             icon.set_visible(false);
             this.pressText.set_visible(true);
             var pressText3: Text = this.pressText;
@@ -1130,7 +1130,7 @@ class OptionsBase extends Process {
             var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
             pressText4.y = y;
             var cd3: Cooldown = this.cd;
-            cd3._setCd(293601280, 1.0, false, null);
+            cd3._setF(293601280, 1.0, true, null);
         }
         return;
     };
@@ -1153,7 +1153,7 @@ class OptionsBase extends Process {
                     icon.set_visible(true);
                     this.pressText.set_visible(false);
                     cd2 = this.cd;
-                    cd2._setCd(285212672, 5.0, false, null);
+                    cd2._setF(285212672, 5.0, true, null);
                     Main.ME.options.setPadMapping(action, k);
                     Main.ME.options.apply();
                     return;
@@ -1163,7 +1163,7 @@ class OptionsBase extends Process {
             isPressed = controller3.isPressed(16);
             if (isPressed) {
                 cd3 = this.cd;
-                cd3._setCd(285212672, 5.0, false, null);
+                cd3._setF(285212672, 5.0, true, null);
                 icon.set_visible(true);
                 this.pressText.set_visible(false);
             }
@@ -1341,7 +1341,7 @@ class OptionsBase extends Process {
                 var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
                 pressText4.y = y;
                 var cd3: Cooldown = this.cd;
-                cd3._setCd(293601280, 1.0, false, null);
+                cd3._setF(293601280, 1.0, true, null);
             }
             return;
         };
@@ -1379,14 +1379,14 @@ class OptionsBase extends Process {
                         subs[this.curSubKeyboard].icon.alpha = 1.0;
                         this.pressText.set_visible(false);
                         var cd2 = this.cd;
-                        cd2._setCd(285212672, 5.0, false, null);
+                        cd2._setF(285212672, 5.0, true, null);
                         break;
                     }
                 }
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 if (((controller2.isPressed(16)) : Bool)) {
                     var cd3 = this.cd;
-                    cd3._setCd(285212672, 5.0, false, null);
+                    cd3._setF(285212672, 5.0, true, null);
                     subs[this.curSubKeyboard].icon.alpha = 1.0;
                     this.pressText.set_visible(false);
                 }
@@ -1523,9 +1523,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps, false, null);
+            cd3._setF(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4._setCd(301989888, 0.3 * this.cd.baseFps, false, null);
+            cd4._setF(301989888, 0.3 * this.cd.baseFps, true, null);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var isDownDir2: Bool = controller3.isDownDir(13);
@@ -1534,9 +1534,9 @@ class OptionsBase extends Process {
             updatePos();
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setCd(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps, false, null);
+            cd5._setF(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7._setCd(301989888, 0.3 * this.cd.baseFps, false, null);
+            cd7._setF(301989888, 0.3 * this.cd.baseFps, true, null);
         }
         if (!this.controller.isDownDir(13) && !this.controller.isDownDir(11)) {
             var cd8: Cooldown = this.cd;
@@ -1988,7 +1988,7 @@ class OptionsBase extends Process {
             if (cd2.fastCheck.exists(289406976)) {
                 flag = true;
             } else {
-                cd2._setCd(289406976, value3, false, null);
+                cd2._setF(289406976, value3, true, null);
                 flag = false;
             }
             if (flag) {
@@ -2286,10 +2286,10 @@ class OptionsBase extends Process {
                     var cd2: Cooldown;
                     cd2 = this.cd;
                     var rtTimer1238 = this.cd;
-                    cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1238.baseFps, false, null);
+                    cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1238.baseFps, true, null);
                     var cd3: Cooldown;
                     cd3 = this.cd;
-                    cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                    cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
                 }
                 var flag3: Bool;
                 if (this.curWidgetId > 0) {
@@ -2312,10 +2312,10 @@ class OptionsBase extends Process {
                     var cd4: Cooldown;
                     cd4 = this.cd;
                     var rtTimer2453 = this.cd;
-                    cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer2453.baseFps, false, null);
+                    cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer2453.baseFps, true, null);
                     var cd5: Cooldown;
                     cd5 = this.cd;
-                    cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                    cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
                 }
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;

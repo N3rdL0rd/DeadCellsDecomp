@@ -10,7 +10,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
@@ -121,7 +121,7 @@ class DoubleHero extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
@@ -176,7 +176,7 @@ class DoubleHero extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setCd(159383552, 2.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setF(159383552, 2.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null);
@@ -433,7 +433,7 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var cdInst2: CdInst;
-        this.cd._setCd(826277888, 3.8 * this.cd.baseFps, false, null);
+        this.cd._setF(826277888, 3.8 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);
@@ -482,7 +482,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.cd._setCd(830472192, 99999.0 * this.cd.baseFps, false, null);
+        this.cd._setF(830472192, 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("dash", null, null).loop(null);
@@ -666,23 +666,23 @@ class DoubleHero extends GameCinematic {
             var offX: Int = 20;
             var hero2: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, (hero2.cx + hero2.xr) * 24.0 - offX, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 100.0, Cooldown.inlineL215(1.0, this.cd, 826277888), 16777215);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, (hero2.cx + hero2.xr) * 24.0 - offX, (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5, 100.0, (1.0 - this.cd._getRatio(826277888)), 16777215);
             var king2: en.KingSkin = this.king;
             var king3: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargePunchGolem(1, (king2.cx + king2.xr) * 24.0 + offX, (king3.cy + king3.yr) * 24.0 - king3.hei * 0.5, 100.0, Cooldown.inlineL215(1.0, this.cd, 826277888), 16777215);
+            pr.Game.ME.curLevel.fx.chargePunchGolem(1, (king2.cx + king2.xr) * 24.0 + offX, (king3.cy + king3.yr) * 24.0 - king3.hei * 0.5, 100.0, (1.0 - this.cd._getRatio(826277888)), 16777215);
             var hero4: en.Hero = this.hero;
             var hero5: en.Hero = this.hero;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((hero4.cx + hero4.xr) * 24.0 - offX, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, 50.0, Cooldown.inlineL215(1.0, this.cd, 826277888), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot((hero4.cx + hero4.xr) * 24.0 - offX, (hero5.cy + hero5.yr) * 24.0 - hero5.hei * 0.5, 50.0, (1.0 - this.cd._getRatio(826277888)), 16711680, null);
             var king4: en.KingSkin = this.king;
             var king5: en.KingSkin = this.king;
-            pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, Cooldown.inlineL215(1.0, this.cd, 826277888), 16711680, null);
+            pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, (1.0 - this.cd._getRatio(826277888)), 16711680, null);
             var cd2: Cooldown = this.cd;
             var value: Float = 0.1 * this.cd.baseFps;
             var flag: Bool;
             if (cd2.fastCheck.exists(838860800)) {
                 flag = true;
             } else {
-                cd2._setCd(838860800, value, false, null);
+                cd2._setF(838860800, value, true, null);
                 flag = false;
             }
             if (!flag) {
@@ -712,7 +712,7 @@ class DoubleHero extends GameCinematic {
             if (cd3.fastCheck.exists(#if deadcells_windows 845152256 #else 843055104 #end)) {
                 flag2 = true;
             } else {
-                cd3._setCd(#if deadcells_windows 845152256 #else 843055104 #end, frames, false, null);
+                cd3._setF(#if deadcells_windows 845152256 #else 843055104 #end, frames, true, null);
                 flag2 = false;
             }
             if (flag2) {

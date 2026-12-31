@@ -211,7 +211,7 @@ class PrisonStart extends level.LevelStruct {
             flag = false;
         }
         if (flag) {
-            (this.rng.arrayPick((cast cRooms : Array<Dynamic>)) : RoomNode).group = 4;
+            (this.rng.arrayPick(cast cRooms) : RoomNode).group = 4;
         }
     }
 

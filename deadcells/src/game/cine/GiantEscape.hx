@@ -134,7 +134,7 @@ class GiantEscape extends GameCinematic {
         if (cd2.fastCheck.exists(566231040)) {
             flag = true;
         } else {
-            cd2._setCd(566231040, value, false, null);
+            cd2._setF(566231040, value, true, null);
             flag = false;
         }
         if (!flag) {

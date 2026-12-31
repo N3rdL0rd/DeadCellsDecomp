@@ -6,7 +6,7 @@ import libs.Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
@@ -210,7 +210,7 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         this.tracked = e;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(46137344, 0.2 * this.cd.baseFps, false, null);
+        cd2._setF(46137344, 0.2 * this.cd.baseFps, true, null);
         if (cast(immediate, Bool)) {
             var tracked2: Entity = this.tracked;
             var tracked3: Entity = this.tracked;
@@ -262,7 +262,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = ang + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow_, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(20971520, 0.1 * this.cd.baseFps, false, null);
+        cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
     }
 
     public function bumpDir(dir: Int, pow_: Null<Float> = 1.0): Void {
@@ -272,7 +272,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = (dir == 1 ? 0.0 : 3.14) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow_, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(20971520, 0.1 * this.cd.baseFps, false, null);
+        cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
     }
 
     public function shakeS(xPow: Float, yPow: Float, d: Float): Void {
@@ -535,9 +535,9 @@ class Viewport extends Process implements hxbit.Serializable {
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
         this.goTo(x, y, null);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(457179136, this.cd.baseFps, false, null);
+        cd2._setF(457179136, this.cd.baseFps, true, null);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.bmpFocus.alpha; }, function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); }, cast 0, alpha, 200.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.bmpFocus.alpha; },function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); },cast 0,alpha, null,200.0);
     }
 
     public function closeFocus(): Void {

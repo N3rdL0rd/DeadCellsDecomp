@@ -214,7 +214,7 @@ class Golem extends en.Mob {
                 var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1170210816);
                 this.lockAiS(((get4 == null ? 0.0 : get4.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
-                var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxPunch.alpha; }, function(atk_in: Dynamic): Void { this.fxPunch.alpha = cast(atk_in, Float); }, null, 1.0, 100.0);
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fxPunch.alpha; },function(atk_in: Dynamic): Void { this.fxPunch.alpha = cast(atk_in, Float); },null,1.0, null,100.0);
                 var reset: tool.Team.TeamIterator;
                 if (this._team == null) {
                     reset = null;
@@ -620,7 +620,7 @@ class Golem extends en.Mob {
     };
         atk1.dynOnChargeComplete = () -> {
         var viewport: Viewport = this._level.viewport;
-        viewport.cd._setCd(226492416, 0.5 * viewport.cd.baseFps, false, null);
+        viewport.cd._setF(226492416, 0.5 * viewport.cd.baseFps, true, null);
         this.lockAiS(0.75);
         var nemesisTarget2: Entity = this.nemesisTarget;
         var nemesisTarget3: Entity = this.nemesisTarget;

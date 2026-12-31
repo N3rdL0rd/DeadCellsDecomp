@@ -18,8 +18,8 @@ class SewerDepths extends level.LevelStruct {
         var createNode: RoomNode = super.createNode(null, "SewerDepthsEntrance", null, "start");
         super.createExit("T_BeholderPit", "ExitLiftUp", null, "exit").set_parent(createNode);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
-        super.createNode("Shop", null, null, "shop1").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
-        super.createNode("Shop", null, null, "shop2").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, "shop1").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, "shop2").branchBetween("start", "exit", null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).addToList(null, cast this.branches);
         var rng3: Rand = this.rng;
         var seed: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed;
@@ -126,7 +126,7 @@ class SewerDepths extends level.LevelStruct {
             }
         }
         var sTargets: Array<RoomNode> = roomNodes;
-        var t: RoomNode = this.rng.arraySplice((cast sTargets : Array<Dynamic>));
+        var t: RoomNode = this.rng.arraySplice(cast sTargets);
         super.createNode(null, "SewerSecret", null, null).addBefore(t, null);
         super.createNode("Corridor", null, null, null).addBefore(t, null);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));

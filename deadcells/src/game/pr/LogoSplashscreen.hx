@@ -2,7 +2,7 @@
 package pr;
 
 import libs.Process;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

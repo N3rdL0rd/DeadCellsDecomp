@@ -2,7 +2,7 @@
 package cine.dlcp;
 
 import libs.heaps.slib.AnimManager;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

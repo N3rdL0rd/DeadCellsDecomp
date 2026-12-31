@@ -35,7 +35,7 @@ class Astrolab extends BiomeDisp {
     public var bgPool: ParticlePool;
     public var bgParticles: HSpriteBatch;
     public var groupBackStructures: StaticGeometryGroup;
-    public var shelfDeck: RandDeck;
+    public var shelfDeck: RandDeck<h2d.Tile>;
     public var starAccu: Float;
 
     public function new(p: pr.Level, map: LevelMap) {

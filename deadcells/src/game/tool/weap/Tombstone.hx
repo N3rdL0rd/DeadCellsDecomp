@@ -8,7 +8,7 @@ import libs.heaps.slib.AnimManager;
 
 class Tombstone extends tool.Cooldown.Weapon {
     public var modelNum: Int;
-    public var modelNumRandDeck: RandDeck;
+    public var modelNumRandDeck: RandDeck<Int>;
     public var doomSfx: hxd.res.Sound;
 
     public function new(o: en.Hero, i: tool.InventItem) {

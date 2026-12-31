@@ -16425,15 +16425,15 @@ class Hero extends Entity {
             var viewport2: Viewport = this._level.viewport;
             viewport2.tiltX+=(tx-viewport2.tiltX)*0.12;
             var cd2: Cooldown = viewport2.cd;
-            cd2._setCd(557842432, 0.2 * viewport2.cd.baseFps, false, null);
+            cd2._setF(557842432, 0.2 * viewport2.cd.baseFps, true, null);
             var cd21: Cooldown = viewport2.cd;
-            cd21._setCd(717225984, 0.2 * viewport2.cd.baseFps, false, null);
+            cd21._setF(717225984, 0.2 * viewport2.cd.baseFps, true, null);
             var viewport3: Viewport = this._level.viewport;
             viewport3.tiltY+=(-ty-viewport3.tiltY)*0.12;
             var cd22: Cooldown = viewport3.cd;
-            cd22._setCd(557842432, 0.2 * viewport3.cd.baseFps, false, null);
+            cd22._setF(557842432, 0.2 * viewport3.cd.baseFps, true, null);
             var cd23: Cooldown = viewport3.cd;
-            cd23._setCd(562036736, 0.2 * viewport3.cd.baseFps, false, null);
+            cd23._setF(562036736, 0.2 * viewport3.cd.baseFps, true, null);
         }
         if (this.controlsLocked() || this.weaponsManager.hasChargingWeapon()) {
             var cd24: tool.Cooldown = this.cd;
@@ -16498,9 +16498,9 @@ class Hero extends Entity {
                     var viewport5: Viewport = this._level.viewport;
                     viewport5.tiltY+=(-1.0-viewport5.tiltY)*0.12;
                     var cd29: Cooldown = viewport5.cd;
-                    cd29._setCd(557842432, 0.2 * viewport5.cd.baseFps, false, null);
+                    cd29._setF(557842432, 0.2 * viewport5.cd.baseFps, true, null);
                     var cd30: Cooldown = viewport5.cd;
-                    cd30._setCd(562036736, 0.2 * viewport5.cd.baseFps, false, null);
+                    cd30._setF(562036736, 0.2 * viewport5.cd.baseFps, true, null);
                 }
             } else {
                 var cd31: tool.Cooldown = this.cd;

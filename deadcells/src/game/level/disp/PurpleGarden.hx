@@ -597,7 +597,7 @@ class PurpleGarden extends BiomeDisp {
         var maxHei: Int = 0;
         var objectsToPlace: Array<{ var name: String; var tile: h2d.Tile; var x: Int; }> = ([] : Array<{ var name: String; var tile: h2d.Tile; var x: Int; }>);
         while (marginX < toFillX) {
-            var tileName: String = this.rng.arrayPick((cast tileNames : Array<Dynamic>));
+            var tileName: String = this.rng.arrayPick(cast tileNames);
             var tile: h2d.Tile = group.getTileRandom(tileName, pivotX, pivotY, this.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
             if (tile == null) {
                 break;

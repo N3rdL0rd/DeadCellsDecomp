@@ -164,7 +164,7 @@ class PurpleGarden extends level.LevelStruct {
         var secondPlateauNodesLength: Int = secondPlateauNodes.length;
         while (i < secondPlateauNodesLength) {
             i++;
-            var otherBranchNode: RoomNode = this.rng.arraySplice((cast secondPlateauNodes : Array<Dynamic>));
+            var otherBranchNode: RoomNode = this.rng.arraySplice(cast secondPlateauNodes);
             super.createNode("Combat", null, 115, null).branchTo(otherBranchNode, null).setConstraint(LinkConstraint.DownOnly);
         }
     }
@@ -189,7 +189,7 @@ class PurpleGarden extends level.LevelStruct {
         for (node in super.createCursedChestNodes(0.1)) {
             node.group = 1;
             var towerNode: RoomNode;
-            towerNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
+            towerNode = this.rng.arraySplice(cast towerNodes);
             if (towerNode != null) {
                 node.branchTo(towerNode, null);
             }
@@ -197,7 +197,7 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function powerTowerMerchant(towerNodes: Array<RoomNode>): Void {
-        var towerNode: RoomNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
+        var towerNode: RoomNode = this.rng.arraySplice(cast towerNodes);
         var powerShop: RoomNode = super.createNode("Shop", null, null, "powerShop").branchTo(towerNode, null);
         var node: RoomNode = powerShop;
         powerShop.addGenData({ forcedMerchantType: MerchantType.Actives });
@@ -209,7 +209,7 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function weaponTowerMerchant(towerNodes: Array<RoomNode>): Void {
-        var towerNode: RoomNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
+        var towerNode: RoomNode = this.rng.arraySplice(cast towerNodes);
         var node: RoomNode = super.createNode("WallJumpGate", null, null, null).branchTo(towerNode, null);
         super.createNode("Teleport", null, null, null).addBefore(node, null);
         var shop: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addAfter(node, null);
@@ -217,7 +217,7 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function powerBuildingMerchant(secondPlateauNodes: Array<RoomNode>): Void {
-        var building: RoomNode = this.rng.arraySplice((cast secondPlateauNodes : Array<Dynamic>));
+        var building: RoomNode = this.rng.arraySplice(cast secondPlateauNodes);
         var node: RoomNode = super.createNode("Combat", null, 115, null).branchTo(building, null).setConstraint(LinkConstraint.DownOnly);
         var merchant: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives });
         var door: RoomNode = super.createRunicZDoor(null, merchant, 2, null, null, null, null).addAfter(node, null);
@@ -225,13 +225,13 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function gardenTreasure(firstPlateauNodes: Array<RoomNode>): Void {
-        var node: RoomNode = this.rng.arrayPick((cast firstPlateauNodes : Array<Dynamic>));
+        var node: RoomNode = this.rng.arrayPick(cast firstPlateauNodes);
         var treasure: RoomNode = super.createNode("Treasure", null, null, null);
         super.createRunicZDoor(114, treasure, 3, null, null, null, null).addFlag(RoomFlag.Outside).addAfter(node, null);
     }
 
     public function buildingTreasure(secondPlateauNodes: Array<RoomNode>): Void {
-        var treasureBranchNode: RoomNode = this.rng.arraySplice((cast secondPlateauNodes : Array<Dynamic>));
+        var treasureBranchNode: RoomNode = this.rng.arraySplice(cast secondPlateauNodes);
         var node: RoomNode = super.createNode("Combat", null, 115, null).branchTo(treasureBranchNode, null).setConstraint(LinkConstraint.DownOnly);
         super.createNode("Treasure", null, null, null).addAfter(node, null);
     }
@@ -274,7 +274,7 @@ class PurpleGarden extends level.LevelStruct {
                 firstPlateauNodes.push(item);
             }
         }
-        var n: RoomNode = this.rng.arrayPick((cast firstPlateauNodes : Array<Dynamic>));
+        var n: RoomNode = this.rng.arrayPick(cast firstPlateauNodes);
         if (n != null) {
             super.createNode("EliteJail", null, 114, null).addFlag(RoomFlag.Outside).addBefore(n, null);
         }

@@ -9,7 +9,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import steam.Api;
@@ -955,50 +955,50 @@ class TitleScreen extends Pkg_ui_Process {
         mask.blendMode = h2d.BlendMode.Add;
         var tw5: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return mask.alpha; }, function(_setV: Dynamic): Void { mask.alpha = cast(_setV, Float); }, 0.7, 0.0, (d : Float));
+        _tween = tw5.create_(function(): Dynamic { return mask.alpha; },function(_setV: Dynamic): Void { mask.alpha = cast(_setV, Float); },0.7,0.0, null,(d : Float));
         d = 600;
         var tw6: Tweenie = this.tw;
 
-        Tweenie.inlineL357(tw6, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+        tw6.create_(function(): Dynamic { return this.logo.alpha; },function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
         if (this.news != null) {
             var tw7: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw7, function(): Dynamic {
+            _tween = tw7.create_(function(): Dynamic {
         var arg0News: NewsPanel = this.news;
         if (arg0News.root == null) {
             return 0;
         }
         return arg0News.root.alpha;
-    }, function(_setV: Dynamic) {
+    },function(_setV: Dynamic) {
         var arg0News: NewsPanel = this.news;
         if (arg0News.root != null) {
             arg0News.root.alpha = cast(_setV, Float);
         }
-    }, null, 0.0, (d : Float));
+    },null,0.0, null,(d : Float));
         }
         if (this.updateBtn != null) {
             var tw8: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw8, function(): Dynamic { return this.updateBtn.alpha; }, function(_setV: Dynamic): Void { this.updateBtn.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+            _tween = tw8.create_(function(): Dynamic { return this.updateBtn.alpha; },function(_setV: Dynamic): Void { this.updateBtn.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
         }
         var tw9: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw9, function(): Dynamic { return this.selection.alpha; }, function(_setV: Dynamic): Void { this.selection.alpha = cast(_setV, Float); }, null, 0.0, d * 0.5);
+        _tween = tw9.create_(function(): Dynamic { return this.selection.alpha; },function(_setV: Dynamic): Void { this.selection.alpha = cast(_setV, Float); },null,0.0, null,d * 0.5);
         for (e in this.menuItems) {
             var tw10: Tweenie;
             tw10 = this.tw;
 
-            _tween = Tweenie.inlineL357(tw10, function(): Dynamic { return e.t.alpha; }, function(_setV: Dynamic): Void { e.t.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+            _tween = tw10.create_(function(): Dynamic { return e.t.alpha; },function(_setV: Dynamic): Void { e.t.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
         }
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(false);
         }
         var tw11: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw11, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+        _tween = tw11.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
         var tw12: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw12, function(): Dynamic { return this.help.alpha; }, function(_setV: Dynamic): Void { this.help.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
+        _tween = tw12.create_(function(): Dynamic { return this.help.alpha; },function(_setV: Dynamic): Void { this.help.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
         this.delayer.addS("end", cb, 0.3);
         this.controller.manualLock = true;
         Audio.ME.stopMusic(2.0);
@@ -1412,8 +1412,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu + 1, false);
             var owner = this.cd;
             var cdFps = this.cd;
-            owner._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            owner._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (!this.newsSelected) {
@@ -1434,8 +1434,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu - 1, false);
             var cdA = this.cd;
             var cdB = this.cd;
-            cdA._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdB.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            cdA._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdB.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir3: Bool = controller9.isPressedDir(11);

@@ -22,7 +22,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.tilemap.Compare;
@@ -67,7 +67,7 @@ class Lighthouse extends DynamicBiomeDisp {
     public var sbTopSmogEmitter: HSpriteBatch;
     public var sbBottom: HSpriteBatch;
     public var manager: en.AmazonManager;
-    public var ideck: RandDeck;
+    public var ideck: RandDeck<Int>;
     public var fireUnitWidth: Int;
     public var glowShader: GlowKey;
     public var tw2: Tweenie;
@@ -1791,7 +1791,7 @@ class Lighthouse extends DynamicBiomeDisp {
             }
         }
         this.renderLadders();
-        var availableStamps: RandDeck = new RandDeck(this.rng.random);
+        var availableStamps: RandDeck<{ var size: Int; var id: String; }> = new RandDeck(this.rng.random);
         var levelSlib: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib.groups.exists("stampWallSmall") && (levelSlib.groups.get("stampWallSmall") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 1, id: "stampWallSmall" });
@@ -2173,7 +2173,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 layers.push(p.createLayer(0, cloudMinScrollX + 0.1, cloudMinScrollY + 0.1));
                 layers.push(p.createLayer(0, cloudMinScrollX + 0.2, cloudMinScrollY + 0.2));
                 for (p1 in points) {
-                    var l: ParallaxLayer = this.rng.arrayPick((cast layers : Array<Dynamic>));
+                    var l: ParallaxLayer = this.rng.arrayPick(cast layers);
                     var tileName: String = "bg/" + "cloud";
                     var e: ParallaxElement = l.alloc(atlas.getTileRandom(tileName, 0.5, 0.5, self.rng.random, null));
                     e.setPosition(p1.x, p1.y);
@@ -2356,7 +2356,7 @@ class Lighthouse extends DynamicBiomeDisp {
         if (cd2.fastCheck.exists(117440512)) {
             flag = true;
         } else {
-            cd2._setCd(117440512, value, false, null);
+            cd2._setF(117440512, value, true, null);
             flag = false;
         }
         if (!flag && this.manager.canPlaceFire) {

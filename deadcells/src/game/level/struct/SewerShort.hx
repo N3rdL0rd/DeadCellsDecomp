@@ -131,7 +131,7 @@ class SewerShort extends level.LevelStruct {
                     rooms.push(item);
                 }
             }
-            var n: RoomNode = super.createNode(null, "TeleportGateKey", null, null).branchBetween((this.rng.arrayPick((cast rooms : Array<Dynamic>)) : RoomNode).uid, "eRoof", null, null).addNpc(NpcId.SewerCreature);
+            var n: RoomNode = super.createNode(null, "TeleportGateKey", null, null).branchBetween((this.rng.arrayPick(cast rooms) : RoomNode).uid, "eRoof", null, null).addNpc(NpcId.SewerCreature);
         }
         rooms = ([] : Array<RoomNode>);
         for (item2 in this.all) {

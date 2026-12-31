@@ -10,7 +10,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
@@ -202,7 +202,7 @@ class EnterGiantRoom extends GameCinematic {
         var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
         var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
         boss3 = fn3;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, fn7, boss3, null, 1.0, 400.0);
+        var _tween: Tween = arg0Tw.create_(fn7,boss3,null,1.0, null,400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -243,7 +243,7 @@ class EnterGiantRoom extends GameCinematic {
         var fn3: (Void -> Float) = (fn7 == null ? null : () -> cast(fn7(), Float));
         var fn8: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
         fn5 = fn8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn5, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn3,fn5,null,0.0, null,600.0);
         _tween.end(this.nameBossTxt.remove);
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -688,7 +688,7 @@ class EnterGiantRoom extends GameCinematic {
         var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
         var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
         boss3 = fn3;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, fn7, boss3, null, 1.0, 400.0);
+        var _tween: Tween = arg0Tw.create_(fn7,boss3,null,1.0, null,400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -734,7 +734,7 @@ class EnterGiantRoom extends GameCinematic {
         var fn3: (Void -> Float) = (fn7 == null ? null : () -> cast(fn7(), Float));
         var fn8: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
         fn5 = fn8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn5, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn3,fn5,null,0.0, null,600.0);
         _tween.end(this.nameBossTxt.remove);
         }, 0, null);
                 this.cm.__add(function(): Void {
@@ -951,7 +951,7 @@ class UseChallengeZDoor extends GameCinematic {
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, cast 200);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; },function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); },cast 1,0.0, null,cast 200);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 100, null);

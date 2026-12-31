@@ -5,7 +5,7 @@ import level.LevelMap;
 import ui.HUD;
 import ui.Saying;
 import libs.data.GetText;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
@@ -289,13 +289,13 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND); }, 0, null);
             gc.cm.__add(function() { by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
-                var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return keySpr.x; }, function(keyValue: Dynamic) {
+                var _tween: Tween = tw2.create_(function(): Dynamic { return keySpr.x; },function(keyValue: Dynamic) {
                     keySpr.x = cast(keyValue, Float);
-                }, (by.cx + by.xr) * 24.0 + by.dir * 20, (by.cx + by.xr) * 24.0, 300.0); }, 0, null);
+                },(by.cx + by.xr) * 24.0 + by.dir * 20,(by.cx + by.xr) * 24.0, null,300.0); }, 0, null);
             gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
-                var _tween: Tween = Tweenie.inlineL357(tw2, function():Dynamic {return keySpr.y;}, function(keyValue: Dynamic) {
+                var _tween: Tween = tw2.create_(function():Dynamic {return keySpr.y;},function(keyValue: Dynamic) {
                     keySpr.y = cast(keyValue, Float);
-                }, (by.cy + by.yr) * 24.0 - by.hei * 0.5, by.get_headY() - 30.0, 450.0); }, 0, null);
+                },(by.cy + by.yr) * 24.0 - by.hei * 0.5,by.get_headY() - 30.0, null,450.0); }, 0, null);
             gc.cm.__add(function() {}, 450, null);
             gc.cm.__add(function(): Void { this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568); }, 0, null);
             gc.cm.__add(function() {}, 800, null);

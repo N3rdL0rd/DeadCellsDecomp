@@ -171,13 +171,13 @@ class ScoringInfo extends Process {
         } else {
             var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; },function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.y = cast(_setV, Float);
-    }, null, this.root.y - 20.0, cast 1000);
+    },null,this.root.y - 20.0, null,cast 1000);
             var tw3: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
+            _tween = tw3.create_(function(): Dynamic { return this.root.alpha; },function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); },null,0.0, null,cast 1000);
             _tween.end(this.destroy);
         }
     }
@@ -201,10 +201,10 @@ class ScoringInfo extends Process {
                 var bounds: h2d.col.Bounds;
                 bounds = this.leftPart.getBounds(null, null);
 
-                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
+                _tween = tw2.create_(function(): Dynamic { return this.wrapper.x; },function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
         arg0Wrapper.x = cast(_setV, Float);
-    }, null, wrapperX + (bounds.xMax - bounds.xMin), 200.0);
+    },null,wrapperX + (bounds.xMax - bounds.xMin), null,200.0);
                 _tween.end(() -> this.fxCombo());
                 this.previousMultCombo = pr.Game.ME.scoring.getBonusPoints();
             } else {
@@ -225,25 +225,25 @@ class ScoringInfo extends Process {
                 var bounds2: h2d.col.Bounds;
                 bounds2 = this.leftPart.getBounds(null, null);
 
-                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
+                _tween = tw3.create_(function(): Dynamic { return this.wrapper.x; },function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
         arg0Wrapper.x = cast(_setV, Float);
-    }, null, wrapperX2 - (bounds2.xMax - bounds2.xMin), 200.0);
+    },null,wrapperX2 - (bounds2.xMax - bounds2.xMin), null,200.0);
             }
         }
     }
 
     public function fxCombo(): Void {
         var t: Float = 0.3;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.scaleX; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fxNovaCombo.scaleX; },function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.scaleX = cast(_setV, Float);
-    }, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.scaleY; }, function(_setV: Dynamic) {
+    },this.get_pixelScale(),2.0 * this.get_pixelScale(), null,t * 1000.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.fxNovaCombo.scaleY; },function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.scaleY = cast(_setV, Float);
-    }, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.alpha; }, function(_setV: Dynamic): Void { this.fxNovaCombo.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
+    },this.get_pixelScale(),2.0 * this.get_pixelScale(), null,t * 1000.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.fxNovaCombo.alpha; },function(_setV: Dynamic): Void { this.fxNovaCombo.alpha = cast(_setV, Float); },0.75,0.0, null,t * 1000.0);
         var spr: h2d.Object = new h2d.Object(this.leftPart);
         var x: Float = 22.0 * this.get_pixelScale();
         var y: Float = 20.0 * this.get_pixelScale();
@@ -260,13 +260,13 @@ class ScoringInfo extends Process {
         text.x = x2;
         text.y = y2;
         var t2: Float = 0.3;
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
+        _tween = this.tw.create_(function(): Dynamic { return spr.scaleX; },function(_setV: Dynamic) {
         spr.scaleX = cast(_setV, Float);
-    }, null, 2.0, t2 * 1000.0);
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
+    },null,2.0, null,t2 * 1000.0);
+        _tween = this.tw.create_(function(): Dynamic { return spr.scaleY; },function(_setV: Dynamic) {
         spr.scaleY = cast(_setV, Float);
-    }, null, 2.0, t2 * 1000.0);
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t2 * 1000.0);
+    },null,2.0, null,t2 * 1000.0);
+        _tween = this.tw.create_(function(): Dynamic { return spr.alpha; },function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); },cast 1,0.0, null,t2 * 1000.0);
         _tween.end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);
@@ -281,15 +281,15 @@ class ScoringInfo extends Process {
     public function fxTime(): Void {
         this.previousTime = Std.int(pr.Game.ME.scoring.getTimeLeftS());
         var t: Float = 0.3;
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.scaleX; }, function(_setV: Dynamic) {
+        this.tw.create_(function(): Dynamic { return this.fxNovaTime.scaleX; },function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.scaleX = cast(_setV, Float);
-    }, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.scaleY; }, function(_setV: Dynamic) {
+    },this.get_pixelScale() * 0.5,this.get_pixelScale(), null,t * 1000.0);
+        this.tw.create_(function(): Dynamic { return this.fxNovaTime.scaleY; },function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.scaleY = cast(_setV, Float);
-    }, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.alpha; }, function(_setV: Dynamic): Void { this.fxNovaTime.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
+    },this.get_pixelScale() * 0.5,this.get_pixelScale(), null,t * 1000.0);
+        this.tw.create_(function(): Dynamic { return this.fxNovaTime.alpha; },function(_setV: Dynamic): Void { this.fxNovaTime.alpha = cast(_setV, Float); },0.75,0.0, null,t * 1000.0);
         var spr: h2d.Object = new h2d.Object(this.rightPart);
         var x: Float = 23.0 * this.get_pixelScale();
         var y: Float = 37.0 * this.get_pixelScale();
@@ -305,13 +305,13 @@ class ScoringInfo extends Process {
         text.x = x2;
         text.y = y2;
         t = 0.3;
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
+        this.tw.create_(function(): Dynamic { return spr.scaleX; },function(_setV: Dynamic) {
         spr.scaleX = cast(_setV, Float);
-    }, null, 2.0, t * 1000.0);
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
+    },null,2.0, null,t * 1000.0);
+        this.tw.create_(function(): Dynamic { return spr.scaleY; },function(_setV: Dynamic) {
         spr.scaleY = cast(_setV, Float);
-    }, null, 2.0, t * 1000.0);
-        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0).end(() -> {
+    },null,2.0, null,t * 1000.0);
+        this.tw.create_(function(): Dynamic { return spr.alpha; },function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); },cast 1,0.0, null,t * 1000.0).end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);
         }

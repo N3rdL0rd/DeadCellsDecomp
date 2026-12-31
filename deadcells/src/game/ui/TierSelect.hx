@@ -13,7 +13,7 @@ import ui.UIBox;
 import ui.icon.Icon;
 
 import libs.Process as Pkg_libs_Process;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Process;
@@ -2994,7 +2994,7 @@ class TierSelect extends Process {
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
@@ -3407,8 +3407,8 @@ class TierSelect extends Process {
                 this.select(this.curTierId + 1);
                 var cdOwner1: libs.Cooldown = this.cd;
                 var cdFps1: libs.Cooldown = this.cd;
-                cdOwner1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdOwner1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var flag2: Bool;
             if (this.curTierId > 0) {
@@ -3451,8 +3451,8 @@ class TierSelect extends Process {
                 this.select(this.curTierId - 1);
                 var cdOwner2: libs.Cooldown = this.cd;
                 var cdFps2: libs.Cooldown = this.cd;
-                cdOwner2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdOwner2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;

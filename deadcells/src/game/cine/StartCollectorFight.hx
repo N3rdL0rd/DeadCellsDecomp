@@ -51,7 +51,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function() {
         var getCdObject2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
+        arg0Cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -248,7 +248,7 @@ class StartCollectorFight extends GameCinematic {
         var fn3: (Void -> Float) = fn2;
         var fn5: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
         fn = fn5;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn, null, 1.0, 400.0);
+        var _tween: Tween = tw2.create_(fn3,fn,null,1.0, null,400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -262,7 +262,7 @@ class StartCollectorFight extends GameCinematic {
         var fn5: (Void -> Float) = fn3;
         var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); };
         getCdObject = fn;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn5, getCdObject, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn5,getCdObject,null,0.0, null,600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -308,7 +308,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function() {
         var getCdObject2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
+        arg0Cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -484,7 +484,7 @@ class StartCollectorFight extends GameCinematic {
         var fn3: (Void -> Float) = fn2;
         var fn5: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
         fn = fn5;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn, null, 1.0, 400.0);
+        var _tween: Tween = tw2.create_(fn3,fn,null,1.0, null,400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -498,7 +498,7 @@ class StartCollectorFight extends GameCinematic {
         var fn5: (Void -> Float) = fn3;
         var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); };
         getCdObject = fn;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn5, getCdObject, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn5,getCdObject,null,0.0, null,600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -550,7 +550,7 @@ class StartCollectorFight extends GameCinematic {
             if (cd2.fastCheck.exists(180355072)) {
                 flag2 = true;
             } else {
-                cd2._setCd(180355072, value, false, null);
+                cd2._setF(180355072, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

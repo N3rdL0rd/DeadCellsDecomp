@@ -1,106 +1,104 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/RandDeck.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs;
+import haxe.ds.Vector;
 
-class RandDeck {
-    public var size: Int;
-    public var a: Array<Dynamic>;
-    public var cur: Int;
-    public var max: Int;
-    public var rnd: ((Int) -> Int);
+class RandDeck<T> {
+	public var size (default, null) : Int;
+	var a    : Vector<T>;
+	var cur  : Int;
+	var max  : Int;
+	var rnd  : Int->Int;
 
-    public function new(rnd: ((Int) -> Int), max: Int = 0) {
-        this.cur = 0;
-        this.max = max;
-        if (max != 0) {
-            var a: Array<Dynamic> = [];
-            if (max > 0) {
-                a[max - 1] = null;
-            }
-            this.a = a;
-        }
-        this.size = 0;
-        this.rnd = (rnd == null ? Std.random : rnd);
-    }
+	public function new(?rnd : Int->Int, max = 0) {
+		cur  = 0;
+		this.max = max;
+		if( max != 0 )
+			a = new Vector(max);
+		size = 0;
+		this.rnd = (rnd == null) ? Std.random : rnd;
+	}
 
-    public function grow(min: Int = 0): Void {
-        this.max = this.max * 2 + 8;
-        if (this.max < min) {
-            this.max = min;
-        }
-        var old: Array<Dynamic> = this.a;
-        var max: Int = this.max;
-        var a: Array<Dynamic> = [];
-        if (max > 0) {
-            a[max - 1] = null;
-        }
-        this.a = a;
-        if (old != null && this.size > 0) {
-            (cast this.a : hl.types.ArrayDyn).blit(0, cast old, 0, this.size);
-        }
-    }
+	function grow(min = 0) {
+		max = max * 2 + 8;
+		if (max < min) max = min;
 
-    public function push<T>(v: T, n: Int = 1): Void {
-        var newSize: Int = this.size + n;
-        if (this.max < newSize) {
-            this.grow(newSize);
-        }
-        for (i in this.size...newSize) {
-            this.a[i] = v;
-        }
-        this.size = newSize;
-    }
+		var old = a;
+		// fix for haxe 3.3 (see https://github.com/HaxeFoundation/haxe/issues/5093)
+		#if flash
+		untyped a = new flash.Vector(max, true);
+		#else
+		a = new Vector(max);
+		#end
+		if( old != null && size > 0 )
+			Vector.blit(old, 0, a, 0, size);
+	}
 
-    public function remove(v: Dynamic): Bool {
-        var index: Int = -1;
-        for (i in 0...this.size) {
-            if (this.a[i] == v) {
-                index = i;
-                break;
-            }
-        }
-        if (index < 0) {
-            return false;
-        }
-        if (index != --this.size) {
-            this.a[index] = this.a[this.size];
-        }
-        if (this.cur == this.size) {
-            this.cur = 0;
-        }
-        this.a[this.size] = null;
-        return true;
-    }
+	public function push(v : T, n = 1) {
+		var newSize = size + n;
+		if (newSize > max) grow(newSize);
+		for (i in size...newSize) a[i] = v;
+		size = newSize;
+	}
 
-    public function shuffle(): Void {
-        this.cur = 0;
-        var n: Int = this.size - 1;
-        for (i in 0...n) {
-            var j: Int;
-            j = this.rnd(this.size - i);
-            var tmp: Dynamic;
-            tmp = this.a[i];
-            this.a[i] = this.a[i + j];
-            this.a[i + j] = tmp;
-        }
-    }
+	public function remove(v : T) {
+		var index = -1;
+		for (i in 0...size) if (a[i] == v) {
+			index = i;
+			break;
+		}
 
-    public function clear(): Void {
-        this.cur = 0;
-        this.size = 0;
-    }
+		// item not found
+		if (index < 0) return false;
+		if (index != --size) a[index] = a[size]; // swap with last
+		if (cur == size) cur = 0;
+		a[size] = null;
 
-    public function pop<T>(): T {
-        if (this.size == 0) {
-            return cast null;
-        }
-        var v: Dynamic = this.a[this.cur];
-        if (++this.cur == this.size) {
-            this.shuffle();
-        }
-        return cast v;
-    }
+		return true;
+	}
 
-    public function peek<T>(): T {
-        return cast (this.a[this.cur]);
-    }
+	public function shuffle() {
+		cur = 0;
+		for (i in 0...(size-1)) {
+			var j = rnd(size - i);
+			var tmp = a[i];
+			a[i] = a[i + j];
+			a[i + j] = tmp;
+		}
+	}
+
+	public inline function countRemaining() return size-cur;
+
+	public function clear() {
+		cur  = 0;
+		size = 0;
+	}
+
+	public function pop() : Null<T> {
+		if (size==0) return null;
+		var v = a[cur];
+		if (++cur == size) shuffle();
+		return v;
+	}
+
+	public function peek() : Null<T> {
+		return a[cur];
+	}
+
+	// Removes all elements for which cond returns false from deck
+	// Keep current deck order, updates cur and size
+	public function filter( cond : T -> Bool ){
+		var i = 0;
+		while( i < size ){
+			if( cond( a[i] ) )
+				i++;
+			else{
+				if( i <= cur )
+					cur--;
+				if( size - 1 - i > 0 )
+					haxe.ds.Vector.blit(a,i+1,a,i,size-i-1);
+				size--;
+			}
+		}
+	}
 }

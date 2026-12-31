@@ -170,7 +170,7 @@ class TitleScreenBgBase extends Process {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setCd(209715200, value, false, null);
+                cd2._setF(209715200, value, true, null);
                 flag = false;
             }
             if (!flag) {

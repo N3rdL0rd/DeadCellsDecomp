@@ -185,7 +185,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setCd(851443712, value, false, null);
+                cd2._setF(851443712, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

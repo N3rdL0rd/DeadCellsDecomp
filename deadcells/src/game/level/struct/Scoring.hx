@@ -18,7 +18,7 @@ class Scoring extends level.LevelStruct {
         super.createNode(null, "EndScoringBossRoom", null, "endScoreBoss").set_parent(createNode);
         super.getId("start").genData.altarItemGroup = 4;
         var branchs: Array<Array<RoomNode>> = [];
-        var rlistCursedChest: RandList = new RandList(this.rng.random, cast null);
+        var rlistCursedChest: RandList<Int> = new RandList(this.rng.random, cast null);
         rlistCursedChest.add(1, 150);
         rlistCursedChest.add(2, 50);
         rlistCursedChest.add(3, 5);
@@ -26,7 +26,7 @@ class Scoring extends level.LevelStruct {
         branchs.push([super.createNode("Treasure", null, null, null)]);
         branchs.push([super.createNode(null, "EliteJail1", null, null)]);
         var nCursedChest: Null<Int> = rlistCursedChest.draw(null);
-        (this.rng.arrayPick((cast branchs : Array<Dynamic>)) : Array<RoomNode>).push(super.createNode("CursedTreasure", null, null, null));
+        (this.rng.arrayPick(cast branchs) : Array<RoomNode>).push(super.createNode("CursedTreasure", null, null, null));
         nCursedChest--;
         if (nCursedChest > 0) {
             branchs.push([super.createNode("CursedTreasure", null, null, null)]);
@@ -44,7 +44,7 @@ class Scoring extends level.LevelStruct {
             var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
             dh.remove(function(element) return element.parent == null);
             var pn: RoomNode = dh.getRemainingRandom(this.rng.random);
-            var b: Array<RoomNode> = this.rng.arraySplice((cast branchs : Array<Dynamic>));
+            var b: Array<RoomNode> = this.rng.arraySplice(cast branchs);
             var first: Bool = true;
             while (b.length > 0) {
                 var n: RoomNode = b.shift();

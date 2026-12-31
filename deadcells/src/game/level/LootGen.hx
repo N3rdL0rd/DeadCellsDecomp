@@ -42,7 +42,7 @@ class LootGen {
     public var weaponPool: tool.ItemPool;
     public var weaponGroups: Array<Int>;
     public var talismanPool: tool.ItemPool;
-    public var allGems: RandList;
+    public var allGems: RandList<tool.InventItem>;
     public var allCells: Array<{ var n: Null<Int>; var source: String; }>;
     public var regLoots: Array<{ var i: tool.InventItem; var r: Room; var tags: haxe.ds.StringMap<Dynamic>; }>;
     public var occupiedCells: haxe.ds.ObjectMap<Dynamic,haxe.ds.IntMap<Dynamic>>;
@@ -56,7 +56,7 @@ class LootGen {
     public var lFlags: Int;
     public var isBank: Bool;
     public var isBankTransition: Bool;
-    public var legendItems: RandList;
+    public var legendItems: RandList<tool.InventItem>;
 
     public function new(user: User, maps: Array<LevelMap>, seed: Int, tierDistrib: tool.TierDistribution, hero: en.Hero, _hasExplorationBonusIncentive: Bool = false, forceNoGenerate: Bool = false) {
         this.isBankTransition = false;
@@ -627,10 +627,10 @@ class LootGen {
             i++;
             var scroll: String;
             if (goodUps.length == 0) {
-                scroll = this.rseed.arrayPick((cast badUps : Array<Dynamic>));
+                scroll = this.rseed.arrayPick(cast badUps);
             } else {
                 if (badUps.length == 0) {
-                    scroll = this.rseed.arrayPick((cast goodUps : Array<Dynamic>));
+                    scroll = this.rseed.arrayPick(cast goodUps);
                 } else {
                     var rseed: Rand;
                     rseed = this.rseed;
@@ -640,10 +640,10 @@ class LootGen {
                     var pickGood: Bool;
                     pickGood = ((Std.int(seed) & 1073741823) : Int) % ((goodChance + badChance) : Int) < goodChance;
                     if (pickGood) {
-                        scroll = this.rseed.arrayPick((cast goodUps : Array<Dynamic>));
+                        scroll = this.rseed.arrayPick(cast goodUps);
                         badChance *= mul;
                     } else {
-                        scroll = this.rseed.arrayPick((cast badUps : Array<Dynamic>));
+                        scroll = this.rseed.arrayPick(cast badUps);
                         goodChance += add;
                     }
                 }
@@ -789,7 +789,7 @@ class LootGen {
             flag3 = false;
         }
         if (flag3) {
-            var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick((cast elites : Array<Dynamic>));
+            var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick(cast elites);
             item = this.createLegendaryItem(null);
             mob.m.loots.push(LootType.InvItem(item));
         }
@@ -1020,7 +1020,7 @@ class LootGen {
                     if (!userItemMeta.hasPermanentItem(metaItem.item) && this.user.br_getDifficulty() >= metaItem.minDifficulty) {
                         var metaItemItem: String = metaItem.item;
                         var item = tool.InventItem.fromItem(metaItemItem, null);
-                        var mob1001 = (cast this.rseed.arrayPick((cast ((cast mobByKind:haxe.Constraints.IMap<String,Array<{var m:Mob;var r:Room;}>>).get(kind1)) : Array<Dynamic>)) : {var m:Mob;var r:Room;}).m;
+                        var mob1001 = (cast this.rseed.arrayPick(cast ((cast mobByKind:haxe.Constraints.IMap<String,Array<{var m:Mob;var r:Room;}>>).get(kind1))) : {var m:Mob;var r:Room;}).m;
                         mob1001.loots.push(LootType.InvItem(item));
                     }
                 }
@@ -1102,7 +1102,7 @@ class LootGen {
                         list2.push(item2);
                     }
                 }
-                var mob:{var m:Mob;var r:Room;} = rseed4.arrayPick((cast list2 : Array<Dynamic>));
+                var mob:{var m:Mob;var r:Room;} = rseed4.arrayPick(cast list2);
                 if (mob != null) {
                     var item = this.pickHealing(100, 30, i > 0);
                     this.finalizeItem(item, null, mob.r, ["mob"]);
@@ -1121,7 +1121,7 @@ class LootGen {
             }
         }
         if (this.lFlags & 1 << (0 : Int) == 0) {
-            var extra: RandList = new RandList(this.rseed.random, cast null);
+            var extra: RandList<Int> = new RandList(this.rseed.random, cast null);
             extra.add(0, 200);
             extra.add(1, 15);
             extra.add(2, 3);
@@ -1134,7 +1134,7 @@ class LootGen {
                         list3.push(item3);
                     }
                 }
-                var arrayPick: Dynamic = rseed5.arrayPick((cast list3 : Array<Dynamic>));
+                var arrayPick: Dynamic = rseed5.arrayPick(cast list3);
                 var mob:{var m:Mob;var r:Room;} = arrayPick;
                 if (mob == null) {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
@@ -1181,7 +1181,7 @@ class LootGen {
                     list4.push(item4);
                 }
             }
-            var mob:{var m:Mob;var r:Room;} = rseed7.arrayPick((cast list4 : Array<Dynamic>));
+            var mob:{var m:Mob;var r:Room;} = rseed7.arrayPick(cast list4);
             if (mob != null) {
                 var item = tool.InventItem.fromItem("CellBonus", null);
                 this.finalizeItem(item, null, mob.r, ["mob"]);
@@ -1202,7 +1202,7 @@ class LootGen {
             this.addLevelDesignedLootOnMobs();
         }
         if (this.hasExplorationBonusIncentive) {
-            var gems: RandList = new RandList(this.rseed.random, cast null);
+            var gems: RandList<String> = new RandList(this.rseed.random, cast null);
             gems.add("BigGem", 1);
             gems.add("MediumGem", 10);
             gems.add("SmallGem", 4);
@@ -1292,7 +1292,7 @@ class LootGen {
     }
 
     public function addBlueprintOnMobs(mobByKind: haxe.Constraints.IMap<Dynamic, Dynamic>, canDrop: ((String) -> Bool)): Void {
-        var bpRandList: RandList = new RandList(this.rseed.random, cast null);
+        var bpRandList: RandList<{ var itemKind: String; var mobKind: String; }> = new RandList(this.rseed.random, cast null);
         var chanceOfNothing: Float = 1.0;
         var hasAlways: Bool = false;
         var kind: { function hasNext(): Bool; function next(): String; } = mobByKind.keys();
@@ -2055,7 +2055,7 @@ class LootGen {
                 lastLog.push({ icon: item7, str: Std.string(obj2), c: cast(n8, Int) });
                 this.addItemInHiddenBlockInRoom(item, r1);
             }}
-        var rlist1: RandList;
+        var rlist1: RandList<Int>;
         var type: MerchantType;
         var inventItem3: tool.InventItem;
         if(this.lFlags & (1 << ((0:Int)))==0){
@@ -2632,7 +2632,7 @@ class LootGen {
                         if (enumParam == "QuarterUp") {
                             return false;
                         }
-                        var m: { var m: Mob; var r: Room; } = this.rseed.arraySplice((cast scrollMobs : Array<Dynamic>));
+                        var m: { var m: Mob; var r: Room; } = this.rseed.arraySplice(cast scrollMobs);
                         m.m.loots.push(LootType.InvItem(i));
                         existingScrollRooms.push(m.r);
                         var obj9: Dynamic = 'Added scroll ${Std.string(i)} on mob ${Std.string(m.m)} in ${Std.string(m.r)}';
@@ -3493,7 +3493,7 @@ class LootGen {
     }
 
     public function pickHealing(chanceSmall: Int, chanceLarge: Int, canBeInfected: Bool): tool.InventItem {
-        var rlist: RandList = new RandList(this.rseed.random, cast null);
+        var rlist: RandList<tool.InventItem> = new RandList(this.rseed.random, cast null);
         rlist.add(tool.InventItem.fromItem(level.LootGen.getSmallHealingKind(), 1), chanceSmall);
         rlist.add(tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1), chanceLarge);
         var i: tool.InventItem = rlist.draw(null);
@@ -3864,7 +3864,7 @@ class LootGen {
             filteredSpots = cast this.hiddenBlockSpots;
         }
         while (filteredSpots.length > 0) {
-            var s: { var pf: Platform; var pt: tool.CPoint; } = this.rseed.arraySplice((cast filteredSpots : Array<Dynamic>));
+            var s: { var pf: Platform; var pt: tool.CPoint; } = this.rseed.arraySplice(cast filteredSpots);
             var lMap: LevelMap = s.pf.lMap;
             var sPf2: Platform = s.pf;
             var ptCx2: Int = s.pt.cx;
@@ -4049,7 +4049,7 @@ class LootGen {
                 pickAny = this.pickAny(3, 4, 0);
                 alt = pickAny;
             } else {
-                var gems: RandList;
+                var gems: RandList<String>;
                 gems = new RandList(this.rseed.random, cast null);
                 gems.add("SmallGem", 5);
                 gems.add("MediumGem", 10);
@@ -5288,7 +5288,7 @@ class LootGen {
     }
 
     public function pickAny(weaponWeight: Int, activeWeight: Int, armorWeight: Int, noFilterFunc: Bool = false): tool.InventItem {
-        var rlist: RandList = new RandList(this.rseed.random, cast null);
+        var rlist: RandList<Void -> tool.InventItem> = new RandList(this.rseed.random, cast null);
         var currentFilterFunction: ((tool.InventItem) -> Bool) = (i) -> true;
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
             currentFilterFunction = (i) -> {
@@ -5834,7 +5834,7 @@ class LootGen {
 			stacks[i1] = 1;
 			total--;
 		}
-		Lib.shuffleVector((cast stacks : Array<Dynamic>), rseed.random);
+		Lib.shuffleVector(cast stacks, rseed.random);
 		return stacks;
 	}
 	var value: Float = total / stacks.length;
@@ -6004,7 +6004,7 @@ class LootGen {
     public function randomGemOnMobs(): Int {
         var enumParam: String;
         this.rseed = new Rand(this.baseSeed + 1);
-        var rlist: RandList = new RandList(this.rseed.random, cast null);
+        var rlist: RandList<Int> = new RandList(this.rseed.random, cast null);
         rlist.add(1, 200);
         rlist.add(2, 100);
         rlist.add(3, 20);
@@ -6022,10 +6022,10 @@ class LootGen {
                     list.push(mob);
                 }
             }
-            var arrayPick: Dynamic = rseed.arrayPick((cast list : Array<Dynamic>));
+            var arrayPick: Dynamic = rseed.arrayPick(cast list);
             var e: { var m: Mob; var r: Room; } = arrayPick;
             if (e != null) {
-                var gems: RandList = new RandList(this.rseed.random, cast null);
+                var gems: RandList<String> = new RandList(this.rseed.random, cast null);
                 if (this.lInfos.group == 4) {
                     gems.add("BigGemScore", 1);
                     gems.add("MediumGemScore", 10);
@@ -6092,7 +6092,7 @@ class LootGen {
                     list.push(mob);
                 }
             }
-            var e: { var m: Mob; var r: Room; } = rseed2.arrayPick((cast list : Array<Dynamic>));
+            var e: { var m: Mob; var r: Room; } = rseed2.arrayPick(cast list);
             if (e != null) {
                 this.addGemToMob(e, "CursedGem");
             } else {
@@ -6121,7 +6121,7 @@ class LootGen {
                 legendMobs.push(mob2);
             }
         }
-        var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick((cast legendMobs : Array<Dynamic>));
+        var mob: { var m: Mob; var r: Room; } = this.rseed.arrayPick(cast legendMobs);
         if (mob != null) {
             var i: tool.InventItem = tool.InventItem.fromItem("LegendGem", null);
             i.addAffix("Legendary", true);
@@ -6520,7 +6520,7 @@ class LootGen {
             var crooms: Array<Room> = cast lootRooms.copy();
             for (value in stacks) {
                 var room: Room;
-                room = this.rseed.arraySplice((cast crooms : Array<Dynamic>));
+                room = this.rseed.arraySplice(cast crooms);
                 if (this.addGoldChestIn(room, value)) {
                     minimumGold = minimumGold - value;
                 }
@@ -6747,7 +6747,7 @@ class LootGen {
             }
             if (legendMobs.length > 0) {
                 var mob: { var m: Mob; var r: Room; };
-                mob = this.rseed.arraySplice((cast legendMobs : Array<Dynamic>));
+                mob = this.rseed.arraySplice(cast legendMobs);
                 var n9: Null<Int> = (mob.m.elite ? 2 : 0);
                 var item = this.createLegendaryItem(n9);
                 mob.m.loots.push(LootType.InvItem(item));
@@ -7279,7 +7279,7 @@ class LootGen {
     }
 
     public function getRandomItemFromGroups(pool: tool.ItemPool, groups: Array<Int>, maxItemsCount: Int, drawnItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, tier: String): tool.InventItem {
-        var rlist: RandList = new RandList(this.rseed.random, cast (null : Array<Int>));
+        var rlist: RandList<Int> = new RandList(this.rseed.random, cast (null : Array<Int>));
         var getCond: ((Int) -> (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool)) = (function(n: Int): (({ var getItemKind(default, never): (Void -> String); var hasTierScaling(default, never): (Void -> Bool); var isGroup(default, never): ((Int) -> Bool); var isTierCategory(default, never): ((String) -> Bool); }) -> Bool) { return function(item) {
             if (item.isGroup(n) && (tier == null || item.isTierCategory(tier) || !item.hasTierScaling())) {
                 if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {

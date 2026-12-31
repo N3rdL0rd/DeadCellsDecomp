@@ -11,7 +11,7 @@ import libs.Cooldown.CdInst;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -1596,7 +1596,7 @@ class Pulley extends en.LevelTrap {
                 viewport = this._level.viewport;
                 var cd2: Cooldown;
                 cd2 = viewport.cd;
-                cd2._setCd(226492416, 1.5 * viewport.cd.baseFps, false, null);
+                cd2._setF(226492416, 1.5 * viewport.cd.baseFps, true, null);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(-1595932672, 0.2 * this.cd.baseFps, false);

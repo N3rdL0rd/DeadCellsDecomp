@@ -265,11 +265,11 @@ class HookChain extends Process {
             }
         }
         var cd5: Pkg_libs_Cooldown = this.cd;
-        cd5._setCd(633339904, 0.2 * this.cd.baseFps, false, null);
+        cd5._setF(633339904, 0.2 * this.cd.baseFps, true, null);
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var getCdObject: CdInst = this.cd._getCdObject(633339904);
-        cd6._setCd(637534208, ((getCdObject == null ? 0.0 : getCdObject.frames) / this.cd.baseFps + 0.2) * cd7.baseFps, false, null);
+        cd6._setF(637534208, ((getCdObject == null ? 0.0 : getCdObject.frames) / this.cd.baseFps + 0.2) * cd7.baseFps, true, null);
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
             var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
@@ -402,7 +402,7 @@ class HookChain extends Process {
                 if (cd2.fastCheck.exists(771751936)) {
                     flag2 = true;
                 } else {
-                    cd2._setCd(771751936, value6, false, null);
+                    cd2._setF(771751936, value6, true, null);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -508,13 +508,13 @@ class HookChain extends Process {
                 }
             }
             var cd3: Pkg_libs_Cooldown = this.cd;
-            cd3._setCd(637534208, 0.4 * this.cd.baseFps, false, null);
+            cd3._setF(637534208, 0.4 * this.cd.baseFps, true, null);
             this.onReachWall();
             this.oscil = 1.0;
         }
         var lastGrapX: Float = this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio;
         if (this.cd.fastCheck.exists(633339904)) {
-            this.ratio = Pkg_libs_Cooldown.inlineL215(1.0, this.cd, 633339904);
+            this.ratio = (1.0 - this.cd._getRatio(633339904));
         } else {
             if (!this.cd.fastCheck.exists(637534208)) {
                 this.ratio *= 0.8;
@@ -528,7 +528,7 @@ class HookChain extends Process {
             if (cd4.fastCheck.exists(629145600)) {
                 flag2 = true;
             } else {
-                cd4._setCd(629145600, value3, false, null);
+                cd4._setF(629145600, value3, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -548,7 +548,7 @@ class HookChain extends Process {
             if (cd5.fastCheck.exists(624951296)) {
                 flag4 = true;
             } else {
-                cd5._setCd(624951296, value3, false, null);
+                cd5._setF(624951296, value3, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -574,7 +574,7 @@ class HookChain extends Process {
             if (cd6.fastCheck.exists(620756992)) {
                 flag6 = true;
             } else {
-                cd6._setCd(620756992, value4, false, null);
+                cd6._setF(620756992, value4, true, null);
                 flag6 = false;
             }
             flag5 = !flag6;
@@ -640,7 +640,7 @@ class HookChain extends Process {
                             }
                         }
                         var cd8: Pkg_libs_Cooldown = this.cd;
-                        cd8._setCd(637534208, 0.25 * this.cd.baseFps, false, null);
+                        cd8._setF(637534208, 0.25 * this.cd.baseFps, true, null);
                         if (this.visible) {
                             var owner12: Entity = this.owner;
                             owner12._level.fx.hooked(this, true);
@@ -668,7 +668,7 @@ class HookChain extends Process {
                             }
                         }
                         var cd11: Pkg_libs_Cooldown = this.cd;
-                        cd11._setCd(637534208, 0.06 * this.cd.baseFps, false, null);
+                        cd11._setF(637534208, 0.06 * this.cd.baseFps, true, null);
                     }
                 }
             }

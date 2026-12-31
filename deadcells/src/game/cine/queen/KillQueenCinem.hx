@@ -31,7 +31,7 @@ class KillQueenCinem extends KeyframesCinematic {
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
             var tw2: Tweenie = this.tw;
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 1, 0.0, 500.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; },function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); },cast 1,0.0, null,500.0);
             var me: Audio = Audio.ME;
             var get2: hxd.res.Sound = tool.MusicManager.get("toplighthouse_cutscene", null);
             this.music = me.playUIEvent(get2, null);
@@ -48,7 +48,7 @@ class KillQueenCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(868220928)) {
             flag = true;
         } else {
-            cd2._setCd(868220928, value, false, null);
+            cd2._setF(868220928, value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -307,11 +307,11 @@ class KillQueenCinem extends KeyframesCinematic {
         }
         this.endMask.set_visible(true);
         var tw2: Tweenie = Main.ME.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic {
+        var _tween: Tween = tw2.create_(function(): Dynamic {
             return this.endMask.alpha;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             this.endMask.alpha = cast(_setV, Float);
-        }, cast 0, 1.0, 1500.0);
+        },cast 0,1.0, null,1500.0);
         _tween.end(function() {
         this.destroyed = true;
         var c: Credits = new Credits(EndRunKind.QueenKilled);

@@ -318,7 +318,7 @@ class Sewer extends BiomeDisp {
             nativeArray2[2] = cast { bg: toTile7, fg: (cast loader2.loadCache("scroller/sewers/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image).toTile(), greenGlow: false };
             ar = cast hl.types.ArrayObj.alloc(nativeArray2);
         }
-        var bg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = this.rng.arrayPick((cast ar : Array<Dynamic>));
+        var bg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = this.rng.arrayPick(cast ar);
         super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.bg, 0.9, cast 1, (null : Null<Float>), null);
         super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.fg, 0.95, cast 1, (null : Null<Float>), null);
         var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.98, cast 1, (null : Null<Float>), null);
@@ -1016,7 +1016,7 @@ class Sewer extends BiomeDisp {
                 }
                 if (off.length > 0) {
                     var offset: { var x: Int; var y: Int; };
-                    offset = this.rng.arrayPick((cast off : Array<Dynamic>));
+                    offset = this.rng.arrayPick(cast off);
                     this.setPipes(origin, offset.x, offset.y, false);
                 }
                 if (origin.childs.length > 0) {
@@ -1371,7 +1371,7 @@ class Sewer extends BiomeDisp {
                 }
                 if (off.length > 0) {
                     var offset: { var x: Int; var y: Int; };
-                    offset = this.rng.arrayPick((cast off : Array<Dynamic>));
+                    offset = this.rng.arrayPick(cast off);
                     this.setPipes(origin, offset.x, offset.y);
                 }
                 if (origin.childs.length > 0) {
@@ -1717,7 +1717,7 @@ class Sewer extends BiomeDisp {
                     this.setPipes(last, 0, -1, onBW);
                 } else {
                     if (off.length > 0) {
-                        dir = this.rng.arraySplice((cast off : Array<Dynamic>));
+                        dir = this.rng.arraySplice(cast off);
                         this.setPipes(last, 0, dir, onBW);
                     }
                 }
@@ -1923,7 +1923,7 @@ class Sewer extends BiomeDisp {
                         this.setPipes(last, -1, 0, onBW);
                     } else {
                         if (off.length > 0) {
-                            dir = this.rng.arraySplice((cast off : Array<Dynamic>));
+                            dir = this.rng.arraySplice(cast off);
                         this.setPipes(last, dir, 0, onBW);
                         }
                     }

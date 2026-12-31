@@ -9,7 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -2782,7 +2782,7 @@ class AspectSelect extends Process {
                 v03_2 = cast 0;
             }
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float) * 1000.0);
+            _tween = tw3.create_(function(): Dynamic { return this.gt.alpha; },function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); },null,(newY < 0.0 ? 1.0 : 0.0), null,cast(v03_2, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var value4: Float = newY + this.aspectFlow.get_outerHeight();
             var value5: Float = (this.aspectMask.height < value4 ? 1.0 : 0.0);
@@ -2799,7 +2799,7 @@ class AspectSelect extends Process {
                 v04_2 = cast 0;
             }
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, value5, cast(v04_2, Float) * 1000.0);
+            _tween = tw4.create_(function(): Dynamic { return this.gb.alpha; },function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); },null,value5, null,cast(v04_2, Float) * 1000.0);
         } else {
             var value6: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
@@ -2850,10 +2850,10 @@ class AspectSelect extends Process {
         var hei: Int = boxScroller.hei;
         var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        _tween = tw7.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+    },null,boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), null,200.0);
     }
 
     public function onValidate(): Void {
@@ -3232,8 +3232,8 @@ class AspectSelect extends Process {
                 this.select(this.curAspectId + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curAspectId > 0) {
@@ -3256,8 +3256,8 @@ class AspectSelect extends Process {
                 this.select(this.curAspectId - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller8: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller8.isDownDir(12);

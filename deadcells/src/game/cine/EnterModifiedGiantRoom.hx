@@ -215,7 +215,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
         var fn7: (Void -> Float) = (fn6 == null ? null : () -> cast(fn6(), Float));
         var fn3: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); };
         boss3 = fn3;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, fn7, boss3, null, 1.0, 400.0);
+        var _tween: Tween = arg0Tw.create_(fn7,boss3,null,1.0, null,400.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
@@ -256,7 +256,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
         var fn3: (Void -> Float) = (fn7 == null ? null : () -> cast(fn7(), Float));
         var fn8: ((Dynamic) -> Void) = function(this_: Dynamic): Void { this.nameBossTxt.alpha = cast(this_, Float); };
         fn5 = fn8;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn3, fn5, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn3,fn5,null,0.0, null,600.0);
         _tween.end(this.nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {

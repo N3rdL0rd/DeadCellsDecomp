@@ -39,7 +39,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var timeBeforeDanger: Float;
     public var isInDanger: Bool;
     public var fxHook: HSprite;
-    public var battleVoices: RandDeck;
+    public var battleVoices: RandDeck<hxd.res.Sound>;
     @:s public var isBeaten: Bool;
     @:s public var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; };
     public var frontArea: tool.Area;
@@ -3566,11 +3566,11 @@ private class RadiusSword {
         this.baseRadius = baseRadius;
         this.radius = baseRadius;
         var beTw: Tweenie = this.be.tw;
-        var _tween: Tween = Tweenie.inlineL357(beTw, function(): Dynamic {
+        var _tween: Tween = beTw.create_(function(): Dynamic {
             return this.spr.alpha;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             this.spr.alpha = cast(_setV, Float);
-        }, null, 1.0, 100.0);
+        },null,1.0, null,100.0);
         this.isHidden = false;
         this.speedAng = this.defaultSpeedAng;
         this.ang = this.idx * (6.28 / this.max);

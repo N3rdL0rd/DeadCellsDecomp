@@ -63,7 +63,7 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
     }
 }
 
-class SizedTileDeck extends RandDeck {
+class SizedTileDeck extends RandDeck<h2d.Tile> {
     public var wid: Int;
     public var hei: Int;
 

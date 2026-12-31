@@ -3,7 +3,7 @@ package ui;
 
 import ui.hud.LifeBar as Pkg_libs_Cooldown_LifeBar;
 import libs.Process as Pkg_libs_Process;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.FlowBox;

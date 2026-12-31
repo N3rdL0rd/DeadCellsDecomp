@@ -57,7 +57,7 @@ class Tumulus extends level.LevelStruct {
 
     public function replaceByRunicZDoor(roomToFill: RoomNode, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>): RoomNode {
         if (combatRooms == null) {
-            var rlist: RandList = new RandList(this.rng.random, cast null);
+            var rlist: RandList<Int> = new RandList(this.rng.random, cast null);
             rlist.add(0, 15);
             rlist.add(1, 8);
             rlist.add(2, 1);
@@ -238,7 +238,7 @@ class Tumulus extends level.LevelStruct {
         super.getId("stonesZDoor").addZChild(start, ZDoorContentClue.CCursed);
         var nbTreasure: Int = 1;
         var nbShop: Int = 2;
-        var zDoorTypeDeck: RandDeck = new RandDeck(this.rng.random);
+        var zDoorTypeDeck: RandDeck<ZDoorContentClue> = new RandDeck(this.rng.random);
         var i: Int = 0;
         while (i < nbTreasure) {
             i++;
@@ -313,7 +313,7 @@ class Tumulus extends level.LevelStruct {
             }
         }
         var roomWithoutZDoor: Array<RoomNode> = roomNodes3;
-        var roomDeck: RandDeck = new RandDeck(this.rng.random);
+        var roomDeck: RandDeck<level.RoomNode> = new RandDeck(this.rng.random);
         for (room in roomWithoutZDoor) {
             roomDeck.push(room);
         }

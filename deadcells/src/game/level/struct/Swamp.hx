@@ -110,7 +110,7 @@ class Swamp extends level.LevelStruct {
                 rng2.seed = seed;
                 treeId = 1 + ((Std.int(seed) & 1073741823) : Int) % 2;
             } else {
-                treeId = (this.rng.arraySplice((cast this.treeIds : Array<Dynamic>)) : Null<Int>);
+                treeId = (this.rng.arraySplice(cast this.treeIds) : Null<Int>);
             }
         } else {
             this.treeIds.remove(treeId);
@@ -139,7 +139,7 @@ class Swamp extends level.LevelStruct {
                     }
                 }
                 var branch: RoomNode;
-                branch = rng3.arrayPick((cast roomNodes : Array<Dynamic>));
+                branch = rng3.arrayPick(cast roomNodes);
                 while (true) {
                     if (branch.rType != "Exit" && branch.group != 52 || branch.parent == treeTop) {
                         break;
@@ -180,7 +180,7 @@ class Swamp extends level.LevelStruct {
             }
             ids = newIds;
         }
-        var id: Null<Int> = this.rng.arraySplice((cast ids : Array<Dynamic>));
+        var id: Null<Int> = this.rng.arraySplice(cast ids);
         treeTop = super.getId("treeTop" + id);
         var rng3: Rand = this.rng;
         var ends: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -189,7 +189,7 @@ class Swamp extends level.LevelStruct {
                 ends.push(node);
             }
         }
-        var branch: RoomNode = rng3.arrayPick((cast ends : Array<Dynamic>));
+        var branch: RoomNode = rng3.arrayPick(cast ends);
         var room: RoomNode = super.createNode("Combat", null, 1, null).addBetween(treeTop.uid, branch.uid, null);
         if (room.parent == treeTop) {
             room.setConstraint((cast(id, Int) : Int) % 2 != 1 && id != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
@@ -218,7 +218,7 @@ class Swamp extends level.LevelStruct {
                 candidates.push(node);
             }
         }
-        (rng2.arrayPick((cast candidates : Array<Dynamic>)) : RoomNode).group = 11;
+        (rng2.arrayPick(cast candidates) : RoomNode).group = 11;
     }
     for (i in 0...this.trees.length) {
         if (i % 2 == 1) {
@@ -287,7 +287,7 @@ class Swamp extends level.LevelStruct {
                 branchRooms.push(item);
             }
         }
-        var runicDoor: RoomNode = super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, [this.rng.arraySplice((cast branchRooms : Array<Dynamic>))]);
+        var runicDoor: RoomNode = super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, [this.rng.arraySplice(cast branchRooms)]);
         if (runicDoor.parent.group == 73) {
             var parentUid: String = runicDoor.parent.uid;
             switch (parentUid) {
@@ -310,7 +310,7 @@ class Swamp extends level.LevelStruct {
                     roomNodes.push(item);
                 }
             }
-            var room: RoomNode = rng.arrayPick((cast roomNodes : Array<Dynamic>));
+            var room: RoomNode = rng.arrayPick(cast roomNodes);
             room.forceTemplate(lore.room).addFlag(RoomFlag.Outside);
         } else {
             var corridor: RoomNode = super.createNode("Teleport", null, 1, null).setConstraint(LinkConstraint.NeverDown);

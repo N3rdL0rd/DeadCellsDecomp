@@ -2,7 +2,7 @@
 package cine;
 
 import libs.heaps.slib.AnimManager;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.icon.Icon;
@@ -192,7 +192,7 @@ class MajorItemFound extends GameCinematic {
         this.cm.__add(function() {
         var getCdObject: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(192937984, 99999.0 * this.cd.baseFps, false, null);
+        arg0Cd._setF(192937984, 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 750, null);

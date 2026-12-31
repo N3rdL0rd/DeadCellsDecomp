@@ -6,7 +6,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -430,12 +430,12 @@ class ReplaceItem extends Process {
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
     public function onValidate(): Void {
-        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         this.select(this.curDesc, true);
         this.item.posID = this.curDesc.ii.posID;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
@@ -444,7 +444,7 @@ class ReplaceItem extends Process {
         pr.Game.ME.hero.onEquipedItemsChange(true);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
-        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -465,7 +465,7 @@ class ReplaceItem extends Process {
         var enumParam: String;
         var liDesc: NewItemDesc;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -533,7 +533,7 @@ class ReplaceItem extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, value, cast(v02, Float) * 1000.0);
+            _tween = tw4.create_(function(): Dynamic { return this.liDesc.alpha; },function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); },null,value, null,cast(v02, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
@@ -541,7 +541,7 @@ class ReplaceItem extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, value2, cast(v03, Float) * 1000.0);
+            _tween = tw5.create_(function(): Dynamic { return this.riDesc.alpha; },function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); },null,value2, null,cast(v03, Float) * 1000.0);
         }
     }
 
@@ -685,7 +685,7 @@ class ReplaceItem extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceItem.tArrow * this.cd.baseFps, false, null);
+        cd2._setF(197132288, ReplaceItem.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowDown: HSprite = this.arrowDown;
         arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
@@ -710,7 +710,7 @@ class ReplaceItem extends Process {
         if (cd2.fastCheck.exists(201326592)) {
             flag = true;
         } else {
-            cd2._setCd(201326592, value, false, null);
+            cd2._setF(201326592, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -1244,7 +1244,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd2: Cooldown = this.cd;
-                                cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+                                cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                                 var tw2: Tweenie = this.tw;
                                 tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                                 var tw3: Tweenie = this.tw;
@@ -1271,7 +1271,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd3: Cooldown = this.cd;
-                                cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+                                cd3._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                                 var tw4: Tweenie = this.tw;
                                 tw4.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                                 var tw5: Tweenie = this.tw;

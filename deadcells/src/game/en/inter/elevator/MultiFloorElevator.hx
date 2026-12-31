@@ -1554,7 +1554,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if ((this.cy + this.yr) * 24.0 != this.ty && this.isInElevator(this._level.game.hero)) {
             var viewport: Viewport = this._level.game.hero._level.viewport;
             var cd2: Cooldown = viewport.cd;
-            cd2._setCd(226492416, 0.2 * viewport.cd.baseFps, false, null);
+            cd2._setF(226492416, 0.2 * viewport.cd.baseFps, true, null);
             this._level.game.hero.setAffectS(14, 0.2);
         }
     }

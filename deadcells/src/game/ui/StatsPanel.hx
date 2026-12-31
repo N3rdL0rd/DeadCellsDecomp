@@ -9,7 +9,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -7508,10 +7508,10 @@ class StatsPanel extends Process {
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
         this.gb.alpha = ((this.fContent.y + this.fContent.get_outerHeight()) > this.contentMask.height ? 1.0 : 0.0);
 
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
+    },null,this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), null,200.0);
     }
 
     public override function onResize(): Void {
@@ -7639,8 +7639,8 @@ class StatsPanel extends Process {
                 this.select(this.curStatId + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curStatId > 0) {
@@ -7659,8 +7659,8 @@ class StatsPanel extends Process {
                 this.select(this.curStatId - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction9984: Int = 12;

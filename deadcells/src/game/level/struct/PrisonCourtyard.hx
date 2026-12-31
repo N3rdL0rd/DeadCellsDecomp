@@ -107,21 +107,21 @@ class PrisonCourtyard extends level.LevelStruct {
         if (mainsCopy.length == 0) {
             mainsCopy = cast mains.copy();
         }
-        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast mainsCopy : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast mainsCopy), null);
         if (mainsCopy.length == 0) {
             mainsCopy = cast mains.copy();
         }
-        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast mainsCopy : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast mainsCopy), null);
         if (mainsCopy.length == 0) {
             mainsCopy = cast mains.copy();
         }
-        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast mainsCopy : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast mainsCopy), null);
         if (mainsCopy.length == 0) {
             mainsCopy = cast mains.copy();
         }
-        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast mainsCopy : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast mainsCopy), null);
         super.createNode("Combat", null, 35, null).addFlag(RoomFlag.Outside).addBefore(null, "eRoof");
-        super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast mains : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick(cast mains), null);
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item2 in this.all) {
             if (item2.rType == "Combat" && item2.flags & 8 != 0) {
@@ -136,7 +136,7 @@ class PrisonCourtyard extends level.LevelStruct {
         var n: Int = 2 + ((Std.int(seed) & 1073741823) : Int) % 2;
         while (i < n) {
             i++;
-            super.createNode("Trap_1", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast cRooms : Array<Dynamic>)), null);
+            super.createNode("Trap_1", null, 35, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast cRooms), null);
         }
         var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item3 in this.all) {
@@ -145,9 +145,9 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         var branches: Array<RoomNode> = roomNodes2;
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
-        super.createNode("Combat", null, 11, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branches), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branches), null);
+        super.createNode("Combat", null, 11, null).addBefore(this.rng.arrayPick(cast branches), null);
         i = 0;
         var rng3: Rand = this.rng;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
@@ -155,7 +155,7 @@ class PrisonCourtyard extends level.LevelStruct {
         var n2: Int = 2 + ((Std.int(seed2) & 1073741823) : Int) % 2;
         while (i < n2) {
             i++;
-            super.createNode("Trap_1", null, 13, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
+            super.createNode("Trap_1", null, 13, null).addBefore(this.rng.arrayPick(cast branches), null);
         }
     }
 
@@ -180,11 +180,11 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         if (!this.user.itemMeta.hasRevealedItem("ExplosiveCrossBow") || !this.user.itemMeta.hasRevealedItem("P_EasierCurse")) {
-            super.createNode(null, "CSecretStomp", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
-            super.createNode(null, "CSecretWallJump", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
-            super.createNode(null, "CSecretFlower", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
+            super.createNode(null, "CSecretStomp", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast outRooms), null);
+            super.createNode(null, "CSecretWallJump", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast outRooms), null);
+            super.createNode(null, "CSecretFlower", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast outRooms), null);
         }
-        super.createNode(null, "CSecretHouse", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice((cast outRooms : Array<Dynamic>)), null);
+        super.createNode(null, "CSecretHouse", null, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arraySplice(cast outRooms), null);
         var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (room in rooms) {
             if (room.flags & 8 == 0 && (room.rType == "WallJumpGate" || room.rType == "LadderGate" || room.rType == "TeleportGate" || room.rType == "BreakableGroundGate")) {

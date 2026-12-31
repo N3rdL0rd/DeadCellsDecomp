@@ -5,7 +5,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
@@ -78,10 +78,10 @@ class AlucardCoffin extends Entity {
         arg0Glow_wireframe.y = value * 24.0;
         var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.glow_wireframe.alpha; }, function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); }, cast 0, 1.0, 1500.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.glow_wireframe.alpha; },function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); },cast 0,1.0, null,1500.0);
         var arg0Tw2: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 1, 0.0, cast 1000);
+        _tween = arg0Tw2.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },cast 1,0.0, null,cast 1000);
         _tween.onEnd = function() {
         this.set_sprAlpha(0.0);
         this.flash();
@@ -123,14 +123,14 @@ class AlucardCoffin extends Entity {
         (cast this.glow.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, cast 0, 1.0, 700.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.glow.alpha; },function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); },cast 0,1.0, null,700.0);
         _tween.onEnd = () -> this.disappear();
     }
 
     public function disappear(): Void {
         var _tween: Tween = this.tw.create_(function():Dynamic { return this.glow.alpha; }, function(_setV:Dynamic):Void { this.glow.alpha = cast(_setV, Float); }, 1, 0.0, null, 700.0);
         _tween.onEnd = function() {
-        var _tween2: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.glow_wireframe.alpha; }, function(_setV:Dynamic):Void { this.glow_wireframe.alpha = cast(_setV, Float); }, 1, 0.0, 1000.0);
+        var _tween2: Tween = this.tw.create_(function():Dynamic { return this.glow_wireframe.alpha; },function(_setV:Dynamic):Void { this.glow_wireframe.alpha = cast(_setV, Float); },1,0.0, null,1000.0);
         _tween2.onEnd = () -> this.destroy();
     };
     }

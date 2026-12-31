@@ -143,7 +143,7 @@ class Bat extends Critter {
         this.delayF = 60.0 * (Math.random() * 0.3);
         var cd2: Cooldown = this.cd;
         var cd3: Cooldown = this.cd;
-        cd2._setCd(905969664, (0.3 + Math.random() * 0.2) * cd3.baseFps, false, null);
+        cd2._setF(905969664, (0.3 + Math.random() * 0.2) * cd3.baseFps, true, null);
         var levelCd: Cooldown = this.level.cd;
         if (!levelCd.fastCheck.exists(910163968)) {
             this.sndSpace = new hxd.snd.effect.Spatialization();
@@ -152,7 +152,7 @@ class Bat extends Critter {
             var c: hxd.snd.Channel = Bat.flySounds[Std.random(Bat.flySounds.length)].play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
             (cast c.addEffect(this.sndSpace) : hxd.snd.Effect);
             var levelCd2: Cooldown = this.level.cd;
-            levelCd2._setCd(910163968, 0.5 * this.level.cd.baseFps, false, null);
+            levelCd2._setF(910163968, 0.5 * this.level.cd.baseFps, true, null);
         }
     }
 
@@ -163,7 +163,7 @@ class Bat extends Critter {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var value: Float;
-                cd2._setCd(914358272, 99999.0 * this.cd.baseFps, false, null);
+                cd2._setF(914358272, 99999.0 * this.cd.baseFps, true, null);
                 for (e in this.level.critters) {
                     var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
@@ -233,7 +233,7 @@ class Bat extends Critter {
                 cd3 = this.cd;
                 var value8: Float;
                 var owner: Cooldown = this.cd;
-                cd3._setCd(339738624, (0.15 + Math.random() * 0.1) * owner.baseFps, false, null);
+                cd3._setF(339738624, (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e1 in this.level.teamHero.members) {
                     var value9: Float;
                     value9 = this.cx + this.xr;

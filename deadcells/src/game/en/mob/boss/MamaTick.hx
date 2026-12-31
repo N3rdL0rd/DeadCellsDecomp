@@ -15,7 +15,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.Outline;
@@ -767,7 +767,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function behaviourAi(): Void {
         if (this.bossRushModifiers.furiesOnEveryPhase && this.furiesAtk.length > 0) {
-            var nextFury: tool.skill.OldMobSkill = this.rseed.arrayPick((cast this.furiesAtk : Array<Dynamic>));
+            var nextFury: tool.skill.OldMobSkill = this.rseed.arrayPick(cast this.furiesAtk);
             if (nextFury.canUse()) {
                 nextFury.prepare(null);
             }
@@ -1396,7 +1396,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
             powers[0] = pow_;
             var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
+            var _tween: Tween = this.tw.create_(function(): Dynamic { return blinkPow[0]; },function(_setV: Dynamic): Void { blinkPow[0] = _setV; },null,0.0, null,cast(t, Float) * 1000.0);
             var tween: Tween = _tween;
             _tween.onUpdate = () -> {
         if (this.destroyed) {
@@ -1986,7 +1986,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var temp: Array<Float> = values;
         var delays: Array<Float> = ([] : Array<Float>);
         while (temp.length > 0) {
-            delays.push(cast (this.rseed.arraySplice((cast temp : Array<Dynamic>)) : Null<Float>));
+            delays.push(cast (this.rseed.arraySplice(cast temp) : Null<Float>));
         }
         this.initFury(duration, delays);
     }

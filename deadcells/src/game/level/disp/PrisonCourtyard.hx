@@ -129,7 +129,7 @@ class PrisonCourtyard extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var d: { var space: Int; var tile: String; } = this.rng.arrayPick((cast this.smallDoorTiles : Array<Dynamic>));
+        var d: { var space: Int; var tile: String; } = this.rng.arrayPick(cast this.smallDoorTiles);
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;
@@ -204,7 +204,7 @@ class PrisonCourtyard extends BiomeDisp {
         var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
         var floorY: Int = z.ymax * 24;
         var nframes: Int = (this.level.slib.groups.get("alcove") : LibGroup).anim.length;
-        var frameDeck: RandDeck = new RandDeck(this.rng.random);
+        var frameDeck: RandDeck<Int> = new RandDeck(this.rng.random);
         for (i in 0...nframes) {
             frameDeck.push(i);
         }

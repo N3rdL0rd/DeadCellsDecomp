@@ -518,7 +518,7 @@ class Heart extends en.Loot {
                             flag3 = true;
                         } else {
                             var trCb: Void -> Void = null;
-                            cd2._setCd(121634816, value3, false, trCb);
+                            cd2._setF(121634816, value3, true, trCb);
                             flag3 = false;
                         }
                         flag2 = !flag3;

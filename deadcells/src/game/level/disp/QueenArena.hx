@@ -47,7 +47,7 @@ class QueenArena extends BiomeDisp {
         super(p, map, (cast Data.level.byId.get("QueenArena") : Rows.LevelRow2).parallax);
         this.biome = biome;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(260046848, 99999.0 * this.cd.baseFps, false, null);
+        cd2._setF(260046848, 99999.0 * this.cd.baseFps, true, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxQueen);
     }
 
@@ -357,7 +357,7 @@ class QueenArena extends BiomeDisp {
         if (cd2.fastCheck.exists(415236096)) {
             exists = true;
         } else {
-            cd2._setCd(415236096, value, false, null);
+            cd2._setF(415236096, value, true, null);
             exists = false;
         }
         var PIHALF: Float;
@@ -566,7 +566,7 @@ class QueenArena extends BiomeDisp {
             var cd3: Cooldown = this.cd;
             var dyn: Float = cast(this.cometsInf.props.range[0], Float);
             var dyn2: Float = cast(this.cometsInf.props.range[1], Float);
-            cd4._setCd(419430400, (dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps, false, null);
+            cd4._setF(419430400, (dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps, true, null);
         }
     }
 
@@ -599,7 +599,7 @@ class QueenArena extends BiomeDisp {
         var ratioLightUp: Float;
         if (this.cd.fastCheck.exists(260046848)) {
             if (this.cd.fastCheck.exists(423624704)) {
-                ratioLightUp = Cooldown.inlineL215(1.0, this.cd, 423624704);
+                ratioLightUp = (1.0 - this.cd._getRatio(423624704));
             } else {
                 ratioLightUp = 1.0 + this.paddingAfter;
             }

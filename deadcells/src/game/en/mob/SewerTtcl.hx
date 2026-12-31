@@ -144,22 +144,22 @@ class SewerTtcl extends en.Mob {
         if (v) {
             this.radius = 0.0;
             this.hei = this.radius;
-            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            _tween = this.tw.create_(function(): Dynamic {
                 return this.sprScaleY;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this.sprScaleY = cast(_setV, Float);
-            }, null, 0.0, 50.0);
+            },null,0.0, null,50.0);
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
             super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
-            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            _tween = this.tw.create_(function(): Dynamic {
                 return this.sprScaleY;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this.sprScaleY = cast(_setV, Float);
-            }, null, 0.75, 50.0);
+            },null,0.75, null,50.0);
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
             super.setAffectResist(23, 0.0);

@@ -17,7 +17,7 @@ import ui.BossCell;
 import ui.HUD;
 import ui.LightTip;
 import libs.heaps.GamePad;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import ui.SummaryBossRuneEffect;
 
 class ToolTipBossRune extends Pkg_ui_Process {
@@ -42,10 +42,10 @@ class ToolTipBossRune extends Pkg_ui_Process {
         var fbY: Float = this.fb.y;
         var value: Float = this.get_pixelScale() * 20.0;
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        _tween = tw3.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
-    }, fbY + Std.int(value), this.fb.y, 150.0);
+    },fbY + Std.int(value),this.fb.y, null,150.0);
     }
 
     public override function onDispose(): Void {
@@ -697,9 +697,9 @@ class SwitchBossRune extends en.Interactive {
 
     public function updateLight(): Void {
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.lightOn.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); }, null, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), 300.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightOn.globalAlpha; },function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); },null,((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), null,300.0);
         var tw3: Tweenie = this.tw;
-        Tweenie.inlineL357(tw3, function(): Dynamic { return this.lightOff.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOff.globalAlpha = cast(_setV, Float); }, null, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), 300.0);
+        tw3.create_(function(): Dynamic { return this.lightOff.globalAlpha; },function(_setV: Dynamic): Void { this.lightOff.globalAlpha = cast(_setV, Float); },null,((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), null,300.0);
     }
 
     public function lock(): Void {

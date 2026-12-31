@@ -7,7 +7,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -104,7 +104,7 @@ class TriggeredPF extends en.LevelTrap {
         } else {
             this.sprOffsetY = (6 + Std.random(7)) * (Std.random(2) * 2 - 1);
             var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 250.0);
-            Tweenie.inlineL357(this.tw, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            this.tw.create_(function(): Dynamic { return this.spr.alpha; },function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             this.visible = true;
         }
     }

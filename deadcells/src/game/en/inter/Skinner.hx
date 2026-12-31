@@ -62,7 +62,7 @@ class Skinner extends en.Interactive {
         var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
         viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(realX: Dynamic): Void { viewport2.realX = cast(realX, Float); }, null, value, null, 500.0);
         viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(realX: Dynamic): Void { viewport2.realY = cast(realX, Float); }, null, value2, null, 500.0);
-        viewport2.cd._setCd(155189248, 0.5 * viewport2.cd.baseFps, false, null);
+        viewport2.cd._setF(155189248, 0.5 * viewport2.cd.baseFps, true, null);
         viewport2.goTo(value, value2, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();

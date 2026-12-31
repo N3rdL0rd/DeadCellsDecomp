@@ -8,7 +8,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.AssistMode;
@@ -101,7 +101,7 @@ class DefaultPause extends Pause {
         var controller: tool.Controller = Boot.ME.controller;
         this.controller = controller.createAccess("pause", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.1 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.1 * this.cd.baseFps, true, null);
         pr.Game.ME.hud.hide(true);
         pr.Game.ME.modalPause();
         this.bg = new BG(this, false);
@@ -3252,9 +3252,9 @@ class DefaultPause extends Pause {
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4324 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4324.baseFps, false, null);
+                cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4324.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
-                cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curOptionId > 0) {
@@ -3312,9 +3312,9 @@ class DefaultPause extends Pause {
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8707 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8707.baseFps, false, null);
+                cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8707.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
-                cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller16.isDownDir(12);
@@ -3641,7 +3641,7 @@ class DefaultPause extends Pause {
                 if (isPressed4) {
                     if (pr.Game.ME.hero.inventory.nbWeapons >= 2) {
                         var cd7: Cooldown = this.cd;
-                        cd7._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+                        cd7._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                         var weaLeftX: Float = this.weaLeft.x;
                         var weaRightX: Float = this.weaRight.x;
                         var weaLeft4: NewItemDesc = this.weaLeft;
@@ -3666,7 +3666,7 @@ class DefaultPause extends Pause {
                     var isPressed5 = controller9.isPressed(21);
                     if (isPressed5) {
                         var cd8: Cooldown = this.cd;
-                        cd8._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+                        cd8._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                         var skillLeftX: Float = this.skillLeft.x;
                         var skillRightX: Float = this.skillRight.x;
                         var skillLeft4: NewItemDesc = this.skillLeft;

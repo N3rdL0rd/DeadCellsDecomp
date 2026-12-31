@@ -30,12 +30,12 @@ class Saying extends Process {
     public var ox: Int;
     public var oy: Int;
     public var shake: Float;
-    public var sfxDeck: RandDeck;
+    public var sfxDeck: RandDeck<hxd.res.Sound>;
     public var onSfxPlay: (Void -> Void);
     public var speechVolume: Float;
     public var forceSfxPlay: Bool;
 
-    public function new(e: Entity, str: String, bgCol: Null<Int>, sfxDeck: RandDeck, onSfxPlay: (Void -> Void), offsetX: Null<Int>, offsetY: Null<Int>) {
+    public function new(e: Entity, str: String, bgCol: Null<Int>, sfxDeck: RandDeck<hxd.res.Sound>, onSfxPlay: (Void -> Void), offsetX: Null<Int>, offsetY: Null<Int>) {
         if (bgCol == null) {
             bgCol = 2237002;
         }
@@ -295,23 +295,23 @@ class Saying extends Process {
                         this.shake = 0.5;
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setCd(859832320, 0.5 * this.cd.baseFps, false, null);
+                        cd2._setF(859832320, 0.5 * this.cd.baseFps, true, null);
                     }
                     if (c == 46 || c == 65294) {
                         var cd3: Cooldown;
                         cd3 = this.cd;
                         var cdFps: Cooldown = this.cd;
-                        cd3._setCd(859832320, ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, false, null);
+                        cd3._setF(859832320, ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, true, null);
                     }
                     if (c == 8230) {
                         var cd4: Cooldown;
                         cd4 = this.cd;
-                        cd4._setCd(859832320, 0.4 * this.cd.baseFps, false, null);
+                        cd4._setF(859832320, 0.4 * this.cd.baseFps, true, null);
                     }
                     if (c == 44 || c == 65292) {
                         var cd5: Cooldown;
                         cd5 = this.cd;
-                        cd5._setCd(859832320, 0.2 * this.cd.baseFps, false, null);
+                        cd5._setF(859832320, 0.2 * this.cd.baseFps, true, null);
                     }
                     if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) <= 90 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) <= 90) {
                         this.shake = (punct == 63 || punct == 33 ? 1.0 : 0.4);
@@ -337,7 +337,7 @@ class Saying extends Process {
             if (cd2.fastCheck.exists(817889280)) {
                 flag = true;
             } else {
-                cd2._setCd(817889280, value, false, null);
+                cd2._setF(817889280, value, true, null);
                 flag = false;
             }
         } else {

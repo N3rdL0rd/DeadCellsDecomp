@@ -316,7 +316,7 @@ class Screamer extends en.Mob {
                 }
             }
             if (n7 <= 3) {
-                var randList: RandList = new RandList(Std.random, cast null);
+                var randList: RandList<Array<String>> = new RandList(Std.random, cast null);
                 randList.add((["Lancer", "Lancer", "Lancer", "Grenader"] : Array<String>), 5);
                 randList.add((["Lancer", "Lancer", "Grenader", "Grenader"] : Array<String>), 5);
                 randList.add((["Lancer", "Lancer", "Shield", "Shield"] : Array<String>), 4);

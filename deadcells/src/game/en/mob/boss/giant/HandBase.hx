@@ -59,7 +59,7 @@ class HandBase extends en.Mob {
     public var vr: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
     public var maskShader: h3d.shader.AlphaMap;
     public var time: Float;
-    public var shootGridPatterns: RandDeck;
+    public var shootGridPatterns: RandDeck<en.mob.boss.giant.HandBase.ShootGridPattern>;
     public var overFx: HSprite;
     public var glowFx: HSprite;
 

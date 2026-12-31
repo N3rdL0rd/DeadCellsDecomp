@@ -62,7 +62,7 @@ class Labyrinth {
                     labyrinthNodes.push(item);
                 }
             }
-            var node: tool.Labyrinth.LabyrinthNode = rseed.vectorPick((cast labyrinthNodes.copy() : Array<Dynamic>));
+            var node: tool.Labyrinth.LabyrinthNode = rseed.vectorPick(cast labyrinthNodes.copy());
             var unconnected: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
             for (node2 in this.nodes) {
                 if (connected.indexOf(node2, null) == -1) {
@@ -79,7 +79,7 @@ class Labyrinth {
             if (neighbors.length <= 0) {
                 deadEnd.push(node);
             } else {
-                var dest: tool.Labyrinth.LabyrinthNode = rseed.vectorPick((cast neighbors.copy() : Array<Dynamic>));
+                var dest: tool.Labyrinth.LabyrinthNode = rseed.vectorPick(cast neighbors.copy());
                 connected.push(dest);
                 node.children.push(dest);
                 dest.parent = node;

@@ -100,8 +100,8 @@ class UIManager extends Process {
                 this.handleAction(moveAct, flag2);
                 var cdOwner: libs.Cooldown = this.cd;
                 var cdFps: libs.Cooldown = this.cd;
-                cdOwner._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdOwner._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
         }
         var act: Int = 14;

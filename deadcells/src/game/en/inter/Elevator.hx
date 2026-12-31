@@ -748,7 +748,7 @@ class Elevator extends en.Interactive {
                     if (Std.is(e, en.Hero)) {
                         var viewport: Viewport;
                         viewport = this._level.viewport;
-                        viewport.cd._setCd(226492416, 0.06 * viewport.cd.baseFps, false, null);
+                        viewport.cd._setF(226492416, 0.06 * viewport.cd.baseFps, true, null);
                     }
                     this.snappeds[i] = e;
                     i++;

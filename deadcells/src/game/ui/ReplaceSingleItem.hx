@@ -6,7 +6,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -164,13 +164,13 @@ class ReplaceSingleItem extends Process {
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
     public function showArrow(): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, false, null);
+        cd2._setF(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowLeft: HSprite = this.arrowLeft;
         arrowLeft.x = this.oiDesc.x + this.oiDesc.wid * 0.5;
@@ -192,7 +192,7 @@ class ReplaceSingleItem extends Process {
     }
 
     public function onValidate(): Void {
-        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         if (this.oldItem != null) {
             this.item.posID = this.oldItem.posID;
         } else {
@@ -208,7 +208,7 @@ class ReplaceSingleItem extends Process {
         }
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();
-        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
@@ -492,7 +492,7 @@ class ReplaceSingleItem extends Process {
                 var isPressed2: Bool = controller4.isPressed(16);
                 if (isPressed2) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-                    this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+                    this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 
                     this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);

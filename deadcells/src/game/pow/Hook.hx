@@ -178,7 +178,7 @@ class Hook extends Power {
             }
             cd3._setF(-1977614336, cast(item11.props.castTime, Float) * cd4.baseFps, false);
         } else {
-            chain.cd._setCd(637534208, 0.1 * chain.cd.baseFps, false, null);
+            chain.cd._setF(637534208, 0.1 * chain.cd.baseFps, true, null);
         }
         var tier: Int = this.owner.getRelevantTierFor(this.item);
         if (this.item == null) {

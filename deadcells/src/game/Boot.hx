@@ -5,7 +5,7 @@ import libs.Delayer;
 import libs.GitVersion;
 import libs.Process;
 import libs.data.GetText;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.Base2d;

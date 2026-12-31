@@ -56,7 +56,7 @@ class AncientTemple extends level.LevelStruct {
     }
 
     public function createExitBranch(end: RoomNode): Void {
-        var start: RoomNode = this.rng.arraySplice((cast this.mainCombats : Array<Dynamic>));
+        var start: RoomNode = this.rng.arraySplice(cast this.mainCombats);
         var rng: Rand = this.rng;
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
@@ -139,7 +139,7 @@ class AncientTemple extends level.LevelStruct {
                 targets.push(item);
             }
         }
-        var n: RoomNode = super.createNode(null, "AncientPit", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        var n: RoomNode = super.createNode(null, "AncientPit", null, null).addBefore(this.rng.arrayPick(cast targets), null);
         super.createTeleportBefore(n, null);
     }
 }

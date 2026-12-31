@@ -2,7 +2,7 @@
 package en.mob.boss.death;
 
 import libs.heaps.slib.HSprite;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

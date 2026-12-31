@@ -190,19 +190,19 @@ class EndScoreMode extends Process {
             this.saveScoreSuccess = false;
             this.sendText.set_text(GetText.inlineL113(Lang.t, "Échec de l'envoi du score : ::reason::", { _reason: s }));
             this.sendText.set_textColor(15081242);
-            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            _tween = this.tw.create_(function(): Dynamic { return this.sendText.alpha; },function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         case Data(enumParam73):
             var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
             this.saveScoreSuccess = true;
             this.sendText.set_text(GetText.inlineL113(Lang.t, "Score envoyé avec succés !", null));
             this.sendText.set_textColor(1632035);
             this.setControlLabel(false);
-            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            _tween = this.tw.create_(function(): Dynamic { return this.sendText.alpha; },function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             this.showRank(sr);
         }
         this.onResize();
         this.controller.manualLock = false;
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,200.0);
     });
     }
 
@@ -297,7 +297,7 @@ class EndScoreMode extends Process {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return rankText1.alpha; }, function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+                _tween = tw2.create_(function(): Dynamic { return rankText1.alpha; },function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             }
             if (t2 != null) {
                 var rankText11: Text;
@@ -305,7 +305,7 @@ class EndScoreMode extends Process {
                 var tw3: Tweenie;
                 tw3 = this.tw;
 
-                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return rankText11.alpha; }, function(_setV: Dynamic): Void { rankText11.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+                _tween = tw3.create_(function(): Dynamic { return rankText11.alpha; },function(_setV: Dynamic): Void { rankText11.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             }
         }
     }
@@ -424,7 +424,7 @@ class EndScoreMode extends Process {
                     } else {
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setCd(645922816, 0.5 * this.cd.baseFps, false, null);
+                        cd2._setF(645922816, 0.5 * this.cd.baseFps, true, null);
                         this.cm.skip();
                     }
                 } else {
@@ -475,7 +475,7 @@ class EndScoreMode extends Process {
                         } else {
                             var cd3: Cooldown;
                             cd3 = this.cd;
-                            cd3._setCd(645922816, 0.5 * this.cd.baseFps, false, null);
+                            cd3._setF(645922816, 0.5 * this.cd.baseFps, true, null);
                             this.cm.skip();
                         }
                     }

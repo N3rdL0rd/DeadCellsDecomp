@@ -47,7 +47,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         }, 1000, null);
             this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.cd._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
+        curLevelViewport.cd._setF(226492416, 3.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
@@ -225,7 +225,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 700, null);
             this.cm.__add(function(): Void {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 1.0, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); },null,1.0, null,400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);

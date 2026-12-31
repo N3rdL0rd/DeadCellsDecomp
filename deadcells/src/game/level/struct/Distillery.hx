@@ -60,7 +60,7 @@ class Distillery extends level.LevelStruct {
         if (!forceSubBranch && this.hub.children.length < 4) {
             node.set_parent(this.hub);
         } else {
-            var child: RoomNode = this.rng.arrayPick((cast this.hub.children : Array<Dynamic>));
+            var child: RoomNode = this.rng.arrayPick(cast this.hub.children);
             var cross: RoomNode = super.createCross(null);
             cross.rType = "Corridor";
             node.addAfter(cross, null);
@@ -74,8 +74,8 @@ class Distillery extends level.LevelStruct {
 
     public override function buildSecondaryRooms(): Void {
         var metaList: Array<Int> = [7, 9, 8];
-        super.addRooms("Combat", null, this.rng.arraySplice((cast metaList : Array<Dynamic>)), 1, this.hub.uid, this.branches, null);
-        super.addRooms("Combat", null, this.rng.arraySplice((cast metaList : Array<Dynamic>)), 1, this.hub.uid, this.branches, null);
+        super.addRooms("Combat", null, this.rng.arraySplice(cast metaList), 1, this.hub.uid, this.branches, null);
+        super.addRooms("Combat", null, this.rng.arraySplice(cast metaList), 1, this.hub.uid, this.branches, null);
         super.addRooms("Combat", null, 11, 1, this.hub.uid, this.branches, null);
         super.addRooms("Combat", null, 12, 1, this.hub.uid, this.branches, null);
         var branchesCopy: Array<String> = cast this.branches.copy();
@@ -83,22 +83,22 @@ class Distillery extends level.LevelStruct {
         if (branchesLength == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
         var branchesLength2: Int = this.branches.length;
         if (branchesLength2 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
         var branchesLength3: Int = this.branches.length;
         if (branchesLength3 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
         var branchesLength4: Int = this.branches.length;
         if (branchesLength4 == 0) {
             this.branches = branchesCopy.copy();
         }
-        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice((cast this.branches : Array<Dynamic>)) : String), null);
+        super.createNode("Combat", null, 84, null).addBetween(this.hub.uid, (this.rng.arraySplice(cast this.branches) : String), null);
     }
 
     public override function addTeleports(): Void {

@@ -3,7 +3,7 @@ package ui;
 
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -32,7 +32,7 @@ class ModalPopUp extends Process {
         ModalPopUp.ME = this;
         this.controller = Boot.ME.controller.createAccess("modal", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.15 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
         if (pr.Game.ME != null) {
             if (pause) {
                 pr.Game.ME.modalPause();
@@ -103,7 +103,7 @@ class ModalPopUp extends Process {
     }, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
         var tw3: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, 300.0);
+        _tween = tw3.create_(function(): Dynamic { return this.root.alpha; },function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); },null,0.0, null,300.0);
         _tween.end(function() {
         this.onClose();
         this.destroyed = true;

@@ -70,7 +70,7 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
         this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, null, 1.0, 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; },function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); },null,1.0, null,1000.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

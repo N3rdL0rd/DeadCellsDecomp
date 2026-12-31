@@ -1,131 +1,133 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/Delayer.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs;
 
-class Delayer {
-    public var delays: Array<Task>;
-    public var now: Float;
-    public var fps: Float;
 
-    public function new(fps: Float) {
-        this.now = 0.0;
-        this.fps = fps;
-        this.delays = new Array();
-    }
+@:native("libs._Delayer.Task") // private upstream; the game code names it
+class Task { //classes are faster
 
-    public function destroy(): Void {
-        this.delays = null;
-    }
+	public var t	: Float;
+	public var id	: String;
+	public var cb	: Void->Void;
 
-    public function cancelEverything(): Void {
-        this.delays = ([] : Array<Task>);
-    }
+	public inline function new(id, t,cb) { //inline new classes are faster faster
+		this.t = t;
+		this.cb = cb;
+		this.id = id;
+	}
 
-    public function hasId(id: String): Bool {
-        for (e in this.delays) {
-            if (e.id == id) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public function cancelById(id: String): Void {
-        var i: Int = 0;
-        while (i < this.delays.length) {
-            var delay: Task;
-            delay = this.delays[i];
-            if (delay.id == id) {
-                this.delays.splice(i, 1);
-            } else {
-                i++;
-            }
-        }
-    }
-
-    public function cmp(a: Task, b: Task): Int {
-        if (a.t < b.t) {
-            return -1;
-        }
-        return (b.t < a.t ? 1 : 0);
-    }
-
-    public function addMs(id: String, cb: (Void -> Void), ms: Float): Void {
-        this.delays.push(new Task(id, this.now + ms / 1000.0 * this.fps, cb));
-        var delays: Array<Task> = this.delays;
-        var cmp: ((Task, Task) -> Int) = this.cmp;
-        var cmp3: ((Dynamic, Dynamic) -> Int);
-        cmp3 = cmp;
-        haxe.ds.ArraySort.sort(delays, cmp3);
-    }
-
-    public function addS(id: String, cb: (Void -> Void), sec: Float): Void {
-        this.delays.push(new Task(id, this.now + sec * this.fps, cb));
-        var delays: Array<Task> = this.delays;
-        var cmp: ((Task, Task) -> Int) = this.cmp;
-        var cmp3: ((Dynamic, Dynamic) -> Int);
-        cmp3 = cmp;
-        haxe.ds.ArraySort.sort(delays, cmp3);
-    }
-
-    public function addF(id: String, cb: (Void -> Void), frames: Float): Void {
-        this.delays.push(new Task(id, this.now + frames, cb));
-        var delays: Array<Task> = this.delays;
-        var cmp: ((Task, Task) -> Int) = this.cmp;
-        var cmp3: ((Dynamic, Dynamic) -> Int);
-        cmp3 = cmp;
-        haxe.ds.ArraySort.sort(delays, cmp3);
-    }
-
-    public function getNextDelayF(id: String): Float {
-        var nextDelay: Task = null;
-        if (id == null && this.delays != null) {
-            nextDelay = this.delays[0];
-        } else {
-            if (this.delays != null) {
-                for (delay in this.delays) {
-                    if (delay.id == id) {
-                        nextDelay = delay;
-                        break;
-                    }
-                }
-            }
-        }
-        if (nextDelay != null) {
-            return nextDelay.t - this.now;
-        }
-        return -1.0;
-    }
-
-    public function modifyDelayF(id: String, addF: Float): Void {
-        for (delay in this.delays) {
-            delay.t += addF;
-        }
-        var delays: Array<Task> = this.delays;
-        var cmp: ((Task, Task) -> Int) = this.cmp;
-        var cmp3: ((Dynamic, Dynamic) -> Int);
-        cmp3 = cmp;
-        haxe.ds.ArraySort.sort(delays, cmp3);
-    }
-
-    public function update(dt: Float): Void {
-        while (this.delays.length > 0 && this.delays[0].t <= this.now) {
-            var d: Task = this.delays.shift();
-            d.cb();
-            d.cb = null;
-        }
-        this.now += dt;
-    }
+	public inline function toString() return t + " " + cb;
 }
 
-@:native("libs._Delayer.Task")
-class Task {
-    public var t: Float;
-    public var id: String;
-    public var cb: (Void -> Void);
+class Delayer {
+	var delays		: Array<Task>;
+	var now			: Float;
+	var fps			: Float;
 
-    public function new(id: String, t: Float, cb: (Void -> Void)) {
-        this.t = t;
-        this.cb = cb;
-        this.id = id;
-    }
+	public function new(fps:Float) { //no need for nullability because no other nullable args
+		now = 0;
+		this.fps = fps;
+		delays = new Array();
+	}
+
+	public function toString() {
+		return "Delayer(now="+now+",timers="+delays.map(function(d) return d.t).join(",")+")";
+	}
+
+	public inline function isDestroyed() return delays == null;
+
+	public function destroy() {
+		delays = null;
+	}
+
+	public function skip() {
+		var limit = delays.length+100;
+		while( delays.length>0 && limit-->0 ) {
+			var d = delays.shift();
+			d.cb();
+			d.cb = null;//help garbage
+		}
+	}
+
+	public function cancelEverything() {
+		delays = [];
+	}
+
+	public function hasId(id:String) {
+		for(e in delays)
+			if( e.id==id )
+				return true;
+		return false;
+	}
+
+	public function cancelById(id:String) {
+		var i = 0;
+		while( i<delays.length )
+			if( delays[i].id==id )
+				delays.splice(i,1);
+			else
+				i++;
+	}
+
+	public function runImmediatly(id:String) {
+		var i = 0;
+		while( i<delays.length )
+			if( delays[i].id==id ) {
+				var cb = delays[i].cb;
+				delays.splice(i,1);
+				cb();
+			}
+			else
+				i++;
+	}
+
+	inline function cmp(a:Task, b:Task) {
+		return
+			if ( a.t < b.t ) -1
+			else if ( a.t > b.t ) 1;
+			else 0;
+	}
+
+	public function addMs(?id:String, cb:Void->Void, ms:Float) {
+		delays.push( new Task( id, now + ms / 1000 * fps, cb) );
+		haxe.ds.ArraySort.sort(delays, cmp);
+	}
+
+	public function addS(?id:String, cb:Void->Void, sec:Float) {
+		delays.push( new Task( id, now + sec*fps, cb) );
+		haxe.ds.ArraySort.sort(delays, cmp);
+	}
+
+	public function addF(?id:String, cb:Void->Void, frames:Float) {
+		delays.push( new Task( id, now + frames, cb ) );
+		haxe.ds.ArraySort.sort(delays, cmp);
+	}
+
+	public function getNextDelayF(id:String) : Float {
+		var nextDelay : Task = null;
+		if( id==null && delays!=null )
+			nextDelay = delays[0];
+		else if( delays!=null )
+			for(delay in delays)
+				if( delay.id==id ) {
+					nextDelay = delay;
+					break;
+				}
+		return nextDelay!=null ? nextDelay.t-now : -1;
+	}
+
+	public function modifyDelayF(id:String, addF:Float) {
+		for(delay in delays)
+			delay.t += addF;
+		haxe.ds.ArraySort.sort(delays, cmp);
+	}
+
+	public function update(dt:Float) {
+		while( delays.length>0 && delays[0].t<=now ) {
+			var d = delays.shift();
+			d.cb();
+			d.cb = null;//help garbage
+		}
+		now+=dt;
+	}
 }

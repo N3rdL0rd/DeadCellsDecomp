@@ -67,7 +67,7 @@ class Tooltip extends Window {
         this.pos = pos;
         this.offset = Std.int(cast(off, Float));
         if (this.offset != 0) {
-            Tweenie.inlineL357(this.tw, function(): Dynamic { return this.offset; }, function(_setV: Dynamic): Void { this.offset = cast(_setV, Int); }, (this.offset + 8 : Float), this.offset, cast 250);
+            this.tw.create_(function(): Dynamic { return this.offset; },function(_setV: Dynamic): Void { this.offset = cast(_setV, Int); },(this.offset + 8 : Float),this.offset, null,cast 250);
         }
         this.x = this.getTrackedX();
         this.y = this.getTrackedY();

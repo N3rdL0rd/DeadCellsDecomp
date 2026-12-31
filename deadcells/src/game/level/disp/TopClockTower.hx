@@ -16,7 +16,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.Scatterer;
@@ -166,7 +166,7 @@ class TopClockTower extends BiomeDisp {
                         ids.push("engrenageBig");
                     }
                     var id: String;
-                    id = this.rng.arrayPick((cast ids : Array<Dynamic>));
+                    id = this.rng.arrayPick(cast ids);
                     var levelSlib: SpriteLib;
                     levelSlib = this.level.slib;
                     var sbLevelPropsFront: HSpriteBatch;
@@ -666,7 +666,7 @@ class TopClockTower extends BiomeDisp {
             if (cd2.fastCheck.exists(452984832)) {
                 flag2 = true;
             } else {
-                cd2._setCd(452984832, value, false, null);
+                cd2._setF(452984832, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -836,7 +836,7 @@ class TopClockTower extends BiomeDisp {
             if (cd3.fastCheck.exists(n4)) {
                 flag3 = true;
             } else {
-                cd3._setCd(n4, value7, false, null);
+                cd3._setF(n4, value7, true, null);
                 flag3 = false;
             }
             var flag4: Bool;

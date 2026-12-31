@@ -60,7 +60,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(511705088, 0.4 * this.cd.baseFps, false, null);
+        arg0Cd._setF(511705088, 0.4 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -192,7 +192,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function() {
         var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(515899392, this.cd.baseFps, false, null);
+        arg0Cd._setF(515899392, this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("run", null, null);
@@ -228,7 +228,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(() -> {
         var cdInst3: CdInst;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(520093696, timeToFly * this.cd.baseFps, false, null);
+        cd2._setF(520093696, timeToFly * this.cd.baseFps, true, null);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -244,7 +244,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(503316480, 0.5 * this.cd.baseFps, false, null);
+        arg0Cd._setF(503316480, 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1200, null);

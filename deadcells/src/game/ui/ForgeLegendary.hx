@@ -10,7 +10,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Bar;
@@ -67,7 +67,7 @@ class ForgeLegendary extends Process {
         this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.15 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
@@ -142,9 +142,9 @@ class ForgeLegendary extends Process {
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fCount.alpha; },function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); },null,1.0, null,100.0);
 
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
@@ -407,7 +407,7 @@ class ForgeLegendary extends Process {
         if (cd2.fastCheck.exists(50331648)) {
             flag = true;
         } else {
-            cd2._setCd(50331648, value, false, null);
+            cd2._setF(50331648, value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -491,7 +491,7 @@ class ForgeLegendary extends Process {
             if (cd3.fastCheck.exists(71303168)) {
                 flag2 = true;
             } else {
-                cd3._setCd(71303168, value13, false, null);
+                cd3._setF(71303168, value13, true, null);
                 flag2 = false;
             }
             if (!flag2) {
@@ -528,9 +528,9 @@ class ForgeLegendary extends Process {
         } else {
             value = 0.2;
         }
-        cd3._setCd(494927872, value * cd2.baseFps, false, null);
+        cd3._setF(494927872, value * cd2.baseFps, true, null);
         var cd4: Cooldown = this.cd;
-        cd4._setCd(499122176, 0.3 * this.cd.baseFps, false, null);
+        cd4._setF(499122176, 0.3 * this.cd.baseFps, true, null);
         return true;
     }
 
@@ -545,7 +545,7 @@ class ForgeLegendary extends Process {
                 if (!cb2) {
                     if (!this.cd.fastCheck.exists(75497472)) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
-                        this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
+                        this.cd._setF(75497472, 0.4 * this.cd.baseFps, true, function(): Float {
                             var f2: FlowBox = this.choices[this.currentIdx].f;
                             var x: Float = this.cpBaseX;
                             f2.x = x;
@@ -560,7 +560,7 @@ class ForgeLegendary extends Process {
                     if (cd3.fastCheck.exists(79691776)) {
                         flag = true;
                     } else {
-                        cd3._setCd(79691776, value, false, null);
+                        cd3._setF(79691776, value, true, null);
                         flag = false;
                     }
                     if (!flag) {
@@ -708,8 +708,8 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.currentIdx > 0) {
@@ -743,8 +743,8 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller9.isDownDir(12);

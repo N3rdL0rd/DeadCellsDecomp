@@ -3,7 +3,7 @@ package ui.hud;
 
 import ui.HUD;
 import libs.heaps.HParticle;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;

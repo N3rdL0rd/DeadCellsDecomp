@@ -34,7 +34,7 @@ class BootlegRandom {
     }
 
     public static function chooseVariant(historySize: Null<Int> = 5): en.mob.Variant {
-        var variantList: RandList = new RandList(null, cast null);
+        var variantList: RandList<en.mob.Variant> = new RandList(null, cast null);
         var variants: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (item in en.mob.BootlegRandom.variantHistory) {
             if (item == en.mob.Variant.Sword) {

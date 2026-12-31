@@ -457,7 +457,7 @@ class Prison extends BiomeDisp {
         if (r == null) {
             return;
         }
-        var d: { var space: Int; var tile: String; } = (r.rType == "Boss" ? { tile: "alcovePillar", space: 8 } : this.rng.arrayPick((cast this.bigDoorTiles : Array<Dynamic>)));
+        var d: { var space: Int; var tile: String; } = (r.rType == "Boss" ? { tile: "alcovePillar", space: 8 } : this.rng.arrayPick(cast this.bigDoorTiles));
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;
@@ -520,7 +520,7 @@ class Prison extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var d: { var space: Int; var tile: String; } = this.rng.arrayPick((cast this.smallDoorTiles : Array<Dynamic>));
+        var d: { var space: Int; var tile: String; } = this.rng.arrayPick(cast this.smallDoorTiles);
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;

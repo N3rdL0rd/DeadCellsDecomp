@@ -53,12 +53,12 @@ class RiskOfRainRoom extends LoreManager {
         return true;
     }
 
-    public function startGolemFadeOutTw(): Void { var twDuration: Float = 1.5 + Math.random() * 0.5; var lightValue: Float = 0.2 + Math.random() * 0.2; var _tween: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.golemLightSpr.alpha; }, function(_setV:Dynamic):Void { this.golemLightSpr.alpha = cast(_setV, Float); }, null, lightValue, twDuration * 1000.0); _tween.onEnd = this.startGolemFadeInTw; }
+    public function startGolemFadeOutTw(): Void { var twDuration: Float = 1.5 + Math.random() * 0.5; var lightValue: Float = 0.2 + Math.random() * 0.2; var _tween: Tween = this.tw.create_(function():Dynamic { return this.golemLightSpr.alpha; },function(_setV:Dynamic):Void { this.golemLightSpr.alpha = cast(_setV, Float); },null,lightValue, null,twDuration * 1000.0); _tween.onEnd = this.startGolemFadeInTw; }
 
     public function startGolemFadeInTw(): Void {
         var twDuration: Float = 1.5 + Math.random() * 0.5;
         var lightValue: Float = 0.5 + Math.random() * 0.5;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.golemLightSpr.alpha; }, function(_setV:Dynamic):Void { this.golemLightSpr.alpha = cast(_setV, Float); }, null, lightValue, twDuration * 1000.0);
+        var _tween: Tween = this.tw.create_(function():Dynamic { return this.golemLightSpr.alpha; },function(_setV:Dynamic):Void { this.golemLightSpr.alpha = cast(_setV, Float); },null,lightValue, null,twDuration * 1000.0);
         _tween.onEnd = this.startGolemFadeOutTw;
     }
 

@@ -1484,11 +1484,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var powers = new hl.NativeArray<Null<Float>>(1);
         powers[0] = pow_;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return blinkPow[0];
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             blinkPow[0] = _setV;
-        }, null, 0.0, cast(t, Float) * 1000.0);
+        },null,0.0, null,cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

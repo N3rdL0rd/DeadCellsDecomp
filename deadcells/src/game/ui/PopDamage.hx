@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package ui;
 
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Process;
@@ -65,12 +65,12 @@ class PopDamage extends Process {
         var _tween:Tween;
         if (Std.is(e, en.Hero)) {
             var tw2:Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw2, function():Dynamic { return this.flow.alpha; }, function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 600.0);
+            _tween = tw2.create_(function():Dynamic { return this.flow.alpha; },function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); },cast 1,0.0, null,tMul * 600.0);
             _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 1000 : 600));
             _tween.end(this.destroy);
         } else {
             var tw3:Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw3, function():Dynamic { return this.flow.alpha; }, function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 450.0);
+            _tween = tw3.create_(function():Dynamic { return this.flow.alpha; },function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); },cast 1,0.0, null,tMul * 450.0);
             _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 700 : 350));
             _tween.end(this.destroy);
         }

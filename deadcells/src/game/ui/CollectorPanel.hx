@@ -17,7 +17,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Cinematic;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import steam.Api;
@@ -149,7 +149,7 @@ class CollectorPanel extends Process {
         _tween.onEnd = function() {
         var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
         this.toHighlight = [];
         for (b in pr.Game.ME.hero.blueprints) {
@@ -1569,7 +1569,7 @@ class CollectorPanel extends Process {
             finalizeBorder(p);
             p.set_delayS(d);
         }
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return e.content.alpha; }, function(_setV: Dynamic): Void { e.content.alpha = cast(_setV, Float); }, cast 0, 1.0, d * 1000.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return e.content.alpha; },function(_setV: Dynamic): Void { e.content.alpha = cast(_setV, Float); },cast 0,1.0, null,d * 1000.0);
         return d + 0.75;
     }
 
@@ -1650,7 +1650,7 @@ class CollectorPanel extends Process {
             flag = true;
         } else {
             var rtCallback: Void->Void = null;
-            cd2._setCd(50331648, value, false, rtCallback);
+            cd2._setF(50331648, value, true, rtCallback);
             flag = false;
         }
         if (!flag || done) {
@@ -1668,24 +1668,24 @@ class CollectorPanel extends Process {
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
+            var _tween: Tween = tw2.create_(function(): Dynamic { return icon.scaleX; },function(_setV: Dynamic) {
         icon.scaleX = cast(_setV, Float);
-    }, null, icon.scaleX * 0.5, 100.0);
+    },null,icon.scaleX * 0.5, null,100.0);
             var tw3: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
+            _tween = tw3.create_(function(): Dynamic { return icon.scaleY; },function(_setV: Dynamic) {
         icon.scaleY = cast(_setV, Float);
-    }, null, icon.scaleY * 0.5, 100.0);
+    },null,icon.scaleY * 0.5, null,100.0);
             var tw4: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
+            _tween = tw4.create_(function(): Dynamic { return icon.x; },function(_setV: Dynamic) {
         icon.x = cast(_setV, Float);
-    }, null, tx, 100.0);
+    },null,tx, null,100.0);
             var tw5: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
+            _tween = tw5.create_(function(): Dynamic { return icon.y; },function(_setV: Dynamic) {
         icon.y = cast(_setV, Float);
-    }, null, to.y, 100.0);
+    },null,to.y, null,100.0);
             var tween: Tween = _tween;
             if (done) {
                 this.controller.manualLock = true;
@@ -1886,9 +1886,9 @@ class CollectorPanel extends Process {
         } else {
             value = 0.2;
         }
-        cd3._setCd(62914560, value * cd2.baseFps, false, null);
+        cd3._setF(62914560, value * cd2.baseFps, true, null);
         var cd4: Cooldown = this.cd;
-        cd4._setCd(67108864, 0.3 * this.cd.baseFps, false, null);
+        cd4._setF(67108864, 0.3 * this.cd.baseFps, true, null);
         this.adds++;
         return true;
     }
@@ -1919,7 +1919,7 @@ class CollectorPanel extends Process {
         this.controller.dispose();
     }
     this.controller = null;
-    Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, 100.0);
+    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,0.0, null,100.0);
     this.mainFlowTween = this.tw.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic): Void {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.y = cast(_setV, Float);
@@ -1952,7 +1952,7 @@ class CollectorPanel extends Process {
                     if (cd2.fastCheck.exists(71303168)) {
                         flag = true;
                     } else {
-                        cd2._setCd(71303168, value, false, null);
+                        cd2._setF(71303168, value, true, null);
                         flag = false;
                     }
                     if (!flag) {
@@ -1978,7 +1978,7 @@ class CollectorPanel extends Process {
                         }
                         this.cpBaseX = listEntry.x;
                         var cd3: Cooldown = this.cd;
-                        cd3._setCd(75497472, 0.4 * this.cd.baseFps, false, function() {
+                        cd3._setF(75497472, 0.4 * this.cd.baseFps, true, function() {
                             var cd2_2: ListEntry;
                             var cd2: ListEntry;
                             var flag2: Bool;
@@ -2023,7 +2023,7 @@ class CollectorPanel extends Process {
                     if (cd4.fastCheck.exists(79691776)) {
                         flag3 = true;
                     } else {
-                        cd4._setCd(79691776, value2, false, null);
+                        cd4._setF(79691776, value2, true, null);
                         flag3 = false;
                     }
                     if (!flag3) {
@@ -2162,8 +2162,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryDecSel();
                     var cooldownOwner2 = this.cd;
                     var cooldownRate2 = this.cd;
-                    cooldownOwner2._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate2.baseFps, false, null);
-                    this.cd._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
+                    cooldownOwner2._setF(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate2.baseFps, true, null);
+                    this.cd._setF(58720256, 0.3 * this.cd.baseFps, true, null);
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
@@ -2230,8 +2230,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryIncSel();
                     var cooldownOwner = this.cd;
                     var cooldownRate = this.cd;
-                    cooldownOwner._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate.baseFps, false, null);
-                    this.cd._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
+                    cooldownOwner._setF(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate.baseFps, true, null);
+                    this.cd._setF(58720256, 0.3 * this.cd.baseFps, true, null);
                 } else {
                     var isDownDir3: Bool = this.controller.isDownDir(10);
                     var flag3: Bool;
@@ -2484,10 +2484,10 @@ class MetaList extends h2d.Flow {
                 arg0ListFlow4.y = minY;
             }
 
-            var _tween: Tween = Tweenie.inlineL357(CollectorPanel.ME.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+            var _tween: Tween = CollectorPanel.ME.tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-        }, null, this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
+        },null,this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)), null,200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -2805,10 +2805,10 @@ class MetaList extends h2d.Flow {
         var hei: Int = boxScroller.hei;
         var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        _tween = tw5.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
+    },null,boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), null,200.0);
         if (callback != null) {
             callback();
         }

@@ -34,11 +34,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var manager: en.DookuManager;
     public var rseed: Rand;
     public var combatRoom: Room;
-    public var baseFlySpot: RandDeck;
+    public var baseFlySpot: RandDeck<tool.CPoint>;
     public var maxBattleZoneY: Int;
     public var laserInf: Rows.MobSkillRow;
     public var onHeroLaserInf: Rows.MobSkillRow;
-    public var laserTl: RandDeck;
+    public var laserTl: RandDeck<Array<{ var pf: Int; var pos: Int; }>>;
     @:s public var headlaserTargetX: Float;
     @:s public var headlaserTargetY: Float;
     @:s public var overrideHeadlaserTargetX: Float;
@@ -82,8 +82,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var curAction: en.mob.boss.DookuBeastAction = en.mob.boss.DookuBeastAction.Idle;
     @:s public var nextAnticipatedAttack: en.mob.boss.DookuBeastAction;
     @:s public var forcedNextAttack: en.mob.boss.DookuBeastAction;
-    public var phase1Action: RandDeck;
-    public var phase2Action: RandDeck;
+    public var phase1Action: RandDeck<en.mob.boss.DookuBeastAction>;
+    public var phase2Action: RandDeck<en.mob.boss.DookuBeastAction>;
     public var lastAction: en.mob.boss.DookuBeastAction;
     public var sprite: en.mob.boss.DookuBeastSpr;
     public var floatingPlatforms: Array<en.inter.DookuBreakableFloor>;
@@ -2214,7 +2214,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     value24 = 0.35;
                 }
                 this._level.fx.customMask(6858958, cast(value24, Float), 0.04, cast(value25, Float), cast(value25, Float) * 1.5, null);
-                var rlist: RandList = new RandList(this.rseed.random, cast null);
+                var rlist: RandList<String> = new RandList(this.rseed.random, cast null);
                 rlist.add("BoneThrower", 1);
                 rlist.add("Merman", 1);
                 var bossLevel: Int = this.bossLevel;
@@ -2480,10 +2480,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var _tween: Tween = tw2.create_( function(): Dynamic { return alertSmoke.alpha; }, function(_setV: Dynamic): Void { alertSmoke.alpha = cast(_setV, Float); }, cast 0, 1.0,null, 9.0 * this.get_diffReduc() * 1000.0);
                 _tween.onEnd=function():Tween{
                     var tw2: Tweenie = this.tw;
-                    var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return alertSmoke.y; }, function(offsetY: Dynamic) {
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return alertSmoke.y; },function(offsetY: Dynamic) {
                         alertSmoke.posChanged = true;
                         @:bypassAccessor alertSmoke.y = cast(offsetY, Float);
-                    }, this.lvlDisp.emitterSpot.y, this.lvlDisp.emitterSpot.y - (10 + __lam1) * 24, cast 5000);
+                    },this.lvlDisp.emitterSpot.y,this.lvlDisp.emitterSpot.y - (10 + __lam1) * 24, null,cast 5000);
                     return _tween;
                 };
                 (cast alertSmoke.addShader(fogShader) : Foggy);
@@ -2680,7 +2680,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };    atk8.dynOnExecute = function(fromMob: Float): Void {
             this.onLastAnimEnd = function():Void {
-                Lib.shuffleVector((cast (this.batVolleySpawnOrder) : Array<Dynamic>), this.rseed.random);
+                Lib.shuffleVector(cast (this.batVolleySpawnOrder), this.rseed.random);
                 this.sprite.resetGlowToBaseColor();
                 this.head.visible = true;
                 this.onLastAnimEnd = null;
@@ -3741,11 +3741,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.dookuGiantMagmaBallExplosion(this.sbDookuFx, this.lvlDisp.emitterSpot.x, this.lvlDisp.emitterSpot.y);
         if (Main.ME.options.lightFlashes) {
-            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
                 return this.flashBangMask.spr.alpha;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this.flashBangMask.spr.alpha = cast(_setV, Float);
-            }, this.flashBangMask.spr.alpha, 0.0, 800.0);
+            },this.flashBangMask.spr.alpha,0.0, null,800.0);
         }
         if (this.alertGradients.length > 0) {
             for (ag in this.alertGradients) {
@@ -4063,7 +4063,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }
 
-    public function checkAllActionInCD(deck: RandDeck): Bool {
+    public function checkAllActionInCD(deck: RandDeck<en.mob.boss.DookuBeastAction>): Bool {
         for (action in (cast (cast (deck.a)) : Array<en.mob.boss.DookuBeastAction>)) {
             if (this.getActionCooldown(action) <= 0.0) {
                 return false;
@@ -4122,7 +4122,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             newAction = this.forcedNextAttack;
             this.forcedNextAttack = null;
         } else {
-            var phaseDeck: RandDeck = (this.bossLevel < 2 ? this.phase1Action : this.phase2Action);
+            var phaseDeck: RandDeck<en.mob.boss.DookuBeastAction> = (this.bossLevel < 2 ? this.phase1Action : this.phase2Action);
             var nextAnticipatedAttack: en.mob.boss.DookuBeastAction;
             if (this.nextAnticipatedAttack != null) {
                 nextAnticipatedAttack = this.nextAnticipatedAttack;
@@ -4390,11 +4390,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
         powers[0] = value;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return blinkPow[0];
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             blinkPow[0] = _setV;
-        }, null, 0.0, cast(t, Float) * 1000.0);
+        },null,0.0, null,cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

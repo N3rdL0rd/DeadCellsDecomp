@@ -35,7 +35,7 @@ class DiscoverPurpleBridge extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 3.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 3.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null);
@@ -55,9 +55,9 @@ class DiscoverPurpleBridge extends GameCinematic {
         var value: Float = (-1.0 - curLevelViewport.tiltY) * 0.12;
         curLevelViewport.tiltY = tiltY2 + value;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(557842432, 0.2 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(557842432, 0.2 * curLevelViewport.cd.baseFps, true, null);
         var cd3: Cooldown = curLevelViewport.cd;
-        cd3._setCd(562036736, 0.2 * curLevelViewport.cd.baseFps, false, null);
+        cd3._setF(562036736, 0.2 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);

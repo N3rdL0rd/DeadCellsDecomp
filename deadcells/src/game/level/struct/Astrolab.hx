@@ -28,7 +28,7 @@ class Astrolab extends level.LevelStruct {
         nativeArray[1] = super.createNode("Shop", null, null, null);
         nativeArray[2] = super.createNode("Treasure", null, null, null);
         var pois: Array<RoomNode> = cast hl.types.ArrayObj.alloc(nativeArray);
-        this.createAstrolabBranch(this.rng.arraySplice((cast pois : Array<Dynamic>))).addBetween("start", "towerBase", null);
+        this.createAstrolabBranch(this.rng.arraySplice(cast pois)).addBetween("start", "towerBase", null);
         var base: RoomNode = super.getId("towerBase");
         var branches: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in this.all) {
@@ -36,8 +36,8 @@ class Astrolab extends level.LevelStruct {
                 branches.push(item);
             }
         }
-        (this.rng.arraySplice((cast pois : Array<Dynamic>)) : RoomNode).addBefore(this.rng.arraySplice((cast branches : Array<Dynamic>)), null);
-        (this.rng.arraySplice((cast pois : Array<Dynamic>)) : RoomNode).addBefore(this.rng.arraySplice((cast branches : Array<Dynamic>)), null);
+        (this.rng.arraySplice(cast pois) : RoomNode).addBefore(this.rng.arraySplice(cast branches), null);
+        (this.rng.arraySplice(cast pois) : RoomNode).addBefore(this.rng.arraySplice(cast branches), null);
         return this.nodes.get("start");
     }
 
@@ -59,16 +59,16 @@ class Astrolab extends level.LevelStruct {
                 branches.push(item);
             }
         }
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branches : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branches), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branches), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branches), null);
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item2 in this.all) {
             if (!item2.isInZBranch() && item2.parent != null && item2.spawnDistance >= 2 && item2.isParentOf(base, false)) {
                 targets.push(item2);
             }
         }
-        super.createNode(null, "ALSecret", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        super.createNode(null, "ALSecret", null, null).addBefore(this.rng.arrayPick(cast targets), null);
     }
 
     public override function addTeleports(): Void {

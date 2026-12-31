@@ -35,7 +35,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var shootGrid: Array<Bool>;
     @:s public var shootGridWid: Int;
     @:s public var shootGridHei: Int;
-    public var shootGridPatterns: RandDeck;
+    public var shootGridPatterns: RandDeck<en.mob.boss.Dooku.Pattern>;
     public var startWithOffset: Bool = false;
     @:s public var battleZoneWid: Int;
     @:s public var battleZoneLeftX: Null<Float>;
@@ -43,14 +43,14 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:s public var magmaBall: Array<Bool>;
     @:s public var magmaBallWid: Int;
     @:s public var magmaBallHei: Int;
-    public var magmaBallPatterns: RandDeck;
+    public var magmaBallPatterns: RandDeck<en.mob.boss.Dooku.Pattern>;
     public var grabbedHero: en.Hero = null;
     public var grabAtkFx: HParticle = null;
     public var shootAngInf: Rows.MobSkillRow;
     @:s public var curAction: en.mob.boss.DookuAction = en.mob.boss.DookuAction.Idle;
     @:s public var nextAnticipatedAttack: en.mob.boss.DookuAction;
     @:s public var forcedNextAttack: en.mob.boss.DookuAction;
-    public var phaseActions: Array<RandDeck>;
+    public var phaseActions: Array<RandDeck<en.mob.boss.DookuAction>>;
     public var lastAction: en.mob.boss.DookuAction;
     public var speedMultiplier: Float;
     public var levelUptauntsBourvil: Array<String>;
@@ -127,21 +127,21 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.45, cond: null });
         if (this.phaseActions == null) {
-            this.phaseActions = ([] : Array<RandDeck>);
-            var phase1Action: RandDeck = new RandDeck(null);
+            this.phaseActions = ([] : Array<RandDeck<en.mob.boss.DookuAction>>);
+            var phase1Action: RandDeck<en.mob.boss.DookuAction> = new RandDeck(null);
             phase1Action.push(en.mob.boss.DookuAction.ShootGrid);
             phase1Action.push(en.mob.boss.DookuAction.MagmaBall);
             phase1Action.push(en.mob.boss.DookuAction.Cc);
             phase1Action.shuffle();
             this.phaseActions.push(phase1Action);
-            var phase2Action: RandDeck = new RandDeck(null);
+            var phase2Action: RandDeck<en.mob.boss.DookuAction> = new RandDeck(null);
             phase2Action.push(en.mob.boss.DookuAction.MagmaBall);
             phase2Action.push(en.mob.boss.DookuAction.Cc);
             phase2Action.push(en.mob.boss.DookuAction.Grab);
             phase2Action.push(en.mob.boss.DookuAction.ShootAng);
             phase2Action.shuffle();
             this.phaseActions.push(phase2Action);
-            var phase3Action: RandDeck = new RandDeck(null);
+            var phase3Action: RandDeck<en.mob.boss.DookuAction> = new RandDeck(null);
             phase3Action.push(en.mob.boss.DookuAction.MagmaBall);
             phase3Action.push(en.mob.boss.DookuAction.Cc);
             phase3Action.push(en.mob.boss.DookuAction.Grab);
@@ -895,7 +895,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk2.dynOnExecute = function(inf: Float): Void {
             var positive:Int=1;if(this.onDirChange!=null && this.dir!=positive) this.onDirChange(positive);@:bypassAccessor this.dir=positive;
-            Lib.shuffleVector((cast (spawnOrder) : Array<Dynamic>), Std.random);
+            Lib.shuffleVector(cast (spawnOrder), Std.random);
             var spawnSpeed: Null<Float> = inf2.props.delay;
             var delayQ: Null<Float> = spawnSpeed;
             var maxDelay: Float = 0.0;
@@ -966,7 +966,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tw2: Tweenie = this.tw;
             var fn2: (Void -> Dynamic) = function(): Dynamic { return this.spr.alpha; };
             var fn: (Void -> Float) = fn2;
-            var _tween: Tween = Tweenie.inlineL357(tw2, fn, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 0, 1.0, cast(inf3.props.duration, Float) * atk3.chargeMul * 1000.0);
+            var _tween: Tween = tw2.create_(fn,function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); },cast 0,1.0, null,cast(inf3.props.duration, Float) * atk3.chargeMul * 1000.0);
             this.spr.get_anim().stopWithStateAnims();
             this.setPosCase(this.tcx, this.tcy, null, null);
             atk3.playReleaseSfx(null, null);
@@ -1342,7 +1342,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.magmaBallPatterns = new RandDeck(null);
     }
 
-    public function initPatterns(name: String, count: Int, deck: RandDeck): Void {
+    public function initPatterns(name: String, count: Int, deck: RandDeck<en.mob.boss.Dooku.Pattern>): Void {
         var dirPath: String = "textures/dookuPatterns";
         if (this.bossRushModifiers.enabled == true) {
             dirPath = dirPath + "/bossRush";
@@ -1655,7 +1655,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             newAction = this.forcedNextAttack;
             this.forcedNextAttack = null;
         } else {
-            var phaseDeck: RandDeck = this.phaseActions[this.bossLevel - 1];
+            var phaseDeck: RandDeck<en.mob.boss.DookuAction> = this.phaseActions[this.bossLevel - 1];
             if (this.lastAction != null && !this.isLastATpAction()) {
                 newAction = this.pickNewTeleportAction();
             } else {

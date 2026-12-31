@@ -33,8 +33,8 @@ class Castle extends level.LevelStruct {
         Lib.shuffleArray((cast Castle.hallwayBiome : Array<Dynamic>), this.rng.random);
         this.branches = ["end"];
         var mTypes: Array<MerchantType> = [MerchantType.Actives, MerchantType.Weapons];
-        super.createNode("Shop", null, null, null).addBetween("start", this.branches, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) });
-        super.createNode("Shop", null, null, null).branchBetween("start", this.branches, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast mTypes : Array<Dynamic>)) }).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, null).addBetween("start", this.branches, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast mTypes) });
+        super.createNode("Shop", null, null, null).branchBetween("start", this.branches, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast mTypes) }).addToList(null, cast this.branches);
         for (node in super.createCursedChestNodes(0.05)) {
             node.addBetween("start", "end", null);
         }
@@ -74,7 +74,7 @@ class Castle extends level.LevelStruct {
                     rooms.push(item2);
                 }
             }
-            var to: RoomNode = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice((cast targets : Array<Dynamic>)));
+            var to: RoomNode = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice(cast targets));
             targets.remove(to);
             var e: RoomNode;
             e = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);
@@ -96,7 +96,7 @@ class Castle extends level.LevelStruct {
                     rooms.push(item3);
                 }
             }
-            to = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice((cast targets : Array<Dynamic>)));
+            to = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice(cast targets));
             targets.remove(to);
             var x: RoomNode;
             x = super.createNode(null, "CastleZDoorRoom", null, "exit" + i).addToList(cast this.zDoors, null);
@@ -153,7 +153,7 @@ class Castle extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var metaList: RandList = new RandList(this.rng.random, (cast [7, 9, 8] : Array<Dynamic>));
+        var metaList: RandList<Int> = new RandList(this.rng.random, (cast [7, 9, 8] : Array<Dynamic>));
         super.addRooms("Combat", null, metaList.draw(null), 1, "start", this.branches, null);
         super.addRooms("Combat", null, metaList.draw(null), 1, "start", this.branches, null);
         super.addRooms("Combat", null, 11, 1, "start", this.branches, null);
@@ -222,6 +222,6 @@ class Castle extends level.LevelStruct {
                 targets.push(item);
             }
         }
-        super.createNode(null, "RoseKeyReward", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        super.createNode(null, "RoseKeyReward", null, null).addBefore(this.rng.arrayPick(cast targets), null);
     }
 }

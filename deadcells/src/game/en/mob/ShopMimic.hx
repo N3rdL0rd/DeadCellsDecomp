@@ -16,7 +16,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -1970,7 +1970,7 @@ class ShopMimic extends en.Mob {
                         }
                     }
                     if (flag6 && tool.atk.AttackUtils.createFromMobAndHit(this, this.bAtkPowerInf.power, null, o1).isSuccess()) {
-                        var affect: Null<Int> = this.rseed.arrayPick((cast this.bAtkPowerAffects : Array<Dynamic>));
+                        var affect: Null<Int> = this.rseed.arrayPick(cast this.bAtkPowerAffects);
                         o1.bump(0.0, -cast(this.bAtkPowerInf.props.bump, Float), null);
                         o1.setAffectS(8, cast(this.bAtkPowerInf.props.stunTime, Float));
                         o1.setAffectS(cast(affect, Int), cast(this.bAtkPowerInf.props.duration, Float), this.bAtkPowerInf.props.power2, null);

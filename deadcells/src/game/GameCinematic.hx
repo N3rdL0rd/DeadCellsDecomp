@@ -7,7 +7,7 @@ import ui.SpeedrunPopUp;
 import libs.Process;
 import libs.data.GetText;
 import libs.misc.Cinematic;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Answering;
@@ -82,7 +82,7 @@ class GameCinematic extends Process {
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
         this.onResize();
         var cd2: Cooldown = this.cd;
-        cd2._setCd(37748736, 0.4 * this.cd.baseFps, false, null);
+        cd2._setF(37748736, 0.4 * this.cd.baseFps, true, null);
     }
 
     public function closeAllSays(): Void {
@@ -98,7 +98,7 @@ class GameCinematic extends Process {
         this.topBar.set_visible(this.bottomBar.set_visible(false));
         if (this.timeText != null) {
             var tw3: Tweenie = this.tw;
-            var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.timeText.alpha; }, function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
+            var _tween: Tween = tw3.create_(function(): Dynamic { return this.timeText.alpha; },function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); },null,0.0, null,200.0);
         }
     }
 
@@ -134,7 +134,7 @@ class GameCinematic extends Process {
         t2.onResize();
         this.timeText.set_textAlign(h2d.Text.Align.Center);
         Main.ME.root.addChildAt(this.timeText, Const.ROOT_DP_MAX);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.timeText.alpha; }, function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.timeText.alpha; },function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
     }, 0.5);
     }
 
@@ -230,7 +230,7 @@ class GameCinematic extends Process {
         bytes.setF64(0 << 3, framesToSec);
         var last: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return v; }, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, cast 0, 1.0, totalDurationS * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return v; },function(_setV: Dynamic): Void { v = cast(_setV, Float); },cast 0,1.0, null,totalDurationS * 1000.0);
         var cb2: (Void -> Void) = () -> cb(0.0);
         var cb3: (Void -> Void) = () -> cb(1.0);
         _tween.start(cb2).updateT(function(value: Float): Void {

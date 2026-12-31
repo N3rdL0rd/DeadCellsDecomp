@@ -23,7 +23,7 @@ class AncientTemple extends BiomeDisp {
     public var glowShader: GlowKey;
     public var bgGlowShader: GlowKey;
     public var sprGc: Array<h2d.Object>;
-    public var groundFoliageDeck: RandDeck;
+    public var groundFoliageDeck: RandDeck<h2d.Tile>;
     public var altColors: Bool;
     public var lightFxs: Array<HSpriteBE>;
     public var torchLights: Array<PointLight>;

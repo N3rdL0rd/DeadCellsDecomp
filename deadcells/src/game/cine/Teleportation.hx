@@ -4,7 +4,7 @@ package cine;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -42,14 +42,14 @@ class Teleportation extends GameCinematic {
         var loaderTmp = hxd.Res.get_loader();
         audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var cd3: Cooldown = this.cd;
-        cd3._setCd(792723456, df, false, () -> {
+        cd3._setF(792723456, df, true, () -> {
             hero.visible = false;
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             var tw2: Tweenie = curLevelViewport.tw;
             tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport.set_zoom(cast(chromaticAberration, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
-            this.cd._setCd(796917760, 0.2 * this.cd.baseFps, false, this.move);
+            this.cd._setF(796917760, 0.2 * this.cd.baseFps, true, this.move);
         });
     }
 
@@ -145,7 +145,7 @@ class Teleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, false);
-        var _tween: Tween = Tweenie.inlineL357(pr.Game.ME.curLevel.tw, function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 4, 0.0, 600.0);
+        var _tween: Tween = pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; },function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); },cast 4,0.0, null,600.0);
         HUD.ME.show(null);
     }
 

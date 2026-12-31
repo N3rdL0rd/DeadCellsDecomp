@@ -6,7 +6,7 @@ import uicore.UIManager;
 import libs.Process;
 import libs.data.GetText;
 import libs.heaps.slib.assets.Atlas;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import steam.Api;

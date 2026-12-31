@@ -1,133 +1,199 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/RandList.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs;
 
-class RandList {
-    public var totalProba: Int;
-    public var drawList: Array<{ var proba: Int; var value: Dynamic; }>;
-    public var defaultRandom: ((Int) -> Int);
+class RandList<T> {
+	public var totalProba(default, null)	: Int;
 
-    public function new(rndFunc: ((Int) -> Int), arr: Array<Dynamic>) {
-        if (rndFunc != null) {
-            this.defaultRandom = rndFunc;
-        } else {
-            this.defaultRandom = Std.random;
-        }
-        this.totalProba = 0;
-        this.drawList = new Array();
-        if (arr != null) {
-            this.addArray(arr, null);
-        }
-    }
+	var drawList : Array<{proba:Int, value:T}>;
+	var defaultRandom : Int->Int;
+	public var length(get,never) : Int; inline function get_length() return drawList.length;
 
-    public function clear(): Void {
-        this.totalProba = 0;
-        this.drawList = ([] : Array<{ var proba: Int; var value: Dynamic; }>);
-    }
+	public function new(?rndFunc:Int->Int, ?arr:Array<T>) {
+		if( rndFunc!=null )
+			defaultRandom = rndFunc;
+		else
+			defaultRandom = Std.random;
 
-    public function setProba(v: Dynamic, p: Int): Void {
-        for (e in this.drawList) {
-            if (e.value == v) {
-                this.totalProba -= e.proba;
-                e.proba = p;
-                this.totalProba += e.proba;
-            }
-        }
-    }
+		totalProba = 0;
+		drawList = new Array();
 
-    public function add<T>(elem: T, proba: Null<Int> = 1): libs.RandList {
-        if (cast(proba, Int) <= 0) {
-            return this;
-        }
-        for (e in this.drawList) {
-            if (e.value == elem) {
-                e.proba += cast(proba, Int);
-                this.totalProba += cast(proba, Int);
-                return this;
-            }
-        }
-        this.drawList.push({ proba: proba, value: elem });
-        this.totalProba += cast(proba, Int);
-        return this;
-    }
+		if( arr != null )
+			addArray(arr);
+	}
 
-    public function addArray(arr: Array<Dynamic>, proba: Null<Int> = 1): Void {
-        var length2: Int = arr.length;
-        for (i in 0...length2) {
-            var e: Dynamic;
-            e = arr[i];
-            if (this.contains(e)) {
-                continue;
-            }
-            var n: Int;
-            n = 1;
-            var length3: Int;
-            length3 = arr.length;
-            for (j in i + 1...length3) {
-                if (arr[j] == e) {
-                    n++;
-                }
-            }
-            this.add(e, n * cast(proba, Int));
-        }
-    }
+	public function clear() {
+		totalProba = 0;
+		drawList = [];
+	}
 
-    public function contains(search: Dynamic): Bool {
-        for (e in this.drawList) {
-            if (e.value == search) {
-                return true;
-            }
-        }
-        return false;
-    }
+	public function setProba(v:T, p:Int) {
+		for(e in drawList)
+			if( e.value==v ) {
+				totalProba-=e.proba;
+				e.proba = p;
+				totalProba+=e.proba;
+			}
+	}
 
-    public function remove(search: Dynamic): libs.RandList {
-        this.totalProba = 0;
-        var i: Int = 0;
-        while (i < this.drawList.length) {
-            if (this.drawList[i].value == search) {
-                this.drawList.splice(i, 1);
-            } else {
-                this.totalProba += this.drawList[i].proba;
-                i++;
-            }
-        }
-        return this;
-    }
+	// Crée une nouvelle RandList en ne conservant que certains éléments
+	public function filter(keep:T->Bool) : RandList<T> {
+		var out = new libs.RandList(defaultRandom);
+		for(e in drawList)
+			if( keep(e.value) )
+				out.add(e.value, e.proba);
+		return out;
+	}
 
-    public function draw<T>(rndFunc: ((Int) -> Int)): T {
-        var n: Int = (rndFunc == null ? this.defaultRandom(this.totalProba) : rndFunc(this.totalProba));
-        var accu: Int = 0;
-        for (e in this.drawList) {
-            if (n < accu + e.proba) {
-                return cast e.value;
-            }
-            accu += e.proba;
-        }
-        return cast null;
-    }
+	// Crée une RandList en utilisant les metadata d'un enum comme proba
+	public static function fromEnum<T>( e : Enum<T>, ?metaFieldName = "proba" ) : RandList<T> {
+		var n = Type.getEnumName(e);
+		var r = new libs.RandList<T>();
+		var meta = haxe.rtti.Meta.getFields(e);
 
-    public function filteredDraw(filter: ((Dynamic) -> Bool), rndFunc: ((Int) -> Int)): Dynamic {
-        var list: Array<{ var proba: Int; var value: Dynamic; }> = ([] : Array<{ var proba: Int; var value: Dynamic; }>);
-        for (item in this.drawList) {
-            if (filter(item.value)) {
-                list.push(item);
-            }
-        }
-        var fList: Array<{ var proba: Int; var value: Dynamic; }> = list;
-        var total: Int = 0;
-        var e: { var proba: Int; var value: Dynamic; } = null;
-        for (e_it in fList) {
-            e = e_it;
-            total += e.proba;
-        }
-        var n: Int = (rndFunc == null ? this.defaultRandom(total) : rndFunc(total));
-        var accu: Int = 0;
-        for (e in fList) {
-            if (n < accu + e.proba) {
-                return e.value;
-            }
-            accu += e.proba;
-        }
-        return null;
-    }
+		for ( k in Type.getEnumConstructs(e) ) {
+			var p = Type.createEnum(e, k);
+			r.add( p, Reflect.field( Reflect.field(meta,k), metaFieldName )[0] );
+		}
+
+		return r;
+	}
+
+
+	#if flash
+	public static function fromMap<T>(m:Map<T,Int>) : RandList<T> {
+		var r = new RandList();
+		for(k in m.keys())
+			r.add(k, m.get(k));
+		return r;
+	}
+	#end
+
+	public function add(elem:T, ?proba=1) {
+		if( proba<=0 )
+			return this;
+
+		// Add to existing if this elem is already there
+		for(e in drawList)
+			if( e.value==elem ) {
+				e.proba+=proba;
+				totalProba+=proba;
+				return this;
+			}
+
+		drawList.push( { proba:proba, value:elem } );
+		totalProba += proba;
+
+		return this;
+	}
+
+	public function addArray(arr:Array<T>, ?proba=1) {
+		for(i in 0...arr.length) {
+			var e = arr[i];
+			if( contains(e) )
+				continue;
+
+			var n = 1;
+			for(j in i+1...arr.length)
+				if( arr[j]==e )
+					n++;
+
+			add(e, n*proba);
+		}
+	}
+
+	public function contains(search:T) {
+		for(e in drawList)
+			if( e.value==search )
+				return true;
+
+		return false;
+	}
+
+	public function remove(search:T) {
+		totalProba = 0;
+
+		var i = 0;
+		while( i<drawList.length )
+			if( drawList[i].value == search )
+				drawList.splice(i,1);
+			else {
+				totalProba += drawList[i].proba;
+				i++;
+			}
+
+		return this;
+	}
+
+	public function draw(?rndFunc:Int->Int) : Null<T> {
+		var n = rndFunc==null ? defaultRandom(totalProba) : rndFunc(totalProba);
+
+		var accu = 0;
+		for (e in drawList) {
+			if ( n < accu + e.proba )
+				return e.value;
+
+			accu += e.proba;
+		}
+
+		return null;
+	}
+
+	public function filteredDraw(filter:T->Bool, ?rndFunc:Int->Int) : Null<T> {
+		var fList = drawList.filter(function(e) return filter(e.value));
+		var total = 0;
+		for(e in fList)
+			total+=e.proba;
+
+		var n = rndFunc==null ? defaultRandom(total) : rndFunc(total);
+
+		var accu = 0;
+		for (e in fList) {
+			if ( n < accu + e.proba )
+				return e.value;
+
+			accu += e.proba;
+		}
+
+		return null;
+	}
+
+	public inline function getValues() {
+		return drawList.map( function(e) return e.value );
+	}
+
+	public function getProba(v:T) {
+		for(e in drawList)
+			if( e.value==v )
+				return e.proba;
+		return 0;
+	}
+
+	public inline function getProbaPct(v:T) {
+		return totalProba==0 ? 0 : Math.round(1000*getProba(v)/totalProba) / 10;
+	}
+
+	public inline function isEmpty() return drawList.length==0;
+
+	public function toString() {
+		var list = new List();
+
+		for (e in drawList)
+			list.add(Std.string(e.value) + " => " + ( totalProba==0 ? 0 : Math.round(1000 * e.proba / totalProba) / 10 ) + "%");
+
+		return list.join(" | ");
+	}
+
+	public function getDebugArray() {
+		var a = new Array();
+
+		for (e in drawList)
+			a.push( {
+				v : e.value,
+				pct : ( totalProba==0 ? 0 : Math.round(1000 * e.proba / totalProba) / 10 )
+			} );
+
+		return a;
+	}
 }
+

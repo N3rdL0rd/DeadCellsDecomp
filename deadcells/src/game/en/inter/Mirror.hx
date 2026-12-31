@@ -129,7 +129,7 @@ class Mirror extends en.Interactive {
                 tw2 = this.tw;
 
                 var _tween: Tween;
-                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.mobSprite.alpha; }, function(_setV: Dynamic): Void { this.mobSprite.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 1000);
+                _tween = tw2.create_(function(): Dynamic { return this.mobSprite.alpha; },function(_setV: Dynamic): Void { this.mobSprite.alpha = cast(_setV, Float); },cast 0,1.0, null,cast 1000);
                 _tween.onEnd = function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
@@ -241,7 +241,7 @@ class Mirror extends en.Interactive {
         super.onActivate(by, longPress);
         var mobs: Array<String> = this._level.game.user.listLootableMonstersOnDifficulty((this._level == null ? null : this._level.game.user).br_numActivated(), by.blueprints);
         var rseed: Rand = new Rand(this._level.game.user.userId);
-        this.mobId = rseed.arrayPick((cast mobs : Array<Dynamic>));
+        this.mobId = rseed.arrayPick(cast mobs);
         if (this.mobId != null) {
             this.showMob();
         } else {

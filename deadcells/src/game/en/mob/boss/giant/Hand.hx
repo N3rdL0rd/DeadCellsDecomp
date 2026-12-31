@@ -6,8 +6,8 @@ import level.LevelMap;
 import libs.RandDeck;
 
 class Hand extends en.mob.boss.giant.HandBase {
-    public static var actionDeck1: RandDeck;
-    public static var actionDeck2: RandDeck;
+    public static var actionDeck1: RandDeck<en.mob.boss.giant.GHAction>;
+    public static var actionDeck2: RandDeck<en.mob.boss.giant.GHAction>;
     public static var lastAction: en.mob.boss.giant.GHAction;
     public static var N_CONSECUTIVE_STOMPS: Int = 6;
     @:generated public static var __eclids: Array<Int> = [28913, 44164, 32068, 38538];
@@ -111,7 +111,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 var gH_StompHell: en.mob.boss.giant.GHAction = (this.right ? en.mob.boss.giant.GHAction.GH_StompHell : en.mob.boss.giant.GHAction.GH_BulletHell);
                 newAction = gH_StompHell;
             } else {
-                var actionDeck: RandDeck = (this.giant.handSecondActionDeck() ? en.mob.boss.giant.Hand.actionDeck2 : en.mob.boss.giant.Hand.actionDeck1);
+                var actionDeck: RandDeck<en.mob.boss.giant.GHAction> = (this.giant.handSecondActionDeck() ? en.mob.boss.giant.Hand.actionDeck2 : en.mob.boss.giant.Hand.actionDeck1);
                 newAction = actionDeck.pop();
                 if (en.mob.boss.giant.Hand.lastAction != null) {
                     var maxTries: Int;

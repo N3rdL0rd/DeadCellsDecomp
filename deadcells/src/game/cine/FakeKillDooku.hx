@@ -99,7 +99,7 @@ class SpawnTheBeast extends Entity {
         var cdInst2: CdInst;
         var viewport: Viewport = this._level.viewport;
         var cd2: Cooldown = viewport.cd;
-        cd2._setCd(226492416, 4.0 * viewport.cd.baseFps, false, null);
+        cd2._setF(226492416, 4.0 * viewport.cd.baseFps, true, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.head.visible = false;
@@ -454,7 +454,7 @@ class FakeKillDooku extends GameCinematic {
                 HUD.ME.hide(null);
                 tw2 = this.tw;
 
-                _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 0);
+                _tween = tw2.create_(function(): Dynamic { return spawnCine.mask.alpha; },function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); },cast 0,1.0, null,cast 0);
                 spawnCine.spawn(hero, this);
             } else {
                 this.cm.__beginNewQueue();
@@ -479,7 +479,7 @@ class FakeKillDooku extends GameCinematic {
                         flag2 = true;
                     } else {
                         var value2: Float;
-                        cd2._setCd(662700032, value, false, null);
+                        cd2._setF(662700032, value, true, null);
                         flag2 = false;
                     }
                     flag = !flag2;
@@ -504,7 +504,7 @@ class FakeKillDooku extends GameCinematic {
                 this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(this_: Dynamic): Void { spawnCine.mask.alpha = cast(this_, Float); }, cast 0, 1.0, cast 1000);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return spawnCine.mask.alpha; },function(this_: Dynamic): Void { spawnCine.mask.alpha = cast(this_, Float); },cast 0,1.0, null,cast 1000);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2500, null);
@@ -526,7 +526,7 @@ class FakeKillDooku extends GameCinematic {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setCd(662700032, value, false, null);
+                cd2._setF(662700032, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

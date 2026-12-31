@@ -3,7 +3,7 @@ package en.ltrap;
 
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

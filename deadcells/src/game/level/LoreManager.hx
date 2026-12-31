@@ -20,7 +20,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.PointLight;
@@ -130,7 +130,7 @@ class LoreManager implements hxbit.Serializable {
                         if (cd2.fastCheck.exists(239075328)) {
                             flag = true;
                         } else {
-                            cd2._setCd(239075328, value3, false, null);
+                            cd2._setF(239075328, value3, true, null);
                             flag = false;
                         }
                         if (!flag) {
@@ -170,7 +170,7 @@ class LoreManager implements hxbit.Serializable {
         if (cd2.fastCheck.exists(239075328)) {
             emitters = true;
         } else {
-            cd2._setCd(239075328, value5, false, null);
+            cd2._setF(239075328, value5, true, null);
             emitters = false;
         }
         if (!emitters) {
@@ -1319,7 +1319,7 @@ class LoreManager implements hxbit.Serializable {
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
                 var gcTw: Tweenie = this.gc.tw;
 
-                _tween = Tweenie.inlineL357(gcTw, function(): Dynamic { return glows[1].alpha; }, function(_setV: Dynamic): Void { glows[1].alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
+                _tween = gcTw.create_(function(): Dynamic { return glows[1].alpha; },function(_setV: Dynamic): Void { glows[1].alpha = cast(_setV, Float); },null,0.0, null,cast 1000);
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 2.5, "SkulLightPurple");
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 3.5, "SkulLightPurple");
                 h.curse(1, null, true);

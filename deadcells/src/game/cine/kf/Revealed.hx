@@ -69,7 +69,7 @@ class Revealed extends GameCinematic {
         this.cm.__addParallel(function(): Void {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = (this).cd;
-        arg0Cd._setCd(591396864, 99999.0 * (this).cd.baseFps, false, null);
+        arg0Cd._setF(591396864, 99999.0 * (this).cd.baseFps, true, null);
         }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -77,7 +77,7 @@ class Revealed extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(171966464, 99999.0 * this.cd.baseFps, false, null);
+        arg0Cd._setF(171966464, 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> this.hero.spr.get_anim().stopWithStateAnims(), 200, null);

@@ -901,10 +901,10 @@ class CellFlask extends en.deco.Pendulum {
             this.liquid.alpha = this.glow.alpha = 0.0;
             var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.5 + Math.random() * 0.5, 300.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.glow.alpha; },function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); },null,0.5 + Math.random() * 0.5, null,300.0);
             var tw3: Tweenie = this.tw;
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.liquid.alpha; }, function(_setV: Dynamic): Void { this.liquid.alpha = cast(_setV, Float); }, null, 1.0, 300.0);
+            _tween = tw3.create_(function(): Dynamic { return this.liquid.alpha; },function(_setV: Dynamic): Void { this.liquid.alpha = cast(_setV, Float); },null,1.0, null,300.0);
             this._level.fx.flaskUnlocked(this, (StringTools.startsWith(colorLiquid, "Red") ? 16711680 : (StringTools.startsWith(colorLiquid, "Green") ? 244227 : (StringTools.startsWith(colorLiquid, "Purple") ? 15218410 : 16777215))));
         }
     }

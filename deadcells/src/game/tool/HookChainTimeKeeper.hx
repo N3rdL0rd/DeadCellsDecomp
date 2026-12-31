@@ -272,7 +272,7 @@ class HookChainTimeKeeper extends Process {
         this.dx = 20.0 * Math.cos(ang);
         this.dy = 20.0 * Math.sin(ang);
         var cd2: Pkg_libs_Cooldown = this.cd;
-        cd2._setCd(633339904, 0.5 * this.cd.baseFps, false, null);
+        cd2._setF(633339904, 0.5 * this.cd.baseFps, true, null);
         this.isBack = false;
         this.grappling.set_visible(true);
         for (p in this.parts) {
@@ -466,7 +466,7 @@ class HookChainTimeKeeper extends Process {
                             }
                             var cd3: Pkg_libs_Cooldown;
                             cd3 = this.cd;
-                            cd3._setCd(637534208, 0.06 * this.cd.baseFps, false, null);
+                            cd3._setF(637534208, 0.06 * this.cd.baseFps, true, null);
                             this.wx = this.lastWx;
                             this.wy = this.lastWy;
                         }
@@ -503,7 +503,7 @@ class HookChainTimeKeeper extends Process {
                     this.wy = (hooked4.cy + hooked4.yr) * 24.0 - hooked4.hei * 0.5;
                     var cd4: Pkg_libs_Cooldown;
                     cd4 = this.cd;
-                    cd4._setCd(637534208, 0.4 * this.cd.baseFps, false, null);
+                    cd4._setF(637534208, 0.4 * this.cd.baseFps, true, null);
                 } else {
                     var map3: LevelMap;
                     map3 = this.owner._level.map;
@@ -520,14 +520,14 @@ class HookChainTimeKeeper extends Process {
                         this.owner._level.fx.hookedMult(this, false);
                         var cd5: Pkg_libs_Cooldown;
                         cd5 = this.cd;
-                        cd5._setCd(637534208, 0.2 * this.cd.baseFps, false, null);
+                        cd5._setF(637534208, 0.2 * this.cd.baseFps, true, null);
                     } else {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionMult(this);
                         var cd6: Pkg_libs_Cooldown;
                         cd6 = this.cd;
-                        cd6._setCd(637534208, 0.2 * this.cd.baseFps, false, null);
+                        cd6._setF(637534208, 0.2 * this.cd.baseFps, true, null);
                     }
                 }
                 var cd7: Pkg_libs_Cooldown;
@@ -552,7 +552,7 @@ class HookChainTimeKeeper extends Process {
                 if (cd8.fastCheck.exists(666894336)) {
                     flag5 = true;
                 } else {
-                    cd8._setCd(666894336, value8, false, null);
+                    cd8._setF(666894336, value8, true, null);
                     flag5 = false;
                 }
                 if (!flag5) {
@@ -757,7 +757,7 @@ class HookChainTimeKeeper extends Process {
             if (cd2.fastCheck.exists(771751936)) {
                 flag2 = true;
             } else {
-                cd2._setCd(771751936, value8, false, null);
+                cd2._setF(771751936, value8, true, null);
                 flag2 = false;
             }
             flag = !flag2;

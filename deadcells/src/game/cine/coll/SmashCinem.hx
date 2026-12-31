@@ -18,8 +18,8 @@ class SmashCinem extends KeyframesCinematic {
     public var endCb: (Void -> Void);
     public var clb: ControlLabel;
     public var waitForActionFrame: Array<Int>;
-    public var speechSfxDeck: RandDeck;
-    public var kickSfxDeck: RandDeck;
+    public var speechSfxDeck: RandDeck<hxd.res.Sound>;
+    public var kickSfxDeck: RandDeck<hxd.res.Sound>;
     public var cs: CollectorSaying;
     public var isEnding: Bool;
     public var painTexts: Array<String>;
@@ -174,7 +174,7 @@ class SmashCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(855638016)) {
             flag = true;
         } else {
-            cd2._setCd(855638016, topFrames, false, null);
+            cd2._setF(855638016, topFrames, true, null);
             flag = false;
         }
         if (!flag && !this.cd.fastCheck.exists(33554432)) {
@@ -274,7 +274,7 @@ class SmashCinem extends KeyframesCinematic {
                         this.delayer.addS("newText", () -> this.setText(this.painTexts.splice(Std.random(this.painTexts.length), 1)[0]), 0.1);
                     }
                     var kickCd = this.cd;
-                    kickCd._setCd(33554432, 0.2 * this.cd.baseFps, false, null);
+                    kickCd._setF(33554432, 0.2 * this.cd.baseFps, true, null);
                     _tween = this.tw.create_(function(): Dynamic { return this.shake; }, function(_setV: Dynamic): Void { this.shake = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
                 }
             }
@@ -297,7 +297,7 @@ class SmashCinem extends KeyframesCinematic {
         if (cd2.fastCheck.exists(209715200)) {
             flag = true;
         } else {
-            cd2._setCd(209715200, value, false, null);
+            cd2._setF(209715200, value, true, null);
             flag = false;
         }
         if (!flag) {

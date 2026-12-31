@@ -164,7 +164,7 @@ class ChallengeGuy extends en.inter.Npc {
         var user: User = (this._level == null ? null : this._level.game.user);
         user.story.incNpcProgress(this.npcId);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, 300.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },null,0.0, null,300.0);
         var user2: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(user2.story.getNpcProgress(this.npcId), Int);
         super.closeAllSays();

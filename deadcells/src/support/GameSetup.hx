@@ -7,7 +7,7 @@ class GameSetup {
     public static function run(sourceRoots:Array<String>):Void {
         // Where the original build inlined library code into the game, the
         // decompiled code touches private library members directly.
-        var access = [for (pack in ["cdb", "h2d", "h3d", "hxbit", "hxd", "hxsl", "sdl", "spine"]) '@:access($pack)'].join(" ");
+        var access = [for (pack in ["cdb", "h2d", "h3d", "hxbit", "hxd", "hxsl", "libs", "sdl", "spine"]) '@:access($pack)'].join(" ");
         Compiler.addGlobalMetadata("", access, true);
 
         if (Context.defined("deadcells_no_steam"))

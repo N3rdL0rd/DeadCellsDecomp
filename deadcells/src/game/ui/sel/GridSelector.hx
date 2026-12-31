@@ -393,10 +393,10 @@ class GridSelector extends Process {
         var tweenTime: Float = (this.disableNextScrollTween ? 0.0 : this.scrollTweenTime);
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperItem.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.wrapperItem.y; },function(_setV: Dynamic) {
         var arg0WrapperItem: h2d.Object = this.wrapperItem;
         arg0WrapperItem.y = cast(_setV, Float);
-    }, null, finalY, tweenTime * 1000.0);
+    },null,finalY, null,tweenTime * 1000.0);
         var scrollerRatio: Float = (finalY - upperMargin) / (minY - upperMargin);
         var sliderScroller: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
@@ -408,10 +408,10 @@ class GridSelector extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var value: Float = (boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * scrollerRatio;
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+        _tween = tw3.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + Std.int(value), tweenTime * 1000.0);
+    },null,boxScrollerY + Std.int(value), null,tweenTime * 1000.0);
         if (this.disableNextScrollTween) {
             this.disableNextScrollTween = false;
         }
@@ -652,11 +652,11 @@ class GridSelector extends Process {
             if (isPressed) {
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(159383552, 0.3 * this.cd.baseFps, false, null);
+                cd2._setF(159383552, 0.3 * this.cd.baseFps, true, null);
             }
             var cd3: Cooldown = this.cd;
             var rtTimer = this.cd;
-            cd3._setCd(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * rtTimer.baseFps, false, null);
+            cd3._setF(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * rtTimer.baseFps, true, null);
         }
     }
 

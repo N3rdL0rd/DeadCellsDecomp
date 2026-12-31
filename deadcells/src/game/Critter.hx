@@ -61,7 +61,7 @@ class Critter {
     public function init(): Void {
         var cd2: Cooldown = this.cd;
         cd2.cdList = new Array();
-        cd2.fastCheck = new haxe.ds.IntMap<Dynamic>();
+        cd2.fastCheck = new haxe.ds.IntMap<Bool>();
         var levelViewport: Viewport = this.level.viewport;
         var pad: Int = 100;
         var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
@@ -345,7 +345,7 @@ class Critter {
             var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
             var flag: Bool = ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) && ((value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float));
             if (flag) {
-                this.cd._setCd(356515840, this.onScreenPersistenceS * this.cd.baseFps, false, null);
+                this.cd._setF(356515840, this.onScreenPersistenceS * this.cd.baseFps, true, null);
             } else {
                 if (!this.cd.fastCheck.exists(356515840)) {
                     this.onLeaveScreen();

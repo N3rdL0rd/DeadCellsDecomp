@@ -115,7 +115,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1500, null);
@@ -146,7 +146,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var _tween: Tween = Tweenie.inlineL357(game.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
+        var _tween: Tween = game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); },null,0.0, null,600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {

@@ -454,7 +454,7 @@ class GiantDeath4 extends GameCinematic {
         var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossHeadFx.alpha = cast(_setV, Float); };
         fn2 = fn;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 200.0);
+        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,200.0);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
@@ -463,12 +463,12 @@ class GiantDeath4 extends GameCinematic {
         var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossJawsFx.alpha = cast(_setV, Float); };
         fn2 = fn;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 200.0);
+        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,200.0);
     }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(813694976, 1.5 * this.cd.baseFps, false, null);
+        arg0Cd._setF(813694976, 1.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
@@ -477,7 +477,7 @@ class GiantDeath4 extends GameCinematic {
         var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossGlobalFx.alpha = cast(_setV, Float); };
         fn2 = fn;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 1.0, 1500.0);
+        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,1500.0);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
@@ -489,7 +489,7 @@ class GiantDeath4 extends GameCinematic {
         arg0BossGlobalFx.scaleX = cast(_setV, Float);
         };
         fn2 = fn;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 4.0, 1500.0);
+        var _tween: Tween = arg0Tw.create_(boss,fn2,null,4.0, null,1500.0);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
@@ -501,7 +501,7 @@ class GiantDeath4 extends GameCinematic {
         arg0BossGlobalFx.scaleY = cast(_setV, Float);
         };
         fn2 = fn;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, boss, fn2, null, 4.0, 1500.0);
+        var _tween: Tween = arg0Tw.create_(boss,fn2,null,4.0, null,1500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);
@@ -600,7 +600,7 @@ class GiantDeath4 extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.fastCheck.exists(813694976)) {
-            var r: Float = Cooldown.inlineL215(1.0, this.cd, 813694976);
+            var r: Float = (1.0 - this.cd._getRatio(813694976));
             this.boss.fxChargeBulletGrid(this.boss.__uid, this.boss.spr.x, this.boss.spr.y, 128.0, r, 16737860);
         }
     }

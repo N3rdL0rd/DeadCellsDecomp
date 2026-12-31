@@ -17,9 +17,9 @@ import shader.Foggy;
 import shader.GlowKey;
 
 class Ossuary extends BiomeDisp {
-    public var frontBodyDeck: RandDeck;
-    public var backBodyDeck: RandDeck;
-    public var spikeDeck: RandDeck;
+    public var frontBodyDeck: RandDeck<h2d.Tile>;
+    public var backBodyDeck: RandDeck<h2d.Tile>;
+    public var spikeDeck: RandDeck<h2d.Tile>;
     public var glowShader: GlowKey;
     public var sbBodySmoke: HSpriteBatch;
 

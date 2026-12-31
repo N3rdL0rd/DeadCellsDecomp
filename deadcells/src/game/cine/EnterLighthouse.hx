@@ -5,7 +5,7 @@ import level.LevelTypes.Marker;
 import level.Room;
 import libs.Process;
 import libs.heaps.slib.HSprite;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
@@ -165,7 +165,7 @@ class EnterLighthouse extends GameCinematic {
         }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
-        this.cd._setCd(528482304, 5.0 * this.cd.baseFps, false, null);
+        this.cd._setF(528482304, 5.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
@@ -232,7 +232,7 @@ class EnterLighthouse extends GameCinematic {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setCd(570425344, value, false, null);
+                cd2._setF(570425344, value, true, null);
                 flag = false;
             }
             if (!flag) {

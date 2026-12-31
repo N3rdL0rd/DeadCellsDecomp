@@ -139,7 +139,7 @@ class Cliff extends level.LevelStruct {
         var target: RoomNode;
         var lr: RoomNode;
         if (lore.room == "CliffGardenerBench") {
-            target = this.rng.arrayPick((cast this.benchLoreHost : Array<Dynamic>));
+            target = this.rng.arrayPick(cast this.benchLoreHost);
             if (target == null) {
                 throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
             }
@@ -147,7 +147,7 @@ class Cliff extends level.LevelStruct {
             lr.addBefore(target, null).addFlag(RoomFlag.Outside);
         } else {
             if (structMode == 2) {
-                target = this.rng.arrayPick((cast this.zDoorHost : Array<Dynamic>));
+                target = this.rng.arrayPick(cast this.zDoorHost);
                 if (target == null) {
                     throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
                 }

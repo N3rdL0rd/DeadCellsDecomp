@@ -487,7 +487,7 @@ class BeholderTtcl extends en.Mob {
             }
             this.isStrokeAttk = true;
             var tw2: Tweenie = this.tw;
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprScaleY; }, function(this__in: Dynamic): Void { this.sprScaleY = cast(this__in, Float); }, null, 1.0, 50.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; },function(this__in: Dynamic): Void { this.sprScaleY = cast(this__in, Float); },null,1.0, null,50.0);
             var lockAiAfter2: Float = inf.lockAiAfter;
             this.lockAiS(lockAiAfter2 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) + 0.5);
             this.hei = this.heiC * 24;
@@ -756,11 +756,11 @@ class BeholderTtcl extends en.Mob {
             }
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
-            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
                 return this.sprScaleY;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this.sprScaleY = cast(_setV, Float);
-            }, null, 1.0, 50.0);
+            },null,1.0, null,50.0);
             this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
             var dir: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {

@@ -394,11 +394,11 @@ class BossRushMode {
             result = list2;
         } else {
             if (this.length == tool.bossRush.BossRushModeLength.Short) {
-                result.push(this.rseed.arrayPick((cast list2 : Array<Dynamic>)));
+                result.push(this.rseed.arrayPick(cast list2));
             } else {
                 if (this.length == tool.bossRush.BossRushModeLength.Long) {
                     for (i in 0...data.longModeLength) {
-                        result.push(this.rseed.arraySplice((cast array : Array<Dynamic>)));
+                        result.push(this.rseed.arraySplice(cast array));
                     }
                 }
             }
@@ -415,7 +415,7 @@ class BossRushMode {
             return "BossRushHUB";
         }
         if (!this.get_isCustomRoute()) {
-            this.nextBossRushData = this.rseed.arraySplice((cast this.currentStageBosses : Array<Dynamic>));
+            this.nextBossRushData = this.rseed.arraySplice(cast this.currentStageBosses);
         } else {
             this.nextBossRushData = this.currentStageBosses.shift();
         }

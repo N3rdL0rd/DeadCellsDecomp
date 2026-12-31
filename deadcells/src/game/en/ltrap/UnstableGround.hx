@@ -4,7 +4,7 @@ package en.ltrap;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -96,7 +96,7 @@ class UnstableGround extends en.LevelTrap {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
         var tw3: Tweenie = this.tw;
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw3.create_(function(): Dynamic { return this.spr.alpha; },function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         this.visible = true;
         var la: level.LevelAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();

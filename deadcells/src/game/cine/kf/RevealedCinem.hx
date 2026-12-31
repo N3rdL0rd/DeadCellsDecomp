@@ -23,7 +23,7 @@ class RevealedCinem extends KeyframesCinematic {
         _tween.end(function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); }, cast 1, 0.0, 500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; },function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); },cast 1,0.0, null,500.0);
         Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_king_body", null), null);
         if (onStarted != null) {
             onStarted();
@@ -45,11 +45,11 @@ class RevealedCinem extends KeyframesCinematic {
     public override function onEnd(): Void {
         this.endMask.set_visible(true);
         var tw2: Tweenie = Main.ME.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic {
+        var _tween: Tween = tw2.create_(function(): Dynamic {
             return this.endMask.alpha;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             this.endMask.alpha = cast(_setV, Float);
-        }, cast 0, 1.0, 1500.0);
+        },cast 0,1.0, null,1500.0);
         _tween.end(function() {
         this.destroyed = true;
         new Revealed();
@@ -64,7 +64,7 @@ class RevealedCinem extends KeyframesCinematic {
             this.delayer.addS(null, function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(587202560, 0.2 * this.cd.baseFps, false, null);
+        arg0Cd._setF(587202560, 0.2 * this.cd.baseFps, true, null);
         this.shake = 0.0;
     }, 3.55);
         }

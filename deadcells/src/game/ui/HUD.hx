@@ -11,7 +11,7 @@ import libs.heaps.HParticle.ParticlePool;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.FlowBox;
@@ -2512,7 +2512,7 @@ class HUD extends Process {
             if (cd2.fastCheck.exists(725614592)) {
                 flag = true;
             } else {
-                cd2._setCd(725614592, value2, false, null);
+                cd2._setF(725614592, value2, true, null);
                 flag = false;
             }
             if (!flag) {
@@ -2552,7 +2552,7 @@ class HUD extends Process {
             if (cd3.fastCheck.exists(729808896)) {
                 flag3 = true;
             } else {
-                cd3._setCd(729808896, cdBaseFps, false, null);
+                cd3._setF(729808896, cdBaseFps, true, null);
                 flag3 = false;
             }
             if (!flag3 && this.game.curLevel != null) {

@@ -36,7 +36,7 @@ class ClockTower extends level.LevelStruct {
                 deadEnds.push(item);
             }
         }
-        this.createNode(null, "CT_Key", null, null).addAfter(this.rng.arrayPick((cast deadEnds : Array<Dynamic>)), null);
+        this.createNode(null, "CT_Key", null, null).addAfter(this.rng.arrayPick(cast deadEnds), null);
         return this.nodes.get("start");
     }
 
@@ -91,7 +91,7 @@ class ClockTower extends level.LevelStruct {
             }
         }
         if (all.length > 0) {
-            this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick((cast all : Array<Dynamic>)), null);
+            this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick(cast all), null);
         }
         all = ([] : Array<RoomNode>);
         for (item3 in this.all) {
@@ -100,7 +100,7 @@ class ClockTower extends level.LevelStruct {
             }
         }
         if (all.length > 0) {
-            this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick((cast all : Array<Dynamic>)), null);
+            this.createNode(null, "CT_VSpacer", null, null).addBefore(this.rng.arrayPick(cast all), null);
         }
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item4 in this.all) {
@@ -108,7 +108,7 @@ class ClockTower extends level.LevelStruct {
                 targets.push(item4);
             }
         }
-        this.createNode(null, "CT_BellTreasure", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        this.createNode(null, "CT_BellTreasure", null, null).addBefore(this.rng.arrayPick(cast targets), null);
         super.addRooms("Combat", null, 46, 3, "start", "exit", null);
         for (r1 in this.importants) {
             this.createNode("Combat", null, 46, null).addBefore(null, r1);
@@ -120,10 +120,10 @@ class ClockTower extends level.LevelStruct {
             }
         }
         var branchFirstRooms: Array<RoomNode> = roomNodes;
-        var n: RoomNode = this.rng.arraySplice((cast branchFirstRooms : Array<Dynamic>));
+        var n: RoomNode = this.rng.arraySplice(cast branchFirstRooms);
         var t: RoomNode = this.createNode(null, "CT_TeleportDoor", null, null).addBefore(n, null);
         this.createNode("Combat", null, 46, null).addAfter(t, null);
-        n = this.rng.arraySplice((cast branchFirstRooms : Array<Dynamic>));
+        n = this.rng.arraySplice(cast branchFirstRooms);
         t = this.createNode(null, "CT_TeleportDoor", null, null).addBefore(n, null);
         this.createNode("Combat", null, 46, null).addAfter(t, null);
         for (r in branchFirstRooms) {
@@ -151,7 +151,7 @@ class ClockTower extends level.LevelStruct {
                 roomNodes.push(item);
             }
         }
-        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
+        return rng.arrayPick(cast roomNodes);
     }
 
     public override function createNode(type: String, templateId: String, group: Null<Int>, id: String): RoomNode {
@@ -206,7 +206,7 @@ class ClockTower extends level.LevelStruct {
             }
         }
         var crosses: Array<RoomNode> = roomNodes2;
-        r = this.rng.arraySplice((cast crosses : Array<Dynamic>));
+        r = this.rng.arraySplice(cast crosses);
         var upDone: Bool = false;
         var c: RoomNode;
         for (c_it in (cast r.children : Array<RoomNode>)) {

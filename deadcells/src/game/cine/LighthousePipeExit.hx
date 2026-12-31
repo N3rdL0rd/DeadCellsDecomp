@@ -62,7 +62,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+            curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 800, null);
@@ -170,7 +170,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+            curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
@@ -214,7 +214,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+            curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);
@@ -259,7 +259,7 @@ class LighthousePipeExit extends GameCinematic {
         var fn: (Void -> Float);
         fn = function(): Dynamic { return e.volume; };
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
+        var _tween: Tween = tw2.create_(fn,function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); },null,0.0, null,fadeOutS * 1000.0);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {
@@ -268,7 +268,7 @@ class LighthousePipeExit extends GameCinematic {
         bytes.setF64(0 << 3, (hom3.cy + hom3.yr) * 24.0);
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hy[0]; }, function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); }, null, y, ms);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hy[0]; },function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); },null,y, null,ms);
         var t: Tween = _tween;
         _tween.onUpdate = () -> {
         var hom2: en.Homunculus = this.hom;

@@ -1090,7 +1090,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         viewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Pkg_libs_Cooldown = viewport.cd;
-        cd2._setCd(159383552, viewport.cd.baseFps, false, null);
+        cd2._setF(159383552, viewport.cd.baseFps, true, null);
         this.tpOnion((tcx + txr) * 24.0, (tcy + tyr) * 24.0);
         var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
         var previousEyeY: Float = this.owner.get_headY();

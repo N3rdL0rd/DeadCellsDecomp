@@ -376,7 +376,7 @@ class DookuArena extends DynamicBiomeDisp {
                 super.renderParallax(null, p);
             }
             var cd2: Cooldown = this.cd;
-            cd2._setCd(658505728, 5.0 * this.cd.baseFps, false, null);
+            cd2._setF(658505728, 5.0 * this.cd.baseFps, true, null);
             var getCdObject: CdInst = this.cd._getCdObject(658505728);
             if (getCdObject == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
@@ -532,17 +532,17 @@ class DookuArena extends DynamicBiomeDisp {
             this.intensityTween.endWithoutCallbacks();
             var baseIntensity: Float = this.level.scroller.lightningAmount;
             var tw2: Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, baseIntensity, 1.0, 0.2 * (1.0 - baseIntensity) * 1000.0);
+            _tween = tw2.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },baseIntensity,1.0, null,0.2 * (1.0 - baseIntensity) * 1000.0);
             this.intensityTween = _tween;
         } else {
             var tw3: Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            _tween = tw3.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },cast 0,1.0, null,200.0);
             this.intensityTween = _tween;
         }
         this.intensityTween.onEnd = function() {
         var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, 600.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },cast 1,0.0, null,600.0);
         this.intensityTween = _tween;
     };
         var i: Int = 0;
@@ -616,10 +616,10 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(654311424 | (thunderDepth & 4194303), (thunderDepth + 1) * 0.6 * this.cd.baseFps, false, () -> {
+        cd2._setF(654311424 | (thunderDepth & 4194303), (thunderDepth + 1) * 0.6 * this.cd.baseFps, true, () -> {
             var volume: Float = 1.0 - thunderDepth * 0.1;
             if (volume > 0.0) {
-                var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
+                var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
                 var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
                 var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxThunderLowPass"));
                 var values: Array<Float> = (info == null ? null : info.value0);
@@ -805,7 +805,7 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setCd(650117120, forS * this.cd.baseFps, false, null);
+        cd2._setF(650117120, forS * this.cd.baseFps, true, null);
         var getCdObject: CdInst = this.cd._getCdObject(650117120);
         if (getCdObject == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';

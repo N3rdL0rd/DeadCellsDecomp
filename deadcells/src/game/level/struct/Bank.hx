@@ -75,7 +75,7 @@ class Bank extends level.LevelStruct {
                 roomNodes.push(item);
             }
         }
-        r = createNode2.branchTo(rng10.arraySplice((cast roomNodes : Array<Dynamic>)), null);
+        r = createNode2.branchTo(rng10.arraySplice(cast roomNodes), null);
         if (this.rng.rand() < 0.5) {
             super.createTeleportBefore(r, null);
         } else {
@@ -154,7 +154,7 @@ class Bank extends level.LevelStruct {
                 roomNodes2.push(item2);
             }
         }
-        this.miStart = createNode3.branchTo(rng21.arraySplice((cast roomNodes2 : Array<Dynamic>)), null);
+        this.miStart = createNode3.branchTo(rng21.arraySplice(cast roomNodes2), null);
         super.createNode("Treasure", "MI_Treasure", 111, "MI_treasure").addAfter(null, "MI_start").addFlag(RoomFlag.DarkRoom);
         super.createNode(null, "MI_Exit", 111, "MI_end").addAfter(null, "MI_treasure").addFlag(RoomFlag.DarkRoom);
         super.createTeleportBefore(this.miStart, null);
@@ -180,7 +180,7 @@ class Bank extends level.LevelStruct {
                     roomNodes3.push(item3);
                 }
             }
-            addGenData2.branchTo(rng9.arraySplice((cast roomNodes3 : Array<Dynamic>)), null);
+            addGenData2.branchTo(rng9.arraySplice(cast roomNodes3), null);
         } else {
             if (shopRand < 0.66) {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
@@ -193,7 +193,7 @@ class Bank extends level.LevelStruct {
                         roomNodes4.push(item4);
                     }
                 }
-                addGenData3.branchTo(rng24.arraySplice((cast roomNodes4 : Array<Dynamic>)), null);
+                addGenData3.branchTo(rng24.arraySplice(cast roomNodes4), null);
             } else {
                 super.createNode("Shop", null, null, "shopFloor1").addBefore(null, "floor1End");
                 super.createNode("Shop", null, null, "shopFloor2").branchBetween("startFloor2", "floor2End", null, "crossFloor2Shop");
@@ -205,7 +205,7 @@ class Bank extends level.LevelStruct {
                         roomNodes5.push(item5);
                     }
                 }
-                addGenData4.branchTo(rng25.arraySplice((cast roomNodes5 : Array<Dynamic>)), null);
+                addGenData4.branchTo(rng25.arraySplice(cast roomNodes5), null);
             }
         }
     }
@@ -281,7 +281,7 @@ class Bank extends level.LevelStruct {
                 roomNodes.push(item);
             }
         }
-        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
+        return rng.arrayPick(cast roomNodes);
     }
 
     public override function allowLoreRoomBefore(r: RoomNode): Bool {

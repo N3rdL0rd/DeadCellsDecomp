@@ -849,7 +849,7 @@ class Homunculus extends Entity {
                             super.bump(0.0, 0.5, null);
                             var viewport2: Viewport = this._level.viewport;
                             var cd2: Cooldown = viewport2.cd;
-                            cd2._setCd(226492416, 0.4 * viewport2.cd.baseFps, false, null);
+                            cd2._setF(226492416, 0.4 * viewport2.cd.baseFps, true, null);
                         } else {
                             super.bump(-this.dir * 0.25, 0.0, null);
                             var host=this;                        var dir: Int = (host.dir * -1 >= 0 ? 1 : -1);
@@ -933,7 +933,7 @@ class Homunculus extends Entity {
                 super.bump(0.0, 0.8, null);
                 var viewport3: Viewport = this._level.viewport;
                 var cd12: Cooldown = viewport3.cd;
-                cd12._setCd(226492416,0.5*viewport3.cd.baseFps,false,null);
+                cd12._setF(226492416,0.5*viewport3.cd.baseFps, true,null);
             }
             var flag14: Bool;
             flag14 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));

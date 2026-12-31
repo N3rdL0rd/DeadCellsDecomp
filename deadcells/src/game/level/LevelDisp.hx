@@ -1644,7 +1644,7 @@ class LevelDisp extends Process {
         return t;
     }
 
-    public function hfill(group: StaticGeometryGroup, deck: RandDeck, cx: Int, cy: Int, cwid: Int, density: Float = 1.0): Void {
+    public function hfill(group: StaticGeometryGroup, deck: RandDeck<h2d.Tile>, cx: Int, cy: Int, cwid: Int, density: Float = 1.0): Void {
         var targetWid: Int = cwid * 24;
         var curWid: Int = 0;
         var tiles: Array<{ var t: h2d.Tile; var w: Int; }> = ([] : Array<{ var t: h2d.Tile; var w: Int; }>);

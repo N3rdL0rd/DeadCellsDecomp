@@ -514,7 +514,7 @@ class Distillery extends BiomeDisp {
         if (fittingTiles.length == 0) {
             return null;
         }
-        return this.rng.arrayPick((cast fittingTiles : Array<Dynamic>));
+        return this.rng.arrayPick(cast fittingTiles);
     }
 
     public function parsePlatform(cx: Int, cy: Int, width: Int, minWidth: Int, minHeight: Int): Void {
@@ -959,7 +959,7 @@ class Distillery extends BiomeDisp {
             if (cd2.fastCheck.exists(448790528)) {
                 flag2 = true;
             } else {
-                cd2._setCd(448790528, value, false, null);
+                cd2._setF(448790528, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -967,7 +967,7 @@ class Distillery extends BiomeDisp {
             flag = false;
         }
         if (flag) {
-            var point: { var r: Float; var x: Float; var y: Float; } = this.rng.arrayPick((cast onScreen : Array<Dynamic>));
+            var point: { var r: Float; var x: Float; var y: Float; } = this.rng.arrayPick(cast onScreen);
             var name: String = "fxDistillerySmoke";
             var rng5: Rand = this.rng;
             var seed2: Float = (rng5.seed * 16807.0) % 2147483647.0;

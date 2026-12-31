@@ -6,7 +6,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Delayer;
 import libs.heaps.slib.AnimManager;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -103,7 +103,7 @@ class HomunculusAnal extends GameCinematic {
         var cdInst2: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(226492416, curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(226492416, curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
@@ -188,7 +188,7 @@ class HomunculusAnal extends GameCinematic {
         if (cd2.fastCheck.exists(230686720)) {
             flag = true;
         } else {
-            cd2._setCd(230686720, value6, false, null);
+            cd2._setF(230686720, value6, true, null);
             flag = false;
         }
         if (!flag) {
@@ -304,7 +304,7 @@ class HomunculusAnal extends GameCinematic {
         if (cd3.fastCheck.exists(234881024)) {
             flag2 = true;
         } else {
-            cd3._setCd(234881024, value28, false, null);
+            cd3._setF(234881024, value28, true, null);
             flag2 = false;
         }
         if (!flag2) {

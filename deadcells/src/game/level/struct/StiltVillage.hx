@@ -22,15 +22,15 @@ class StiltVillage extends level.LevelStruct {
         super.createExit("T_ClockTower", "SVEnd", null, "end").set_parent(createNode3);
         var pos: Array<RoomNode> = [super.getId("mid"), super.getId("end")];
         Lib.shuffleArray((cast pos : Array<Dynamic>), this.rng.random);
-        this.createLargeBuildingBefore(this.rng.arraySplice((cast pos : Array<Dynamic>)), 1, super.createNode("Combat", null, 31, null));
-        this.createLargeBuildingBefore(this.rng.arraySplice((cast pos : Array<Dynamic>)), 0, super.createNode("Treasure", null, 31, null));
+        this.createLargeBuildingBefore(this.rng.arraySplice(cast pos), 1, super.createNode("Combat", null, 31, null));
+        this.createLargeBuildingBefore(this.rng.arraySplice(cast pos), 0, super.createNode("Treasure", null, 31, null));
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in this.all) {
             if (item.group == 28 || item.uid == "end") {
                 targets.push(item);
             }
         }
-        super.createNode("Combat", null, 27, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 27, null).addBefore(this.rng.arrayPick(cast targets), null);
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item2 in this.all) {
             if (item2.rType == "Combat" && (item2.group == 28 || item2.group == 29 || item2.group == 30 || item2.group == 31 || item2.group == 27)) {
@@ -46,7 +46,7 @@ class StiltVillage extends level.LevelStruct {
                 before.push(item3);
             }
         }
-        var r: RoomNode = this.rng.arrayPick((cast before : Array<Dynamic>));
+        var r: RoomNode = this.rng.arrayPick(cast before);
         allZDoors.remove(r);
         this.addBuildingContent(r, 1, super.createNode(null, "SVInteriorKey1", null, null), ZDoorContentClue.CKey);
         var after: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -56,10 +56,10 @@ class StiltVillage extends level.LevelStruct {
                 after.push(item4);
             }
         }
-        var r2: RoomNode = this.rng.arraySplice((cast after : Array<Dynamic>));
+        var r2: RoomNode = this.rng.arraySplice(cast after);
         allZDoors.remove(r2);
         this.addBuildingContent(r2, 1, super.createNode(null, "SVInteriorKey2", null, null), ZDoorContentClue.CKey);
-        var r3: RoomNode = this.rng.arraySplice((cast after : Array<Dynamic>));
+        var r3: RoomNode = this.rng.arraySplice(cast after);
         allZDoors.remove(r3);
         var n: RoomNode = super.createNode("TeleportGate", null, 32, null);
         super.createExit("T_Crypt", "SVInteriorExit", null, null).set_parent(n);
@@ -74,12 +74,12 @@ class StiltVillage extends level.LevelStruct {
             createExit.set_parent(cliffExit);
             super.createNode("EntranceTeleport", null, null, null).set_parent(createExit);
         }
-        this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 2, super.createNode("MultiTreasure", null, null, null), ZDoorContentClue.CTreasure);
-        this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null), ZDoorContentClue.CShop);
-        this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
+        this.addBuildingContent(this.rng.arraySplice(cast allZDoors), 2, super.createNode("MultiTreasure", null, null, null), ZDoorContentClue.CTreasure);
+        this.addBuildingContent(this.rng.arraySplice(cast allZDoors), 0, super.createNode("Shop", null, null, null), ZDoorContentClue.CShop);
+        this.addBuildingContent(this.rng.arraySplice(cast allZDoors), 0, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
         for (node in super.createCursedChestNodes(0.1)) {
             var zRoom: RoomNode;
-            zRoom = this.rng.arraySplice((cast allZDoors : Array<Dynamic>));
+            zRoom = this.rng.arraySplice(cast allZDoors);
             if (zRoom != null) {
                 this.addBuildingContent(zRoom, 1, node, ZDoorContentClue.CCursed);
             }
@@ -97,11 +97,11 @@ class StiltVillage extends level.LevelStruct {
         }
         super.createNode("Combat", null, 29, null).addBefore(tr, null).addToList(parts, null);
         if (topContent != null) {
-            topContent.setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice((cast parts : Array<Dynamic>)), null);
+            topContent.setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice(cast parts), null);
         }
-        super.createNode("Teleport", null, 31, null).setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice((cast parts : Array<Dynamic>)), null);
+        super.createNode("Teleport", null, 31, null).setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice(cast parts), null);
         if (parts.length >= 2) {
-            super.createNode("Teleport", null, 31, null).setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice((cast parts : Array<Dynamic>)), null);
+            super.createNode("Teleport", null, 31, null).setConstraint(LinkConstraint.UpOnly).branchTo(this.rng.arraySplice(cast parts), null);
         }
     }
 
@@ -113,7 +113,7 @@ class StiltVillage extends level.LevelStruct {
                 targets.push(item);
             }
         }
-        super.createRunicZDoor(27, super.createNode("Treasure", null, null, null), 1, null, null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        super.createRunicZDoor(27, super.createNode("Treasure", null, null, null), 1, null, null, null, null).addBefore(this.rng.arrayPick(cast targets), null);
     }
 
     public function addBuildingContent(bn: RoomNode, combatRooms: Int, content: RoomNode, clue: ZDoorContentClue): Void {
@@ -186,7 +186,7 @@ class StiltVillage extends level.LevelStruct {
                 all.push(item);
             }
         }
-        return this.rng.arrayPick((cast all : Array<Dynamic>));
+        return this.rng.arrayPick(cast all);
     }
 
     public override function getInsideLoreRoomSpot(): RoomNode {
@@ -197,7 +197,7 @@ class StiltVillage extends level.LevelStruct {
                 roomNodes.push(item);
             }
         }
-        return rng.arrayPick((cast roomNodes : Array<Dynamic>));
+        return rng.arrayPick(cast roomNodes);
     }
 
     public override function finalize(): Void {

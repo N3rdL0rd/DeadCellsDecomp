@@ -26,7 +26,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Cinematic;
 import libs.misc.Lib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import steam.Api;
@@ -681,7 +681,7 @@ class Game extends Process implements hxbit.Serializable {
                     flag2 = true;
                 } else {
                     var value4: Float;
-                    cd2._setCd(255852544, value3, false, null);
+                    cd2._setF(255852544, value3, true, null);
                     flag2 = false;
                 }
                 if (!flag2) {
@@ -1272,7 +1272,7 @@ class Game extends Process implements hxbit.Serializable {
                     var cd3: Cooldown;
                     cd3 = this.cd;
                     var value8: Float;
-                    cd3._setCd(251658240, (cast 20) * this.cd.baseFps, false, null);
+                    cd3._setF(251658240, (cast 20) * this.cd.baseFps, true, null);
                 }
                 if (this.cd.fastCheck.exists(251658240)) {
                     var getCdObject2: CdInst;
@@ -1757,7 +1757,7 @@ class Game extends Process implements hxbit.Serializable {
             rseed.seed = seed;
             count += ((Std.int(seed) & 1073741823) : Int) % ((maxVariation + 1) : Int);
             for(_ in 0...count){
-                var chosenMob: Rows.MobRow=rseed.arrayPick((cast cursedMobs : Array<Dynamic>));
+                var chosenMob: Rows.MobRow=rseed.arrayPick(cast cursedMobs);
                 var addedToExistingExtra: Bool = false;
                 for (extra in extras) {
                     if (extra.mobId == chosenMob.id) {
@@ -2247,7 +2247,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.hero != null) {
             if (this.hero.hasSkin(null, "KatanaZero")) {
                 var cd3: Cooldown = this.cd;
-                cd3._setCd(247463936, 0.65 * this.cd.baseFps, false, null);
+                cd3._setF(247463936, 0.65 * this.cd.baseFps, true, null);
                 var getCdObject: CdInst = this.cd._getCdObject(247463936);
                 if (getCdObject == null) {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
@@ -3271,7 +3271,7 @@ class Game extends Process implements hxbit.Serializable {
         var value: Float = 1.0 - this.recentSlowMos / 4.0;
         Boot.ME.slowMo(durationS * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)), spd, false, false);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(88080384, 3.0 * this.cd.baseFps, false, null);
+        cd2._setF(88080384, 3.0 * this.cd.baseFps, true, null);
         if (this.recentSlowMos < 4) {
             this.recentSlowMos++;
         }
@@ -3376,7 +3376,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (this.recentSlowMos > 0 && !this.cd.fastCheck.exists(88080384)) {
             this.recentSlowMos--;
-            this.cd._setCd(88080384, 0.7 * this.cd.baseFps, false, null);
+            this.cd._setF(88080384, 0.7 * this.cd.baseFps, true, null);
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
         if (!(!controller2.isInputLocked() && controller2.parent.keyIsDown(17)) && ({ var access: tool.Controller.ControllerAccess = this.controller; !access.isInputLocked() && access.parent.keyIsPressed(112); })) {

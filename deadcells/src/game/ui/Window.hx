@@ -152,12 +152,12 @@ class Window extends Process {
         if (cd2.fastCheck.exists(750780416)) {
             flag = true;
         } else {
-            cd2._setCd(750780416, value, false, null);
+            cd2._setF(750780416, value, true, null);
             flag = false;
         }
         if (!flag) {
             var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int), this.win, null);
-            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 300);
+            var _tween: Tween = this.tw.create_(function(): Dynamic { return this.root.alpha; },function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); },null,0.0, null,cast 300);
             _tween.end(this.destroy);
         }
     }

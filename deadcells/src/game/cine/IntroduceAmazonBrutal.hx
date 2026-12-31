@@ -74,7 +74,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
             this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
@@ -98,7 +98,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
             this.cm.__add(function() {
         var tw2: Tweenie = pr.Game.ME.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); },null,0.0, null,600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {

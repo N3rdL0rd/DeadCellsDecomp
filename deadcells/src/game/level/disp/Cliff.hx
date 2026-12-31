@@ -24,7 +24,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.heaps.slib.TileFlipMode;
 import libs.misc.Color;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.tilemap.Compare;
@@ -541,7 +541,7 @@ class Cliff extends DynamicBiomeDisp {
                                 if (cd2.fastCheck.exists(n5)) {
                                     flag3 = true;
                                 } else {
-                                    cd2._setCd(n5, value, false, null);
+                                    cd2._setF(n5, value, true, null);
                                     flag3 = false;
                                 }
                                 if (!flag3) {
@@ -579,8 +579,8 @@ class Cliff extends DynamicBiomeDisp {
             var soluce: en.inter.zdoor.CliffRuneCombo = this.level.getCliffEnigmaAnswer();
             var tileName1: String = "roofFabric_rune" + (soluce == en.inter.zdoor.CliffRuneCombo.BC ? "2" : "1");
             var tileName2: String = "roofFabric_rune" + (soluce == en.inter.zdoor.CliffRuneCombo.AB ? "2" : "3");
-            var zoneFlagHint1: DecoZone = this.rng.arraySplice((cast decoZones : Array<Dynamic>));
-            var zoneFlagHint2: DecoZone = this.rng.arraySplice((cast decoZones : Array<Dynamic>));
+            var zoneFlagHint1: DecoZone = this.rng.arraySplice(cast decoZones);
+            var zoneFlagHint2: DecoZone = this.rng.arraySplice(cast decoZones);
             this.addFabric(zoneFlagHint1, false, tileName1);
             this.addFabric(zoneFlagHint2, false, tileName2);
         }
@@ -662,7 +662,7 @@ class Cliff extends DynamicBiomeDisp {
                 }
             }
             var chosenPlace: { var cx: Int; var nbCuves: Int; };
-            chosenPlace = this.rng.arrayPick((cast possiblePlaces : Array<Dynamic>));
+            chosenPlace = this.rng.arrayPick(cast possiblePlaces);
             if (chosenPlace == null) {
                 continue;
             }
@@ -780,7 +780,7 @@ class Cliff extends DynamicBiomeDisp {
                             if (cd2.fastCheck.exists(n5)) {
                                 flag3 = true;
                             } else {
-                                cd2._setCd(n5, value, false, null);
+                                cd2._setF(n5, value, true, null);
                                 flag3 = false;
                             }
                             if (!flag3) {
@@ -1994,11 +1994,11 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function thunder(index: Int, lowPitch: Bool): Void {
-    this.cd._setCd(427819008 | (index & 4194303), (index + 1) * 0.33 * this.cd.baseFps, false, () -> {
+    this.cd._setF(427819008 | (index & 4194303), (index + 1) * 0.33 * this.cd.baseFps, true, () -> {
         var ratio: Float = this.getCurrentNearBorderRatio();
         var volume: Float = ratio * (1.0 - index * 0.1);
         if (volume > 0.0) {
-            var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
+            var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
             var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
             var inf: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxThunderLowPass"));
             var arr: Array<Float> = (inf == null ? null : inf.value0);

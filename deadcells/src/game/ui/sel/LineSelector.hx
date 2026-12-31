@@ -114,7 +114,7 @@ class LineSelector extends Process {
         this.root.addChild(this.descText);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(25165824, this.cd.baseFps, false, null);
+        cd2._setF(25165824, this.cd.baseFps, true, null);
         this.onResize();
         var tw3: Tweenie = this.tw;
         tw3.terminate_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, false);
@@ -189,22 +189,22 @@ class LineSelector extends Process {
     public function showContent(): Void {
         var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.leftArrow.alpha; }, function(_setV: Dynamic): Void { this.leftArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftArrow.alpha; },function(_setV: Dynamic): Void { this.leftArrow.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         var tw3: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.rightArrow.alpha; }, function(_setV: Dynamic): Void { this.rightArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw3.create_(function(): Dynamic { return this.rightArrow.alpha; },function(_setV: Dynamic): Void { this.rightArrow.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         var tw4: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw4.create_(function(): Dynamic { return this.currentText.alpha; },function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         var tw5: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw5.create_(function(): Dynamic { return this.nameText.alpha; },function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         var tw6: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw6.create_(function(): Dynamic { return this.descText.alpha; },function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         var tw7: Tweenie = this.tw;
 
-        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.wrapperSkin.alpha; }, function(_setV: Dynamic): Void { this.wrapperSkin.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+        _tween = tw7.create_(function(): Dynamic { return this.wrapperSkin.alpha; },function(_setV: Dynamic): Void { this.wrapperSkin.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
         this.onResize();
     }
 
@@ -235,7 +235,7 @@ class LineSelector extends Process {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.currentText.alpha; },function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); },null,1.0, null,200.0);
         this.close();
     }
 
@@ -324,11 +324,11 @@ class LineSelector extends Process {
         if (isPressedDir) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId + 1);
-            this.cd._setCd(25165824, 0.2 * this.cd.baseFps, false, null);
+            this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
             var cdRecv1 = this.cd;
             var cdFps1 = this.cd;
-            cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (this.curId > 0) {
@@ -342,11 +342,11 @@ class LineSelector extends Process {
         if (isPressedDir2) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
             this.updatePos(this.curId - 1);
-            this.cd._setCd(25165824, 0.2 * this.cd.baseFps, false, null);
+            this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
             var cdRecv2 = this.cd;
             var cdFps2 = this.cd;
-            cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
         var isDownDir3: Bool = controller8.isDownDir(11);
@@ -408,7 +408,7 @@ class LineSelector extends Process {
         }
         this.curId = newId;
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperSkin.x; }, function(_setV: Dynamic) { var ws: h2d.Object = this.wrapperSkin; ws.x = cast(_setV, Float); }, null, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.wrapperSkin.x; },function(_setV: Dynamic) { var ws: h2d.Object = this.wrapperSkin; ws.x = cast(_setV, Float); },null,(this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, null,0.2 * speedMult * 1000.0);
         for (i in 0...this.getItemNumber()) {
             var item: { var name: String; var object: h2d.Object; };
             item = this.getItem(i);

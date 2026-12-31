@@ -73,7 +73,7 @@ class ScoreTip extends Process {
             hs2.scaleY = pixelScale;
             this.f.addChild(this.hs);
         }
-        this.cd._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, false, null);
+        this.cd._setF(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, true, null);
     }
 
     public override function onDispose(): Void {

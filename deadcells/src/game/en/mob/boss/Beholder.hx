@@ -215,7 +215,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (ar.length == 0) {
             return this.getSquareRandom(distMin * 0.5);
         }
-        return this.rseed.arrayPick((cast ar : Array<Dynamic>));
+        return this.rseed.arrayPick(cast ar);
     }
 
     public override function setReady(): Void {
@@ -1414,7 +1414,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     cPoints.push(availableSquare);
                 }
             }
-            var spotDest: tool.CPoint = this.rseed.arrayPick((cast cPoints : Array<Dynamic>));
+            var spotDest: tool.CPoint = this.rseed.arrayPick(cast cPoints);
             this.isAttacking = true;
             var eye3: HSprite = this.eye;
                         eye3.set(null, null, 2);
@@ -1512,10 +1512,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cPoints2.length == 0) {
                     destMove = this.getSquareRandom(1.25);
                 } else {
-                    destMove = this.rseed.arrayPick((cast cPoints2 : Array<Dynamic>));
+                    destMove = this.rseed.arrayPick(cast cPoints2);
                 }
             } else {
-                destMove = this.rseed.arrayPick((cast cPoints : Array<Dynamic>));
+                destMove = this.rseed.arrayPick(cast cPoints);
             }
             super.get_mvFly().goto(destMove.cx, destMove.cy);
             var value9: Float;
@@ -1574,7 +1574,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
                 var spotDest: tool.CPoint;
-                spotDest = this.rseed.arrayPick((cast cPoints3 : Array<Dynamic>));
+                spotDest = this.rseed.arrayPick(cast cPoints3);
                 var destX: Float;
                 destX = (spotDest.cx + 0.5) * 24.0;
                 var destY: Float;
@@ -1609,7 +1609,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cPoints.push(availableSquare);
             }
         }
-        var spotDest: tool.CPoint = this.rseed.arrayPick((cast cPoints : Array<Dynamic>));
+        var spotDest: tool.CPoint = this.rseed.arrayPick(cast cPoints);
         var destX: Int = spotDest.cx;
         var destY: Int = spotDest.cy;
         var eye: HSprite = this.eye;
@@ -1748,11 +1748,11 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hasSpikesOut = false;
         this.isAttacking = false;
         this.lastSkillUsed = null;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.radius;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             this.radius = cast(_setV, Float);
-        }, null, 24.0 * this.radiusC, 200.0);
+        },null,24.0 * this.radiusC, null,200.0);
         if (this.bossLevel != 1) {
             this._level.viewport.track(this, null);
             this._level.game.hero.setAffectS(5, 1.1);
@@ -2057,7 +2057,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd3.fastCheck.exists(775946240)) {
                 flag = true;
             } else {
-                cd3._setCd(775946240, value3, false, null);
+                cd3._setF(775946240, value3, true, null);
                 flag = false;
             }
             if (!flag) {
@@ -2077,7 +2077,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (cd4.fastCheck.exists(780140544)) {
                 flag2 = true;
             } else {
-                cd4._setCd(780140544, value4, false, null);
+                cd4._setF(780140544, value4, true, null);
                 flag2 = false;
             }
             if (!flag2) {

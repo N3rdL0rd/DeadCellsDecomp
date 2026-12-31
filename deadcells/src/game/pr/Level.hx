@@ -241,7 +241,7 @@ import ui.hud.MiniMap;
                 n = 4;
                 var bellId: Int = 0;
                 while (n > 0 && allRooms.length > 0) {
-                    r = rseed.arraySplice((cast allRooms : Array<Dynamic>));
+                    r = rseed.arraySplice(cast allRooms);
                     var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
                     for (cx in r.x...r.x + r.wid) {
                         for (cy in r.y...r.y + r.hei) {
@@ -1039,7 +1039,7 @@ import ui.hud.MiniMap;
                     var i: Int = 0;
                     while (i < n) {
                         i++;
-                        var bx: Null<Int> = rseed.arrayPick((cast xs : Array<Dynamic>));
+                        var bx: Null<Int> = rseed.arrayPick(cast xs);
                         (new en.inter.BreakableProp(this, bx, pf.walkY, 0)).init();
                     }
                 }
@@ -3672,7 +3672,7 @@ import ui.hud.MiniMap;
                             if (exists2) {
                                 flag = true;
                             } else {
-                                levelCd._setCd(n32, value7, false, null);
+                                levelCd._setF(n32, value7, true, null);
                                 flag = false;
                             }
                             if (!flag) {
@@ -3687,7 +3687,7 @@ import ui.hud.MiniMap;
                                 var exists3:Bool = e4.level.cd.fastCheck.exists(759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303));
                                 if (!exists3) {
                                     var levelCd4: Cooldown = e4.level.cd;
-                                    {var key:Int=759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);var cd3=e4.level.cd;levelCd4._setCd(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, false, null);}
+                                    {var key:Int=759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);var cd3=e4.level.cd;levelCd4._setF(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
                                     var e4Level15: pr.Level = e4.level;
                                     FlashLight.create(e4Level15, (e4.cx+0.5)*24.0, (e4.cy+0.5)*24.0 - Math.random()*20.0, e4.prevAffect==94?7809494:14823709, 70.0+Math.random()*30.0,1.5+Math.random()*0.5,0.6+Math.random()*0.4,null);
                                 }
@@ -3701,7 +3701,7 @@ import ui.hud.MiniMap;
                             if (exists4) {
                                 flag3 = true;
                             } else {
-                                levelCd5._setCd(n33, value8, false, null);
+                                levelCd5._setF(n33, value8, true, null);
                                 flag3 = false;
                             }
                             if (!flag3) {
@@ -3719,7 +3719,7 @@ import ui.hud.MiniMap;
                             if (exists5) {
                                 flag4 = true;
                             } else {
-                                levelCd7._setCd(n34, value10, false, null);
+                                levelCd7._setF(n34, value10, true, null);
                                 flag4 = false;
                             }
                             if (!flag4) {
@@ -3735,7 +3735,7 @@ import ui.hud.MiniMap;
                             if (exists6) {
                                 flag5 = true;
                             } else {
-                                levelCd9._setCd(n35, value11, false, null);
+                                levelCd9._setF(n35, value11, true, null);
                                 flag5 = false;
                             }
                             if (!flag5) {
@@ -3755,7 +3755,7 @@ import ui.hud.MiniMap;
                             if (exists7) {
                                 flag6 = true;
                             } else {
-                                levelCd11._setCd(n36, value12, false, null);
+                                levelCd11._setF(n36, value12, true, null);
                                 flag6 = false;
                             }
                             if (!flag6) {
@@ -3772,7 +3772,7 @@ import ui.hud.MiniMap;
                             if (exists8) {
                                 flag8 = true;
                             } else {
-                                levelCd13._setCd(n37, value13, false, null);
+                                levelCd13._setF(n37, value13, true, null);
                                 flag8 = false;
                             }
                             if (!flag8) {
@@ -3790,7 +3790,7 @@ import ui.hud.MiniMap;
                             if (exists9) {
                                 flag9 = true;
                             } else {
-                                levelCd15._setCd(n38, value15, false, null);
+                                levelCd15._setF(n38, value15, true, null);
                                 flag9 = false;
                             }
                             if (!flag9) {
@@ -3808,7 +3808,7 @@ import ui.hud.MiniMap;
                         if (exists10) {
                             flag11 = true;
                         } else {
-                            levelCd17._setCd(n39, value16, false, null);
+                            levelCd17._setF(n39, value16, true, null);
                             flag11 = false;
                         }
                         flag10 = !flag11;
@@ -5492,7 +5492,7 @@ import ui.hud.MiniMap;
                     n7++;
                     var l = r.zLinks[0];
                     var pt = r.getMarkerCenter(m);
-                    var rune: en.inter.zdoor.CliffRuneCombo = rseed.arraySplice((cast runes : Array<Dynamic>));
+                    var rune: en.inter.zdoor.CliffRuneCombo = rseed.arraySplice(cast runes);
                     if (rune == null) {
                         break;
                     }
@@ -5890,7 +5890,7 @@ import ui.hud.MiniMap;
                 var fp=this.map.infos.flagsProps;
                 var value=if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true;
                 if (!value) {
-                    markers = [rseed.arrayPick((cast markers : Array<Dynamic>))];
+                    markers = [rseed.arrayPick(cast markers)];
                 }
                 for(m in markers){var x=r.x+m.cx+(m.width>>1);var y=r.y+m.cy+m.height-1;
                     var teleport: en.inter.Teleport = new en.inter.Teleport(this, x, y);

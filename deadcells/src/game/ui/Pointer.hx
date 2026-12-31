@@ -232,7 +232,7 @@ class Pointer extends Process {
         if (cd2.fastCheck.exists(188743680)) {
             flag2 = true;
         } else {
-            cd2._setCd(188743680, value12, false, null);
+            cd2._setF(188743680, value12, true, null);
             flag2 = false;
         }
         if (!flag2) {

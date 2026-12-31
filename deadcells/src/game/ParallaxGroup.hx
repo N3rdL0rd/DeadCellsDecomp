@@ -176,7 +176,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var targetWid: Float = totalWid * cast(density, Float);
         var curWid: Int = 0;
         var indices: Array<Null<Int>> = ([] : Array<Null<Int>>);
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         for (i in 0...tiles.length) {
             ideck.push(i);
         }
@@ -240,7 +240,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var targetHei: Float = totalHei * cast(density, Float);
         var curHei: Int = 0;
         var indices: Array<Null<Int>> = ([] : Array<Null<Int>>);
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         for (i in 0...tiles.length) {
             ideck.push(i);
         }
@@ -305,7 +305,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var curWid: Float = 0.0;
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         for (i in 0...tiles.length) {
             ideck.push(i);
         }
@@ -378,7 +378,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var scale: Float = (1.0 - value) * this.scrollY + value;
         var totalHeight: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
         var curHeight: Int = 0;
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         for (i in 0...tiles.length) {
             ideck.push(i);
         }

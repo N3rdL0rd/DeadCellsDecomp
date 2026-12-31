@@ -13,7 +13,7 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
@@ -117,7 +117,7 @@ class SecretRooms extends BiomeDisp {
             if (z.xmax - z.xmin >= 3 && can) {
                 ids.push("engrenageBig");
             }
-            var id: String = this.rng.arrayPick((cast ids : Array<Dynamic>));
+            var id: String = this.rng.arrayPick(cast ids);
             var rng4: Rand;
             var value: Float;
             var value2: Float;
@@ -212,7 +212,7 @@ class SecretRooms extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var d: { var space: Int; var tile: String; } = this.rng.arrayPick((cast this.smallDoorTiles : Array<Dynamic>));
+        var d: { var space: Int; var tile: String; } = this.rng.arrayPick(cast this.smallDoorTiles);
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;
@@ -400,7 +400,7 @@ class SecretRooms extends BiomeDisp {
             if (cd2.fastCheck.exists(n)) {
                 flag = true;
             } else {
-                cd2._setCd(n, value, false, null);
+                cd2._setF(n, value, true, null);
                 flag = false;
             }
             if (!flag) {

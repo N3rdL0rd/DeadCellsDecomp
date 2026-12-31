@@ -5,7 +5,7 @@ import libs.Process;
 import libs.heaps.HKeyFrames;
 import libs.heaps.HParticle.ParticlePool;
 import libs.heaps.slib.AnimManager.SpriteLib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 

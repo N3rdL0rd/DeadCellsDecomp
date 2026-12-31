@@ -160,7 +160,7 @@ class DebugPopUp extends Window {
         fc33.scaleY *= -1.0;
         this.uSpacing = 1;
         super.onResize();
-        this.cd._setCd(746586112, 0.15 * this.cd.baseFps, false, null);
+        this.cd._setF(746586112, 0.15 * this.cd.baseFps, true, null);
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hide(null);
         }
@@ -193,10 +193,10 @@ class DebugPopUp extends Window {
         var win: Wrapper = this.win;
         var x: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5 - (b.xMax - b.xMin) * 0.5);
         win.x = x;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.win.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.win.y; },function(_setV: Dynamic) {
         var win2: Wrapper = this.win;
         win2.y = cast(_setV, Float);
-    }, null, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
+    },null,(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, null,cast 150);
     }
 
     public function getFirstInteractive(): WindowElement {
@@ -358,8 +358,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getPreviousInteractive(this.focus));
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller3.isDownDir(12);
@@ -367,8 +367,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getNextInteractive(this.focus));
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller4.isDownDir(12);
@@ -430,8 +430,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getRightInteractive(this.focus));
                 var cdRecv3 = this.cd;
                 var cdFps3 = this.cd;
-                cdRecv3._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps3.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv3._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps3.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir2: Bool = controller12.isPressedDir(11);
@@ -439,8 +439,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getLeftInteractive(this.focus));
                 var cdRecv4 = this.cd;
                 var cdFps4 = this.cd;
-                cdRecv4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps4.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps4.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var isPressed7: Bool = controller13.isPressed(14);

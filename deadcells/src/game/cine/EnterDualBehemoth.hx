@@ -118,7 +118,7 @@ class EnterDualBehemoth extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 8.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 8.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
                 this.cm.__add(() -> {
         var roomAt: Room;
@@ -232,7 +232,7 @@ class EnterDualBehemoth extends GameCinematic {
         var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
         var fn6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
         fn = fn6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn4, fn, null, 1.0, 400.0);
+        var _tween: Tween = tw2.create_(fn4,fn,null,1.0, null,400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -280,7 +280,7 @@ class EnterDualBehemoth extends GameCinematic {
         var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
         var fn6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
         fn = fn6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, fn4, fn, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(fn4,fn,null,0.0, null,600.0);
         _tween.end(nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {

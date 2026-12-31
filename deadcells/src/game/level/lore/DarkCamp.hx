@@ -33,7 +33,7 @@ class DarkCamp extends LoreManager {
         }
         if (id == "repop") {
             var rseed: Rand = new Rand(this.get_lMap().seed);
-            var rlist: RandList = new RandList(rseed.random, cast null);
+            var rlist: RandList<String> = new RandList(rseed.random, cast null);
             rlist.add("Archer", 3);
             rlist.add("WormZombie", 4);
             rlist.add("Zombie", 10);
@@ -71,7 +71,7 @@ class DarkCamp extends LoreManager {
                 var n3: Int = 50 + ((Std.int(seed2) & 1073741823) : Int) % 26;
                 while (i < n3) {
                     i++;
-                    (rseed.arrayPick((cast mobs : Array<Dynamic>)) : en.Mob).addToLoot(LootType.GenericCell);
+                    (rseed.arrayPick(cast mobs) : en.Mob).addToLoot(LootType.GenericCell);
                 }
             }
         }

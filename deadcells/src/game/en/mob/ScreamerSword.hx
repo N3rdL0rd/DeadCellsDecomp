@@ -36,11 +36,11 @@ class ScreamerSword extends Entity {
         this.cy = this.scr.cy;
         this.yr = this.scr.yr;
         super.setPosPixel(xp, (this.cy + this.yr) * 24.0);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.sprScaleY;
-        }, function(_setV: Dynamic): Void {
+        },function(_setV: Dynamic): Void {
             this.sprScaleY = cast(_setV, Float);
-        }, null, 1.0, cast(this.inf.props.duration, Float) * 1000.0);
+        },null,1.0, null,cast(this.inf.props.duration, Float) * 1000.0);
         var t: Tween = _tween;
         _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
         var cd2: tool.Cooldown = this.cd;
@@ -59,11 +59,11 @@ class ScreamerSword extends Entity {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "goBackIn") {
-            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
                 return this.sprScaleY;
-            }, function(_setV: Dynamic): Void {
+            },function(_setV: Dynamic): Void {
                 this.sprScaleY = cast(_setV, Float);
-            }, null, 0.0, cast(this.inf.props.duration, Float) * 1000.0);
+            },null,0.0, null,cast(this.inf.props.duration, Float) * 1000.0);
             var t: Tween = _tween;
             _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
             var cd2: tool.Cooldown = this.cd;

@@ -283,7 +283,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var levelCd: Pkg_libs_Cooldown = this.level.cd;
         var n3: Int = 0 | (this.cx + this.cy * this.level.map.wid & 4194303);
-        levelCd._setCd(n3, 0.1 * this.level.cd.baseFps, false, null);
+        levelCd._setF(n3, 0.1 * this.level.cd.baseFps, true, null);
     }
 
     public function applyAnotherAffect(aoeDurationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {

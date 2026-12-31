@@ -74,7 +74,7 @@ class DookuBatBullet extends en.Bullet {
         this.sprite.visible = true;
         this.activated = true;
         var rand: Null<() -> Float> = null;
-        this.alphaTween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sprite.a; }, function(_setV: Dynamic): Void { this.sprite.a = cast(_setV, Float); }, cast 0, 1.0, (0.25 + 0.09999999999999998 * (rand == null ? Math.random() : rand())) * 1000.0);
+        this.alphaTween = this.tw.create_(function(): Dynamic { return this.sprite.a; },function(_setV: Dynamic): Void { this.sprite.a = cast(_setV, Float); },cast 0,1.0, null,(0.25 + 0.09999999999999998 * (rand == null ? Math.random() : rand())) * 1000.0);
         this.detectsWater = false;
         var sprite: HSpriteBE = this.sprite;
         if (sprite._animManager == null) {

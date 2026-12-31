@@ -69,7 +69,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var outlineShader: Outline;
     public var outlineColor: Int = -16777216;
     public var outlineDummy: HSprite;
-    public var speechSfxDeck: RandDeck;
+    public var speechSfxDeck: RandDeck<hxd.res.Sound>;
     @:s public var cd: tool.Cooldown;
     public var delayer: Delayer;
     public var tw: Tweenie;
@@ -2137,7 +2137,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 flag2 = true;
             } else {
                 var value2: Float;
-                gameCd._setCd(92274688, value, false, null);
+                gameCd._setF(92274688, value, true, null);
                 flag2 = false;
             }
             if (!flag2 && !a.hasTag(28)) {
@@ -3355,7 +3355,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         powers[0] = pow_;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return blinkPow[0]; },function(_setV: Dynamic): Void { blinkPow[0] = _setV; },null,0.0, null,cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
         _tween.onUpdate = function() {
             if (this.destroyed) {

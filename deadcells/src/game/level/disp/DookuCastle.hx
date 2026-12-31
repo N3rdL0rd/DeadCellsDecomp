@@ -26,7 +26,7 @@ import shader.ReflectIgnored;
 
 class DookuCastle extends BiomeDisp {
     public var maxParallaxY: Int;
-    public var animatedPaintingsDeck: RandDeck;
+    public var animatedPaintingsDeck: RandDeck<level.disp.AnimatedPaintingType>;
     public var sbLevelBackAdd: HSpriteBatch;
     public var alcovePositions: Array<{ var x: Float; var y: Float; }>;
     public var suspendedLightsInf: Array<{ var frame: Int; var lightConf: String; }>;

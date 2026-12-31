@@ -126,10 +126,10 @@ class Confirmation extends Process {
         var y2: Float = fb2.y;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.y = y2 + customStageHeight;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
             arg0Fb.y = cast(_setV, Float);
-        }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        },null,this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
     }
 
     public override function onResize(): Void {
@@ -169,12 +169,12 @@ class Confirmation extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
-        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.blackBG.alpha; },function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); },null,0.0, null,200.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
             arg0Fb.y = cast(_setV, Float);
-        }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
-        this.cd._setCd(268435456, 0.2 * this.cd.baseFps, false, this.destroy);
+        },null,this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
+        this.cd._setF(268435456, 0.2 * this.cd.baseFps, true, this.destroy);
     }
 
     public override function onDispose(): Void {

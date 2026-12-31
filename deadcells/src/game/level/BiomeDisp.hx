@@ -68,10 +68,10 @@ class BiomeDisp extends LevelDisp {
     public var lightPoints: Array<tool.CPoint>;
     public var lanterns: Array<{ var a: HSpriteBE; var b: HSpriteBE; var t: Float; }>;
     public var lightFX: Array<HSpriteBE>;
-    public var outsideJunkDeck: RandDeck;
-    public var floorJunkDeck: RandDeck;
-    public var floorWallJunkDeck: RandDeck;
-    public var wallJunkDeck: RandDeck;
+    public var outsideJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
+    public var floorJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
+    public var floorWallJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
+    public var wallJunkDeck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
     public var floorStampDecks: Array<SizedTileDeck>;
     public var floorStampDecksL: Array<SizedTileDeck>;
     public var floorStampDecksR: Array<SizedTileDeck>;
@@ -140,7 +140,7 @@ class BiomeDisp extends LevelDisp {
         this.floorWallJunkDeck = new RandDeck(this.rng.random);
         this.wallJunkDeck = new RandDeck(this.rng.random);
         var groups = this.level.slib.groups;
-        var types: haxe.ds.StringMap<Array<RandDeck>> = [
+        var types: haxe.ds.StringMap<Array<RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>>> = [
             "outsideJunk/" => [this.outsideJunkDeck],
             "floorJunk/" => [this.floorJunkDeck, this.floorWallJunkDeck],
             "floorWallJunk/" => [this.floorWallJunkDeck],
@@ -149,7 +149,7 @@ class BiomeDisp extends LevelDisp {
         ];
         for (group in groups.keys()) {
             var frames = groups.get(group).frames;
-            function addToJunkDeck(decks: Array<RandDeck>, type: String, once: Bool = false): Bool {
+            function addToJunkDeck(decks: Array<RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>>, type: String, once: Bool = false): Bool {
                 if (group.indexOf(type) < 0) {
                     return false;
                 }
@@ -258,7 +258,7 @@ class BiomeDisp extends LevelDisp {
         var y: Float = 0.0;
         var numTry: Int = 100;
         while (true) {
-            var m: Marker = rseed.arrayPick((cast fms : Array<Dynamic>));
+            var m: Marker = rseed.arrayPick(cast fms);
             var mWidth: Int = m.width;
             var mWidth2: Float = m.width;
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
@@ -664,7 +664,7 @@ class BiomeDisp extends LevelDisp {
         var availableStampsSize: Int;
         var s: { var id: String; var size: Int; };
         var sId: String;
-        var availableStamps: RandDeck = new RandDeck(this.rng.random);
+        var availableStamps: RandDeck<{ var size: Int; var id: String; }> = new RandDeck(this.rng.random);
         var sequenceOwner = this;
         var levelSlib: SpriteLib = sequenceOwner.level.slib;
         if (0 >= 0 && levelSlib.groups.exists("stampWallSmall") && (levelSlib.groups.get("stampWallSmall") : LibGroup).frames.length > 0) {
@@ -4719,7 +4719,7 @@ class BiomeDisp extends LevelDisp {
                                                         }
                                                         var cd3: Cooldown = this.cd;
                                                         var cd2: Cooldown = this.cd;
-                                                        cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, false, null);
+                                                        cd3._setF(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, true, null);
                                                     }
                                                     var stopBot2: Bool = stopBot;
                                                     if (!stopBot2) {
@@ -4742,9 +4742,9 @@ class BiomeDisp extends LevelDisp {
                                                             }
                                                             var dur: Float = 1.0 + Math.random();
                                                             var pxTw: Tweenie = alpha.tw;
-                                                            var _tween: Tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return light2.alpha; }, function(alpha: Dynamic): Void { light2.alpha = cast(alpha, Float); }, cast 1, 0.0, dur * 1000.0);
+                                                            var _tween: Tween = pxTw.create_(function(): Dynamic { return light2.alpha; },function(alpha: Dynamic): Void { light2.alpha = cast(alpha, Float); },cast 1,0.0, null,dur * 1000.0);
                                                             var pxTw2: Tweenie = alpha.tw;
-                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity; }, function(alpha: Dynamic): Void { lightHammer.shader.intensity = cast(alpha, Float); }, 1.5, 0.0, dur * 1000.0);
+                                                            _tween = pxTw2.create_(function(): Dynamic { return lightHammer.shader.intensity; },function(alpha: Dynamic): Void { lightHammer.shader.intensity = cast(alpha, Float); },1.5,0.0, null,dur * 1000.0);
                                                             var levelViewport: Viewport = this.level.viewport;
                                                             var value8: Float = px - levelViewport.x;
                                                             var flag2: Bool;
@@ -5046,7 +5046,7 @@ class BiomeDisp extends LevelDisp {
                                                     speedUp1 = 0.03;
                                                     var cd3: Cooldown = this.cd;
                                                     var cd2: Cooldown = this.cd;
-                                                    cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, false, null);
+                                                    cd3._setF(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, true, null);
                                                 }
                                                 var levelViewport: Viewport = this.level.viewport;
                                                 var value12: Float = px - levelViewport.x;
@@ -5499,7 +5499,7 @@ class BiomeDisp extends LevelDisp {
             if (cd2.fastCheck.exists(109051904)) {
                 flag2 = true;
             } else {
-                cd2._setCd(109051904, value, false, null);
+                cd2._setF(109051904, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -5636,7 +5636,7 @@ class BiomeDisp extends LevelDisp {
 
     public function _addFloorJunk(z: DecoZone, density: Float): Void {
         var inside: Bool = z.flags & 8 != 0;
-        var deck: RandDeck;
+        var deck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }>;
         switch (this.junkMode) {
             case JunkMode.OnlyInside:
                 deck = inside ? this.floorJunkDeck : null;
@@ -5698,7 +5698,7 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function _addWallJunk(z: DecoZone, density: Float, nrelax: Int = 6): Void {
-        var deck: RandDeck = this.wallJunkDeck;
+        var deck: RandDeck<{ var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }> = this.wallJunkDeck;
         if (deck.size == 0) {
             return;
         }

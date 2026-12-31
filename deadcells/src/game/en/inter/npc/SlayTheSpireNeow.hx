@@ -18,7 +18,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
     public var back: HSprite;
     public var noses: Array<HSprite> = ([] : Array<HSprite>);
     public var eyes: Array<HSprite> = ([] : Array<HSprite>);
-    public var speechSfx: RandDeck;
+    public var speechSfx: RandDeck<hxd.res.Sound>;
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.SlayTheSpireNeow);

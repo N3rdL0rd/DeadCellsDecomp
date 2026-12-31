@@ -32,19 +32,19 @@ class PopText extends Process {
         var pixelScale: Float = this.get_pixelScale();
         var value: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
         var toX: Float = textX + Std.int(pixelScale * value);
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.text.x; }, function(_setV: Dynamic) {
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.text.x; },function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.x = cast(_setV, Float);
-    }, null, toX, 200.0);
+    },null,toX, null,200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
         var value2: Float = (25 + Std.random(11)) * this.get_pixelScale();
         var toY: Float = textY - Std.int(value2);
 
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
+        _tween = tw3.create_(function(): Dynamic { return this.text.y; },function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.y = cast(_setV, Float);
-    }, null, toY, 200.0);
+    },null,toY, null,200.0);
         var tw4: Tweenie = this.tw;
 
         _tween = tw4.create_(function(): Dynamic { return this.text.alpha; }, function(_setV: Dynamic): Void { this.text.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 500);

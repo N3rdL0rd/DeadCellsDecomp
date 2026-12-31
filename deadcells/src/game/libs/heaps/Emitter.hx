@@ -77,7 +77,7 @@ class Emitter {
     }
 
     public function setDurationS(t: Float): Void {
-        this.cd._setCd(767557632, t * this.cd.baseFps, false, null);
+        this.cd._setF(767557632, t * this.cd.baseFps, true, null);
         this.permanent = false;
     }
 
@@ -137,7 +137,7 @@ class Emitter {
             if (cd2.fastCheck.exists(763363328)) {
                 flag = true;
             } else {
-                cd2._setCd(763363328, value2, false, null);
+                cd2._setF(763363328, value2, true, null);
                 flag = false;
             }
             flag2 = !flag;

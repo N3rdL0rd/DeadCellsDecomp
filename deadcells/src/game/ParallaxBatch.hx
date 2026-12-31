@@ -196,7 +196,7 @@ class ParallaxLayer {
         var targetWid: Float = totalWid * cast(density, Float);
         var curWid: Int = 0;
         var indices: Array<Null<Int>> = ([] : Array<Null<Int>>);
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         var tilesLength: Int = tiles.length;
         for (i in 0...tilesLength) {
             ideck.push(i);
@@ -251,7 +251,7 @@ class ParallaxLayer {
         var targetHei: Float = totalHei * cast(density, Float);
         var curHei: Int = 0;
         var indices: Array<Null<Int>> = ([] : Array<Null<Int>>);
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         var tilesLength: Int = tiles.length;
         for (i in 0...tilesLength) {
             ideck.push(i);
@@ -303,7 +303,7 @@ class ParallaxLayer {
         var value: Float = this.parent.vwid / (parentBounds.xMax - parentBounds.xMin);
         var scale: Float = (1.0 - value) * this.scrollX + value;
         var totalWid: Float = Math.abs((cast(to, Float) - cast(from, Float)) * scale);
-        var ideck: RandDeck = new RandDeck(rnd);
+        var ideck: RandDeck<Int> = new RandDeck(rnd);
         var tilesLength: Int = tiles.length;
         for (i in 0...tilesLength) {
             ideck.push(i);

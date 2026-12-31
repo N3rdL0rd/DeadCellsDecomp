@@ -57,7 +57,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         frontPivot.isUndefined = false;
         var cdA: Cooldown = this.cd;
         var cdB: Cooldown = this.cd;
-        cdA._setCd(264241152, (1.0 + Math.random() * 2.0) * cdB.baseFps, false, null);
+        cdA._setF(264241152, (1.0 + Math.random() * 2.0) * cdB.baseFps, true, null);
         this.initTitleScreen();
         super.onResize();
     }
@@ -280,7 +280,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         super.updateTitleScreen();
         if (!this.cd.fastCheck.exists(264241152)) {
             var cd2:Cooldown=this.cd;var cd3:Cooldown=this.cd;
-            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * cd3.baseFps, false, null);
+            cd2._setF(264241152, (8.0 + Math.random() * 7.0) * cd3.baseFps, true, null);
             if(Std.random(100)<33){
                 var bg2: HSprite = this.bg;
                 var iPoint: h2d.col.IPoint;
@@ -749,7 +749,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(327155712, ({ var cdFps: Cooldown = this.cd; var sec: Float = 0.3 + Math.random() * 0.3; sec * cdFps.baseFps; }), false, null);
+        cd2._setF(327155712, ({ var cdFps: Cooldown = this.cd; var sec: Float = 0.3 + Math.random() * 0.3; sec * cdFps.baseFps; }), true, null);
         var value: Float = 613.0 + Math.random() * 40.0;
         var value2: Float = 249.0 + Math.random() * 7.0;
         var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), value, value2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
@@ -1281,7 +1281,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd2.fastCheck.exists(318767104)) {
             flag = true;
         } else {
-            cd2._setCd(318767104, value, false, null);
+            cd2._setF(318767104, value, true, null);
             flag = false;
         }
         if (!flag) {

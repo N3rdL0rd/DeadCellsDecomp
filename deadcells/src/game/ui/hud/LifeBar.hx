@@ -1061,13 +1061,13 @@ class LifeBar extends h2d.Object {
             if (cd2.fastCheck.exists(721420288)) {
                 flag = true;
             } else {
-                cd2._setCd(721420288, value, false, null);
+                cd2._setF(721420288, value, true, null);
                 flag = false;
             }
             if (!flag) {
-                var _tween: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beFull.a; }, function(_setV: Dynamic): Void { this.beFull.a = cast(_setV, Float); }, 1, 0.0, 500.0);
-                var _tween2: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beLeft.a; }, function(_setV: Dynamic): Void { this.beLeft.a = cast(_setV, Float); }, 1, 0.0, 500.0);
-                var _tween3: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beRight.a; }, function(_setV: Dynamic): Void { this.beRight.a = cast(_setV, Float); }, 1, 0.0, 500.0);
+                var _tween: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beFull.a; },function(_setV: Dynamic): Void { this.beFull.a = cast(_setV, Float); },1,0.0, null,500.0);
+                var _tween2: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beLeft.a; },function(_setV: Dynamic): Void { this.beLeft.a = cast(_setV, Float); },1,0.0, null,500.0);
+                var _tween3: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beRight.a; },function(_setV: Dynamic): Void { this.beRight.a = cast(_setV, Float); },1,0.0, null,500.0);
             }
         } else {
             this.beLeft.a = this.beRight.a = this.beFull.a = 1.0;
@@ -1090,7 +1090,7 @@ class LifeBar extends h2d.Object {
             return;
         }
         var tw2: Tweenie = HUD.ME.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.stateFade; }, function(_setV: Dynamic): Void { this.stateFade = cast(_setV, Float); }, 0.0, 1.0, cast 1000);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.stateFade; },function(_setV: Dynamic): Void { this.stateFade = cast(_setV, Float); },0.0,1.0, null,cast 1000);
         var t: Tween = _tween;
         _tween.onUpdate = function() {
         this.updateSize();

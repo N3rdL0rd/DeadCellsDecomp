@@ -22,7 +22,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import libs.misc.Color;
 import libs.misc.Lib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GradientHiLo;
@@ -355,7 +355,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -4109,7 +4109,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -4151,7 +4151,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -4193,7 +4193,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -4233,7 +4233,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -4273,7 +4273,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -5439,7 +5439,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n2)) {
             flag = true;
         } else {
-            cd2._setCd(n2, value, false, null);
+            cd2._setF(n2, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -5811,7 +5811,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n2)) {
             flag = true;
         } else {
-            cd2._setCd(n2, value, false, null);
+            cd2._setF(n2, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -5856,7 +5856,7 @@ class Fx extends Process {
         return;
     };
     _onTick();
-    var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return v; }, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, null, 1.0, durationS * 1000.0);
+    var _tween: Tween = this.tw.create_(function(): Dynamic { return v; },function(_setV: Dynamic): Void { v = cast(_setV, Float); },null,1.0, null,durationS * 1000.0);
     _tween.onUpdate = function() {
         if (Sys.time() - t[0] >= tickS) {
             _onTick();
@@ -17845,7 +17845,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n2)) {
             flag = true;
         } else {
-            cd2._setCd(n2, value, false, null);
+            cd2._setF(n2, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -20227,7 +20227,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value13, false, null);
+            cd2._setF(n, value13, true, null);
             flag = false;
         }
         if (!flag) {
@@ -24264,7 +24264,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -24769,7 +24769,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n2)) {
             flag = true;
         } else {
-            cd2._setCd(n2, value, false, null);
+            cd2._setF(n2, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -25179,7 +25179,7 @@ class Fx extends Process {
             var cd2: Cooldown = this.cd;
             var n3: Int = 29360128 | (p.poolIdx & 4194303);
             var sequenceOwner = this.cd;
-            cd2._setCd(n3, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, false, null);
+            cd2._setF(n3, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, true, null);
             p.dr *= 0.75;
             p.dx *= 0.5;
             var pDy: Float = p.dy;
@@ -25231,7 +25231,7 @@ class Fx extends Process {
             var cd2: Cooldown = this.cd;
             var n5: Int = 29360128 | (p.poolIdx & 4194303);
             var sequenceOwner = this.cd;
-            cd2._setCd(n5, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, false, null);
+            cd2._setF(n5, (0.1 + Math.random() * 0.1) * sequenceOwner.baseFps, true, null);
             p.dr *= 0.75;
             p.dx *= 0.5;
             var pDy: Float = p.dy;
@@ -30375,7 +30375,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value3, false, null);
+            cd2._setF(n, value3, true, null);
             flag = false;
         }
         if (flag) {
@@ -30858,7 +30858,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -30912,7 +30912,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -30973,7 +30973,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -31015,7 +31015,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -31193,7 +31193,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -31254,7 +31254,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n2)) {
             flag = true;
         } else {
-            cd2._setCd(n2, value, false, null);
+            cd2._setF(n2, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -31464,7 +31464,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value5, false, null);
+            cd2._setF(n, value5, true, null);
             flag = false;
         }
         if (flag) {
@@ -32028,7 +32028,7 @@ class Fx extends Process {
             if (cd2.fastCheck.exists(595591168)) {
                 flag = true;
             } else {
-                cd2._setCd(595591168, value5, false, null);
+                cd2._setF(595591168, value5, true, null);
                 flag = false;
             }
             smoke = !flag;
@@ -32038,7 +32038,7 @@ class Fx extends Process {
             if (cd3.fastCheck.exists(599785472)) {
                 flag2 = true;
             } else {
-                cd3._setCd(599785472, value6, false, null);
+                cd3._setF(599785472, value6, true, null);
                 flag2 = false;
             }
             smoke = !flag2;
@@ -32048,7 +32048,7 @@ class Fx extends Process {
             if (cd4.fastCheck.exists(603979776)) {
                 flag3 = true;
             } else {
-                cd4._setCd(603979776, 3.0, false, null);
+                cd4._setF(603979776, 3.0, true, null);
                 flag3 = false;
             }
             displace = !flag3;
@@ -32057,7 +32057,7 @@ class Fx extends Process {
             if (cd5.fastCheck.exists(608174080)) {
                 flag4 = true;
             } else {
-                cd5._setCd(608174080, 3.0, false, null);
+                cd5._setF(608174080, 3.0, true, null);
                 flag4 = false;
             }
             displace = !flag4;
@@ -33782,7 +33782,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(461373440)) {
             flag = true;
         } else {
-            cd2._setCd(461373440, value, false, null);
+            cd2._setF(461373440, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -40751,7 +40751,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(864026624)) {
             flag = true;
         } else {
-            cd2._setCd(864026624, value, false, null);
+            cd2._setF(864026624, value, true, null);
             flag = false;
         }
         if (flag) {
@@ -42300,7 +42300,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setCd(n, value, false, null);
+            cd2._setF(n, value, true, null);
             flag = false;
         }
         var p: HParticle;
@@ -42345,7 +42345,7 @@ class Fx extends Process {
                 flag4 = true;
             } else {
                 var value9: Float;
-                cd3._setCd(n2, value8, false, null);
+                cd3._setF(n2, value8, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -42392,7 +42392,7 @@ class Fx extends Process {
                 flag7 = true;
             } else {
                 var value16: Float;
-                cd4._setCd(n3, value15, false, null);
+                cd4._setF(n3, value15, true, null);
                 flag7 = false;
             }
             flag6 = !flag7;
@@ -42882,7 +42882,7 @@ class Fx extends Process {
             return if (cd.fastCheck.exists(k)) {
                 true;
             } else {
-                cd._setCd(k, frames, false, null);
+                cd._setF(k, frames, true, null);
                 false;
             }
         }
@@ -42962,7 +42962,7 @@ class Fx extends Process {
             return if (cd.fastCheck.exists(k)) {
                 true;
             } else {
-                cd._setCd(k, frames, false, null);
+                cd._setF(k, frames, true, null);
                 false;
             }
         }
@@ -50417,7 +50417,7 @@ class Fx extends Process {
         if (cd2.fastCheck.exists(713031680)) {
             flag = true;
         } else {
-            cd2._setCd(713031680, 1.0, false, null);
+            cd2._setF(713031680, 1.0, true, null);
             flag = false;
         }
         var displace: Bool = !flag;
@@ -50699,7 +50699,7 @@ class Fx extends Process {
             if (cd2.fastCheck.exists(595591168)) {
                 flag = true;
             } else {
-                cd2._setCd(595591168, value5, false, null);
+                cd2._setF(595591168, value5, true, null);
                 flag = false;
             }
             smoke = !flag;
@@ -50709,7 +50709,7 @@ class Fx extends Process {
             if (cd3.fastCheck.exists(599785472)) {
                 flag2 = true;
             } else {
-                cd3._setCd(599785472, value6, false, null);
+                cd3._setF(599785472, value6, true, null);
                 flag2 = false;
             }
             smoke = !flag2;
@@ -50719,7 +50719,7 @@ class Fx extends Process {
             if (cd4.fastCheck.exists(603979776)) {
                 flag3 = true;
             } else {
-                cd4._setCd(603979776, 3.0, false, null);
+                cd4._setF(603979776, 3.0, true, null);
                 flag3 = false;
             }
             displace = !flag3;
@@ -50728,7 +50728,7 @@ class Fx extends Process {
             if (cd5.fastCheck.exists(608174080)) {
                 flag4 = true;
             } else {
-                cd5._setCd(608174080, 3.0, false, null);
+                cd5._setF(608174080, 3.0, true, null);
                 flag4 = false;
             }
             displace = !flag4;
@@ -51536,7 +51536,7 @@ class Fx extends Process {
                         flag = true;
                     } else {
                         var value3: Float;
-                        cd2._setCd(482344960, value2, false, null);
+                        cd2._setF(482344960, value2, true, null);
                         flag = false;
                     }
                     if (!flag) {

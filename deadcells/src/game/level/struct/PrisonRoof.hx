@@ -27,7 +27,7 @@ class PrisonRoof extends level.LevelStruct {
             super.createNode(null, "RoofMiniBoss", null, "start").addFlag(RoomFlag.Outside).set_parent(addFlag);
         }
         if (this.exitInBranch) {
-            var rlist: RandList = new RandList(this.rng.random, cast null);
+            var rlist: RandList<String> = new RandList(this.rng.random, cast null);
             if (!this.user.itemMeta.hasRevealedItem("StunningGrenade")) {
                 rlist.add("RoofEndSubRoom", 2);
             }
@@ -64,7 +64,7 @@ class PrisonRoof extends level.LevelStruct {
                     roomNodes.push(item);
                 }
             }
-            var r: RoomNode = rng3.arrayPick((cast roomNodes : Array<Dynamic>));
+            var r: RoomNode = rng3.arrayPick(cast roomNodes);
             if (r == null) {
                 r = e;
             }
@@ -91,10 +91,10 @@ class PrisonRoof extends level.LevelStruct {
             }
         }
         var branchEnds: Array<RoomNode> = roomNodes;
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchEnds : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchEnds : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchEnds : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchEnds : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branchEnds), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branchEnds), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branchEnds), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branchEnds), null);
         var isAfterBreakableGroundGate: ((RoomNode) -> Bool) = null;
         var fn: ((RoomNode) -> Bool) = function(room: RoomNode): Bool {
         if (room.rType == "BreakableGroundGate") {
@@ -112,7 +112,7 @@ class PrisonRoof extends level.LevelStruct {
                 beholderBranches.push(branchEnd);
             }
         }
-        super.createRunicZDoor(null, super.createExit("T_BeholderPit", null, null, null), 3, null, 0, null, null).addBefore(this.rng.arrayPick((cast beholderBranches : Array<Dynamic>)), null);
+        super.createRunicZDoor(null, super.createExit("T_BeholderPit", null, null, null), 3, null, 0, null, null).addBefore(this.rng.arrayPick(cast beholderBranches), null);
         var i: Int = 0;
         var rng2: Rand = this.rng;
         var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -137,7 +137,7 @@ class PrisonRoof extends level.LevelStruct {
                 ends.push(branchEnd2);
             }
         }
-        var arrayPick: RoomNode = this.rng.arrayPick((cast ends : Array<Dynamic>));
+        var arrayPick: RoomNode = this.rng.arrayPick(cast ends);
         var rng3: Rand = this.rng;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
@@ -164,7 +164,7 @@ class PrisonRoof extends level.LevelStruct {
             flag = false;
         }
         if (flag) {
-            (this.rng.arrayPick((cast cRooms1 : Array<Dynamic>)) : RoomNode).group = 4;
+            (this.rng.arrayPick(cast cRooms1) : RoomNode).group = 4;
         }
     }
 
@@ -259,7 +259,7 @@ class PrisonRoof extends level.LevelStruct {
                     sRooms.push(item4);
                 }
             }
-            var sn: RoomNode = super.createNode(null, "RoseKeyConverterRoof", null, null).addBefore(this.rng.arrayPick((cast sRooms : Array<Dynamic>)), null);
+            var sn: RoomNode = super.createNode(null, "RoseKeyConverterRoof", null, null).addBefore(this.rng.arrayPick(cast sRooms), null);
         }
         for (r in this.all) {
             if (!r.isInZBranch() && r.parent != null) {

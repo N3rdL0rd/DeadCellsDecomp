@@ -134,7 +134,7 @@ class HeroDeathDLCP extends HeroDeathBase {
             this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var cd2: Cooldown = Main.ME.cd;
-        cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
+        cd2._setF(243269632, 25.0 * Main.ME.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);

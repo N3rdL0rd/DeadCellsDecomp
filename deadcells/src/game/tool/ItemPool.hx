@@ -69,7 +69,7 @@ class ItemPool {
         var last: tool.InventItem = this.all[this.all.length - 1];
         var tries: Int = 10;
         while (true) {
-            Lib.shuffleVector((cast this.all : Array<Dynamic>), this.rseed.random);
+            Lib.shuffleVector(cast this.all, this.rseed.random);
             var tries2: Int;
             tries2 = tries;
             tries--;

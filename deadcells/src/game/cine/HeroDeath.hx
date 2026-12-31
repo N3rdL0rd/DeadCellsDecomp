@@ -8,7 +8,7 @@ import libs.heaps.HParticle.ParticlePool;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Color;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
@@ -118,7 +118,7 @@ class HeroDeath extends HeroDeathBase {
             this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var cd2: Cooldown = Main.ME.cd;
-        cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
+        cd2._setF(243269632, 25.0 * Main.ME.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
@@ -159,7 +159,7 @@ class HeroDeath extends HeroDeathBase {
             }
         }
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.hom.yr; }, function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); }, null, 1.0, cast 2000);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.hom.yr; },function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); },null,1.0, null,cast 2000);
         super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);

@@ -7,7 +7,7 @@ import libs.data.GetText.LocaleString;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -214,7 +214,7 @@ class SaveChoice extends Process {
         _tween.onEnd = function(): Void {
         var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
@@ -566,8 +566,8 @@ class SaveChoice extends Process {
             this.select(this.curSaveId + 1);
             var cdRecv1 = this.cd;
             var cdFps1 = this.cd;
-            cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (this.curSaveId > 0) {
@@ -582,8 +582,8 @@ class SaveChoice extends Process {
             this.select(this.curSaveId - 1);
             var cdRecv2 = this.cd;
             var cdFps2 = this.cd;
-            cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-            this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+            cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
         }
         var controller10: tool.Controller.ControllerAccess = this.controller;
         var isDownDir3: Bool = controller10.isDownDir(13);

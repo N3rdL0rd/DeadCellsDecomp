@@ -253,7 +253,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(536870912, 0.7 * this.cd.baseFps, false, null);
+        arg0Cd._setF(536870912, 0.7 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
@@ -356,7 +356,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(545259520, 0.4 * this.cd.baseFps, false, null);
+        arg0Cd._setF(545259520, 0.4 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var reverse: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
@@ -376,7 +376,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(549453824, 0.5 * this.cd.baseFps, false, null);
+        arg0Cd._setF(549453824, 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
@@ -391,7 +391,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setCd(553648128, this.cd.baseFps, false, null);
+        arg0Cd._setF(553648128, this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);

@@ -501,7 +501,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         layers.push(p1.createLayer(0, cloudMinScroll + 0.1, cloudMinScroll + 0.1));
         layers.push(p1.createLayer(0, cloudMinScroll + 0.2, cloudMinScroll + 0.2));
         for (p2 in points) {
-            l = this.rng.arrayPick((cast layers : Array<Dynamic>));
+            l = this.rng.arrayPick(cast layers);
             var rpSky99 = "bg/" + "cloud";
             e = l.alloc(atlas.getTileRandom(rpSky99, 0.5, 0.5, rpOwner.rng.random, null));
             e.setPosition(p2.x, p2.y);
@@ -586,7 +586,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                 if (rmap.data[i] >= th) {
                     var x: Float = (s.a.x + i) * 24;
                     var y: Float = s.a.y * 24;
-                    var arrayPick2: String = rpOwner.rng.arrayPick((cast ids : Array<Dynamic>));
+                    var arrayPick2: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib2: SpriteLib = rpOwner.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(levelSlib2.pages[0].innerTex);
@@ -633,7 +633,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
                 if (rmap1.data[i] >= th) {
                     var x2: Float = s.a.x * 24;
                     var y2: Float = (s.a.y + i) * 24;
-                    var arrayPick3: String = rpOwner.rng.arrayPick((cast ids : Array<Dynamic>));
+                    var arrayPick3: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib3: SpriteLib = rpOwner.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib3.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(levelSlib3.pages[0].innerTex);

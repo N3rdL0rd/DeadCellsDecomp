@@ -1392,7 +1392,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 flag2 = true;
             } else {
                 var value23: Float;
-                cd2._setCd(314572800, value22, false, null);
+                cd2._setF(314572800, value22, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -1696,7 +1696,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd2.fastCheck.exists(318767104)) {
             flag = true;
         } else {
-            cd2._setCd(318767104, value, false, null);
+            cd2._setF(318767104, value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -1712,7 +1712,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (cd3.fastCheck.exists(322961408)) {
             flag2 = true;
         } else {
-            cd3._setCd(322961408, value2, false, null);
+            cd3._setF(322961408, value2, true, null);
             flag2 = false;
         }
         if (flag2) {

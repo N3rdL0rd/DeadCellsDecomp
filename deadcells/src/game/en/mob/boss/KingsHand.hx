@@ -1224,7 +1224,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function createAllies(): Void {
         var bcActivated: Int = this._level.game.user.br_numActivated();
-        var rlist: RandList = new RandList(null, cast null);
+        var rlist: RandList<String> = new RandList(null, cast null);
         if (this.bossRushModifiers.tougherElitePhase) {
             rlist.add("Lancer", 10);
             rlist.add("ClusterGrenader", 10);
@@ -1255,11 +1255,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             rlist.add("Zombie", 10);
             rlist.add("Worm", 5);
             this.createAlly(rlist.draw(null), "bottomSpawn", null);
-            var rlist1: RandList = new RandList(null, cast null);
+            var rlist1: RandList<String> = new RandList(null, cast null);
             rlist1.add("Zombie", 10);
             rlist1.add("Worm", 5);
             this.createAlly(rlist1.draw(null), "bottomSpawn", null);
-            var rlist11: RandList = new RandList(null, cast null);
+            var rlist11: RandList<String> = new RandList(null, cast null);
             rlist11.add("Zombie", 10);
             rlist11.add("Worm", 5);
             this.createAlly(rlist11.draw(null), "bottomSpawn", null);
@@ -2420,7 +2420,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var combatPhase: Int = this.combatPhase;
-        var rlist: RandList;
+        var rlist: RandList<en.mob.boss.KHAction>;
         var a: en.mob.boss.KHAction;
         switch (combatPhase) {
             case 0:
@@ -3413,7 +3413,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.spr.get_anim().play("rise", null, null);
                     } else {
                         if (this.bossRushModifiers.chargeChainAttack) {
-                            var baseActions: RandList = new RandList(null, (cast [en.mob.boss.KHAction.KH_HeavyCC, en.mob.boss.KHAction.KH_CircularCC, en.mob.boss.KHAction.KH_StompCC, en.mob.boss.KHAction.KH_ChargeCC, en.mob.boss.KHAction.KH_ChargePush] : Array<Dynamic>));
+                            var baseActions: RandList<en.mob.boss.KHAction> = new RandList(null, (cast [en.mob.boss.KHAction.KH_HeavyCC, en.mob.boss.KHAction.KH_CircularCC, en.mob.boss.KHAction.KH_StompCC, en.mob.boss.KHAction.KH_ChargeCC, en.mob.boss.KHAction.KH_ChargePush] : Array<Dynamic>));
                             this.setAction(baseActions.draw(null));
                         } else {
                             this.resetAction();

@@ -26,9 +26,9 @@ class Crypt extends level.LevelStruct {
         this.branches = ["exit"];
         super.createNode("MultiTreasure", null, null, null).branchBetween("start", "exit", null, null).addToList(null, cast this.branches);
         var shopTypes: Array<MerchantType> = [MerchantType.Weapons, MerchantType.Actives];
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
         var branchBetween: RoomNode = super.createNode("WallJumpGate", null, null, null).branchBetween("start", "exit", null, null);
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).set_parent(branchBetween);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).set_parent(branchBetween);
         var exit: RoomNode = super.getId("exit");
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
         dh.remove(function(element1) return element1.isInZBranch() || element1.parent == null || element1.children.length == 0 || !element1.isParentOf(exit, null));
@@ -86,7 +86,7 @@ class Crypt extends level.LevelStruct {
                 branchRooms.push(item);
             }
         }
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast branchRooms : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast branchRooms), null);
         this.addRoomsForCrypt("Combat", null, 44, 2, "start", "exit", null);
         this.addRoomsForCrypt("Combat", null, 11, 1, "start", "exit", null);
         var rng4: Rand = this.rng;
@@ -120,7 +120,7 @@ class Crypt extends level.LevelStruct {
                     sRooms.push(item3);
                 }
             }
-            var sn: RoomNode = super.createNode(null, "RoseKeyConverter", null, null).addBefore(this.rng.arrayPick((cast sRooms : Array<Dynamic>)), null);
+            var sn: RoomNode = super.createNode(null, "RoseKeyConverter", null, null).addBefore(this.rng.arrayPick(cast sRooms), null);
         }
     }
 
@@ -185,7 +185,7 @@ class Crypt extends level.LevelStruct {
             if (rooms.length == 0) {
                 break;
             }
-            super.createNode("TeleportGate", null, null, null).addBefore(this.rng.arraySplice((cast rooms : Array<Dynamic>)), null);
+            super.createNode("TeleportGate", null, null, null).addBefore(this.rng.arraySplice(cast rooms), null);
         }
         if (!this.user.itemMeta.hasPermanentItem("ExploKey")) {
             var exit: RoomNode = super.getId("exit");

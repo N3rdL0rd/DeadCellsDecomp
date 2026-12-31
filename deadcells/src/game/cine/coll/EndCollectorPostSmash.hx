@@ -223,7 +223,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 3.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 3.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
@@ -384,7 +384,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
+        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
@@ -460,7 +460,7 @@ class EndCollectorPostSmash extends GameCinematic {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setCd(834666496, value, false, null);
+                cd2._setF(834666496, value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

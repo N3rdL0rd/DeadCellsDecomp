@@ -529,7 +529,7 @@ class DeathArena extends BiomeDisp {
         if (cd2.fastCheck.exists(394264576)) {
             flag = true;
         } else {
-            cd2._setCd(394264576, value7, false, null);
+            cd2._setF(394264576, value7, true, null);
             flag = false;
         }
         if (!flag) {
@@ -546,7 +546,7 @@ class DeathArena extends BiomeDisp {
             var cd3: Cooldown = this.cd;
             var cdB: Cooldown = this.cd;
             var value8: Float = rnd(0.0, 1.5) * cdB.baseFps;
-            cd3._setCd(398458880, value8, false, function(): AnimManager {
+            cd3._setF(398458880, value8, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var fogFxSpr2: HSprite = self.fogFx.sprites[1];
         fogFxSpr2.set_visible(true);
@@ -566,7 +566,7 @@ class DeathArena extends BiomeDisp {
         if (cd5.fastCheck.exists(402653184)) {
             flag2 = true;
         } else {
-            cd5._setCd(402653184, value9, false, null);
+            cd5._setF(402653184, value9, true, null);
             flag2 = false;
         }
         if (!flag2) {
@@ -583,7 +583,7 @@ class DeathArena extends BiomeDisp {
             var cd4: Cooldown = this.cd;
             var cdD: Cooldown = this.cd;
             var value10: Float = rnd(0.0, 0.5) * cdD.baseFps;
-            cd4._setCd(406847488, value10, false, function(): AnimManager {
+            cd4._setF(406847488, value10, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var spectreFxSpr: HSprite = self.spectreFx.sprites[1];
         spectreFxSpr.set_visible(true);

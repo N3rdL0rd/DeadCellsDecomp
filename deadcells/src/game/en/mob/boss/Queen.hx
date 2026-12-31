@@ -32,7 +32,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import libs.misc.Lib;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
@@ -52,13 +52,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var activeCutLines: Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }>;
     public var shieldTaunts: Array<String>;
     public var comboStarterAttacks: Array<tool.skill.OldMobSkill>;
-    public var comboStarterAttacksDeck: RandDeck;
+    public var comboStarterAttacksDeck: RandDeck<tool.skill.OldMobSkill>;
     public var quickMeleeAttacks: Array<tool.skill.OldMobSkill>;
-    public var quickMeleeAttacksDeck: RandDeck;
+    public var quickMeleeAttacksDeck: RandDeck<tool.skill.OldMobSkill>;
     public var comboEnderAttacks: Array<tool.skill.OldMobSkill>;
-    public var comboEnderAttacksDeck: RandDeck;
+    public var comboEnderAttacksDeck: RandDeck<tool.skill.OldMobSkill>;
     public var antiShieldAttacks: Array<tool.skill.OldMobSkill>;
-    public var antiShieldAttacksDeck: RandDeck;
+    public var antiShieldAttacksDeck: RandDeck<tool.skill.OldMobSkill>;
     public var gapCloserSkill: tool.skill.OldMobSkill;
     public var swapSkill: tool.skill.OldMobSkill;
     @:s public var preventFallingFromBump: Bool = false;
@@ -214,9 +214,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             focus.isActive = true;
         }
         var lDispCd: Cooldown = this._level.lDisp.cd;
-        lDispCd._setCd(423624704, 2.0 * this._level.lDisp.cd.baseFps, false, null);
+        lDispCd._setF(423624704, 2.0 * this._level.lDisp.cd.baseFps, true, null);
         var lDispCd2: Cooldown = this._level.lDisp.cd;
-        lDispCd2._setCd(260046848, 99999.0 * this._level.lDisp.cd.baseFps, false, null);
+        lDispCd2._setF(260046848, 99999.0 * this._level.lDisp.cd.baseFps, true, null);
         if (this.nemesisTarget != null) {
             var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
             nemesisTargetCd._setF(1063256064, 99999.0 * this.nemesisTarget.cd.baseFps, false);
@@ -302,7 +302,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var difficultyMultiplier: Float = this.bossLevel / 2.0;
             var remainingAttack: Float = cast(inf.props.count, Int) * (this.bossLevel == 6 ? 6.0 : difficultyMultiplier);
-        var angDeck: RandDeck = new RandDeck(null);
+        var angDeck: RandDeck<Int> = new RandDeck(null);
             var precision: Int = Std.int(cast(inf.props.tick, Float));
             this.activeCutLines = ([] : Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }>);
             for (i in 0...precision) {
@@ -6214,7 +6214,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var isFar: Bool = realDist >= cast(this._infos.props.far, Float) * 24.0;
         this.shieldAnnoyanceLevel += this.attackDealtMemory.parried;
-        var rl: RandList = new RandList(null, cast null);
+        var rl: RandList<tool.skill.OldMobSkill> = new RandList(null, cast null);
         if (isFar) {
             rl.add(this.tauntAtk, this.attackDealtMemory.hit);
             if (!this.get_isInTutorialPhase()) {
@@ -9524,49 +9524,49 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var _tween: Tween;
         switch (direction) {
             case Normal:
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetX;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetX = cast(_setV, Float);
-                }, null, 0.0, duration * 1000.0);
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                },null,0.0, null,duration * 1000.0);
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetY;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetY = cast(_setV, Float);
-                }, null, 0.0, duration * 1000.0);
+                },null,0.0, null,duration * 1000.0);
             case LookingUpRight:
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetX;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetX = cast(_setV, Float);
-                }, null, 3.0, duration * 1000.0);
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                },null,3.0, null,duration * 1000.0);
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetY;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetY = cast(_setV, Float);
-                }, null, -2.0, duration * 1000.0);
+                },null,-2.0, null,duration * 1000.0);
             case LookingUpLeft:
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetX;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetX = cast(_setV, Float);
-                }, null, -3.0, duration * 1000.0);
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                },null,-3.0, null,duration * 1000.0);
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetY;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetY = cast(_setV, Float);
-                }, null, -3.0, duration * 1000.0);
+                },null,-3.0, null,duration * 1000.0);
             case LookingDownLeft:
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetX;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetX = cast(_setV, Float);
-                }, null, -2.5, duration * 1000.0);
-                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
+                },null,-2.5, null,duration * 1000.0);
+                _tween = this.tw.create_(function(): Dynamic {
                     return this.eyeOffsetY;
-                }, function(_setV: Dynamic): Void {
+                },function(_setV: Dynamic): Void {
                     this.eyeOffsetY = cast(_setV, Float);
-                }, null, 2.5, duration * 1000.0);
+                },null,2.5, null,duration * 1000.0);
         }
     }
 

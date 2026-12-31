@@ -789,7 +789,7 @@ class Katana extends tool.Cooldown.Weapon {
             this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
             var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
             var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
-            cd2._setCd(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, false, null);
+            cd2._setF(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
             var getCdObject: CdInst = super.get_curSkill().cd._getCdObject(524288000);
             if (getCdObject == null) {
                 throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';

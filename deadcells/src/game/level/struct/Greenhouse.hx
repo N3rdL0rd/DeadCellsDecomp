@@ -123,8 +123,8 @@ class Greenhouse extends level.LevelStruct {
         rng.seed = seed;
         var swampOnRight: Bool = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         var dimCombos: Array<Array<{ var big: Int; var small: Int; }>> = ([[level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.BIG]] : Array<Array<{ var big: Int; var small: Int; }>>);
-        this.buildGreenhousePath(start, swampExit, cast this.rng.arraySplice((cast dimCombos : Array<Dynamic>)), swampOnRight);
-        this.buildGreenhousePath(start, roofExit, cast this.rng.arraySplice((cast dimCombos : Array<Dynamic>)), !swampOnRight);
+        this.buildGreenhousePath(start, swampExit, cast this.rng.arraySplice(cast dimCombos), swampOnRight);
+        this.buildGreenhousePath(start, roofExit, cast this.rng.arraySplice(cast dimCombos), !swampOnRight);
         var availableRooms: Array<RoomNode> = ([] : Array<RoomNode>);
         var lastRightGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.rightGreenhouses[this.rightGreenhouses.length - 1];
         var lastLefttGH: Pkg_level_struct_Greenhouse_GreenhouseData = this.leftGreenhouses[this.leftGreenhouses.length - 1];
@@ -134,7 +134,7 @@ class Greenhouse extends level.LevelStruct {
                 availableRooms1.push(item);
             }
         }
-        var selectedRoom: RoomNode = this.rng.arraySplice((cast availableRooms1 : Array<Dynamic>));
+        var selectedRoom: RoomNode = this.rng.arraySplice(cast availableRooms1);
         if (selectedRoom == null) {
             availableRooms = ([] : Array<RoomNode>);
             for (item2 in availableRooms1.concat(lastRightGH.get_topRooms()).concat(lastLefttGH.get_topRooms())) {
@@ -142,7 +142,7 @@ class Greenhouse extends level.LevelStruct {
                     availableRooms.push(item2);
                 }
             }
-            selectedRoom = this.rng.arraySplice((cast availableRooms : Array<Dynamic>));
+            selectedRoom = this.rng.arraySplice(cast availableRooms);
         }
         var gh: Pkg_level_struct_Greenhouse_GreenhouseData = lastRightGH;
         var node: tool.Labyrinth.LabyrinthNode = lastRightGH.getMazeNode(selectedRoom);
@@ -168,7 +168,7 @@ class Greenhouse extends level.LevelStruct {
         var lastRoom: RoomNode = roomBefore;
         var depth: Int = 0;
         while (sizes.length > 0) {
-            var dimensions: { var big: Int; var small: Int; } = this.rng.arraySplice((cast sizes : Array<Dynamic>));
+            var dimensions: { var big: Int; var small: Int; } = this.rng.arraySplice(cast sizes);
             var rng: Rand = this.rng;
             var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed;
@@ -395,9 +395,9 @@ class Greenhouse extends level.LevelStruct {
             } else {
                 arr = otherRooms;
             }
-            rn = this.rng.arraySplice((cast arr : Array<Dynamic>));
+            rn = this.rng.arraySplice(cast arr);
             var shouldBeDown: Bool = !rn.data.isCorner(rn.node) || rn.data.defaultExit == rn.room || rn.data.entrance == rn.room;
-            var metaRoom: RoomNode = super.createNode("Combat", null, this.rng.arraySplice((cast types : Array<Dynamic>)), null);
+            var metaRoom: RoomNode = super.createNode("Combat", null, this.rng.arraySplice(cast types), null);
             var tp: RoomNode = super.createNode("Teleport", null, null, null);
             metaRoom.set_parent(tp);
             if (shouldBeDown) {
@@ -675,7 +675,7 @@ class Greenhouse extends level.LevelStruct {
 
     public function replaceByRunicZDoor(content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>): RoomNode {
         if (combatRooms == null) {
-            var rlist: RandList = new RandList(this.rng.random, cast null);
+            var rlist: RandList<Int> = new RandList(this.rng.random, cast null);
             rlist.add(0, 15);
             rlist.add(1, 8);
             rlist.add(2, 1);

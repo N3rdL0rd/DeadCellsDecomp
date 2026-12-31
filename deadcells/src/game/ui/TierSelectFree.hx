@@ -10,7 +10,7 @@ import ui.TierSelect.TierInfo;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
 import ui.FlowBox;
@@ -397,8 +397,8 @@ class TierSelectFree extends TierSelect {
                 this.increaseChosenTier(1, this.tiers[this.curTierId].tier);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller2.isDownDir(12);
@@ -406,8 +406,8 @@ class TierSelectFree extends TierSelect {
                 this.increaseChosenTier(-1, this.tiers[this.curTierId].tier);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, false, null);
-                this.cd._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
+                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller3.isPressed(16);

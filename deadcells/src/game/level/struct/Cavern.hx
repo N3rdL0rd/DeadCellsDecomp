@@ -22,13 +22,13 @@ class Cavern extends level.LevelStruct {
         var shopTypes: Array<MerchantType> = [MerchantType.Actives, MerchantType.Actives, MerchantType.Weapons];
         var branches: Array<String> = ["end"];
         super.createNode("Treasure", null, null, null).branchBetween("start", "end", null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", "end", null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null).addToList(null, branches);
-        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice((cast shopTypes : Array<Dynamic>)) }).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
-        super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
-        super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).branchBetween("start", "end", null, null).addToList(null, branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).branchBetween("start", this.rng.arrayPick(cast branches), null, null).addToList(null, branches);
+        super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: this.rng.arraySplice(cast shopTypes) }).branchBetween("start", this.rng.arrayPick(cast branches), null, null);
+        super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick(cast branches), null, null);
+        super.createNode("Combat", null, null, null).branchBetween("start", this.rng.arrayPick(cast branches), null, null);
         for (node in super.createCursedChestNodes(0.1)) {
-            node.branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
+            node.branchBetween("start", this.rng.arrayPick(cast branches), null, null);
         }
         var userStory: tool.StoryManager = this.user.story;
         var counter: Null<Int> = (userStory.counters.exists("metGardener") ? userStory.counters.get("metGardener") : 0);
@@ -63,9 +63,9 @@ class Cavern extends level.LevelStruct {
                 targets.push(item6);
             }
         }
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast targets), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast targets), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast targets), null);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
         dh.remove(function(item2: RoomNode) return !(!item2.isInZBranch() && item2.parent != null && item2.isParentOf(self.endNode, null)));
         dh.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
@@ -194,7 +194,7 @@ class Cavern extends level.LevelStruct {
                 targets.push(item);
             }
         }
-        var dr: RoomNode = this.rng.arraySplice((cast targets : Array<Dynamic>));
+        var dr: RoomNode = this.rng.arraySplice(cast targets);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
         dh.score(function(element) return dr.calcDistanceCond((var1) -> var1 == element, true));
         var kr: RoomNode = dh.getBest();

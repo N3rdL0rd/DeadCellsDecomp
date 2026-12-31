@@ -6,7 +6,7 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
-import libs.misc.TType;
+import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
@@ -433,7 +433,7 @@ class ReplaceItemWithDual extends Process {
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
     };
     }
 
@@ -447,7 +447,7 @@ class ReplaceItemWithDual extends Process {
 
         var n: Int;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         this.select(this.curDesc, true);
         this.item.posID = (this.curDesc == this.liDesc ? 0 : 1);
         if (this.curDesc.ii != null) {
@@ -595,7 +595,7 @@ class ReplaceItemWithDual extends Process {
         var itemRight: tool.InventItem;
         var liDesc: NewItemDesc;
         var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -603,15 +603,15 @@ class ReplaceItemWithDual extends Process {
         this.liDesc = this.riDesc;
         this.riDesc = t;
         var tw2: Tweenie = this.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.liDesc.x; }, function(_setV: Dynamic): Void {
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.liDesc.x; },function(_setV: Dynamic): Void {
         var d: NewItemDesc = this.liDesc;
         d.x = cast(_setV, Float);
-    }, null, xLeft, 200.0);
+    },null,xLeft, null,200.0);
         var tw3: Tweenie = this.tw;
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.riDesc.x; }, function(_setV: Dynamic): Void {
+        _tween = tw3.create_(function(): Dynamic { return this.riDesc.x; },function(_setV: Dynamic): Void {
         var d: NewItemDesc = this.riDesc;
         d.x = cast(_setV, Float);
-    }, null, xRight, 200.0);
+    },null,xRight, null,200.0);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -714,7 +714,7 @@ class ReplaceItemWithDual extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, value, cast(v02, Float) * 1000.0);
+            _tween = tw4.create_(function(): Dynamic { return this.liDesc.alpha; },function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); },null,value, null,cast(v02, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
@@ -722,7 +722,7 @@ class ReplaceItemWithDual extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, value2, cast(v03, Float) * 1000.0);
+            _tween = tw5.create_(function(): Dynamic { return this.riDesc.alpha; },function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); },null,value2, null,cast(v03, Float) * 1000.0);
         }
     }
 
@@ -808,10 +808,10 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic) {
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.niDesc.x; },function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         arg0NiDesc.x = cast(_setV, Float);
-    }, null, curDescX, cast(v02, Float) * 1000.0);
+    },null,curDescX, null,cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
             var offDescX: Float = offDesc.x;
             layoutKey = "ts_speedCursor";
@@ -820,10 +820,10 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.niBisDesc.x; }, function(_setV: Dynamic) {
+            _tween = tw3.create_(function(): Dynamic { return this.niBisDesc.x; },function(_setV: Dynamic) {
         var arg0NiBisDesc: NewItemDesc = this.niBisDesc;
         arg0NiBisDesc.x = cast(_setV, Float);
-    }, null, offDescX, cast(v03, Float) * 1000.0);
+    },null,offDescX, null,cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var value: Float = (this.liDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
@@ -832,7 +832,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, value, cast(v04, Float) * 1000.0);
+            _tween = tw4.create_(function(): Dynamic { return this.liDesc.alpha; },function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); },null,value, null,cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var value2: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             layoutKey = "ts_speedCursor";
@@ -841,7 +841,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, value2, cast(v05, Float) * 1000.0);
+            _tween = tw5.create_(function(): Dynamic { return this.riDesc.alpha; },function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); },null,value2, null,cast(v05, Float) * 1000.0);
         }
         var redCross: HSprite = this.redCross;
         redCross.x = this.curDesc.x + (this.curDesc.wid >> 1);
@@ -857,7 +857,7 @@ class ReplaceItemWithDual extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, false, null);
+        cd2._setF(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowDown: HSprite = this.arrowDown;
         arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
@@ -884,7 +884,7 @@ class ReplaceItemWithDual extends Process {
         if (cd2.fastCheck.exists(201326592)) {
             flag = true;
         } else {
-            cd2._setCd(201326592, value, false, null);
+            cd2._setF(201326592, value, true, null);
             flag = false;
         }
         if (flag) {

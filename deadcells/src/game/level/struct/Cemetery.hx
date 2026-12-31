@@ -44,7 +44,7 @@ class Cemetery extends level.LevelStruct {
             }
         }
         var allCrypts: Array<RoomNode> = roomNodes;
-        var c: RoomNode = this.rng.arraySplice((cast allCrypts : Array<Dynamic>));
+        var c: RoomNode = this.rng.arraySplice(cast allCrypts);
         n1 = super.createNode(null, "CemBigCryptKey", null, null);
         this.addCryptContent(c, 2, n1, ZDoorContentClue.CKey);
         var nativeArray: hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }> = new hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }>(1);
@@ -54,15 +54,15 @@ class Cemetery extends level.LevelStruct {
             if (allCrypts.length <= 0) {
                 break;
             }
-            var crypt: RoomNode = this.rng.arraySplice((cast allCrypts : Array<Dynamic>));
-            var c1: { var c: ZDoorContentClue; var n: RoomNode; } = this.rng.arraySplice((cast contents : Array<Dynamic>));
+            var crypt: RoomNode = this.rng.arraySplice(cast allCrypts);
+            var c1: { var c: ZDoorContentClue; var n: RoomNode; } = this.rng.arraySplice(cast contents);
             var rng5: Rand = this.rng;
             var seed3: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed3;
             this.addCryptContent(crypt, ((Std.int(seed3) & 1073741823) : Int) % 2, c1.n, c1.c);
         }
         while (allCrypts.length > 0) {
-            c = this.rng.arraySplice((cast allCrypts : Array<Dynamic>));
+            c = this.rng.arraySplice(cast allCrypts);
             var rng6: Rand = this.rng;
             var seed4: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = seed4;
@@ -177,7 +177,7 @@ class Cemetery extends level.LevelStruct {
                 brancheEnds.push(item2);
             }
         }
-        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick((cast brancheEnds : Array<Dynamic>)), null);
+        super.createNode("Combat", null, null, null).addBefore(this.rng.arrayPick(cast brancheEnds), null);
         super.createNode("Combat", null, null, null).addBetween("bigCrypt", "exit", null);
         super.createNode("Combat", null, null, null).addBetween("bigCrypt", "exit", null);
         super.createNode("Combat", null, 11, null).addBetween("bigCrypt", "exit", null);
@@ -185,35 +185,35 @@ class Cemetery extends level.LevelStruct {
         var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = seed;
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.33) {
-            super.createNode("Combat", null, 8, null).addBefore(this.rng.arrayPick((cast brancheEnds : Array<Dynamic>)), null);
+            super.createNode("Combat", null, 8, null).addBefore(this.rng.arrayPick(cast brancheEnds), null);
         }
         var rng3: Rand = this.rng;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
         if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.25) {
-            super.createNode("Combat", null, 9, null).addBefore(this.rng.arrayPick((cast brancheEnds : Array<Dynamic>)), null);
+            super.createNode("Combat", null, 9, null).addBefore(this.rng.arrayPick(cast brancheEnds), null);
         }
-        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick((cast dungeon : Array<Dynamic>)), null);
-        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick((cast dungeon : Array<Dynamic>)), null);
-        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick((cast dungeon : Array<Dynamic>)), null);
+        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick(cast dungeon), null);
+        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick(cast dungeon), null);
+        super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick(cast dungeon), null);
         var outs: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item3 in this.all) {
             if (item3.isParentOf(lv.getId("end"), null) && item3.parent != null) {
                 outs.push(item3);
             }
         }
-        super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast outs : Array<Dynamic>)), null);
+        super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick(cast outs), null);
         var rng4: Rand = this.rng;
         var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
         rng4.seed = seed3;
         if (((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.75) {
-            super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast outs : Array<Dynamic>)), null);
+            super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick(cast outs), null);
         }
         var rng5: Rand = this.rng;
         var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
         rng5.seed = seed4;
         if (((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 < 0.15) {
-            super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick((cast outs : Array<Dynamic>)), null);
+            super.createNode("Combat", null, 10, null).addFlag(RoomFlag.Outside).addBefore(this.rng.arrayPick(cast outs), null);
         }
         super.createRunicZDoor(null, super.createNode("MultiTreasure", null, null, null), 1, null, null, null, dungeon);
         super.createRunicZDoor(null, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), 2, null, null, null, dungeon);
@@ -226,7 +226,7 @@ class Cemetery extends level.LevelStruct {
                     sRooms.push(item4);
                 }
             }
-            var sn: RoomNode = super.createNode(null, "RoseKeyConverter", null, null).addBefore(this.rng.arrayPick((cast sRooms : Array<Dynamic>)), null);
+            var sn: RoomNode = super.createNode(null, "RoseKeyConverter", null, null).addBefore(this.rng.arrayPick(cast sRooms), null);
         }
     }
 
@@ -283,7 +283,7 @@ class Cemetery extends level.LevelStruct {
                     dungeon.push(item);
                 }
             }
-            var keyRoom: RoomNode = this.rng.arrayPick((cast dungeon : Array<Dynamic>));
+            var keyRoom: RoomNode = this.rng.arrayPick(cast dungeon);
             if (keyRoom.genData != null) {
                 keyRoom.genData.itemInWall = "CemSecretKey";
             } else {
