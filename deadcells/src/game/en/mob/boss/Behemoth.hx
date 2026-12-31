@@ -280,25 +280,18 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.isLast()) {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
-                gc.cm.__add(() -> e.open(), 0, null);
-            }
-            gc.cm.__add(function(): Void {
+            gc.cm.create({
+                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
+                    e.open();
+                }
                 this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-            }, 0, "anim");
-            gc.cm.__add(function(): Void {
-            }, 500, null);
-            gc.cm.__add(() -> this.kill(), 0, null);
-            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+                1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+                1600 >> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                end("anim");
+                500;
+                this.kill();
+                gc.destroyed = true;
+            });
         } else {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
             this.cd._setF(1830813696, this.spr.get_anim().getDurationF(), false);

@@ -25,12 +25,10 @@ class MajorItemFound extends GameCinematic {
         icon.y = iconY - ih * 0.5;
         e.visible = false;
         e.disableAllPhysics();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, cast 48, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
+        this.cm.create({
+            this.heroWalkUntilEntity(hero, e, cast 48, 2.0, null);
+            end("walk");
+        });
         this.cm.__add(function(): Void {
         var audioTmp = Audio.ME;
         var loaderTmp = hxd.Res.get_loader();

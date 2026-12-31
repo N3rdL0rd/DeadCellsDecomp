@@ -16,38 +16,20 @@ class MeetCollectorShanoa extends GameCinematic {
         HUD.ME.hide(null);
         this.onSkip = this.onComplete;
         this.disableShowHUD = true;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (shanoa.cx + shanoa.xr) * 24.0 - 72.0, 1, () -> this.cm.signal("walk"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.onResize();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.onComplete();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            this.heroWalkUntil(hero, (shanoa.cx + shanoa.xr) * 24.0 - 72.0, 1, () -> this.cm.signal("walk"));
+            end("walk");
+            500;
+            this.onResize();
+            shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_1", null), null, null, null);
+            end;
+            shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_2", null), null, null, null);
+            end;
+            shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_3", null), null, null, null);
+            end;
+            this.onComplete();
+            this.destroyed = true;
+        });
     }
 
     public function onComplete(): Void {

@@ -13,46 +13,22 @@ class EntranceTeleportation extends GameCinematic {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = hero.cd;
         cd2._setF(1128267776, 0.5 * hero.cd.baseFps, false);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().suspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.onTeleportation();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function() {
-        pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().unsuspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
+            pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+            hero.spr.get_anim().suspend();
+            pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
+            hero.onTeleportation();
+            pr.Game.ME.curLevel.viewport.track(hero, true);
+            100;
+            pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
+            hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+            150;
+            hero.spr.get_anim().unsuspend();
+            hero.spr.get_anim().stopWithStateAnims();
+            50;
+            this.destroyed = true;
+        });
         };
         var loadSubLevel: (Void -> Void) = () -> {
         pr.Game.ME.activateSubLevel(map, linkId, true, false);
@@ -62,12 +38,10 @@ class EntranceTeleportation extends GameCinematic {
         return;
     };
         if (!(map != null && linkId != null)) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
+            this.cm.create({
+                this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
+                end;
+            });
             this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp2 = hxd.Res.get_loader();
@@ -95,12 +69,10 @@ class EntranceTeleportation extends GameCinematic {
         endAnim();
     }, 0, null);
         } else {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
+            this.cm.create({
+                this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
+                end;
+            });
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

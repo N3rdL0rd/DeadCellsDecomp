@@ -42,12 +42,10 @@ class SubTeleportation extends GameCinematic {
             var dir: Int = cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int);
             hero.setPosCase(teleporterCx + dir, teleporter.cy, null, null);
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
+        this.cm.create({
+            this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
+            end;
+        });
         this.cm.__add(function(): Void {
         var audioTmp = pr.Game.ME.curLevel.lAudio;
         var loaderTmp = hxd.Res.get_loader();

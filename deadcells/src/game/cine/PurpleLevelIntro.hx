@@ -56,59 +56,36 @@ class PurpleLevelIntro extends GameCinematic {
         triangle4.scaleY = scaleX;
         this.triangle.alpha = 0.0;
         this.onResize();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        if (this.finalStageTxt != null) {
-            this.cm.__add(function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.finalStageTxt.x; }, function(_setV: Dynamic) {
-        var arg0FinalStageTxt: Text = this.finalStageTxt;
-        arg0FinalStageTxt.x = cast(_setV, Float);
-        }, ((0 - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Float)), this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.07, TType.TEaseOut, cast 1100);
-    }, 0, null);
-        }
-        this.cm.__add(function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.lvlNameTxt.x; }, function(_setV: Dynamic) {
-        var arg0LvlNameTxt: Text = this.lvlNameTxt;
-        arg0LvlNameTxt.x = cast(_setV, Float);
-        }, (((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 2 : Float)), this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.08, TType.TEaseOut, cast 1400);
-    }, 0, null);
-        this.cm.__add(function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.triangle.y; }, function(_setV: Dynamic) {
-        var arg0Triangle: h2d.Bitmap = this.triangle;
-        arg0Triangle.y = cast(_setV, Float);
-        }, (0.0 - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.4), (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.19, TType.TEaseOut, cast 1600);
-    }, 0, null);
-        if (this.finalStageTxt != null) {
-            this.cm.__add(function(): Void {
-        var _tween: Tween = game.tw.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
-        }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        var _tween: Tween = game.tw.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var _tween: Tween = game.tw.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2200, null);
-        if (this.finalStageTxt != null) {
-            this.cm.__add(function(): Void {
-        game.tw.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.finalStageTxt.remove);
-        }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        game.tw.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.lvlNameTxt.remove);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        game.tw.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.triangle.remove);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            if (this.finalStageTxt != null) {
+                this.tw.create_(function(): Dynamic { return this.finalStageTxt.x; }, function(_setV: Dynamic) {
+                var arg0FinalStageTxt: Text = this.finalStageTxt;
+                arg0FinalStageTxt.x = cast(_setV, Float);
+                }, ((0 - (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Float)), this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.07, TType.TEaseOut, cast 1100);
+            }
+            this.tw.create_(function(): Dynamic { return this.lvlNameTxt.x; }, function(_setV: Dynamic) {
+            var arg0LvlNameTxt: Text = this.lvlNameTxt;
+            arg0LvlNameTxt.x = cast(_setV, Float);
+            }, (((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 2 : Float)), this.triangle.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.08, TType.TEaseOut, cast 1400);
+            this.tw.create_(function(): Dynamic { return this.triangle.y; }, function(_setV: Dynamic) {
+            var arg0Triangle: h2d.Bitmap = this.triangle;
+            arg0Triangle.y = cast(_setV, Float);
+            }, (0.0 - (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.4), (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.19, TType.TEaseOut, cast 1600);
+            if (this.finalStageTxt != null) {
+                game.tw.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
+            }
+            game.tw.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
+            game.tw.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, cast 1000);
+            2200;
+            if (this.finalStageTxt != null) {
+                game.tw.create_(function(): Dynamic { return this.finalStageTxt.alpha; }, function(this_: Dynamic): Void { this.finalStageTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.finalStageTxt.remove);
+            }
+            game.tw.create_(function(): Dynamic { return this.lvlNameTxt.alpha; }, function(this_: Dynamic): Void { this.lvlNameTxt.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.lvlNameTxt.remove);
+            game.tw.create_(function(): Dynamic { return this.triangle.alpha; }, function(this_: Dynamic): Void { this.triangle.alpha = cast(this_, Float); }, cast 1, 0.0, null, cast 500).end(this.triangle.remove);
+            200;
+            this.destroyed = true;
+        });
     }
 
     public override function onResize(): Void {

@@ -14,55 +14,35 @@ import libs.misc.Tweenie.Tween;
 class ShovelSleep extends GameCinematic {
     public function new(hero: en.Hero, campFire: en.inter.ShovelCampFire) {
         super();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.dx = 0.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.walkUntil(hero, (campFire.cx - 4) * 24, -1, 0.1, true, function() {
-        var dir: Int;
-        if (campFire == null) {
-            dir = hero.dir;
-        } else {
-            var value: Float = hero.cx + hero.xr;
-            dir = ((campFire.cx + campFire.xr) * 24.0 < value * 24.0 ? -1 : 1);
-        }
-        var dir2: Int = (dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir2) {
-            hero.onDirChange(dir2);
-        }
-        @:bypassAccessor hero.dir = dir2;
-        this.cm.signal("continue");
-    });
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "continue");
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("sit", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("next"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero._level.scroller.croppingStep = 10.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero._level.scroller.croppingWidthFactor = 1.5;
-    }, 0, null);
+        this.cm.create({
+            hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_1", null), null, null, null);
+            end;
+            hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_2", null), null, null, null);
+            end;
+            hero.closeSay();
+            hero.dx = 0.0;
+            this.walkUntil(hero, (campFire.cx - 4) * 24, -1, 0.1, true, function() {
+                var dir: Int;
+                if (campFire == null) {
+                    dir = hero.dir;
+                } else {
+                    var value: Float = hero.cx + hero.xr;
+                    dir = ((campFire.cx + campFire.xr) * 24.0 < value * 24.0 ? -1 : 1);
+                }
+                var dir2: Int = (dir >= 0 ? 1 : -1);
+                if (hero.onDirChange != null && hero.dir != dir2) {
+                    hero.onDirChange(dir2);
+                }
+                @:bypassAccessor hero.dir = dir2;
+                this.cm.signal("continue");
+            });
+            end("continue");
+            hero.spr.get_anim().play("sit", null, null).stopOnLastFrame().onEnd(() -> this.cm.signal("next"));
+            end("next");
+            500;
+            hero._level.scroller.croppingStep = 10.0;
+            hero._level.scroller.croppingWidthFactor = 1.5;
+        });
         this.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("sitSleep", null, null);
         if (!play.destroyed && play.stack.length > 0) {

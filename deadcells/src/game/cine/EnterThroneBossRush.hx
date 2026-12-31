@@ -41,26 +41,13 @@ class EnterThroneBossRush extends GameCinematic {
         nameBossTxt.y = customStageHeight * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var rtBatchDir = 1;
-        if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
-            arg0Boss.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor arg0Boss.dir = rtBatchDir;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("land", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.boss);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
+        this.cm.create({
+            this.boss.dir = 1;
+            this.boss.spr.get_anim().play("land", null, null).loop(null);
+            hero.lookAt(this.boss);
+            HUD.ME.hide(null);
+            500;
+        });
         var boss3: en.mob.boss.KingsHand = this.boss;
         if (boss3._infos == null) {
             boss3._infos = Data.mob.byId.get(boss3.type);

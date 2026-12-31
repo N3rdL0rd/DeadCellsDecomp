@@ -39,38 +39,20 @@ class StaphyRoomCine extends GameCinematic {
         heartPivot2.centerFactorY = 0.5;
         heartPivot2.usingFactor = true;
         heartPivot2.isUndefined = false;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(manager);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(manager, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, (manager.cx + manager.xr) * 24.0 - 120 * this.hero.dir, this.hero.dir, 4.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.hero.bump(-this.hero.dir * 0.4, -0.1, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
-    }, 0, null);
+        this.cm.create({
+            500;
+            this.hero.lookAt(manager);
+            500;
+            pr.Game.ME.curLevel.viewport.track(manager, null);
+            this.heroWalkUntil(this.hero, (manager.cx + manager.xr) * 24.0 - 120 * this.hero.dir, this.hero.dir, 4.0, null);
+            end("walk");
+            600;
+            pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 1.0);
+            100;
+            this.hero.bump(-this.hero.dir * 0.4, -0.1, null);
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
+        });
         this.cm.__add(function(): Void {
         var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
         var rtMotion19Loader = hxd.Res.get_loader();

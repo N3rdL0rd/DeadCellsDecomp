@@ -72,12 +72,10 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             if (disp == null) {
                 throw "nope, should be disp.AncientTemple";
             }
-            this.lvl.cm.__beginNewQueue();
-            this.lvl.cm.__add(function(): Void {
-        }, 1000, null);
-            this.lvl.cm.__add(function(): Void {
-        this.isOpened = true;
-    }, 0, null);
+            this.lvl.cm.create({
+                1000;
+                this.isOpened = true;
+            });
             this.lvl.cm.__add(function() {
         var value2: Null<Float> = 0.5;
         var value: Null<Float> = 0.25;

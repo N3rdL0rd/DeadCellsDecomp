@@ -583,24 +583,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (a != null && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
             this._level.game.endGameAchievements.push(EAchievement.FEAT_VKILLER_KILL_DOOKU);
         }
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.shakeReversedS(2.0, 2.0, 3.5), 0, null);
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            if (e != this) {
-                gc.cm.__add(() -> e.kill(), 0, null);
+        gc.cm.create({
+            this._level.viewport.shakeReversedS(2.0, 2.0, 3.5);
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                if (e != this) {
+                    e.kill();
+                }
             }
-        }
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_beast_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2000, null);
-        gc.cm.__add(function(): Void {
-        }, 3000, null);
-        gc.cm.__add(() -> Audio.ME.stopMusic(null), 0, null);
-        gc.cm.__add(() -> this.lvlDisp.stopThunder(), 0, null);
-        gc.cm.__add(() -> this.giveAchievements(), 0, null);
-        gc.cm.__add(function(): Void { this._level.game.hero.noDamageDuringBossBattle = null; }, 0, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_beast_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            2000;
+            3000;
+            Audio.ME.stopMusic(null);
+            this.lvlDisp.stopThunder();
+            this.giveAchievements();
+            this._level.game.hero.noDamageDuringBossBattle = null;
+            this.kill();
+            gc.destroyed = true;
+        });
         super.notifyHeroOfDeath();
         return true;
     }

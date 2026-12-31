@@ -1503,47 +1503,32 @@ class AmazonBrutal extends en.mob.AmazonBase {
         super.enableRepelling();
         super.enableAllPhysics();
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this.startDeathAnim(), 0, null);
-        gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(-1719664640);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(-1717567488);
-    }, 0, null);
-        gc.cm.__add(function() {
-        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-    }, 0, null);
-        if (this.manager.activeAmazon.length == 1) {
-            gc.cm.__add(function() {
-        this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
-    }, 0, null);
-            gc.cm.__add(function() {}, 0, "deathAnim");
-            gc.cm.__add(() -> gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null), 0, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(function() {
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-    }, 1600, null), 0, null);
-        } else {
-            gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
-            gc.cm.__add(function() {
-        this.spr.get_anim().play("death", null, null).stopOnLastFrame();
-    }, 0, null);
-            gc.cm.__add(function() {}, 1300, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null), 0, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(function() {
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-    }, 1600, null), 0, null);
-        }
-        gc.cm.__add(function() {}, 350, null);
-        gc.cm.__add(function() {
-        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-    }, 0, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(function() {
-        gc.destroyed = true;
-    }, 0, null);
+        gc.cm.create({
+            this.startDeathAnim();
+            this.cd._unsetK(-1719664640);
+            this.cd._unsetK(-1717567488);
+            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            if (this.manager.activeAmazon.length == 1) {
+                this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                end("deathAnim");
+                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
+                gc.cm.__addParallel(function() {
+                    this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                }, 1600, null);
+            } else {
+                this.checkForBossRushEnrage();
+                this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+                1300;
+                gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
+                gc.cm.__addParallel(function() {
+                    this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                }, 1600, null);
+            }
+            350;
+            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this.kill();
+            gc.destroyed = true;
+        });
         return true;
     }
 

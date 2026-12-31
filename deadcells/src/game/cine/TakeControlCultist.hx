@@ -77,18 +77,12 @@ class TakeControlCultist extends GameCinematic {
     };
         var body: en.UsableBody = hom.detachFromHero();
         body.set_targetable(false);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.walkUntil(hom, (deadCultist.cx + deadCultist.xr) * 24.0 + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "move");
-        this.cm.__add(function(): Void {
-        hom.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hom.disableAllPhysics();
-    }, 0, null);
+        this.cm.create({
+            this.walkUntil(hom, (deadCultist.cx + deadCultist.xr) * 24.0 + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
+            end("move");
+            hom.cancelVelocities();
+            hom.disableAllPhysics();
+        });
         this.cm.__add(function() {
         var arg0Tw: Tweenie = this.tw;
 

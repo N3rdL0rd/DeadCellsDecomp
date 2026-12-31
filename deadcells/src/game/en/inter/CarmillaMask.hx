@@ -91,18 +91,14 @@ class CarmillaMask extends en.Interactive {
         }
         var h: en.Hero = this._level.game.hero;
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, (null : Null<Float>), null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function(): Void { h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true); }, 0, null);
-        gc.cm.__add(function() {}, 850, null);
-        gc.cm.__add(function() {
-        var play: AnimManager = blood.get_anim().play(blood.groupName, 1, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.2;
-        }
-    }, 0, null);
+        gc.cm.create({
+            this._level.viewport.track(this, null);
+            gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 24.0, this.dir, (null : Null<Float>), null);
+            end;
+            h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true);
+            850;
+            blood.get_anim().play(blood.groupName, 1, null).setSpeed(0.2);
+        });
         gc.cm.__add(function() {
         var bloodPivot: SpritePivot = blood.pivot;
         bloodPivot.centerFactorX = 0.5;

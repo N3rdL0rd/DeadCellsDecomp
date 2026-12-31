@@ -22,15 +22,12 @@ class ExitToQueen extends GameCinematic {
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
         var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(function(): Void {
-        Audio.ME.stopMusic(1.0);
-    }, 0, null);
-        }
+        this.cm.create({
+            HUD.ME.hide(null);
+            if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
+                Audio.ME.stopMusic(1.0);
+            }
+        });
         this.cm.__add(function() {
         var arg0Tw: Tweenie = this.tw;
 

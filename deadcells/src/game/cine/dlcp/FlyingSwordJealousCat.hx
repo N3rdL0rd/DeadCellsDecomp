@@ -18,59 +18,27 @@ class FlyingSwordJealousCat extends GameCinematic {
         this.cm.signal("targetReached");
         return;
     };
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        cat.lookAt(sword);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.catTp();
-    }, 0, null);
-        this.cm.__add(() -> {
-        var move: tool.mv.MvFly = sword.move;
-        move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "targetReached");
-        this.cm.__add(function(): Void {
-        sword.lockAiS(99999.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(cat);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.catCharge();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(sword);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        this.catAttack();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        sword.depop();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
+        this.cm.create({
+            this.hero.cancelVelocities();
+            cat.lookAt(sword);
+            200;
+            this.catTp();
+            sword.move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
+            end("targetReached");
+            sword.lockAiS(99999.0);
+            500;
+            this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+            this.hero.lookAt(cat);
+            1000;
+            this.catCharge();
+            100;
+            pr.Game.ME.curLevel.fx.attackAnnounce(sword);
+            400;
+            this.catAttack();
+            200;
+            sword.depop();
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+        });
         this.cm.__add(function() {
         var value: Float;
         var value2: Float;

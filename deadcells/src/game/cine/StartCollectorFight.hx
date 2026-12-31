@@ -47,38 +47,19 @@ class StartCollectorFight extends GameCinematic {
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             if (!pr.Game.ME.isTraining()) {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function() {
-        var getCdObject2: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("laugh", null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Je ne me suis pas senti aussi bien depuis une éternité !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
-    }, 0, null);
+                this.cm.create({
+                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    1000;
+                    this.boss.spr.get_anim().play("laugh", null, null);
+                    this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
+                    end;
+                    this.boss.say(Lang.t.get("Je ne me suis pas senti aussi bien depuis une éternité !",null), null, null, null);
+                    end;
+                    this.boss.say(Lang.t.get("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !",null), null, null, null);
+                    end;
+                    this.closeAllSays();
+                    Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                });
                 this.cm.__add(function() {
         var getCdObject2: CdInst;
         var arg0Cd: Cooldown = this.cd;
@@ -304,17 +285,11 @@ class StartCollectorFight extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
             } else {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function() {
-        var getCdObject2: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
-    }, 0, null);
+                this.cm.create({
+                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    1000;
+                    Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                });
                 this.cm.__add(function() {
         var getCdObject2: CdInst;
         var arg0Cd: Cooldown = this.cd;

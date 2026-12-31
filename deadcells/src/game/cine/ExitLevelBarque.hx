@@ -19,64 +19,28 @@ class ExitLevelBarque extends GameCinematic {
         this.barque = barqueExit;
         var nextMusic: String = (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop;
         var vpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = hero._level.map.viewportRect;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(function(): Void {
-        Audio.ME.stopMusic(1.0);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        hero.collisionMode = CollisionMode.IgnoreWalls;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero._level.viewport.track(barqueExit, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (barqueExit.cx + barqueExit.xr) * 24.0 + barqueExit.dir * 2 * 24, -barqueExit.dir, () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.setDepth(Const.DP_FOREGROUND_BG);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero._level.viewport.stopTracking();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroJumpDown(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.collisionMode = CollisionMode.IgnoreWalls;
-    }, 0, null);
-        this.cm.__add(function() {
-        if (hero.onDirChange != null && hero.dir != 1) {
-            hero.onDirChange(1);
-        }
-        @:bypassAccessor hero.dir = 1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        barqueExit.isMoving = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.frict = 1.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        barqueExit.frict = 1.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.goToDx(0.5, 2.0);
-    }, 0, null);
+        this.cm.create({
+            HUD.ME.hide(null);
+            if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
+                Audio.ME.stopMusic(1.0);
+            }
+            hero.collisionMode = CollisionMode.IgnoreWalls;
+            hero._level.viewport.track(barqueExit, null);
+            this.heroWalkUntil(hero, (barqueExit.cx + barqueExit.xr) * 24.0 + barqueExit.dir * 2 * 24, -barqueExit.dir, () -> this.cm.signal(null));
+            end;
+            hero.setDepth(Const.DP_FOREGROUND_BG);
+            hero._level.viewport.stopTracking();
+            this.heroJumpDown(hero);
+            500;
+            hero.cancelVelocities();
+            hero.collisionMode = CollisionMode.IgnoreWalls;
+            hero.dir = 1;
+            hero.spr.get_anim().play("idle", null, null).loop(null);
+            barqueExit.isMoving = true;
+            hero.frict = 1.0;
+            barqueExit.frict = 1.0;
+            this.goToDx(0.5, 2.0);
+        });
         this.cm.__add(function(): Void {
         var audioTmp = pr.Game.ME.curLevel.lAudio;
         var loaderTmp = hxd.Res.get_loader();

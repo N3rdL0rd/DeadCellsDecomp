@@ -19,31 +19,17 @@ class TentacleDLC3Cine extends GameCinematic {
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
         var counter: Null<Int> = (userStory.counters.exists("seenStaphyCine") ? userStory.counters.get("seenStaphyCine") : 0);
         this.allowAutoSkipOption = counter == 1;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.dx = 0.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tentacle.dx = 0.8;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tentacle.spr.get_anim().play("run", null, null).loop(null);
-    }, 0, null);
+        this.cm.create({
+            500;
+            this.hero.dx = 0.0;
+            this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, (null : (Void -> Void)));
+            end;
+            this.hero.spr.get_anim().play("idle", null, null).loop(null);
+            1000;
+            pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
+            this.tentacle.dx = 0.8;
+            this.tentacle.spr.get_anim().play("run", null, null).loop(null);
+        });
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

@@ -43,18 +43,13 @@ class HomunculusAnal extends GameCinematic {
         }
         var animSpd: Int = 1;
         var startDurationF: Int = 19;
-        this.cm.__beginNewQueue();
-        if (!fromExistingBody) {
-            this.cm.__add(function(): Void {
-        hom.visible = false;
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        hom.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hom, !fromExistingBody);
-    }, 0, null);
+        this.cm.create({
+            if (!fromExistingBody) {
+                hom.visible = false;
+            }
+            hom.hasGravity = false;
+            pr.Game.ME.curLevel.viewport.track(hom, !fromExistingBody);
+        });
         this.cm.__add(function(): Void {
         var me: pr.Game = pr.Game.ME;
         var n: Null<Int> = 0;

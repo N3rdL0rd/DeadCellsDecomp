@@ -87,41 +87,21 @@ class StartCollectorFightAlt extends GameCinematic {
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             if (!pr.Game.ME.isTraining()) {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, this.boss, cast 240, 2.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "walk");
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Ah ah ah, te revoilà, comme je l'avais dit !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("fuckOff", null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Laisse moi te débarrasser de tes Cellules, mon bon ami...",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("idleAbsorb", null, null).play("absorb", 99999, true);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 200, null);
+                this.cm.create({
+                    this.heroWalkUntilEntity(hero, this.boss, cast 240, 2.0, null);
+                    end("walk");
+                    pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
+                    this.boss.say(Lang.t.get("Ah ah ah, te revoilà, comme je l'avais dit !",null), null, null, null);
+                    end;
+                    this.closeAllSays();
+                    hero.spr.get_anim().play("fuckOff", null, null);
+                    1000;
+                    this.boss.say(Lang.t.get("Laisse moi te débarrasser de tes Cellules, mon bon ami...",null), null, null, null);
+                    end;
+                    this.closeAllSays();
+                    this.boss.spr.get_anim().play("idleAbsorb", null, null).play("absorb", 99999, true);
+                    200;
+                });
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function() {
         var playCustomSequence: AnimManager = hero.spr.get_anim().playCustomSequence("fear", 0, 6, null);
@@ -460,19 +440,12 @@ class StartCollectorFightAlt extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
             } else {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        var langT: CdInst;
-        this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
-    }, 0, null);
+                this.cm.create({
+                    pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
+                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    1000;
+                    Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                });
                 this.cm.__add(function(): Void {
         var langT: CdInst;
         var arg0Cd: Cooldown = this.cd;

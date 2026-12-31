@@ -190,22 +190,17 @@ class MIChallengeRoom extends Entity {
             if (this.retryCount < 3) {
                 var gc: GameCinematic;
                 gc = new GameCinematic();
-                gc.cm.__beginNewQueue();
-                gc.cm.__add(function() {}, 800, null);
-                gc.cm.__add(function() { this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(function() {}, 1100, null);
-                gc.cm.__add(function() {
-                    var arg0Hero: en.Hero = this.hero;
-                    if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-                        arg0Hero.onDirChange(1);
-                    }
-                    @:bypassAccessor arg0Hero.dir = 1;
-                }, 0, null);
-                gc.cm.__add(function() { this.openDoor(); }, 0, null);
-                gc.cm.__add(function() {}, 200, null);
-                gc.cm.__add(function() { this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+                gc.cm.create({
+                    800;
+                    this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                    1100;
+                    this.hero.dir = 1;
+                    this.openDoor();
+                    200;
+                    this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame();
+                    1000;
+                    gc.destroyed = true;
+                });
             } else {
                 this.openDoor();
             }
@@ -218,18 +213,13 @@ class MIChallengeRoom extends Entity {
                 this.hero.spr.get_anim().stopWithStateAnims();
                 var gc: GameCinematic;
                 gc = new GameCinematic();
-                gc.cm.__beginNewQueue();
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(function() {
-                    var arg0Hero: en.Hero = this.hero;
-                    if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-                        arg0Hero.onDirChange(1);
-                    }
-                    @:bypassAccessor arg0Hero.dir = 1;
-                }, 0, null);
-                gc.cm.__add(function() { this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(function() {}, 1500, null);
-                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+                gc.cm.create({
+                    1000;
+                    this.hero.dir = 1;
+                    this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame();
+                    1500;
+                    gc.destroyed = true;
+                });
             }
         }
         this.hero.setPauseInfection(false);

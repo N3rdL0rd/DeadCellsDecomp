@@ -114,19 +114,11 @@ class EnterRoomQueenBoss extends GameCinematic {
         }
         var i: Int;
         if (!pr.Game.ME.isTraining()) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen.onDirChange != null && arg0Queen.dir != 1) {
-            arg0Queen.onDirChange(1);
-        }
-        @:bypassAccessor arg0Queen.dir = 1;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
+            this.cm.create({
+                this.queen.dir = 1;
+                HUD.ME.hide(null);
+                500;
+            });
             if (!skipCine) {
                 this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
@@ -304,41 +296,18 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         } else {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen.onDirChange != null && arg0Queen.dir != 1) {
-            arg0Queen.onDirChange(1);
-        }
-        @:bypassAccessor arg0Queen.dir = 1;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen.onDirChange != null && arg0Queen.dir != -1) {
-            arg0Queen.onDirChange(-1);
-        }
-        @:bypassAccessor arg0Queen.dir = -1;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "anim");
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "anim");
+            this.cm.create({
+                this.queen.dir = 1;
+                HUD.ME.hide(null);
+                500;
+                this.queen.dir = -1;
+                pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
+                this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
+                end("anim");
+                500;
+                this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
+                end("anim");
+            });
             var queen8: en.mob.boss.Queen = this.queen;
             if (queen8._infos == null) {
                 queen8._infos = Data.mob.byId.get(queen8.type);

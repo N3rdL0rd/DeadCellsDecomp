@@ -13,49 +13,24 @@ class LeaveCollector extends GameCinematic {
         this.hero = hero;
         this.coll = coll;
         HUD.ME.hide(null);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (coll.cx + coll.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        hero.lookAt(coll);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        coll.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.onResize();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        coll.say(Lang.t.get("Tout ce que tu achètes chez moi est PERMANENT. Même la mort ne saurait t'en priver.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        coll.say(Lang.t.get("Autant dire que tu as tout intérêt à me ramener d'autres cellules si tu veux plus de puissance.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        coll.say(Lang.t.get("Bon. Et maintenant, prisonnier...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        coll.say(Lang.t.get("HORS DE MA VUE ! Ta présence m'ennuie.", null), 9051678, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
+        this.cm.create({
+            hero.spr.get_anim().stopWithStateAnims();
+            this.heroWalkUntil(hero, (coll.cx + coll.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
+            end("walk");
+            hero.lookAt(coll);
+            coll.lookAt(hero);
+            200;
+            this.onResize();
+            coll.say(Lang.t.get("Tout ce que tu achètes chez moi est PERMANENT. Même la mort ne saurait t'en priver.", null), null, null, null);
+            end;
+            coll.say(Lang.t.get("Autant dire que tu as tout intérêt à me ramener d'autres cellules si tu veux plus de puissance.", null), null, null, null);
+            end;
+            coll.say(Lang.t.get("Bon. Et maintenant, prisonnier...", null), null, null, null);
+            end;
+            coll.say(Lang.t.get("HORS DE MA VUE ! Ta présence m'ennuie.", null), 9051678, null, null);
+            end;
+            pr.Game.ME.curLevel.viewport.track(hero, null);
+        });
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);

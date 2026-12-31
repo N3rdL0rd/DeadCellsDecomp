@@ -69,30 +69,27 @@ class ChallengeGuy extends en.inter.Npc {
             return;
         }
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> this.setPosCase(hero.cx - 2, hero.cy, null, null), 0, null);
-        gc.cm.__add(function(): Void {
+        gc.cm.create({
+            this._level.viewport.track(this, null);
+            this.setPosCase(hero.cx - 2, hero.cy, null, null);
             this.tw.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 100.0).end(() -> gc.cm.signal("twAlpha"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(() -> this.say(Lang.t.get("BOUH !",null), 12589080, null, null), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-        gc.cm.__add(() -> hero.lookAt(this), 0, null);
-        gc.cm.__add(function() {}, 100, null);
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this.closeAllSays(), 600, null);
-        }, 0, null);
-        gc.cm.__add(() -> hero.bumpAwayFrom(this, 1.2, null), 0, null);
-        gc.cm.__add(function() {}, 800, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("NYAH AH AH AH AH AH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
-        gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Alors comme ça, tu as réussi à trouver cet endroit...",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null); }, 0, null);
-        gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
+            end("twAlpha");
+            this.say(Lang.t.get("BOUH !",null), 12589080, null, null);
+            this._level.fx.attackAnnounce(hero);
+            hero.lookAt(this);
+            100;
+            600 >> this.closeAllSays();
+            hero.bumpAwayFrom(this, 1.2, null);
+            800;
+            this.say(Lang.t.get("NYAH AH AH AH AH AH AH AH AH AH AH AH",null), 12589080, null, null);
+            1500;
+            this.say(Lang.t.get("Alors comme ça, tu as réussi à trouver cet endroit...",null), null, null, null);
+            end;
+            this.closeAllSays();
+            hero.spr.get_anim().play("yes", null, null);
+            1000;
+            this._level.fx.attackAnnounce(hero);
+        });
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
 

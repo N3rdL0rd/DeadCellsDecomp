@@ -8,13 +8,10 @@ class AlucardPrison extends GameCinematic {
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(npc);
-    }, 0, null);
+        this.cm.create({
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            pr.Game.ME.curLevel.fx.attackAnnounce(npc);
+        });
         this.cm.__add(function(): Void {
         var hero: en.Hero = this.hero;
         npc.headFlip = cast((hero == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;

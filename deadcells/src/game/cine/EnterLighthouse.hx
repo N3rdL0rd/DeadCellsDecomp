@@ -59,16 +59,11 @@ class EnterLighthouse extends GameCinematic {
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var lustreBaseY: Float = lustre.spr.y;
         var x: Array<Tween> = ([] : Array<Tween>);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.manager.chaseStarted = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.startFightMusic(true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
+        this.cm.create({
+            this.manager.chaseStarted = true;
+            this.manager.startFightMusic(true);
+            HUD.ME.hide(null);
+        });
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 

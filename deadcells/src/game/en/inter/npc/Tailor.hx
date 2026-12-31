@@ -76,59 +76,54 @@ class Tailor extends en.inter.Npc {
                 }
             }
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null); }, 0, null);
-            gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(() -> this._level.viewport.track(this, null), 300, null);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(function() {
-                    var inlineL113: String = Lang.t.get("Et bah c'est pas trop tôt !",null);
-                    this.say(inlineL113, null, null, null);
-                }, 300, null);
-            }, 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("Approchez, approchez je vais pas vous couper...",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 96, (null : Void -> Void)), 0, null);
-            gc.cm.__add(function() {}, 0, "walk");
-            gc.cm.__add(() -> this.say(Lang.t.get("Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
-            gc.cm.__add(() -> this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null), 0, null);
-            gc.cm.__add(function() {}, 2000, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
-            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("Vous lui apportez des schémas de tenue, et je vous les confectionne !",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(function() { this.h.spr.get_anim().play("ohYes", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(() -> this.onComplete(), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.cm.create({
+                300;
+                hero.spr.get_anim().play("what", null, null);
+                this._level.fx.attackAnnounce(hero);
+                300 >> this._level.viewport.track(this, null);
+                300 >> this.say(Lang.t.get("Et bah c'est pas trop tôt !",null), null, null, null);
+                end;
+                this.closeAllSays();
+                this.say(Lang.t.get("Approchez, approchez je vais pas vous couper...",null), null, null, null);
+                end;
+                this.closeAllSays();
+                gc.heroWalkUntilEntity(hero, this, cast 96, (null : Void -> Void));
+                end("walk");
+                this.say(Lang.t.get("Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.",null), null, null, null);
+                end;
+                this.closeAllSays();
+                this.setHeadFlip(true);
+                this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null);
+                2000;
+                this.say(Lang.t.get("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.",null), null, null, null);
+                end;
+                this.setHeadFlip(false);
+                this._level.viewport.track(this, null);
+                this.say(Lang.t.get("Vous lui apportez des schémas de tenue, et je vous les confectionne !",null), null, null, null);
+                end;
+                this.closeAllSays();
+                this.h.spr.get_anim().play("ohYes", null, null);
+                1000;
+                this.onComplete();
+                gc.destroyed = true;
+            });
             gc.onSkip = this.onComplete;
         } else {
             var user: User;
             if(this.progress == 1 && (
             this._level==null?null:this._level.game.user).countUnlockedSkin()>15){
                 var gc: GameCinematic = new GameCinematic();
-                gc.cm.__beginNewQueue();
-                gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(() -> this.onComplete(), 0, null);
-                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+                gc.cm.create({
+                    this._level.viewport.track(this, null);
+                    this.closeAllSays();
+                    this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null);
+                    end;
+                    this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null);
+                    end;
+                    this.closeAllSays();
+                    this.onComplete();
+                    gc.destroyed = true;
+                });
                 gc.onSkip = this.onComplete;
             } else {
                 if (this.progress == 2) {
@@ -139,12 +134,11 @@ class Tailor extends en.inter.Npc {
                     }
                     if (user.countUnlockedSkin() > 50 && this.daughter != null) {
                         var gc=new GameCinematic();
-                        gc.cm.__beginNewQueue();
-                        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                        gc.cm.__add(function(): Void {
+                        gc.cm.create({
+                            this._level.viewport.track(this, null);
                             gc.heroWalkUntil(by, (this.cx - 3) * 24, 1, (null : Void -> Void));
-                        }, 0, null);
-                        gc.cm.__add(function() {}, 0, "");
+                            end;
+                        });
                         gc.cm.__add(function() {
                             var direction=1;    var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
                             if (arg0Daughter.onDirChange != null && arg0Daughter.dir != direction) {

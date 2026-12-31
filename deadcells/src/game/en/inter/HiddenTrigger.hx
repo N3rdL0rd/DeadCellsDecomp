@@ -523,20 +523,18 @@ class HiddenTrigger extends en.Interactive {
                                     if (counter7 != 1) {
                                         var level3: pr.Level = this._level;
                                         this._level.delayer.addMs(null, () -> {        var gc: GameCinematic = new GameCinematic();
-                                            gc.cm.__beginNewQueue();
-                                            gc.cm.__add(() -> hero._level.fx.attackAnnounce(hero), 0, null);
-                                            gc.cm.__add(() -> hero.lookAt(door), 0, null);
-                                            gc.cm.__add(() -> hero.bumpAwayFrom(door, 1.2, null), 0, null);
-                                            gc.cm.__add(function() {}, 1500, null);
-                                            gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-                                            gc.cm.__add(function() {}, 1000, null);
-                                            gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-                                            gc.cm.__add(function() {}, 300, null);
-                                            gc.cm.__add(function() {
-                                                var user2: User = (hero._level == null ? null : hero._level.game.user);
-                                                user2.story.counters.set("cursedLevelDoorSurprise", 1);
-                                            }, 0, null);
-                                            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);}, 250.0);
+                                            gc.cm.create({
+                                                hero._level.fx.attackAnnounce(hero);
+                                                hero.lookAt(door);
+                                                hero.bumpAwayFrom(door, 1.2, null);
+                                                1500;
+                                                hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+                                                1000;
+                                                hero.spr.get_anim().stopWithStateAnims();
+                                                300;
+                                                (hero._level == null ? null : hero._level.game.user).story.counters.set("cursedLevelDoorSurprise", 1);
+                                                gc.destroyed = true;
+                                            });}, 250.0);
                                     }
                                 }
                             }

@@ -8,13 +8,10 @@ class AlucardDooku extends GameCinematic {
         super();
         var user: User = pr.Game.ME.user;
         this.hero = h;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
+        this.cm.create({
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+        });
         this.cm.__add(() -> {
         var hero: en.Hero = this.hero;
         var this2: cine.dlcp.AlucardDooku = this;

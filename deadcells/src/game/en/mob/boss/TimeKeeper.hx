@@ -2609,31 +2609,22 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (!this._level.game.hero.onDieDone) {
                         var gc: GameCinematic;
                         gc = new GameCinematic();
-                        gc.cm.__beginNewQueue();
-                        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                        gc.cm.__add(() -> this.lockAiS(99999.0), 0, null);
-                        gc.cm.__add(() -> this.lookAt(this.nemesisTarget), 0, null);
-                        gc.cm.__add(() -> this.say(Lang.t.get("Finissons-en !",null), 9965584, null, null), 0, null);
-                        if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
-                            gc.cm.__add(function() {
-        tct.speedMult = -20.0;
-    }, 0, null);
-                            gc.cm.__add(() -> this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558), 0, null);
-                            gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(423624704, 5.0 * this.cd.baseFps, false);
-    }, 0, null);
-                        }
-                        gc.cm.__add(function() {
-        /* nop */
-    }, 2000, null);
-                        gc.cm.__add(() -> this.closeSay(), 0, null);
-                        gc.cm.__add(() -> this.doLevelUp(), 0, null);
-                        gc.cm.__add(function() {
-        /* nop */
-    }, 2000, null);
-                        gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
+                        gc.cm.create({
+                            this._level.viewport.track(this, null);
+                            this.lockAiS(99999.0);
+                            this.lookAt(this.nemesisTarget);
+                            this.say(Lang.t.get("Finissons-en !",null), 9965584, null, null);
+                            if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
+                                tct.speedMult = -20.0;
+                                this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558);
+                                this.cd._setF(423624704, 5.0 * this.cd.baseFps, false);
+                            }
+                            2000;
+                            this.closeSay();
+                            this.doLevelUp();
+                            2000;
+                            this._level.viewport.track(this._level.game.hero, null);
+                        });
                         gc.cm.__add(function() {
         var value: Null<Float> = 0.75;
         var value2: Null<Float> = 0.75;

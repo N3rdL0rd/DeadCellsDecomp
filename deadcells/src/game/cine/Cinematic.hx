@@ -55,24 +55,12 @@ class EnterGiantRoom extends GameCinematic {
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var e: en.inter.door.BossDoor;
             if (!game.isTraining() && !game.isBossRush()) {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.forceClosed = true;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.forceClosed = true;
-    }, 0, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
+                this.cm.create({
+                    HUD.ME.hide(null);
+                    this.boss.leftHand.forceClosed = true;
+                    this.boss.rightHand.forceClosed = true;
+                    this.boss.spr.set(null, "leftHeadSide", 0, false);
+                });
                 this.cm.__add(function(): Void {
         var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -537,24 +525,12 @@ class EnterGiantRoom extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
             } else {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.forceClosed = true;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.forceClosed = true;
-    }, 0, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
+                this.cm.create({
+                    HUD.ME.hide(null);
+                    this.boss.leftHand.forceClosed = true;
+                    this.boss.rightHand.forceClosed = true;
+                    this.boss.spr.set(null, "leftHeadSide", 0, false);
+                });
                 this.cm.__add(function(): Void {
         var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -843,29 +819,15 @@ class UseChallengeZDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.inter.zdoor.ChallengeZDoor, willOpen: Bool, onComplete: (Void -> Void)) {
         super();
         if (!willOpen) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 30.0, 1, (null : (Void -> Void)));
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("kickChest", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.5;
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 416, null);
-            this.cm.__add(function(): Void {
-        hero._level.viewport.shakeS(0.75, 0.0, 0.5);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.footKick(hero);
-    }, 0, null);
+            this.cm.create({
+                this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 30.0, 1, (null : (Void -> Void)));
+                end;
+                hero.spr.get_anim().play("kickChest", null, null).setSpeed(1.5);
+                416;
+                hero._level.viewport.shakeS(0.75, 0.0, 0.5);
+                pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
+                pr.Game.ME.curLevel.fx.footKick(hero);
+            });
             this.cm.__add(function(): Void {
         var audioTmp11 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp11 = hxd.Res.get_loader();

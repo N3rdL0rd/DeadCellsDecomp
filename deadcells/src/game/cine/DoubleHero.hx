@@ -90,13 +90,10 @@ class DoubleHero extends GameCinematic {
         }
         this.fxPool = new ParticlePool(assetsFx3.pages[0], 2048, 30);
         var jumpSkill: tool.mainSkills.Jump = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Jump) : tool.mainSkills.Jump);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.tw.create_(function(): Dynamic { return this.blackMask.alpha; }, function(_setV: Dynamic): Void { this.blackMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 2000);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
+        this.cm.create({
+            this.tw.create_(function(): Dynamic { return this.blackMask.alpha; }, function(_setV: Dynamic): Void { this.blackMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 2000);
+            pr.Game.ME.curLevel.viewport.stopTracking();
+        });
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.set_zoom(1.3);

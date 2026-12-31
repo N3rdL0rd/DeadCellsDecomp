@@ -62,18 +62,10 @@ class EnterModifiedGiantRoom extends GameCinematic {
                 }
                 hand.forceClosed = true;
             }
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-            this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
+            this.cm.create({
+                HUD.ME.hide(null);
+                this.boss.spr.set(null, "leftHeadSide", 0, false);
+            });
             this.cm.__add(function(): Void {
         var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

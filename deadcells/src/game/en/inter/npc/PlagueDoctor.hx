@@ -56,40 +56,38 @@ class PlagueDoctor extends en.inter.Npc {
     public function playGreetings(): Void {
         if (this.progress == 0) {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3, -this.dir, (null : (Void -> Void))), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-            gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("Ah ! Un client !",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Vous avez la peau bien pâle, vous avez dû attraper la maladie...",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeSay(), 0, null);
-            gc.cm.__add(function() {}, 150, null);
-            gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 1250, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("Ne vous inquiétez pas, je sais comment soigner les gens.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Je ne suis pas comme ce charlatan d'alchimiste !",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Il n'y connaît rien...",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Je suis un homme de science moi !",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Bref approchez et détendez vous, ca risque de piquer un peu.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            if (this.progress == 0) {
-                gc.cm.__add(function() {
-        var user: User = (this._level == null ? null : this._level.game.user);
-        user.story.incNpcProgress(this.npcId);
-    }, 0, null);
-            }
-            gc.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.cm.create({
+                this._level.viewport.track(this, null);
+                gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 3, -this.dir, (null : (Void -> Void)));
+                end;
+                100;
+                this.h.lookAt(this);
+                300;
+                this.say(Lang.t.get("Ah ! Un client !",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Vous avez la peau bien pâle, vous avez dû attraper la maladie...",null), null, null, null);
+                end;
+                this.closeSay();
+                150;
+                this.h.spr.get_anim().play("what", null, null);
+                1250;
+                this.say(Lang.t.get("Ne vous inquiétez pas, je sais comment soigner les gens.",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Je ne suis pas comme ce charlatan d'alchimiste !",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Il n'y connaît rien...",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Je suis un homme de science moi !",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Bref approchez et détendez vous, ca risque de piquer un peu.",null), null, null, null);
+                end;
+                this.closeAllSays();
+                if (this.progress == 0) {
+                    (this._level == null ? null : this._level.game.user).story.incNpcProgress(this.npcId);
+                }
+                this._level.viewport.track(this.h, null);
+                gc.destroyed = true;
+            });
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(878706688, 99999.0 * this.cd.baseFps, false);
@@ -97,25 +95,26 @@ class PlagueDoctor extends en.inter.Npc {
 
     public function playCuring(): Void {
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void))), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() {}, 100, null);
-        gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-        gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Eh voila ! Ca va mieux hein ?",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() {}, 100, null);
-        gc.cm.__add(function() { this.h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
-        gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Quoi ? Une bonne petite saignée ca marche à tous les coups !",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.say(Lang.t.get("Faites pas votre chochotte...",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.say(Lang.t.get("Tenez prenez un bonbon, c'est offert par la maison.",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+        gc.cm.create({
+            this._level.viewport.track(this, null);
+            gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void)));
+            end;
+            100;
+            this.h.lookAt(this);
+            300;
+            this.say(Lang.t.get("Eh voila ! Ca va mieux hein ?",null), null, null, null);
+            end;
+            100;
+            this.h.spr.get_anim().play("fuckOff", null, null);
+            1500;
+            this.say(Lang.t.get("Quoi ? Une bonne petite saignée ca marche à tous les coups !",null), null, null, null);
+            end;
+            this.say(Lang.t.get("Faites pas votre chochotte...",null), null, null, null);
+            end;
+            this.say(Lang.t.get("Tenez prenez un bonbon, c'est offert par la maison.",null), null, null, null);
+            end;
+            gc.destroyed = true;
+        });
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(882900992, 99999.0 * this.cd.baseFps, false);
     }

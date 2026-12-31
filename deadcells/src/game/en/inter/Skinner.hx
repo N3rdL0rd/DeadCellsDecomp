@@ -65,13 +65,12 @@ class Skinner extends en.Interactive {
         viewport2.cd._setF(155189248, 0.5 * viewport2.cd.baseFps, true, null);
         viewport2.goTo(value, value2, true);
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void))), 0, null);
-        gc.cm.__add(function() {}, 0, "walk");
-        gc.cm.__add(function(): Void {
+        gc.cm.create({
+            gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));
+            end("walk");
             this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-        }, 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            gc.destroyed = true;
+        });
         gc.disableBars();
         gc.disableShowHUD = true;
         gc.onDisposeCb = function(): Void { this.delayer.addS(null, function(): Void { new SkinSelector(1, this); }, 0.5); };

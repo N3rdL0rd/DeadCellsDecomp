@@ -1785,9 +1785,10 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         en.loot.Ammo.dropFromEntity(this, null, null);
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void { Boot.ME.slowMo(1.5, 0.6, true, null); }, 0, null);
-        gc.cm.__add(function(): Void { this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame(); }, 0, null);
+        gc.cm.create({
+            Boot.ME.slowMo(1.5, 0.6, true, null);
+            this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
+        });
         gc.cm.__add(function() {
         var gameHero: en.Hero = this._level.game.hero;
         var fx2: Fx = this._level.fx;

@@ -1018,23 +1018,22 @@ class LoreManager implements hxbit.Serializable {
         by.cancelVelocities();
         by.interruptHeroSkills();
         this.gc = new GameCinematic();
-        this.gc.cm.__beginNewQueue();
-        this.gc.cm.__add(function(): Void { this.get_viewport().track(e, null); }, 0, null);
-        if (by.cx != standX) {
-            this.gc.cm.__add((function(): Void { this.gc.heroWalkUntil(by, (cast(standX, Int) + 0.5) * 24.0, null, (null : (Void -> Void))); }), 0, null);
-            this.gc.cm.__add(function(): Void {
-            }, 0, "");
-        } else {
-            this.gc.cm.__add(function(): Void { by.xr = 0.5; }, 0, null);
-        }
-        this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
-        this.gc.cm.__add(function(): Void {
-        }, 100, null);
-        if (e.cy == gy) {
-            this.gc.cm.__add(function(): Void { by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame(); }, 0, null);
-        } else {
-            this.gc.cm.__add(function(): Void { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-        }
+        this.gc.cm.create({
+            this.get_viewport().track(e, null);
+            if (by.cx != standX) {
+                this.gc.heroWalkUntil(by, (cast(standX, Int) + 0.5) * 24.0, null, (null : (Void -> Void)));
+                end;
+            } else {
+                by.xr = 0.5;
+            }
+            by.lookAt(e);
+            100;
+            if (e.cy == gy) {
+                by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame();
+            } else {
+                by.spr.get_anim().play("remain", null, null).loop(null);
+            }
+        });
         for (event in events) {
             this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
             switch (event) {

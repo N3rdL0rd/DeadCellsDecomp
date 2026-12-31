@@ -15,54 +15,26 @@ class MeetCollectorIntern extends GameCinematic {
         HUD.ME.hide(null);
         this.onSkip = this.onComplete;
         this.disableShowHUD = true;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (intern.cx + intern.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        intern.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        intern.headFlip = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.onResize();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        intern.say(Lang.t.get("Hello There! I was waiting for you.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        intern.say(Lang.t.get("Someone keep leaving weird books all around the Island.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        intern.say(Lang.t.get("I want to try some of the...uh... stuff written there.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        intern.say(Lang.t.get("But I need cells, the sort you're carrying, for the experiments.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        intern.say(Lang.t.get("Bring me some, and I will help you in exchange, would ya darling?", null), 5125663, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.onComplete();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            this.heroWalkUntil(hero, (intern.cx + intern.xr) * 24.0 - 48.0, 1, () -> this.cm.signal("walk"));
+            intern.lookAt(hero);
+            intern.headFlip = false;
+            end("walk");
+            500;
+            this.onResize();
+            intern.say(Lang.t.get("Hello There! I was waiting for you.", null), null, null, null);
+            end;
+            intern.say(Lang.t.get("Someone keep leaving weird books all around the Island.", null), null, null, null);
+            end;
+            intern.say(Lang.t.get("I want to try some of the...uh... stuff written there.", null), null, null, null);
+            end;
+            intern.say(Lang.t.get("But I need cells, the sort you're carrying, for the experiments.", null), null, null, null);
+            end;
+            intern.say(Lang.t.get("Bring me some, and I will help you in exchange, would ya darling?", null), 5125663, null, null);
+            end;
+            this.onComplete();
+            this.destroyed = true;
+        });
     }
 
     public function onComplete(): Void {

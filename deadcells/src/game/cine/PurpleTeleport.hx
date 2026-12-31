@@ -20,12 +20,10 @@ class PurpleTeleport extends GameCinematic {
         maskTile.dx = -Std.int(0.5 * maskTile.width);
         maskTile.dy = -Std.int(0.5 * maskTile.height);
         this.mask.alpha = 0.0;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
+        this.cm.create({
+            this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
+            end;
+        });
         this.cm.__add(function(): Void {
         var audioTmp = pr.Game.ME.curLevel.lAudio;
         var loaderTmp = hxd.Res.get_loader();

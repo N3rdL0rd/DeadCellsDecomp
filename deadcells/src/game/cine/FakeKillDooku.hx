@@ -80,16 +80,11 @@ class SpawnTheBeast extends Entity {
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var gc: GameCinematic = new GameCinematic();
         gc.disableBars();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void {
-        mainCine.manager.startBeastPhase(this.boss);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.cancelShake();
-    }, 0, null);
+        gc.cm.create({
+            mainCine.manager.startBeastPhase(this.boss);
+            hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null);
+            this._level.viewport.cancelShake();
+        });
         gc.cm.__add(function() {
         var fn: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;

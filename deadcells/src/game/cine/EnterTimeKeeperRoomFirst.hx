@@ -26,56 +26,29 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         var topClockDisp: TopClockTower = (cast this.boss._level.lDisp : TopClockTower);
         var timeToFly: Float = 0.0;
         var portal: Array<en.inter.Portal> = ([] : Array<en.inter.Portal>);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.TimeKeeper = this.boss;
-        var rtBatchDir = -1;
-        if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
-            arg0Boss.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor arg0Boss.dir = rtBatchDir;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(this.boss);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        if (bossDoors.length > 0) {
-            for (e in bossDoors) {
-                this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            this.hero.lookAt(e);
-            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-        }
-    });
-        }, 0, null);
+        this.cm.create({
+            this.boss.dir = -1;
+            this.hero.cancelVelocities();
+            this.hero.lookAt(this.boss);
+            HUD.ME.hide(null);
+            if (bossDoors.length > 0) {
+                for (e in bossDoors) {
+                    e.closeAndLock(function() {
+                        if (e.isMain) {
+                            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+                            this.hero.lookAt(e);
+                            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+                        }
+                    });
+                }
             }
-        }
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(511705088, 0.4 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        pr.Game.ME.curLevel.viewport.goTo(1560.0, (arg0Hero.cy + arg0Hero.yr) * 24.0 - arg0Hero.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("VOUS!!!",null), null, null, null);
-    }, 0, null);
+            this.cd._setF(511705088, 0.4 * this.cd.baseFps, true, null);
+            500;
+            pr.Game.ME.curLevel.viewport.stopTracking();
+            pr.Game.ME.curLevel.viewport.goTo(1560.0, this.hero.getCenterY(), null);
+            500;
+            this.boss.say(Lang.t.get("VOUS!!!",null), null, null, null);
+        });
         this.cm.__add(function(): Void {
         var audioTmp1 = Audio.ME;
         var loaderTmp1 = hxd.Res.get_loader();

@@ -48,32 +48,18 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         this.mob.us.setPosCase(room.x + cpoint.cx + 3, room.y + cpoint.cy, 0.5, null);
         var h: en.Hero = pr.Game.ME.hero;
         this.mob.lookAt(h);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(h);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.mob, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.mob);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        var arg0Mob: en.mob.Screamer = this.mob;
-        this.walkUntil(this.mob, (arg0Mob.cx + arg0Mob.xr) * 24.0 + 48.0, null, 0.35, false, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        }, 300, null);
+        this.cm.create({
+            100;
+            pr.Game.ME.curLevel.fx.attackAnnounce(h);
+            500;
+            pr.Game.ME.curLevel.viewport.track(this.mob, null);
+            600;
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.mob);
+            300;
+            this.walkUntil(this.mob, this.mob.getFootX() + 48.0, null, 0.35, false, 2.0, null);
+            end("walk");
+            300;
+        });
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;

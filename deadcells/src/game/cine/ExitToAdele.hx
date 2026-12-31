@@ -39,20 +39,14 @@ class ExitToAdele extends GameCinematic {
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(game.hero, game, diveAttackData, false);
         var sfxShakeLoop = true;
         var sfxChainLoop = true;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(function(): Void {
-        Audio.ME.stopMusic(1.0);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
+        this.cm.create({
+            HUD.ME.hide(null);
+            if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
+                Audio.ME.stopMusic(1.0);
+            }
+            this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
+            end;
+        });
         this.cm.__add(function(): Void {
         var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
         var rtMotion19Loader = hxd.Res.get_loader();

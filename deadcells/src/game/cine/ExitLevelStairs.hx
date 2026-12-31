@@ -11,31 +11,17 @@ class ExitLevelStairs extends GameCinematic {
     public function new(game: pr.Game, hero: en.Hero, exit: Entity, to: String) {
         super();
         var nextMusic: String = (to != null ? (cast Data.level.byId.get(to) : Rows.LevelRow2).props.musicLoop : null);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
-            this.cm.__add(function(): Void {
-        Audio.ME.stopMusic(1.6);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function() {
-        var loop: AnimManager = hero.spr.get_anim().play("stairs", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 1.0;
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
+        this.cm.create({
+            this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
+            HUD.ME.hide(null);
+            if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
+                Audio.ME.stopMusic(1.6);
+            }
+            end;
+            hero.hasGravity = false;
+            hero.spr.get_anim().play("stairs", null, null).loop(null).setSpeed(1.0);
+            150;
+        });
         this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 

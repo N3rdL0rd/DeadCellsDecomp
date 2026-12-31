@@ -24,13 +24,10 @@ class EnterRoomMedusa extends GameCinematic {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
         var name: String = langT.get(medusa._infos.name, null);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        medusa.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
+        this.cm.create({
+            medusa.lookAt(hero);
+            HUD.ME.hide(null);
+        });
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }

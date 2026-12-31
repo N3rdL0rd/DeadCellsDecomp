@@ -324,40 +324,23 @@ class ScoringDoor extends en.Interactive {
         }
         if (user.itemMeta.hasPermanentItem("ScoringKey")) {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 20.0, 1, (null:Void->Void)), 0, null);
-            gc.cm.__add(function() {}, 0, "walk");
-            gc.cm.__add(function() { by.spr.get_anim().play("knocking", null, null).loop(null); }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function() { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null); }, 300, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.0, 0.5, 0.25), 300, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 300, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function() { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null); }, 550, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.0, 0.5, 0.25), 550, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 550, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function() { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null); }, 800, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.0, 0.5, 0.25), 800, null);
-        }, 0, null);
-            gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(() -> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 800, null);
-        }, 0, null);
-            gc.cm.__add(function() {}, 800, null);
-            gc.cm.__add(function() { this.isOpening = true; }, 0, null);
-            gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+            gc.cm.create({
+                gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 20.0, 1, (null:Void->Void));
+                end("walk");
+                by.spr.get_anim().play("knocking", null, null).loop(null);
+                300 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
+                300 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
+                300 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                550 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null);
+                550 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
+                550 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                800 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null);
+                800 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
+                800 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
+                800;
+                this.isOpening = true;
+                by.spr.get_anim().stopWithStateAnims();
+            });
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;

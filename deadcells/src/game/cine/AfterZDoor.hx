@@ -36,15 +36,11 @@ class AfterZDoor extends GameCinematic {
             }
             @:bypassAccessor hero.dir = dir;
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.set_sprAlpha(0.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
+        this.cm.create({
+            hero.set_sprAlpha(0.0);
+            hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+            200;
+        });
         this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 

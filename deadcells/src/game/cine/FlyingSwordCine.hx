@@ -7,13 +7,10 @@ class FlyingSwordCine extends GameCinematic {
     public function new(h: en.Hero, doorPosX: Float, doorPosY: Float, door: en.FlyingSwordDoor, sword: en.SpeakingFlyingSword) {
         super();
         this.hero = h;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.shake(1.0, 0.8);
-    }, 0, null);
+        this.cm.create({
+            this.hero.cancelVelocities();
+            door.shake(1.0, 0.8);
+        });
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

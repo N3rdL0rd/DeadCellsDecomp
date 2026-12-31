@@ -28,12 +28,10 @@ class TwitchUpItemFound extends GameCinematic {
         if (!fromShrine) {
             e.visible = false;
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
+        this.cm.create({
+            this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
+            end("walk");
+        });
         this.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("idleCastA", null, null);
         if (!play.destroyed && play.stack.length > 0) {

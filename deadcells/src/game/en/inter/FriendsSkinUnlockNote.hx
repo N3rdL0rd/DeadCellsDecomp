@@ -43,25 +43,26 @@ class FriendsSkinUnlockNote extends en.Interactive {
         var itemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
         var gc: GameCinematic = new GameCinematic();
         gc.allowAutoSkipOption = false;
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx - 1) * 24, 1, (null : (Void -> Void))), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() {}, 200, null);
-        gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
-        gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("idleThink", null, null).stopOnLastFrame(); }, 0, null);
-        gc.cm.__add(function() {}, 800, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("think", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(Lang.t.get("U26_START_SKINUNLOCK",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(Lang.t.get("U26_START_BIS_SKINUNLOCK",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        if (this._level.game.hasRevealedAllFriendsSkin()) {
-            gc.cm.__add(() -> by.say(Lang.t.get("U26_ENDEDOPT_SKINUNLOCK",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.onCompleteCine(), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-        }
+        gc.cm.create({
+            gc.heroWalkUntil(by, (this.cx - 1) * 24, 1, (null : (Void -> Void)));
+            end;
+            200;
+            this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            by.lookAt(this);
+            by.spr.get_anim().play("idleThink", null, null).stopOnLastFrame();
+            800;
+            by.spr.get_anim().play("think", null, null).loop(null);
+            by.say(Lang.t.get("U26_START_SKINUNLOCK",null), null, null, null);
+            end;
+            by.say(Lang.t.get("U26_START_BIS_SKINUNLOCK",null), null, null, null);
+            end;
+            if (this._level.game.hasRevealedAllFriendsSkin()) {
+                by.say(Lang.t.get("U26_ENDEDOPT_SKINUNLOCK",null), null, null, null);
+                end;
+                this.onCompleteCine();
+                gc.destroyed = true;
+            }
+        });
         if (!this._level.game.user.itemMeta.hasRevealedItem("Blasphemous") && !this._level.game.hero.hasBlueprint("Blasphemous")) {
             gc.cm.__add(() -> by.say(Lang.t.get("U26_BLASPHEMOUS_SKINUNLOCK",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");

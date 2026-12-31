@@ -34,30 +34,16 @@ class IntroduceAmazonTactic extends GameCinematic {
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         if (this.servante != null && this.servante.didIntroduce == false) {
             this.servante.didIntroduce = true;
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        this.servante.setAffectS(27, 99999.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.setAffectS(25, 99999.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.setAffectS(5, 99999.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.manager.inFightAmazon = 0;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.spr.get_anim().play("wait", null, null).loop(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
+            this.cm.create({
+                this.servante.setAffectS(27, 99999.0);
+                this.servante.setAffectS(25, 99999.0);
+                this.servante.setAffectS(5, 99999.0);
+                this.servante.manager.inFightAmazon = 0;
+                HUD.ME.hide(null);
+                this.servante.spr.get_anim().play("wait", null, null).loop(null);
+                500;
+                pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            });
             this.cm.__add(function() {
         var viewport: Viewport = this.servante._level.viewport;
         var tw2: Tweenie = viewport.tw;

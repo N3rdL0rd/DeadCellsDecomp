@@ -56,18 +56,19 @@ class BankDoorSign extends en.Interactive {
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.onActivate(by, longPress);
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_1",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
-        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_2",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_3",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.closeSay(), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+        gc.cm.create({
+            by.lookAt(this);
+            by.spr.get_anim().play("remain", null, null).loop(null);
+            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_1",null), null, null, null);
+            end;
+            by.spr.get_anim().play("what", null, null);
+            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_2",null), null, null, null);
+            end;
+            by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_3",null), null, null, null);
+            end;
+            by.closeSay();
+            gc.destroyed = true;
+        });
     }
 
     public override function getEntityCLIDS(): Array<Int> {

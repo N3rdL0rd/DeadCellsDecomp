@@ -122,34 +122,20 @@ class LevelTransition extends GameCinematic {
             hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             hero.setPosCase(this.walk.from, hero.cy, null, null);
             hero.onTeleportation();
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
+            this.cm.create({
                 Main.ME.fadeOut(this.multFade);
-            }, 0, null);
-            this.cm.__add(function(): Void {
                 hero.collisionMode = CollisionMode.IgnoreWalls;
-            }, 0, null);
-            this.cm.__add(function(): Void {
                 this.heroWalkUntil(hero, this.walk.to * 24, null, () -> this.cm.signal(null));
-            }, 0, null);
-            this.cm.__add(function(): Void {
-            }, 0, "");
-            if (this.walk.exit != null) {
-                this.cm.__add(function(): Void {
+                end;
+                if (this.walk.exit != null) {
                     this.walk.exit.close();
-                }, 0, null);
-            }
-            this.cm.__add(function(): Void {
+                }
                 hero.collisionMode = CollisionMode.Normal;
-            }, 0, null);
-            if (this.onEnteredLevel != null) {
-                this.cm.__add(function(): Void {
+                if (this.onEnteredLevel != null) {
                     this.onEnteredLevel();
-                }, 0, null);
-            }
-            this.cm.__add(function(): Void {
+                }
                 this.destroyed = true;
-            }, 0, null);
+            });
         } else {
             if (this.jump != null) {
                 var hero2: en.Hero = pr.Game.ME.hero;
@@ -165,13 +151,10 @@ class LevelTransition extends GameCinematic {
                 var lastTw: Array<Tween> = ([] : Array<Tween>);
                 var setIsAlwaysUpdated: ((Bool) -> Void);
                 setIsAlwaysUpdated = function(value:Bool):Void { hero2.isAlwaysUpdated = value; };
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
+                this.cm.create({
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
-                }, 0, null);
-                this.cm.__add(function(): Void {
                     pr.Game.ME.curLevel.viewport.stopTracking();
-                }, 0, null);
+                });
                 this.cm.__add(function(): Void {
                     var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
                     curLevelViewport.x = curLevelViewport.tx = 758.0;
@@ -329,21 +312,13 @@ class LevelTransition extends GameCinematic {
                     var hero2: en.Hero = pr.Game.ME.hero;
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     hero2.onTeleportation();
-                    this.cm.__beginNewQueue();
-                    this.cm.__add(function(): Void {
+                    this.cm.create({
                         hero2.setPosCase(this.climb.cx, this.climb.cy + 3, null, null);
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
                         hero2.collisionMode = CollisionMode.None;
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
                         Main.ME.fadeOut(this.multFade);
-                    }, 0, null);
-                    this.cm.__add(function(): Void {
-                    }, 1000, null);
-                    this.cm.__add(function(): Void {
+                        1000;
                         hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
-                    }, 0, null);
+                    });
                     this.cm.__add(() -> {
                         var play: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
                         if (!play.destroyed && play.stack.length > 0) {

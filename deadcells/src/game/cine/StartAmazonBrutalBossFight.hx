@@ -153,22 +153,15 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         hero.cancelVelocities();
         var jumpDataSurvival: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         var jumpDataTac: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (pr.Game.ME != null && pr.Game.ME.isTraining() || pr.Game.ME.isBossRush()) {
-            this.cm.__add(function(): Void {
-        this.manager.startFightMusic(true);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
+        this.cm.create({
+            HUD.ME.hide(null);
+            500;
+            if (pr.Game.ME != null && pr.Game.ME.isTraining() || pr.Game.ME.isBossRush()) {
+                this.manager.startFightMusic(true);
+            }
+            pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            500;
+        });
         if (bossDoors.length > 0) {
             for (e in bossDoors) {
                 var roomAt: Room;

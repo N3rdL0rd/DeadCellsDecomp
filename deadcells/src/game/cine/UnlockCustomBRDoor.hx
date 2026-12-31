@@ -18,30 +18,16 @@ class UnlockCustomBRDoor extends GameCinematic {
             this.destroyed = true;
             return;
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(door, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.open();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.user.userStats.bossRushData.unlockCustomMode = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            2000;
+            pr.Game.ME.curLevel.viewport.track(door, null);
+            1000;
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
+            door.open();
+            1500;
+            pr.Game.ME.curLevel.viewport.track(hero, null);
+            pr.Game.ME.user.userStats.bossRushData.unlockCustomMode = false;
+            this.destroyed = true;
+        });
     }
 }

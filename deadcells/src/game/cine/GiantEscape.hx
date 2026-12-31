@@ -87,18 +87,12 @@ class GiantEscape extends GameCinematic {
         head.x = this.diveZone.xMin + (diveZone4.xMax - diveZone4.xMin) * 0.5;
         head.y = this.diveZone.yMin + (diveZone2.yMax - diveZone2.yMin);
         this.headTargetY = this.head.y + 144.0;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null);
+            end;
+            pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
+        });
         this.cm.__add(function() {
         var arg0Tw: Tweenie = this.tw;
 

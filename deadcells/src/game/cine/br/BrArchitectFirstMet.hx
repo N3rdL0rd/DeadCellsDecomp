@@ -14,71 +14,29 @@ class BrArchitectFirstMet extends GameCinematic {
         npc.onEndCine();
         return;
     };
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, npc.dir, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.setHeadFlip(false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_1 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_2 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_3 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_4 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_5 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(() -> {
-        var dir: Int = (npc.dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir) {
-            hero.onDirChange(dir);
-        }
-        @:bypassAccessor hero.dir = dir;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.onEndCine();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            hero.lookAt(npc);
+            this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 + npc.dir * 2 * 24, npc.dir, (null : (Void -> Void)));
+            end;
+            hero.lookAt(npc);
+            npc.setHeadFlip(false);
+            npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_1 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_2 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_3 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_4 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("U31_BOSSRUSH_ARCHITECT_TALK_MET_5 || Dialog boss rush ARCHITECT first encounter", null), null, null, null);
+            end;
+            hero.dir = npc.dir;
+            hero.spr.get_anim().stopWithStateAnims();
+            npc.closeSay();
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            npc.onEndCine();
+            this.destroyed = true;
+        });
     }
 }

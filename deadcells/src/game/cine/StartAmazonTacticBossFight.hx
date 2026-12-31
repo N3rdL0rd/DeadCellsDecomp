@@ -137,12 +137,10 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         hero.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + m.cx + 1, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + m.cy - 1, null, null);
         var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
+        this.cm.create({
+            HUD.ME.hide(null);
+            500;
+        });
         this.cm.__add(function() {
         var viewport: Viewport = servante._level.viewport;
         viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {

@@ -19,17 +19,12 @@ class RedTeleportation extends GameCinematic {
         }
         var c: Int = 10079013;
         var tDir: Int = (teleport.cx < t.cx ? 1 : -1);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
+        this.cm.create({
             this.heroWalkUntil(hero, (teleport.cx + teleport.xr) * 24.0 + 15 * -tDir, tDir, () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
+            end;
+            200;
             pr.Game.ME.curLevel.viewport.stopTracking();
-        }, 0, null);
+        });
         this.cm.__add(function(): Void {
             var audioTmp = pr.Game.ME.curLevel.lAudio;
             var loaderTmp = hxd.Res.get_loader();

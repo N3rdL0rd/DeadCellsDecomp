@@ -511,11 +511,11 @@ class BossCell extends en.Loot {
                     }
                 }
             }
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 24, 2.0, null), 0, null);
-            gc.cm.__add(function(): Void {
-            }, 0, "walk");
-            gc.cm.__add(() -> this.pickUp(hero), 0, null);
+            gc.cm.create({
+                gc.heroWalkUntilEntity(hero, this, cast 24, 2.0, null);
+                end("walk");
+                this.pickUp(hero);
+            });
         }
         var flag: Bool;
         if (this.dx + this.bdx == 0.0 && this.dy + this.bdy == 0.0 && !this.cd.fastCheck.exists(465567744)) {

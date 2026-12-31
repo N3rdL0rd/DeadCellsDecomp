@@ -984,24 +984,17 @@ class Medusa extends en.mob.Boss {
         }
         this.isPlayingDeathAnim = true;
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void {
+        gc.cm.create({
             this.spr.get_anim().play("medusaDeath", null, null).stopOnLastFrame().onEnd(() -> gc.cm.persistantSignal("anim"));
-        }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
-        }, 0, null);
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
-        }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 0, "anim");
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function(): Void { this.isPlayingDeathAnim = false; }, 0, null);
-        gc.cm.__add(function(): Void { this.kill(); }, 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
+            1600 >> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            end("anim");
+            500;
+            this.isPlayingDeathAnim = false;
+            this.kill();
+            gc.destroyed = true;
+        });
         return true;
     }
 

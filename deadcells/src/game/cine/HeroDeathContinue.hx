@@ -104,44 +104,24 @@ class HeroDeathContinue extends HeroDeathBase {
     public function endGame(): Void {
         super.createHomunculus();
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void {
-        this.corpse.consume();
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        Audio.ME.stopMusic(cast 4);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2000, null);
-        if (pr.Game.ME.serverStats != null) {
-            gc.cm.__add(function(): Void {
-        pr.Game.ME.updateServerStatsHistory();
-    }, 0, null);
-            gc.cm.__add(function(): Void {
-        pr.Game.ME.serverStats.endKind = "Death";
-    }, 0, null);
-        }
-        gc.cm.__add(function(): Void {
-        tool.ServerApi.sendStats(pr.Game.ME.user, pr.Game.ME.serverStats);
-    }, 0, null);
-        if (pr.Game.ME.isScoring()) {
-            gc.cm.__add(function(): Void {
-        this.endScoreMode();
-    }, 0, null);
-        } else {
-            gc.cm.__add(function(): Void {
-        pr.Game.ME.user.endMainGame();
-    }, 0, null);
-            gc.cm.__add(function(): Void {
-        Main.ME.writeSave();
-    }, 0, null);
-            gc.cm.__add(function(): Void {
-        Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
-    }, 0, null);
-        }
-        gc.cm.__add(function(): Void {
-        gc.destroyed = true;
-    }, 0, null);
+        gc.cm.create({
+            this.corpse.consume();
+            Audio.ME.stopMusic(cast 4);
+            2000;
+            if (pr.Game.ME.serverStats != null) {
+                pr.Game.ME.updateServerStatsHistory();
+                pr.Game.ME.serverStats.endKind = "Death";
+            }
+            tool.ServerApi.sendStats(pr.Game.ME.user, pr.Game.ME.serverStats);
+            if (pr.Game.ME.isScoring()) {
+                this.endScoreMode();
+            } else {
+                pr.Game.ME.user.endMainGame();
+                Main.ME.writeSave();
+                Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
+            }
+            gc.destroyed = true;
+        });
     }
 
     public override function onDispose(): Void {

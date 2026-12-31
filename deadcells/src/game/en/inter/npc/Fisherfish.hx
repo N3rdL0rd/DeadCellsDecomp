@@ -82,10 +82,11 @@ class Fisherfish extends en.inter.Npc {
         var gc: GameCinematic = new GameCinematic();
         gc.allowAutoSkipOption = false;
         var fisher = this;
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, fisher, cast 120, (null : Null<Float>), null), 0, null);
-        gc.cm.__add(function() {}, 0, "walk");
+        gc.cm.create({
+            this._level.viewport.track(this, null);
+            gc.heroWalkUntilEntity(hero, fisher, cast 120, (null : Null<Float>), null);
+            end("walk");
+        });
         var user: User = (this._level == null ? null : this._level.game.user);
         var npcProgress: Int = cast(user.story.getNpcProgress(fisher.npcId), Int);
         if (npcProgress < 2) {

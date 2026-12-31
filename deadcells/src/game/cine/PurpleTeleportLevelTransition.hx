@@ -35,31 +35,16 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
         if (mask != null && mask.parent != null) {
             mask.parent.removeChild(mask);
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.setAffectS(4, totalTime);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.disableRepellingForS(totalTime, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lockControlsS(totalTime);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.blendMode = h2d.BlendMode.Add;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.set_sprAlpha(0.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.0, 0.5, 1.0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
-    }, 0, null);
+        this.cm.create({
+            hero.setAffectS(4, totalTime);
+            hero.disableRepellingForS(totalTime, true);
+            hero.lockControlsS(totalTime);
+            hero.cancelVelocities();
+            hero.spr.blendMode = h2d.BlendMode.Add;
+            hero.set_sprAlpha(0.0);
+            pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.0, 0.5, 1.0, false);
+            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
+        });
         this.cm.__add(function(): Void {
         var audioTmp = pr.Game.ME.curLevel.lAudio;
         var loaderTmp = hxd.Res.get_loader();

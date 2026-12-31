@@ -194,21 +194,22 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var gc: GameCinematic = new GameCinematic();
         gc.allowAutoSkipOption = false;
         gc.disableBars();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_1",null), null, null, null), 0, null);
-        gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_2",null), null, null, null), 0, null);
-        gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.dropItem(), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_3",null), null, null, null), 0, null);
-        gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(function() {}, 800, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
+        gc.cm.create({
+            this.say(Lang.t.get("U32_NEOW_CINE_1",null), null, null, null);
+            this.talk();
+            end;
+            this.closeAllSays();
+            this.say(Lang.t.get("U32_NEOW_CINE_2",null), null, null, null);
+            this.talk();
+            end;
+            this.closeAllSays();
+            this.dropItem();
+            this.say(Lang.t.get("U32_NEOW_CINE_3",null), null, null, null);
+            this.talk();
+            800;
+            end;
+            this.closeAllSays();
+        });
         gc.cm.__add(function() {
         var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != dir) {

@@ -30,127 +30,51 @@ class Revealed extends GameCinematic {
         curLevelViewport.set_zoom(1.3);
         curLevelViewport.updateSizes();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("lookAtHimself", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Wooo, regardez moi ça...Mon corps est tellement bien conservé !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2500, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("kickChest", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1750, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Woooooo ! Et cette armure ! Ca va être tellement plus stylé de casser du monstre maintenant, c'est moi qui t'le dit !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.doHeroJump(), 270, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = (this).cd;
-        arg0Cd._setF(591396864, 99999.0 * (this).cd.baseFps, true, null);
-        }, 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "startFall");
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(171966464, 99999.0 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.hero.spr.get_anim().stopWithStateAnims(), 200, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "touchGround");
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("WOOOOOOOOOOOOOO !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("J'avais complètement oublié que je pouvais faire ça...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("yes", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Vive la mémoire musculaire !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("snif", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 600, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("determined", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("À cause de MA corruption...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("yes", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Je dois chercher un moyen de le conserver définitivement !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            2000;
+            this.hero.spr.get_anim().play("lookAtHimself", null, null);
+            this.hero.say(Lang.t.get("Wooo, regardez moi ça...Mon corps est tellement bien conservé !", null), null, null, null);
+            2500;
+            end("next");
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("kickChest", null, null);
+            1750;
+            this.hero.say(Lang.t.get("Woooooo ! Et cette armure ! Ca va être tellement plus stylé de casser du monstre maintenant, c'est moi qui t'le dit !", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("dragonPunchLoad", null, null).play("dragonPunchLoop", 99999, true);
+            270 >> this.doHeroJump();
+            300 >> (this).cd._setF(591396864, 99999.0 * (this).cd.baseFps, true, null);
+            end("startFall");
+            this.cd._setF(171966464, 99999.0 * this.cd.baseFps, true, null);
+            200 >> this.hero.spr.get_anim().stopWithStateAnims();
+            end("touchGround");
+            300;
+            this.hero.say(Lang.t.get("WOOOOOOOOOOOOOO !", null), null, null, null);
+            end;
+            this.hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
+            this.hero.say(Lang.t.get("J'avais complètement oublié que je pouvais faire ça...", null), null, null, null);
+            end;
+            this.hero.spr.get_anim().play("yes", null, null);
+            this.hero.say(Lang.t.get("Vive la mémoire musculaire !", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("snif", null, null);
+            300 >> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            600 >> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            2000;
+            this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null);
+            end;
+            this.hero.spr.get_anim().play("determined", null, null);
+            this.hero.say(Lang.t.get("À cause de MA corruption...", null), null, null, null);
+            end;
+            this.hero.spr.get_anim().play("yes", null, null);
+            this.hero.say(Lang.t.get("Je dois chercher un moyen de le conserver définitivement !", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().stopWithStateAnims();
+            this.destroyed = true;
+        });
         this.onDisposeCb = function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;

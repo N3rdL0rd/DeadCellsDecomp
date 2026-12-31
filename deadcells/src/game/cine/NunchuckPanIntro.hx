@@ -15,24 +15,14 @@ class NunchuckPanIntro extends GameCinematic {
         this.smallShroom.lockAiS(99999.0);
         hero.cancelVelocities();
         hero.resetTpItems();
-        this.cm.__beginNewQueue();
-        this.cm.__add(() -> {
-        var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;
-        this.heroWalkUntil(hero, (smallShroom2.cx + smallShroom2.xr) * 24.0 - hero.dir * 6 * 24, -1, (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
+        this.cm.create({
+            this.heroWalkUntil(hero, this.smallShroom.getFootX() - hero.dir * 6 * 24, -1, (null : (Void -> Void)));
+            end("walk");
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            800;
+            hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
+            1000;
+        });
         this.cm.__add(() -> {
         var dir: Int;
         var smallShroom2: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = this.smallShroom;

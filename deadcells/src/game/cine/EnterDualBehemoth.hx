@@ -49,13 +49,10 @@ class EnterDualBehemoth extends GameCinematic {
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             var skipCine: Bool = false;
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        this.boss.lookAt(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
+            this.cm.create({
+                this.boss.lookAt(hero);
+                HUD.ME.hide(null);
+            });
             var boss4: en.mob.boss.Behemoth = this.boss;
             if (boss4._infos == null) {
                 boss4._infos = Data.mob.byId.get(boss4.type);

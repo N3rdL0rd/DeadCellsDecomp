@@ -154,30 +154,28 @@ class FisherBarqueExit extends en.inter.Exit {
     public function onGreet(h: en.Hero): Void {
         if (cast(this._level.game.user.story.getNpcProgress(NpcId.Fisherfish), Int) < 3) {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> h.lookAt(this), 0, null);
-            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(function() {}, 400, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, (null : (Void -> Void))), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> h.lookAt(this), 0, null);
-            gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("So you came! || Fisherman second encounter, first time",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("We'll set sail as soon as you're ready.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("But I'm sure you didn't come that far to get cold feet, did you?",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> h.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(() -> this.closeSay(), 0, null);
-            gc.cm.__add(() -> this._level.viewport.track(h, null), 0, null);
-            gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(899678208);
-    }, 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.cm.create({
+                h.lookAt(this);
+                this._level.viewport.track(this, null);
+                400;
+                gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.5, -this.dir, (null : (Void -> Void)));
+                end;
+                h.lookAt(this);
+                100;
+                this.say(Lang.t.get("So you came! || Fisherman second encounter, first time",null), null, null, null);
+                end;
+                this.say(Lang.t.get("We'll set sail as soon as you're ready.",null), null, null, null);
+                end;
+                this.say(Lang.t.get("Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.",null), null, null, null);
+                end;
+                this.say(Lang.t.get("But I'm sure you didn't come that far to get cold feet, did you?",null), null, null, null);
+                end;
+                h.spr.get_anim().stopWithStateAnims();
+                this.closeSay();
+                this._level.viewport.track(h, null);
+                this.cd._unsetK(899678208);
+                gc.destroyed = true;
+            });
             var user: User = this._level == null ? null : this._level.game.user;
             user.story.incNpcProgress(NpcId.Fisherfish);
         } else {

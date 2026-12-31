@@ -56,21 +56,22 @@ class Maria extends en.inter.Npc {
             this.talk();
         } else {
             var gc: GameCinematic = new GameCinematic();
-            gc.cm.__beginNewQueue();
-            gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_1",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_2",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_3",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_4",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_5",null), null, null, null), 0, null);
-            gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.closeSay(), 0, null);
-            gc.cm.__add(() -> this.onEndCine(), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.cm.create({
+                100;
+                this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_1",null), null, null, null);
+                end;
+                this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_2",null), null, null, null);
+                end;
+                this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_3",null), null, null, null);
+                end;
+                this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_4",null), null, null, null);
+                end;
+                this.say(Lang.t.get("DLCP_MARIA_TALK_CINE_5",null), null, null, null);
+                end;
+                this.closeSay();
+                this.onEndCine();
+                gc.destroyed = true;
+            });
         }
     }
 

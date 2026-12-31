@@ -13,91 +13,41 @@ class MeetSmallBS extends GameCinematic {
         var hero: en.Hero = pr.Game.ME.hero;
         this.disableShowHUD = true;
         super.closeAllSays();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(sbs, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (sbs.cx + sbs.xr) * 24.0 - sbs.dir * 24 * 2.4, -sbs.dir, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.lookAt(sbs);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(sbs);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("Hé toi là !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("J'bosse pour le Forgeron !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("J'peux t'retaper ton matos pour pas cher...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("Je suis pas censé me trouver là, hein...", null), 8717059, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("Ca reste entre nous ok ?", null), 8717059, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("yes", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 900, null);
-        this.cm.__add(function(): Void {
-        sbs.say(Lang.t.get("Bon alors vas y, t'as combien sur toi ?", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.onComplete();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.track(sbs, null);
+            this.heroWalkUntil(hero, (sbs.cx + sbs.xr) * 24.0 - sbs.dir * 24 * 2.4, -sbs.dir, (null : (Void -> Void)));
+            end;
+            hero.lookAt(sbs);
+            100;
+            hero.lookAt(sbs);
+            300;
+            sbs.say(Lang.t.get("Hé toi là !", null), null, null, null);
+            end;
+            sbs.say(Lang.t.get("J'bosse pour le Forgeron !", null), null, null, null);
+            end;
+            sbs.say(Lang.t.get("J'peux t'retaper ton matos pour pas cher...", null), null, null, null);
+            end;
+            this.closeAllSays();
+            200;
+            sbs.say(Lang.t.get("Je suis pas censé me trouver là, hein...", null), 8717059, null, null);
+            end;
+            this.closeAllSays();
+            400;
+            sbs.say(Lang.t.get("Ca reste entre nous ok ?", null), 8717059, null, null);
+            end;
+            this.closeAllSays();
+            300;
+            hero.spr.get_anim().play("what", null, null);
+            500;
+            hero.spr.get_anim().play("yes", null, null);
+            900;
+            sbs.say(Lang.t.get("Bon alors vas y, t'as combien sur toi ?", null), null, null, null);
+            end;
+            this.closeAllSays();
+            200;
+            this.onComplete();
+            this.destroyed = true;
+        });
         this.onSkip = this.onComplete;
     }
 

@@ -31,34 +31,19 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(4);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
+        this.cm.create({
+            1000;
+            this.eyeRolling(0);
+            150;
+            this.eyeRolling(1);
+            150;
+            this.eyeRolling(2);
+            150;
+            this.eyeRolling(3);
+            150;
+            this.eyeRolling(4);
+            150;
+        });
         this.cm.__add(function(): Void {
         var value: Null<Float> = 0.5;
         var value2: Null<Float> = 0.05;

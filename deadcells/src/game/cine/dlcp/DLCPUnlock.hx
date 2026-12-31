@@ -13,27 +13,13 @@ class DLCPUnlock extends GameCinematic {
         this.hero = h;
         var range: Int = 8;
         var big: Bool = false;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
-            arg0Hero.onDirChange(-1);
-        }
-        @:bypassAccessor arg0Hero.dir = -1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(1033895936, 4.0 * this.hero.cd.baseFps, false);
-    }, 0, null);
+        this.cm.create({
+            this.hero.dir = -1;
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            500;
+            this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+            this.hero.cd._setF(1033895936, 4.0 * this.hero.cd.baseFps, false);
+        });
         this.cm.__add(function(): Void {
         var me: pr.Game = pr.Game.ME;
         var n: Null<Int> = 0;

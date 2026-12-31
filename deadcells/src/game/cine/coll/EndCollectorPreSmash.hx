@@ -24,109 +24,44 @@ class EndCollectorPreSmash extends GameCinematic {
         var m: hxd.snd.Channel = Audio.ME.playMusic(tool.MusicManager.get("observatory_ambiance_full", null), null);
         m.set_volume(0.0);
         m.fadeTo(1.0, 10.0, null);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        collector.lookAt(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((collector.cx + collector.xr) * 24.0, (collector.cy + collector.yr) * 24.0 - collector.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        collector.spr.get_anim().play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 250, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("Vous...", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var hero: en.Hero = this.hero;
-        this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * ((hero.cx + hero.xr) * 24.0 > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        reduceCollectorHei();
-    }, 0, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("Qu'avez vous fait, misérable...", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("Tout ce que je voulais, c'était sauver le Royaume...", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("...", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("remain", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("Le sauver...d'un couillon comme vous !!!", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("fuckOff", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-        var get2: String = Lang.t.get("Nous sommes tellement foutus, ah ah ah...", null);
-        collector.say(get2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lt.show();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lt.setDelayS(1.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        lt.hide();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            collector.lookAt(this.hero);
+            pr.Game.ME.curLevel.viewport.goTo((collector.cx + collector.xr) * 24.0, (collector.cy + collector.yr) * 24.0 - collector.hei * 0.5, null);
+            collector.spr.get_anim().play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
+            end("anim");
+            250;
+            collector.say(Lang.t.get("Vous...", null), null, null, null);
+            1500;
+            this.closeAllSays();
+            this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * (this.hero.getFootX() > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
+            1500;
+            reduceCollectorHei();
+            collector.say(Lang.t.get("Qu'avez vous fait, misérable...", null), null, null, null);
+            end("next");
+            this.closeAllSays();
+            collector.say(Lang.t.get("Tout ce que je voulais, c'était sauver le Royaume...", null), null, null, null);
+            end("next");
+            this.closeAllSays();
+            collector.say(Lang.t.get("...", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("remain", null, null);
+            1000;
+            collector.say(Lang.t.get("Le sauver...d'un couillon comme vous !!!", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("fuckOff", null, null);
+            1000;
+            collector.say(Lang.t.get("Nous sommes tellement foutus, ah ah ah...", null), null, null, null);
+            end;
+            this.closeAllSays();
+            lt.show();
+            lt.setDelayS(1.5);
+            1500;
+            end;
+            lt.hide();
+            this.destroyed = true;
+        });
         this.onDisposeCb = function(): Void {
         this.disableBars();
         new SmashCinem(this.hero.hasSkin("king", null), onEnd);

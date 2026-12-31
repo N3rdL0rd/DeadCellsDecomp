@@ -27,13 +27,10 @@ class AfterCredits extends GameCinematic {
             throw "Throne not found!";
         }
         pr.Game.ME.curLevel.playMusic();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
-    }, 0, null);
+        this.cm.create({
+            HUD.ME.hide(null);
+            pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
+        });
         this.cm.__add(function(): Void {
         var cdInst2: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

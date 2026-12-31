@@ -16,13 +16,10 @@ class EndQueenPreSmash extends GameCinematic {
         lt.addControlLabel([14], get2, null);
         lt.hide();
         pr.Game.ME.curLevel.viewport.track(this.queen, null);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        this.walkUntil(this.hero, (arg0Queen.cx + arg0Queen.xr) * 24.0 + 24 * this.queen.dir * 2, null, 0.15, true, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
+        this.cm.create({
+            this.walkUntil(this.hero, this.queen.getFootX() + 24 * this.queen.dir * 2, null, 0.15, true, 2.0, null);
+            end("walk");
+        });
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;

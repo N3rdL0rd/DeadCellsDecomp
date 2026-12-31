@@ -14,22 +14,14 @@ class DiscoverPurpleBridge extends GameCinematic {
         this.hero = h;
         var lever: BridgeLever = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 53248) : Array<BridgeLever>)[0];
         var bridge: en.inter.PurpleBridge = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)[0];
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(this.hero, heroTargetX, 1, cast 5, () -> this.cm.signal("heroWalk"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroWalk");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(bridge, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
+        this.cm.create({
+            this.heroWalkUntil(this.hero, heroTargetX, 1, cast 5, () -> this.cm.signal("heroWalk"));
+            end("heroWalk");
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            1000;
+            pr.Game.ME.curLevel.viewport.track(bridge, null);
+            1000;
+        });
         this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

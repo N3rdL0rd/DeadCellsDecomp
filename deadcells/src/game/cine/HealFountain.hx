@@ -9,12 +9,10 @@ class HealFountain extends GameCinematic {
         var tapX: Float = (fountain.cx + fountain.xr) * 24.0 + 89.0;
         var tapY: Float = (fountain.cy + fountain.yr) * 24.0 - 20.0;
         var healSkill: tool.mainSkills.Heal = (cast hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 + 89.0 - 21.6, 1, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
+        this.cm.create({
+            this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 + 89.0 - 21.6, 1, (null : (Void -> Void)));
+            end("walk");
+        });
         this.cm.__add(function(): Void {
         var audioTmp = fountain._level.lAudio;
         var loaderTmp = hxd.Res.get_loader();

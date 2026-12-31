@@ -17,123 +17,56 @@ class BankEntrance extends GameCinematic {
             return;
         }
         if (goldenSkin && hasBanker) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(() -> {
-        var walkTo: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2000, null);
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_1",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_2",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_3",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_4",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_5",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.dropKey(hasBanker);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 300, null);
-            this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_6",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        this.walkTo.closeSay();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.cm.create({
+                this.heroWalkUntil(hero, this.walkTo.getFootX() - hero.dir * 3 * 24, null, (null : Void -> Void));
+                2000;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_1",null), null, null, null);
+                end;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_2",null), null, null, null);
+                end;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_3",null), null, null, null);
+                end;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_4",null), null, null, null);
+                end;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_5",null), null, null, null);
+                end;
+                this.dropKey(hasBanker);
+                300;
+                this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_6",null), null, null, null);
+                end;
+                this.walkTo.closeSay();
+                this.destroyed = true;
+            });
         } else {
             if (hasBanker) {
-                this.cm.__beginNewQueue();
-                this.cm.__add(() -> {
-        var walkTo: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_1",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_2",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_3",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_4",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_5",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.dropKey(hasBanker);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 300, null);
-                this.cm.__add(function(): Void {
-        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_6",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+                this.cm.create({
+                    this.heroWalkUntil(hero, this.walkTo.getFootX() - hero.dir * 3 * 24, null, (null : Void -> Void));
+                    2000;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_1",null), null, null, null);
+                    end;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_2",null), null, null, null);
+                    end;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_3",null), null, null, null);
+                    end;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_4",null), null, null, null);
+                    end;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_5",null), null, null, null);
+                    end;
+                    this.dropKey(hasBanker);
+                    300;
+                    this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_6",null), null, null, null);
+                    end;
+                    this.walkTo.closeSay();
+                    this.destroyed = true;
+                });
             } else {
-                this.cm.__beginNewQueue();
-                this.cm.__add(() -> {
-        var walkTo: Entity = this.walkTo;
-        this.heroWalkUntil(hero, (walkTo.cx + walkTo.xr) * 24.0 - hero.dir * 3 * 24, null, (null : Void -> Void));
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_1",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
+                this.cm.create({
+                    this.heroWalkUntil(hero, this.walkTo.getFootX() - hero.dir * 3 * 24, null, (null : Void -> Void));
+                    2000;
+                    hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_1",null), null, null, null);
+                    end;
+                    hero.closeSay();
+                });
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;

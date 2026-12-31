@@ -4,20 +4,13 @@ package cine;
 class MonsterDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.inter.MonsterDoor) {
         super();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, door, 19.200000000000003, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().playCustomSequence("openChest", 12, 30, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.shake(0.2, 0.1, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 350, null);
+        this.cm.create({
+            this.heroWalkUntilEntity(hero, door, 19.200000000000003, 2.0, null);
+            end;
+            hero.spr.get_anim().playCustomSequence("openChest", 12, 30, null).stopOnLastFrame();
+            door.shake(0.2, 0.1, false);
+            350;
+        });
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

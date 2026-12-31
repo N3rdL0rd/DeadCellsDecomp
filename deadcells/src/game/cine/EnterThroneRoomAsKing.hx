@@ -31,53 +31,24 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var cx: Int = (this.forceFields[0].cx < this.forceFields[1].cx ? this.forceFields[0].cx : this.forceFields[1].cx);
         this.firstForceFieldX = cx;
         var timeToRun: Float = 0.0;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var rtBatchDir = -1;
-        if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
-            arg0Boss.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor arg0Boss.dir = rtBatchDir;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(this.boss);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.boss, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Mon... Mon roi ??",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 250, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("knee", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
+        this.cm.create({
+            this.boss.dir = -1;
+            this.hero.cancelVelocities();
+            this.hero.lookAt(this.boss);
+            HUD.ME.hide(null);
+            500;
+            pr.Game.ME.curLevel.viewport.track(this.boss, false);
+            500;
+            this.boss.say(Lang.t.get("Mon... Mon roi ??",null), null, null, null);
+            250;
+            this.boss.spr.get_anim().play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            end("anim");
+            500;
+            end;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("knee", null, null).stopOnLastFrame();
+            300;
+        });
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();

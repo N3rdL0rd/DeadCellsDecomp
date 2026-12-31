@@ -51,14 +51,15 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     public override function open(delayMs: Int = 600): Void {
         this.locked = false;
         var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        for (statue in this.cultistStatues) {
-            gc.cm.__add(() -> statue.open(null), 0, null);
-        }
-        gc.cm.__add(() -> this._level.viewport.shakeS(1.2, 1.2, 2.0), 0, null);
-        gc.cm.__add(function() {}, 2000, null);
-        gc.cm.__add(() -> this.openDoor(), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+        gc.cm.create({
+            for (statue in this.cultistStatues) {
+                statue.open(null);
+            }
+            this._level.viewport.shakeS(1.2, 1.2, 2.0);
+            2000;
+            this.openDoor();
+            gc.destroyed = true;
+        });
     }
 
     public function openWithoutCine(): Void {

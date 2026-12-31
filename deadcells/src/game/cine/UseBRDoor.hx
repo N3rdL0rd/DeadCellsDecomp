@@ -10,26 +10,14 @@ import libs.misc.Tweenie.Tween;
 class UseBRDoor extends GameCinematic {
     public function new(hero: en.Hero, door: Entity, onComplete: (Void -> Void)) {
         super();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function() {
-        var loop: AnimManager = hero.spr.get_anim().play("stairs", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 1.0;
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
+        this.cm.create({
+            this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 10.0, 1, (null : (Void -> Void)));
+            end;
+            HUD.ME.hide(null);
+            hero.hasGravity = false;
+            hero.spr.get_anim().play("stairs", null, null).loop(null).setSpeed(1.0);
+            150;
+        });
         this.cm.__add(function(): Void {
         var tw2: Tweenie = this.tw;
 
