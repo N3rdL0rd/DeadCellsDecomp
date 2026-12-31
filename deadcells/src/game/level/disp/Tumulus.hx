@@ -8,7 +8,7 @@ import level.Room;
 import level.ScrollerMovementDirection;
 import level.disp.DirtExtRectangleType;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.Rand;
 import libs.heaps.StaticGeometryGroup;
 import libs.heaps.slib.AnimManager;

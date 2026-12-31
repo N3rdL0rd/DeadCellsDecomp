@@ -10,7 +10,7 @@ import level.RoomLoot;
 import level.disp.Cliff;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
@@ -1761,16 +1761,7 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         for (emitter in this.emitters) {
-            var visible: Bool;
-            visible = this.visible;
-            if (visible != emitter.active && !emitter.destroyed) {
-                emitter.active = visible;
-                if (emitter.active) {
-                    emitter.onActivate();
-                } else {
-                    emitter.onDeactivate();
-                }
-            }
+            emitter.active = this.visible;
         }
     }
 }

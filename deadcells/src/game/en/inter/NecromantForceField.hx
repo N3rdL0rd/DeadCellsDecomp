@@ -489,9 +489,6 @@ class NecromantForceField extends en.Interactive {
                     colorizeWhite(rtParticleValue144, colorMain);
                     rtParticleValue144.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (rtParticleValue133 - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
                     var a2: Float = rtParticleValue144.maxAlpha * (0.7 + 0.3 * sin(time2));
-                    if (a2 < rtParticleValue144.a) {
-                        rtParticleValue144.a = a2;
-                    }
                     rtParticleValue144.maxAlpha = a2;
                     rtParticleValue144.rotation = rnd(0.0, 6.28);
                     rtParticleValue144.scaleY = rnd(0.5, 0.8) * (0.7 + 0.3 * sin(time2));
@@ -511,9 +508,6 @@ class NecromantForceField extends en.Interactive {
             var rtParticleValue167: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue167, colorMain);
             var rnd2: Float = rnd(0.6, 0.9);
-            if (rnd2 < rtParticleValue167.a) {
-                rtParticleValue167.a = rnd2;
-            }
             rtParticleValue167.maxAlpha = rnd2;
             rtParticleValue167.alphaFlicker = 0.5;
             rtParticleValue167.scaleX = rnd(0.6, 0.8, true);
@@ -523,9 +517,6 @@ class NecromantForceField extends en.Interactive {
             var rtParticleValue179: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), y, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue179, colorMain);
             var rnd3: Float = rnd(0.6, 0.9);
-            if (rnd3 < rtParticleValue179.a) {
-                rtParticleValue179.a = rnd3;
-            }
             rtParticleValue179.maxAlpha = rnd3;
             rtParticleValue179.alphaFlicker = 0.5;
             rtParticleValue179.scaleX = rnd(0.6, 0.8, true);
@@ -552,9 +543,6 @@ class NecromantForceField extends en.Interactive {
             var rtParticleValue210: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue210, colorMain);
             var rnd4: Float = rnd(0.6, 0.9);
-            if (rnd4 < rtParticleValue210.a) {
-                rtParticleValue210.a = rnd4;
-            }
             rtParticleValue210.maxAlpha = rnd4;
             rtParticleValue210.alphaFlicker = 0.5;
             rtParticleValue210.scaleX = rnd(0.6, 0.8, true);
@@ -564,9 +552,6 @@ class NecromantForceField extends en.Interactive {
             var rtParticleValue222: HParticle = fx.allocTop(fxLightning, x + rnd(0.0, 10.0, true), topY, (null : { var __alloc: Int; }));
             colorizeWhite(rtParticleValue222, colorMain);
             var rnd5: Float = rnd(0.6, 0.9);
-            if (rnd5 < rtParticleValue222.a) {
-                rtParticleValue222.a = rnd5;
-            }
             rtParticleValue222.maxAlpha = rnd5;
             rtParticleValue222.alphaFlicker = 0.5;
             rtParticleValue222.scaleX = rnd(0.6, 0.8, true);

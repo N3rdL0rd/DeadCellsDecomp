@@ -5,7 +5,7 @@ import cine.MonsterDoor as Pkg_cine_MonsterDoor;
 import level.LevelMap;
 import level.Room;
 import ui.Confirmation;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.data.GetText;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;

@@ -655,10 +655,7 @@ class BubbleShieldPower extends Power {
                     var rnd8: Float = rnd(0.0, 0.2);
                     var pFps: Float = p.fps;
                     var value25: Float = rnd8 * pFps;
-                    var value26: Float = (value25 < 0.0 ? 0.0 : value25);
-                    var visible = !p.killed && value26 <= 0.0;
-                    p.visible = visible;
-                    p.delayF = value26;
+                    p.delayF = value25;
                 }
             }
         }
@@ -1834,9 +1831,6 @@ class BubbleShieldPower extends Power {
                 p.colorize(color3);
                 p.setFadeS(rnd(0.3, 0.4) * (0.1 + 0.9 * sin(3.14 * i / (n - 1))), rnd(0.1, 0.3), rnd(0.2, 0.5));
                 var a2: Float = p.maxAlpha * (0.7 + 0.3 * sin(time));
-                if (a2 < p.a) {
-                    p.a = a2;
-                }
                 p.maxAlpha = a2;
                 p.rotation = rnd(0.0, 6.28);
                 var rnd2: Float = rnd(0.6, 0.8);

@@ -44,7 +44,7 @@ import steam.Api;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 
 class MarkerRect {
     public var cy: Int;

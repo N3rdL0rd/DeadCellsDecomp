@@ -408,9 +408,6 @@ class BeheadedHead extends tool.HeroHead {
                 p.set_lifeS(rnd(0.2, 0.5));
                 if (this.isMoving) {
                     var a: Float = p.maxAlpha * 0.75;
-                    if (a < p.a) {
-                        p.a = a;
-                    }
                     p.maxAlpha = a;
                     p.gy = 0.0;
                     p.mulLife(0.5);

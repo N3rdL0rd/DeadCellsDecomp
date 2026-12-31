@@ -46,7 +46,7 @@ import shader.SSReflection;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 
 class Lighthouse extends DynamicBiomeDisp {
     public var waterBounds: h2d.col.Bounds;

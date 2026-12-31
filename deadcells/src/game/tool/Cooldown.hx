@@ -5,7 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.LevelTypes.SpotFlags;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import ui.HUD;
 import ui.Pointer;
 import libs.Process;

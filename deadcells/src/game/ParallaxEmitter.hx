@@ -1,5 +1,5 @@
 // This file has been completely decompiled.
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 
 class ParallaxEmitter extends Emitter {
     public var scrollX: Float;

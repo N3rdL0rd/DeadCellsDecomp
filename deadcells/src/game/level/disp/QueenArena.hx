@@ -469,9 +469,7 @@ class QueenArena extends BiomeDisp {
                     p.frictY = 0.999;
                     var rpDelay = rnd(0.0, 0.05) + 0.2 * i / n;
                     var rpF = rpDelay * p.fps;
-                    var rpTime = (rpF < 0.0 ? 0.0 : rpF);
-                    p.visible = !p.killed && rpTime <= 0.0;
-                    p.delayF = rpTime;
+                    p.delayF = rpF;
                     p.set_lifeS(rnd(0.2, 0.6));
                 }
                 var n = 2;
@@ -557,9 +555,7 @@ class QueenArena extends BiomeDisp {
                     var value11: Float = i1 * rnd(0.5, 0.5);
 
                     var value12: Float = value11 * p.fps;
-                    var value13: Float = (value12 < 0.0 ? 0.0 : value12);
-                    p.visible = !p.killed && value13 <= 0.0;
-                    p.delayF = value13;
+                    p.delayF = value12;
                 }
             }
             var cd4: Cooldown = this.cd;

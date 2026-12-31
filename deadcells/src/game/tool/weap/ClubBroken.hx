@@ -337,9 +337,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
             i++;
             p = fx.allocMid(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 15.0, true), (hero.cy + hero.yr) * 24.0 - rnd(1.0, 3.0), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.4, 0.6);
-            if (rnd2 < p.a) {
-                p.a = rnd2;
-            }
             p.maxAlpha = rnd2;
             p.colorize(c);
             p.dx = rnd(0.0, 2.0, true);

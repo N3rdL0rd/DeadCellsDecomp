@@ -25,7 +25,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 
 class Distillery extends BiomeDisp {
     public var glowShader: GlowKey;

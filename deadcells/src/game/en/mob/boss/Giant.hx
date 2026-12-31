@@ -1346,9 +1346,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
             var a2: Float;
             a2 = 0.85 + Math.random() * 0.15000000000000002;
-            if (a2 < p.a) {
-                p.a = a2;
-            }
             p.maxAlpha = a2;
             var value9: Float;
             value9 = a + 1.57 + 0.7 * dir;

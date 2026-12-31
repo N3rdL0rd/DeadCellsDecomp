@@ -231,9 +231,7 @@ class HeroDeath extends HeroDeathBase {
             var pFps: Int = p.fps;
             var pFps2: Float = p.fps;
             var value23: Float = value22 * pFps2;
-            var value24: Float = (value22 * pFps2 < 0.0 ? 0.0 : value23);
-            p.visible = !p.killed && value24 <= 0.0;
-            p.delayF = value24;
+            p.delayF = value23;
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;

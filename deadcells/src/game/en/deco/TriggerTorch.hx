@@ -4,7 +4,7 @@ package en.deco;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;

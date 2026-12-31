@@ -717,9 +717,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.frictX = p.frictY = 0.98;
         p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
         var value8: Float = Math.random() * 0.5 * p.fps;
-        var value9: Float = (value8 < 0.0 ? 0.0 : value8);
-        p.visible = !p.killed && value9 <= 0.0;
-        p.delayF = value9;
+        p.delayF = value8;
         var value10: Float = 260.0 + Math.random() * 476.0;
         var random3: Float = Math.random();
         p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), value10, 431.0 + random3, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
@@ -739,9 +737,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.frictX = p.frictY = 0.98;
         p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
         var value11: Float = Math.random() * 0.5 * p.fps;
-        var value12: Float = (value11 < 0.0 ? 0.0 : value11);
-        p.visible = !p.killed && value12 <= 0.0;
-        p.delayF = value12;
+        p.delayF = value11;
     }
 
     public function leavesFx(): Void {
@@ -779,9 +775,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.dr = (0.03 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
         p.set_lifeS(1.0 + Math.random());
         var value3: Float = Math.random() * 0.5 * p.fps;
-        var value4: Float = (value3 < 0.0 ? 0.0 : value3);
-        p.visible = !p.killed && value4 <= 0.0;
-        p.delayF = value4;
+        p.delayF = value3;
         var value5: Float = 613.0 + Math.random() * 10.0;
         var value6: Float = 222.0 + Math.random() * 3.0;
         p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), value5, value6, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
@@ -812,9 +806,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.dr = (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.set_lifeS(1.0 + Math.random());
         var value7: Float = Math.random() * 0.5 * p.fps;
-        var value8: Float = (value7 < 0.0 ? 0.0 : value7);
-        p.visible = !p.killed && value8 <= 0.0;
-        p.delayF = value8;
+        p.delayF = value7;
     }
 
     public function fogFx(): Void {

@@ -7,7 +7,7 @@ import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.Rand;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;
@@ -130,7 +130,7 @@ class Bridge extends BiomeDisp {
         var x3: Null<Float> = null;
         var y5: Null<Float> = null;
         var tickS: Null<Float> = null;
-        var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
+        var e: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterWave", 60);
         if (x3 != null) {
             e.x = cast(x3, Float);
         }
@@ -199,15 +199,15 @@ class Bridge extends BiomeDisp {
             var x: Float = value2 + value3;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var levelFx: libs.heaps.Emitter = e;
+            var levelFx: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = levelFx.hei;
             var tickS: Float = y3 + levelFx.hei;
             var value4: Float = Math.random() * (tickS - 1.0 - y2);
             var y: Float = y2 + value4;
-            var emitter: libs.heaps.Emitter = e;
+            var emitter: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter.y;
             var value5: Float = y - emitter.y;
-            var emitter2: libs.heaps.Emitter = e;
+            var emitter2: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = emitter2.hei;
             var z: Float = value5 / emitter2.hei;
             var hei: level.disp.Bridge = this;
@@ -219,7 +219,7 @@ class Bridge extends BiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
+        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
             e1.x = cast(x4, Float);
         }

@@ -132,9 +132,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var rnd2: Float = rnd(0.1, 0.3);
                 var pFps: Float = rtParticleValue71.fps;
                 var value: Float = rnd2 * pFps;
-                var value2: Float = (value < 0.0 ? 0.0 : value);
-                rtParticleValue71.visible = !rtParticleValue71.killed && value2 <= 0.0;
-                rtParticleValue71.delayF = value2;
+                rtParticleValue71.delayF = value;
             }
             var rtParticleValue85: Int = 45;
             for (i in 0...rtParticleValue85) {

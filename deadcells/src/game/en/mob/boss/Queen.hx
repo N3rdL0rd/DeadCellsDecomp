@@ -8522,9 +8522,6 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (isMoving) {
                             var pMaxAlpha: Float = p.maxAlpha;
                             var a: Float = pMaxAlpha * 0.75;
-                            if (a < p.a) {
-                                p.a = a;
-                            }
                             p.maxAlpha = a;
                             p.gy = 0.0;
                             p.mulLife(0.5);

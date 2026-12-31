@@ -251,9 +251,6 @@ class LightningRod extends Power {
         for (i in 0...n) {
             p = fx.allocTop(fxLineWhite, x + rnd(0.0, 3.0, true), y + rnd(0.0, 15.0), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.4, 0.6);
-            if (rnd2 < p.a) {
-                p.a = rnd2;
-            }
             p.maxAlpha = rnd2;
             p.alphaFlicker = 0.2;
             p.colorize(color);

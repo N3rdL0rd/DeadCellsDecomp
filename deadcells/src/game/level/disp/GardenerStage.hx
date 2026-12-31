@@ -6,7 +6,7 @@ import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import level.disp.Cliff;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.Rand;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
@@ -139,7 +139,7 @@ class GardenerStage extends Cliff {
         var x3: Null<Float> = null;
         var y5: Null<Float> = null;
         var tickS: Null<Float> = null;
-        var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
+        var e: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterWave", 60);
         if (x3 != null) {
             e.x = cast(x3, Float);
         }
@@ -208,15 +208,15 @@ class GardenerStage extends Cliff {
             var x: Float = value2 + y5;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var emitter: libs.heaps.Emitter = e;
+            var emitter: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = emitter.hei;
             var levelFx2: Float = y3 + emitter.hei;
             var hei: Float = Math.random() * (levelFx2 - 1.0 - y2);
             var y: Float = y2 + hei;
-            var emitter2: libs.heaps.Emitter = e;
+            var emitter2: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter2.y;
             var value3: Float = y - emitter2.y;
-            var emitter3: libs.heaps.Emitter = e;
+            var emitter3: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = emitter3.hei;
             var z: Float = value3 / emitter3.hei;
             var this4: level.disp.GardenerStage = this;
@@ -228,7 +228,7 @@ class GardenerStage extends Cliff {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
+        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
             e1.x = cast(x4, Float);
         }

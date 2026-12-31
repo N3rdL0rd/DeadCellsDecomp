@@ -221,9 +221,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             var pFps: Int = p.fps;
                             var pFps2: Float = pFps;
                             var value17: Float = rnd2 * pFps2;
-                            var value18: Float = (value17 < 0.0 ? 0.0 : value17);
-                            p.visible = !p.killed && value18 <= 0.0;
-                            p.delayF = value18;
+                            p.delayF = value17;
                             p.set_lifeS(rnd(0.2, 0.6));
                         }
                     }

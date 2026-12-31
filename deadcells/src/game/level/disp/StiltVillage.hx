@@ -7,7 +7,7 @@ import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import libs.Rand;
 import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
@@ -141,7 +141,7 @@ class StiltVillage extends BiomeDisp {
         var x3: Null<Float> = null;
         var y5: Null<Float> = null;
         var tickS: Null<Float> = null;
-        var e: libs.heaps.Emitter = new libs.heaps.Emitter("waterWave", 60);
+        var e: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterWave", 60);
         if (x3 != null) {
             e.x = cast(x3, Float);
         }
@@ -210,15 +210,15 @@ class StiltVillage extends BiomeDisp {
             var x: Float = value3 + levelFx2;
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var emitter: libs.heaps.Emitter = e;
+            var emitter: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = emitter.hei;
             var tickS2: Float = y3 + emitter.hei;
             var wid5: Float = Math.random() * (tickS2 - 1.0 - y2);
             var y: Float = y2 + wid5;
-            var hei4: libs.heaps.Emitter = e;
+            var hei4: libs.heaps.HParticle.Emitter = e;
             var y4: Float = hei4.y;
             var value4: Float = y - hei4.y;
-            var wShader: libs.heaps.Emitter = e;
+            var wShader: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = wShader.hei;
             var z: Float = value4 / wShader.hei;
             var this4: level.disp.StiltVillage = this;
@@ -230,7 +230,7 @@ class StiltVillage extends BiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.Emitter = new libs.heaps.Emitter("waterHalo", 60);
+        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
             e1.x = cast(x4, Float);
         }

@@ -12,7 +12,7 @@ import level.Platform;
 import level.Room;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import ui.HUD;
 import libs.MLib;
 import libs.Rand;

@@ -42,7 +42,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 
 class Zone {
     public var left: Int;

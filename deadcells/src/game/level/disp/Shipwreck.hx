@@ -5,7 +5,7 @@ import level.DecoFlag;
 import level.DynamicBiomeDisp;
 import level.LevelMap;
 import level.Room;
-import libs.heaps.Emitter;
+import libs.heaps.HParticle.Emitter;
 import level.disp.WaterFall;
 import libs.Rand;
 import libs.StdUtils.ArrayStd;

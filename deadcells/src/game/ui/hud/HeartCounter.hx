@@ -170,10 +170,7 @@ class HeartCounter extends h2d.Layers {
             pFps = p.fps;
             var value3: Float;
             value3 = value2 * time * pFps;
-            var value4: Float;
-            value4 = (value2 * time * pFps < 0.0 ? 0.0 : value3);
-            p.visible = !p.killed && value4 <= 0.0;
-            p.delayF = value4;
+            p.delayF = value3;
             var value5: Float;
             var rtChannelWeight: Float = 1.0;
             value5 = (((16777215 : UInt) >>> 16) : UInt);
