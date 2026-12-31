@@ -7054,7 +7054,7 @@ class Hero extends Entity {
         }
         this._level.viewport.stopTracking();
         this.lockControlsS(99999.0);
-        var debug: Bool = false;
+        var debug: Bool = #if deadcells_debug_console ui.Console.ME.flags.exists("markers") #else false #end;
         if (debug) {
             Boot.ME.slowMo(1.0, 0.1, null, null);
         }

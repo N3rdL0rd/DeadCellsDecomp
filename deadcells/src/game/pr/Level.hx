@@ -3870,7 +3870,7 @@ import ui.hud.MiniMap;
                     }
                 }}}
         this.map.dynamicViewportRect = this.newViewportRect;
-        if (Main.ME.options.debug != null) {
+        if (#if deadcells_debug_console true || #end Main.ME.options.debug != null) {
             var input1307=this.controller;        if (!input1307.isInputLocked() && input1307.parent.gc != null && input1307.parent.gc.isPressed(12)) {
                 var viewportDebug: Bool = this.viewportDebug;
                 this.viewportDebug = !viewportDebug;

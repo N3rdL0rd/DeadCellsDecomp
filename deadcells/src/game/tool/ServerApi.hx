@@ -115,7 +115,7 @@ class ServerApi {
     }
 
     public static function canSaveScore(): Bool {
-#if (deadcells_no_steam || deadcells_no_scores || deadcells_debug_console)
+#if (deadcells_no_steam || deadcells_no_scores || deadcells_debug_console || deadcells_debug_options)
         return false;
 #else
         return true;
@@ -136,7 +136,7 @@ class ServerApi {
     }
 
     public static function saveScore(daily: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; }, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
-#if (deadcells_no_scores || deadcells_debug_console)
+#if (deadcells_no_scores || deadcells_debug_console || deadcells_debug_options)
         haxe.Timer.delay(() -> onData(tool.Result.Error("Score submission is disabled")), 1);
         return;
 #end
@@ -181,7 +181,7 @@ class ServerApi {
     }
 
     public static function sendStats(u: User, runStats: { var bossRune: Int; var endKind: String; var forge: Array<Float>; var hasMods: Bool; var history: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>; var isCustom: Bool; var meta: Array<String>; var runNum: Int; }): Void {
-#if (deadcells_no_telemetry || deadcells_debug_console)
+#if (deadcells_no_telemetry || deadcells_debug_console || deadcells_debug_options)
         return;
 #end
         var stringMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();

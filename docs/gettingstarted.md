@@ -101,7 +101,41 @@ bash tools/prepare_run.sh -D deadcells_no_steam -D deadcells_skip_intro
 | `deadcells_no_mods` | Ignores Steam Workshop mods, including translations. |
 | `deadcells_no_telemetry` | Sends no error reports or run statistics. |
 | `deadcells_no_scores` | Submits no scores to the online leaderboards. |
-| `deadcells_debug_console` | Enables the game's debug commands (`gold`, `cells`, `goto` and others) in the console, opened with Ctrl+Shift+F1; `help` lists them. Scores and run statistics are not submitted. The commands change your save, and with Steam they can unlock achievements. |
+| `deadcells_debug_console` | Adds the [debug console](#debug-console). Scores and run statistics are not submitted. |
+| `deadcells_debug_options` | Reads the [debug options](#debug-options) in the options file. Scores and run statistics are not submitted. |
+
+### Debug console
+
+With `-D deadcells_debug_console`, open the console with Ctrl+Shift+F1 and close it with Escape. Its commands change your save, and with Steam they can unlock achievements. `help` lists them all, including `gold`, `cells`, `goto` and `life`, and these:
+
+| Command | Effect |
+| --- | --- |
+| `flag [name]` | Toggles a debug overlay or log, such as `area` (hitboxes and attack areas), `elights` (light sources) or `markers`. Without a name, lists them. |
+| `hud` | Shows frame rate, draw calls, texture memory, the cell under the mouse and mob counts. |
+| `freecam` | Detaches the camera. Pan with I, J, K and L, or the right stick. |
+| `level [id]` | Starts a run in a level, including the developers' test levels such as `DebugSeb` and `DebugGwen`. Without an id, lists them. |
+| `capture` | Saves the render targets of one frame as PNG files in `capture/`, next to the game. |
+
+### Debug options
+
+With `-D deadcells_debug_options`, the game keeps the `debug` block of `save/dc_options.json`, which it otherwise discards:
+
+```json
+"debug": { "level": "PrisonCourtyard", "seed": 1234 }
+```
+
+Any `debug` block skips the title screen, unless `gotoTitleScreen` is true, and stops some automatic saves. Back up your save first.
+
+| Key | Effect |
+| --- | --- |
+| `level`, `seed` | Level and seed of the run. |
+| `autoLoad` | Continues the saved run instead of starting one. |
+| `resetUser` | Starts from an empty profile instead of loading your save. |
+| `gotoTitleScreen` | Shows the title screen as usual. |
+| `forceShopType` | Gives every shop this merchant type. |
+| `hideCineBars`, `speedDeco` | Hides the cinematic bars; skips part of the level decoration. |
+
+A `debug` block also enables the game's own console commands and, with a gamepad, the free camera. The commands in the table above need `deadcells_debug_console`.
 
 ### Debugging in VS Code
 

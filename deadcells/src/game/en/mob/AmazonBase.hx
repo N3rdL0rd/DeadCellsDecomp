@@ -278,7 +278,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function pickASpotToTP(far: Bool = false, close: Bool = false): Void {
-        var debug: Bool = false;
+        var debug: Bool = #if deadcells_debug_console ui.Console.ME.flags.exists("markers") #else false #end;
         var lx: Int = this.cx;
         var rx: Int = this.cx;
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);

@@ -1120,7 +1120,9 @@ class Options {
             }
             o.titleScreen = (flag ? 1 : 0);
         }
+#if !deadcells_debug_options
         o.debug = null;
+#end
         if ((o.version == null || o.version < "2017-07-25") && o.get_keyboard() != null) {
             var a: Array<Null<Int>> = Reflect.field(o.get_keyboard(), "ui_prev");
             if (a != null && a[0] == 33 && a[1] == null) {

@@ -174,6 +174,7 @@ class Console extends h2d.Console {
     });
 #if deadcells_debug_console
         this.activateDebug();
+        DebugCommands.register(this);
 #else
         if (Main.ME.options.debug != null) {
             this.activateDebug();
@@ -199,7 +200,7 @@ class Console extends h2d.Console {
     }
 
     public override function log(logText: String, ?color: Int): Void {
-#if deadcells_debug_console
+#if (deadcells_debug_console || deadcells_debug_options)
         super.log(logText, color);
 #end
     }
@@ -256,14 +257,16 @@ class Console extends h2d.Console {
         });
         super.addAlias("c", "cells");
         super.addAlias("cell", "cells");
-#if !deadcells_debug_console
-        // Needs `options.debug`, which only a debug options file provides.
         super.addCommand("game", "Starts a game with a specific seed", ([{ name: "seed", t: h2d.Console.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function(seed: Null<Int>): Void {
+#if deadcells_debug_console
+            if (Main.ME.options.debug == null) {
+                Main.ME.options.debug = {};
+            }
+#end
             Main.ME.options.debug.seed = seed;
             Main.ME.options.save();
             Main.ME.launchGame(LaunchMode.Debug(Main.ME.options.debug.resetUser == true, false, false), null, null);
         });
-#end
         super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
             var itemData: Rows.ItemRow2;
             var itemData2: Rows.ItemRow2;

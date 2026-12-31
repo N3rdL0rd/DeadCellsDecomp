@@ -324,6 +324,9 @@ class Fx extends Process {
         if (durationS == null) {
             1.0;
         }
+#if deadcells_debug_console
+        DebugCommands.marker(this, (cx + 0.5) * 24.0, (cy + 0.5) * 24.0, 12.0, c, durationS);
+#end
     }
 
     public function markerCaseDot(cx: Int, cy: Int, c: Null<Int>, durationS: Null<Float>): Void {
@@ -333,6 +336,9 @@ class Fx extends Process {
         if (durationS == null) {
             1.0;
         }
+#if deadcells_debug_console
+        DebugCommands.marker(this, (cx + 0.5) * 24.0, (cy + 0.5) * 24.0, 4.0, c, durationS);
+#end
     }
 
     public function markerFreeDot(x: Float, y: Float, c: Null<Int>, durationS: Null<Float>): Void {
@@ -342,6 +348,9 @@ class Fx extends Process {
         if (durationS == null) {
             1.0;
         }
+#if deadcells_debug_console
+        DebugCommands.marker(this, x, y, 4.0, c, durationS);
+#end
     }
 
     public function refusal(x: Float, y: Float, iconScale: Null<Float>): Void {

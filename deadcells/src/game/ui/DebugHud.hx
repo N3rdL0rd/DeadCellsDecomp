@@ -117,7 +117,7 @@ class DebugHud extends Pkg_libs_Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.fpsAverage.update();
-        var visible: Bool = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI) && !ui.Console.ME.flags.exists(ui.Console.HIDE_DEBUG) && Main.ME.options.debug != null;
+        var visible: Bool = !ui.Console.ME.flags.exists(ui.Console.HIDE_UI) && !ui.Console.ME.flags.exists(ui.Console.HIDE_DEBUG) #if !deadcells_debug_console && Main.ME.options.debug != null #end;
         if (this.root.visible && !visible) {
             this.root.set_visible(false);
         }
