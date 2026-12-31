@@ -289,7 +289,7 @@ class HeroMainSkill implements hxbit.Serializable {
         if (!this.canUse()) {
             return false;
         }
-        if (this.hero.cd.fastCheck.exists(719323136) && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
+        if (this.hero.cd.has("mainSkillLock") && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
             return false;
         }
         this.start();
@@ -310,29 +310,29 @@ class HeroMainSkill implements hxbit.Serializable {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(721420288);
+        cd2.unset("active");
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(719323136);
+        heroCd.unset("mainSkillLock");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(723517440, this.cooldown * this.cd.baseFps, false);
+        cd3.setF("cooldown", this.cooldown * this.cd.baseFps, false);
         this.onCancel();
     }
 
     public function start(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(721420288, this.duration * this.cd.baseFps, false);
+        cd2.setF("active", this.duration * this.cd.baseFps, false);
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(719323136, this.duration * this.hero.cd.baseFps, false);
+        heroCd.setF("mainSkillLock", this.duration * this.hero.cd.baseFps, false);
         this.onStart();
     }
 
     public function end(): Void {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(719323136);
+        heroCd.unset("mainSkillLock");
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(721420288);
+        cd2.unset("active");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(723517440, this.cooldown * this.cd.baseFps, false);
+        cd3.setF("cooldown", this.cooldown * this.cd.baseFps, false);
         this.onEnd();
     }
 
@@ -356,14 +356,14 @@ class HeroMainSkill implements hxbit.Serializable {
     }
 
     public function canUse(): Bool {
-        if (!this.cd.fastCheck.exists(723517440)) {
+        if (!this.cd.has("cooldown")) {
             return !this.isActive();
         }
         return false;
     }
 
     public function isActive(): Bool {
-        return this.cd.fastCheck.exists(721420288);
+        return this.cd.has("active");
     }
 
     public function canBeInterruptedBy(heroSkill: tool.Cooldown.HeroMainSkill): Bool {
@@ -582,12 +582,12 @@ class TwitchVote implements hxbit.Serializable {
 
     public function setForcedInitS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(429916160, t * this.cd.baseFps, false);
+        cd2.setF("forcedInit", t * this.cd.baseFps, false);
     }
 
     public function setExpireS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(159383552, t * this.cd.baseFps, false);
+        cd2.setF("voteRunning", t * this.cd.baseFps, false);
     }
 
     public function initGfx(): Void {
@@ -799,14 +799,14 @@ class TwitchVote implements hxbit.Serializable {
         this.timeFlow.removeChildren();
         this.timeFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.timeText = new Text(this.timeFlow, null, null, (null : Null<Float>), null, null);
-        var get2: CdInst = this.cd.fastCheck.get(159383552);
+        var get2: CdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         if (frames / this.cd.baseFps > 600.0) {
             this.timeText.set_text(Lang.t.get("Attente...",null));
             this.timeText.set_textColor(11765868);
         } else {
             var timeText: Text = this.timeText;
-            var get3: CdInst = this.cd.fastCheck.get(159383552);
+            var get3: CdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
             var frames2: Float = (get3 == null ? 0.0 : get3.frames);
             var value: Float = frames2 / this.cd.baseFps;
             var n: Int;
@@ -953,7 +953,7 @@ class TwitchVote implements hxbit.Serializable {
         if (this.window != null) {
             this.window.reflow();
         }
-        if (!this.isSuspended() && this.cd.fastCheck.exists(161480704) && !this.cd.fastCheck.exists(163577856)) {
+        if (!this.isSuspended() && this.cd.has("introTween") && !this.cd.has("isArriving")) {
             var window: FlowBox = this.window;
             var pixelScale: Float;
             if (Main.ME.options.twitchUIIsOnRight) {
@@ -972,13 +972,13 @@ class TwitchVote implements hxbit.Serializable {
 
     public function onFirstVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }): Void {
         this.firstVoter = m.user;
-        if (!this.cd._hasSetF(434110464, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("initDone", 99999.0 * this.cd.baseFps, false)) {
             this.onDelayedVoteInit();
         }
     }
 
     public function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
-        if (!this.cd._hasSetF(432013312, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("first", 99999.0 * this.cd.baseFps, false)) {
             this.onFirstVote(m, v);
         }
         if (this.showPct) {
@@ -1050,7 +1050,7 @@ class TwitchVote implements hxbit.Serializable {
             this.onResize();
         } else {
             var oldTime: Float = this.oldTime;
-            var get3: CdInst = this.cd.fastCheck.get(159383552);
+            var get3: CdInst = this.cd.fastCheck.get(this.cd.key("voteRunning"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             var value: Float = frames / this.cd.baseFps;
             var n: Int;
@@ -1069,7 +1069,7 @@ class TwitchVote implements hxbit.Serializable {
             }
             if (oldTime != n) {
                 var get4: CdInst;
-                get4 = this.cd.fastCheck.get(159383552);
+                get4 = this.cd.fastCheck.get(this.cd.key("voteRunning"));
                 var frames2: Float = (get4 == null ? 0.0 : get4.frames);
                 var value2: Float;
                 value2 = frames2 / this.cd.baseFps;
@@ -1143,10 +1143,10 @@ class TwitchVote implements hxbit.Serializable {
                 this.blinkFx.alpha = 0.0;
             }
         }
-        if (!this.cd.fastCheck.exists(159383552) && !this.cd._hasSetF(438304768, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.has("voteRunning") && !this.cd.hasSetF("expireOnce", 99999.0 * this.cd.baseFps, false)) {
             this.expire();
         }
-        if (!this.cd.fastCheck.exists(429916160) && !this.cd._hasSetF(434110464, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.has("forcedInit") && !this.cd.hasSetF("initDone", 99999.0 * this.cd.baseFps, false)) {
             this.onDelayedVoteInit();
         }
     }
@@ -1810,7 +1810,7 @@ class Weapon {
         this.owner.setHeadMode(tool.HeadMode.Fire(8785673, 8785673), 99999.0, this.item.permanentId);
         var cd2: tool.Cooldown = this.cd;
         var value: Float = (t == null ? 99999.0 : cast(t, Float));
-        cd2._setF(358612992, value * this.cd.baseFps, false);
+        cd2.setF("critFeedback", value * this.cd.baseFps, false);
         if (!this.critFeedback && this.get_hudSkill() != null) {
             this.get_hudSkill().setPoweredFeedback();
             this.owner._level.fx.eyeSpark(this.owner, this.owner.get_headX(), this.owner.get_headY());
@@ -1821,9 +1821,9 @@ class Weapon {
 
     public function stopCritFeedback(): Void {
         this.critFeedback = false;
-        if (this.cd != null && this.cd.fastCheck.exists(358612992)) {
+        if (this.cd != null && this.cd.has("critFeedback")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(358612992);
+            cd2.unset("critFeedback");
         }
         var stopHeadMode: Bool = true;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -1918,8 +1918,8 @@ class Weapon {
     }
 
     public function canStartChargeEarly(): Bool {
-        if (this.owner.cd.fastCheck.exists(390070272 | (this.item.permanentId & 2097151))) {
-            return !this.owner.cd.fastCheck.exists(387973120 | (this.item.permanentId & 2097151));
+        if (this.owner.cd.has("earlyComboWeapon" + this.item.permanentId)) {
+            return !this.owner.cd.has("earlyComboWeaponLock" + this.item.permanentId);
         }
         return false;
     }
@@ -3132,7 +3132,7 @@ class Weapon {
 
     public function onOutOfAmmoTry(): Void {
         this.owner.popError(Lang.t.get("Plus de munitions",null), null);
-        if (!this.owner.cd.fastCheck.exists(1103101952)) {
+        if (!this.owner.cd.has("ammoTip")) {
             for (e in (cast this.owner._level.entitiesByClass.get(60619) : Array<en.loot.Ammo>)) {
                 var flag: Bool;
                 if (e.item == this.item) {
@@ -3154,7 +3154,7 @@ class Weapon {
                     p = new Pointer(e.snappedEnt, Lang.t.get("Munitions accrochées sur cet ennemi",null), 3.8, 10214874);
                     var ownerCd: tool.Cooldown;
                     ownerCd = this.owner.cd;
-                    ownerCd._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);
+                    ownerCd.setF("ammoTip", 4.0 * this.owner.cd.baseFps, false);
                     break;
                 }
                 var flag3: Bool;
@@ -3182,7 +3182,7 @@ class Weapon {
                     p = new Pointer(e, Lang.t.get("Ramassez l'objet ici",null), 3.8, 10214874);
                     var ownerCd2: tool.Cooldown;
                     ownerCd2 = this.owner.cd;
-                    ownerCd2._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);
+                    ownerCd2.setF("ammoTip", 4.0 * this.owner.cd.baseFps, false);
                     break;
                 }
             }
@@ -3498,7 +3498,7 @@ class Weapon {
         }
         this.set_attackSpeed(attackSpeed);
         var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
-        if (area != null && !this.owner.cd.fastCheck.exists(1105199104)) {
+        if (area != null && !this.owner.cd.has("suspendAutoAim")) {
             this.autoAim();
         }
         this.onBeforeCurSkillPrepare();
@@ -3750,10 +3750,10 @@ class Weapon {
         var a: tool.atk.AttackData;
         var ang: Float;
         var b: en.Bullet;
-        if (this.item.hasAffix("UpArrow") && !this.owner.cd.fastCheck.exists(373293056)) {
+        if (this.item.hasAffix("UpArrow") && !this.owner.cd.has("upArrowAffix")) {
             inf = Data.affix.byId.get("UpArrow");
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(373293056, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("upArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -4236,10 +4236,10 @@ class Weapon {
                 b.block(true);
             }
         }
-        if (this.item.hasAffix("BackArrow") && !this.owner.cd.fastCheck.exists(379584512)) {
+        if (this.item.hasAffix("BackArrow") && !this.owner.cd.has("backArrowAffix")) {
             inf = Data.affix.byId.get("BackArrow");
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd2._setF(379584512, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            ownerCd2.setF("backArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -4724,10 +4724,10 @@ class Weapon {
                 b.block(true);
             }
         }
-        if (this.item.hasAffix("FrontArrow") && !this.owner.cd.fastCheck.exists(381681664)) {
+        if (this.item.hasAffix("FrontArrow") && !this.owner.cd.has("frontArrowAffix")) {
             inf = Data.affix.byId.get("FrontArrow");
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            ownerCd3._setF(381681664, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
+            ownerCd3.setF("frontArrowAffix", cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             a = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, inf.props.power);
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -5207,7 +5207,7 @@ class Weapon {
                 b.block(true);
             }
         }
-        if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.fastCheck.exists(383778816) && !this.owner.cd._hasSetF(385875968, 0.7 * this.owner.cd.baseFps, false)) {
+        if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.has("GlobalShieldOnUse") && !this.owner.cd.hasSetF("shieldOnUseCooldown", 0.7 * this.owner.cd.baseFps, false)) {
             this.owner.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : Rows.AffixRow).props.duration, Float));
         }
     }
@@ -5278,7 +5278,7 @@ class Weapon {
             return false;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1522532352, 1.0, false);
+        cd2.setF("executeFromBackpack", 1.0, false);
         return this.onExecute();
     }
 
@@ -5592,7 +5592,7 @@ class Weapon {
         } else {
             flag4 = false;
         }
-        if (flag4 && !this.owner.cd.fastCheck.exists(1109393408 | (this.item.permanentId & 2097151)) && !this.owner.cd.fastCheck.exists(1111490560 | (this.item.permanentId & 2097151))) {
+        if (flag4 && !this.owner.cd.has("autoAmmoRefillLock" + this.item.permanentId) && !this.owner.cd.has("autoAmmoRefillTick" + this.item.permanentId)) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var n: Int = 1111490560 | (this.item.permanentId & 2097151);
             var ownerCd: tool.Cooldown = this.owner.cd;
@@ -5659,7 +5659,7 @@ class Weapon {
     }
 
     public function hasCycleLossCD(): Bool {
-        return this.owner.cd.fastCheck.exists(392167424 | (this.item.permanentId & 2097151));
+        return this.owner.cd.has("atkCycleLoss" + this.item.permanentId);
     }
 
     public function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -5793,7 +5793,7 @@ class ScarfSegment {
 
     public function push(pow: Float): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(807403520, 0.4 * this.owner.cd.baseFps, false);
+        ownerCd.setF("recentScarfPush", 0.4 * this.owner.cd.baseFps, false);
         var owner: Entity = this.owner;
         var cond: Null<Bool> = null;
         this.dx = this.dx + (cast(cond, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0) * pow * (0.3 + 0.7 * (1.0 - this.depth));
@@ -5821,7 +5821,7 @@ class ScarfSegment {
 
     public function postUpdate(dt: Float): Void {
         this.dt = dt;
-        var value: Float = (this.owner.cd.fastCheck.exists(807403520) ? 0.6 : 0.0);
+        var value: Float = (this.owner.cd.has("recentScarfPush") ? 0.6 : 0.0);
         var owner4: Entity = this.owner;
         var value2: Float = owner4.dx + owner4.bdx;
         var owner2: Entity = this.owner;
@@ -6153,7 +6153,7 @@ class ScarfSegment {
             var value16: Float = Math.cos(this.thickMovement + this.depth * 3.14 + this.infos.cosOffset * 2.9);
             this.spr.scaleY = 0.1 + 0.6 * (value16 < 0.0 ? -value16 : value16) * (0.3 + depthScaleFactor * (1.0 - this.depth));
             this.thickMovement += {
-                var value17: Float = (this.owner.cd.fastCheck.exists(807403520) ? 0.6 : 0.0);
+                var value17: Float = (this.owner.cd.has("recentScarfPush") ? 0.6 : 0.0);
                 var owner5: Entity = this.owner;
                 var value18: Float = owner5.dx + owner5.bdx;
                 var owner3: Entity = this.owner;

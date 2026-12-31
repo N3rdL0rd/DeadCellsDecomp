@@ -88,14 +88,14 @@ class KingSkin extends Entity {
         var levelMap2: Int;
         var n5: Int;
         var flag4: Bool;
-        if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
+        if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             var rtStaged = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag4 = !rtStaged;
         } else {
             flag4 = false;
         }
         if (flag4 && this.dy >= 0.0) {
-            return !this.cd.fastCheck.exists(734003200);
+            return !this.cd.has("wasOnGround");
         }
         return false;
     });
@@ -111,13 +111,13 @@ class KingSkin extends Entity {
         var levelMap9: LevelMap;
         var n7: Int;
         var levelMap2: Int;
-        if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
+        if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
             flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             return !flag3;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
         var arg0Dx2: LevelMap;
         var levelMap10: LevelMap;
@@ -159,9 +159,9 @@ class KingSkin extends Entity {
         var levelMap9: Int;
         var flag5: Bool;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        flag5 = (flag || !(!this.cd.fastCheck.exists(1562378240))) && { var arg0Dx: Float = this.dx; (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= this.runSpd * 0.1; };
+        flag5 = (flag || !(!this.cd.has("forceRunAnim"))) && { var arg0Dx: Float = this.dx; (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= this.runSpd * 0.1; };
         if (flag5) {
-            return this.cd.fastCheck.exists(222298112);
+            return this.cd.has("walking");
         }
         return false;
     });
@@ -182,7 +182,7 @@ class KingSkin extends Entity {
         var value: Float = this.runSpd * 0.25;
         if (arg0Dx2 >= value) {
             var rtStaged = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            flag4 = rtStaged || this.cd.fastCheck.exists(1562378240);
+            flag4 = rtStaged || this.cd.has("forceRunAnim");
         } else {
             flag4 = false;
         }

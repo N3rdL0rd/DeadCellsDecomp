@@ -106,8 +106,8 @@ class ShopStall extends en.Deco {
         switch (enumIndex) {
             case 1:
                 updateFlicker = false;
-                if (!this.cd.fastCheck.exists(866123776)) {
-                    this.cd._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
+                if (!this.cd.has("lightFlicker")) {
+                    this.cd.setF("lightFlicker", 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
                 for (i in 0...this.lights.length) {
@@ -136,8 +136,8 @@ class ShopStall extends en.Deco {
                 }
             case 3, 4:
                 updateFlicker = false;
-                if (!this.cd.fastCheck.exists(866123776)) {
-                    this.cd._setF(866123776, 120.0 / (1000.0 / this.cd.baseFps), false);
+                if (!this.cd.has("lightFlicker")) {
+                    this.cd.setF("lightFlicker", 120.0 / (1000.0 / this.cd.baseFps), false);
                     updateFlicker = true;
                 }
                 for (i in 0...this.lights.length) {

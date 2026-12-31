@@ -50,7 +50,7 @@ class TombstoneEntity extends Entity {
             this.etheral = true;
             super.disableAllPhysics();
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1426063360, cast(this.get_itemInf().props.duration, Float) * cd2.baseFps, false);
+            cd2.setF("hover", cast(this.get_itemInf().props.duration, Float) * cd2.baseFps, false);
             super.setAffectS(5, cast(this.get_itemInf().props.duration, Float) + cast(this.get_itemInf().props.duration2, Float));
         } else {
             super.setAffectS(5, 0.5);
@@ -72,7 +72,7 @@ class TombstoneEntity extends Entity {
 
     public function addTargetedMobs(array: Array<en.Mob>): Void {
         var flag: Bool;
-        if (this.targetMobs != null && (this.cd.fastCheck.exists(1426063360) || this.cd.fastCheck.exists(1430257664))) {
+        if (this.targetMobs != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
             if (this._level != null) {
                 var levelMap: LevelMap;
                 if (this._level == null) {
@@ -241,14 +241,14 @@ class TombstoneEntity extends Entity {
         this.groundSprite.set_visible(true);
         var groundSprite: HSprite = this.groundSprite;
         groundSprite.rotation = -this.spr.rotation;
-        if (this.cd.fastCheck.exists(1430257664)) {
+        if (this.cd.has("glasDamage")) {
             this.glasDamage();
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1430257664);
+            cd2.unset("glasDamage");
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_tombstone_hit3, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         var parent: Entity = this.parent;
-        if (parent.life > 0 && !parent.destroyed && !this.parent.cd._hasSetF(1434451968, 0.1 * this.parent.cd.baseFps, false)) {
+        if (parent.life > 0 && !parent.destroyed && !this.parent.cd.hasSetF("tombstoneGroundImpactCamShake", 0.1 * this.parent.cd.baseFps, false)) {
             this._level.viewport.bumpAng(-Math.PI * 0.5, 1.5);
             this._level.viewport.shakeS(0.3, 1.1, 0.3);
         }
@@ -305,9 +305,9 @@ class TombstoneEntity extends Entity {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
                 var cd2 = this.cd;
-                cd2._setF(1430257664, cast(this.get_itemInf().props.duration2, Float) * cd2.baseFps, false);
+                cd2.setF("glasDamage", cast(this.get_itemInf().props.duration2, Float) * cd2.baseFps, false);
                 var cd3 = this.cd;
-                cd3._setF(1035993088, cd3.baseFps, false);
+                cd3.setF("kill", cd3.baseFps, false);
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
                 this.ignoreGround = { cx: this.doomedMob.cx, untilY: this.doomedMob.cy };
@@ -462,7 +462,7 @@ class TombstoneEntity extends Entity {
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1035993088);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("kill"));
             if (get2 != null) {
                 cd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -476,7 +476,7 @@ class TombstoneEntity extends Entity {
                 var frames: Float;
                 frames = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
                 var get3: tool.Cooldown.ToolCdInst;
-                get3 = parentCd.fastCheck.get(1432354816);
+                get3 = parentCd.fastCheck.get(parentCd.key("checkTombstoneStatuses"));
                 if (get3 == null || !(frames < get3.frames) || !false) {
                     if (frames <= 0.0 && get3 != null) {
                         if (get3 != null) {
@@ -490,7 +490,7 @@ class TombstoneEntity extends Entity {
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(1432354816, frames);
-                            parentCd.fastCheck.set(1432354816, cdInst);
+                            parentCd.fastCheck.set(parentCd.key("checkTombstoneStatuses"), cdInst);
                             parentCd.cdList.push(cdInst);
                         }
                     }
@@ -507,19 +507,19 @@ class TombstoneEntity extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.cd.fastCheck.exists(1430257664)) {
+        if (this.cd.has("glasDamage")) {
             this.dy = cast(this.get_itemInf().props.bump, Float);
         }
         super.fixedUpdate();
-        if (this.etheral && this.doomedMob != null && (this.cd.fastCheck.exists(1426063360) || this.cd.fastCheck.exists(1430257664))) {
+        if (this.etheral && this.doomedMob != null && (this.cd.has("hover") || this.cd.has("glasDamage"))) {
             var doomedMob3: en.Mob = this.doomedMob;
             if (doomedMob3.life > 0 && !doomedMob3.destroyed) {
                 var posY: Float;
                 posY = (this.cy + this.yr) * 24.0;
-                if (this.cd.fastCheck.exists(1426063360)) {
+                if (this.cd.has("hover")) {
                     var doomedMob2: en.Mob;
                     doomedMob2 = this.doomedMob;
-                    posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd._getRatio(1426063360)));
+                    posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd._getRatio(this.cd.key("hover"))));
                 }
                 var doomedMob4: en.Mob;
                 doomedMob4 = this.doomedMob;
@@ -552,7 +552,7 @@ class TombstoneEntity extends Entity {
         } else {
             flag = false;
         }
-        if (!flag && this.etheral && !this.cd.fastCheck.exists(1426063360) && !this.cd._hasSetF(1436549120, 0.1 * this.cd.baseFps, false)) {
+        if (!flag && this.etheral && !this.cd.has("hover") && !this.cd.hasSetF("onionSkinFall", 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 4456635, 0.25, 0.4);
         }
     }

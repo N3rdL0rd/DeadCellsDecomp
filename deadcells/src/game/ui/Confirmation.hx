@@ -174,7 +174,7 @@ class Confirmation extends Process {
             var arg0Fb: FlowBox = this.fb;
             arg0Fb.y = cast(_setV, Float);
         },null,this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
-        this.cd._setF(268435456, 0.2 * this.cd.baseFps, true, this.destroy);
+        this.cd.setF("destroy", 0.2 * this.cd.baseFps, true, this.destroy);
     }
 
     public override function onDispose(): Void {

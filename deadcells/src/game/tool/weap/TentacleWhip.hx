@@ -35,7 +35,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function prepare(attackSpeed: Float): Void {
-        if (super.get_cycle() != 2 && (this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151)) || this.owner.cd.fastCheck.exists(1455423488 | (this.item.permanentId & 2097151)))) {
+        if (super.get_cycle() != 2 && (this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId) || this.owner.cd.has("canPunch" + this.item.permanentId))) {
             super.set_cycle(2);
             this.stopPull();
         }
@@ -263,14 +263,14 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         var cd2: tool.Cooldown = this.owner.cd;
         var cdFps: tool.Cooldown = this.owner.cd;
-        cd2._setF(1231028224, (super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * cdFps.baseFps, false);
+        cd2.setF("dirLocked", (super.get_curSkillInf().charge + super.get_curSkillInf().lockCtrlAfter) * cdFps.baseFps, false);
         this.chain.launch(a, null);
     }
 
     public override function onExecute(): Bool {
         super.onExecute();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
+        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
         if (get2 != null) {
             ownerCd.cdList.remove(get2);
             get2.frames = 0.0;
@@ -999,7 +999,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            if (canHit(e) && !e.cd._hasSetF(1457520640, cast(inf.props.duration, Float) * e.cd.baseFps, false)) {
+            if (canHit(e) && !e.cd.hasSetF("hitFromTentaclePunching", cast(inf.props.duration, Float) * e.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(7);
                 atk.addTag(2);
@@ -1097,7 +1097,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151))) {
+        if (this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId)) {
             var flag: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
                 var owner3: en.Hero;
@@ -1130,10 +1130,10 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 this.stopPull();
             }
         } else {
-            if (this.owner.cd.fastCheck.exists(1327497216 | (this.item.permanentId & 2097151))) {
+            if (this.owner.cd.has("tentacleWhipPunching" + this.item.permanentId)) {
                 this.punchHit();
             } else {
-                if (!this.owner.cd.fastCheck.exists(1455423488 | (this.item.permanentId & 2097151))) {
+                if (!this.owner.cd.has("canPunch" + this.item.permanentId)) {
                     super.stopCritFeedback();
                 }
             }
@@ -1142,14 +1142,14 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function stopPull(): Void {
-        if (!this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151))) {
+        if (!this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId)) {
             return;
         }
         this.hookX = null;
         this.owner.removeAllAffects(4);
         this.owner.spr.get_anim().stopWithStateAnims();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
+        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
         if (get2 != null) {
             ownerCd.cdList.remove(get2);
             get2.frames = 0.0;

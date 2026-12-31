@@ -134,12 +134,12 @@ class Tombstone extends tool.Cooldown.Weapon {
         }
         var doomedOne: Bool = false;
         for (mob in targetMobs) {
-            if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.fastCheck.exists(1428160512)) {
+            if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.has("tombstoneDoomed")) {
                 this.modelNum = (this.modelNumRandDeck != null ? (this.modelNumRandDeck.pop() : Null<Int>) : 1);
                 var tombstone: en.TombstoneEntity;
                 tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
                 tombstone.init();
-                mob.cd._setF(1428160512, cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
+                mob.cd.setF("tombstoneDoomed", cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
                 doomedOne = true;
             } else {
                 if (ratio <= 0.0) {
@@ -240,7 +240,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         } else {
             flag = false;
         }
-        if (flag && !this.owner.cd._hasSetF(1423966208, 1.0, false)) {
+        if (flag && !this.owner.cd.hasSetF("placedTombstone", 1.0, false)) {
             var tombstone: en.TombstoneEntity = new en.TombstoneEntity(this.owner._level, e.cx, e.cy, this.item, this.owner, this.modelNum, this.owner.dir, null, 0.0, -1, null);
             tombstone.init();
             var ratio: Float = this.owner.spr.get_anim().getPlayRatio();

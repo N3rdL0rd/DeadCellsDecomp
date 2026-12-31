@@ -75,7 +75,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         super.reveal();
         this.rescaleBootLeg();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(505413632, 1.5 * this.cd.baseFps, false);
+        cd2.setF("risingFx", 1.5 * this.cd.baseFps, false);
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
         if (this.soulHead != null) {
@@ -182,8 +182,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         if (this.soulHead != null) {
             this.soulHead.setPosPixel(this.get_headX() + this.dir * 2, this.get_headY() - 2.0);
         }
-        if (this.cd.fastCheck.exists(505413632) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(505413632), null);
+        if (this.cd.has("risingFx") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
+            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(this.cd.key("risingFx")), null);
         }
     }
 

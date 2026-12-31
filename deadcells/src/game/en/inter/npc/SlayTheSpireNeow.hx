@@ -163,7 +163,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         } else {
             flag = false;
         }
-        if (flag && super.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag && super.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -262,7 +262,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (this.speechSfx == null) {
             return;
         }
-        if (this.cd._hasSetF(1012924416, 0.2 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("speech", 0.2 * this.cd.baseFps, false)) {
             return;
         }
         Audio.ME.playSpeechEvent(this.speechSfx.pop(), 1.4, null);

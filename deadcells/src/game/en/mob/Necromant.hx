@@ -167,7 +167,7 @@ class Necromant extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -539,7 +539,7 @@ class Necromant extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!super.aiLocked() && this.reviveSkill.isReady() && !this.cd._hasSetF(1900019712, 0.2 * this.cd.baseFps, false) && this.getReviveTarget() != null) {
+        if (!super.aiLocked() && this.reviveSkill.isReady() && !this.cd.hasSetF("checkRevive", 0.2 * this.cd.baseFps, false) && this.getReviveTarget() != null) {
             this.reviveSkill.prepare(null);
         }
     }

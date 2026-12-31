@@ -956,10 +956,10 @@ class Distillery extends BiomeDisp {
             rng2.seed = seed;
             var value: Float = (1.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 2.0) * cd3.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(448790528)) {
+            if (cd2.has("pshhhht")) {
                 flag2 = true;
             } else {
-                cd2._setF(448790528, value, true, null);
+                cd2.setF("pshhhht", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

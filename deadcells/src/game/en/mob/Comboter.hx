@@ -34,7 +34,7 @@ class Comboter extends en.Mob {
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
-        if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
+        if (this.cd != null && this.cd.has("tempDeath")) {
             return true;
         }
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
@@ -144,7 +144,7 @@ class Comboter extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });

@@ -84,10 +84,10 @@ class FlameThrower extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var tickF: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
         var flag: Bool;
-        if (ownerCd.fastCheck.exists(1285554176)) {
+        if (ownerCd.has("fireThrowTick")) {
             flag = true;
         } else {
-            ownerCd._setF(1285554176, tickF, false);
+            ownerCd.setF("fireThrowTick", tickF, false);
             flag = false;
         }
         if (!flag) {
@@ -1451,7 +1451,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 this.hitFromWeapon(e2);
             }
         }
-        if (!this.owner.cd._hasSetF(1289748480, 0.03 * this.owner.cd.baseFps, false)) {
+        if (!this.owner.cd.hasSetF("fireThrowFx", 0.03 * this.owner.cd.baseFps, false)) {
             this.owner._level.fx.burningHand(this.get_shootX(), this.get_shootY(), this.owner.dir);
             var dist: Int = 0;
             while (true) {
@@ -1503,10 +1503,10 @@ class FlameThrower extends tool.Cooldown.Weapon {
         var ownerCd4: tool.Cooldown = this.owner.cd;
         var value62: Float = (0.2 + Math.random() * 0.04999999999999999) * ownerCd4.baseFps;
         var flag35: Bool;
-        if (ownerCd5.fastCheck.exists(1291845632)) {
+        if (ownerCd5.has("fireThrowLight")) {
             flag35 = true;
         } else {
-            ownerCd5._setF(1291845632, value62, false);
+            ownerCd5.setF("fireThrowLight", value62, false);
             flag35 = false;
         }
         if (!flag35) {

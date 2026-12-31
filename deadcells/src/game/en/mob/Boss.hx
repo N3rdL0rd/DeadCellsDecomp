@@ -182,7 +182,7 @@ class Boss extends en.Mob {
         if (HUD.ME != null) {
             HUD.ME.hideBossBar();
         }
-        if (this._level.game.isTraining() && (this._level.game.hero.cd == null || !this._level.game.hero.cd.fastCheck.exists(771751936))) {
+        if (this._level.game.isTraining() && (this._level.game.hero.cd == null || !this._level.game.hero.cd.has("noUpdate"))) {
             this._level.game.delayer.addS(null, this.tpHeroBackToTraining, 1.0);
         }
     }

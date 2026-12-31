@@ -30,7 +30,7 @@ class ChallengeGuy extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("npcGhostTalk", 1, 0.2, () -> this.cd.has("talking"));
         this.spr.get_anim().registerStateAnim("npcGhostIdle", 0, 0.2, null);
         this.glowSpr = new HSprite(Assets.lib.get("atlas/ghost.atlas"), "npcGhostIdleGlow");
         this._level.scroller.addChildAt(this.glowSpr, this.curLayer);
@@ -623,7 +623,7 @@ class ChallengeGuy extends en.inter.Npc {
         } else {
             flag16 = false;
         }
-        if (flag16 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
+        if (flag16 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
     }

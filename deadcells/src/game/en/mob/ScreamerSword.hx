@@ -44,7 +44,7 @@ class ScreamerSword extends Entity {
         var t: Tween = _tween;
         _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(652214272, (cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps, false);
+        cd2.setF("goBackIn", (cast(this.inf.props.duration, Float) + cast(this.inf.props.stayDuration, Float)) * this.cd.baseFps, false);
         this.isActivated = true;
     }
 
@@ -67,7 +67,7 @@ class ScreamerSword extends Entity {
             var t: Tween = _tween;
             _tween.onUpdate = function(): Void { this.area.heiPx = this.sprScaleY * cast(this.inf.props.height, Float) * 24.0; };
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(658505728, (cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps, false);
+            cd2.setF("disable", (cast(this.inf.props.duration, Float) + 0.1) * this.cd.baseFps, false);
         }
         if (k == "disable") {
             this.isActivated = false;
@@ -313,7 +313,7 @@ class ScreamerSword extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !e.cd._hasSetF(660602880, 0.5 * e.cd.baseFps, false)) {
+            if (flag && !e.cd.hasSetF("screamerSwordTick", 0.5 * e.cd.baseFps, false)) {
                 var scr: en.mob.Screamer = this.scr;
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.scr, this.inf.power, Std.int((scr.brutalityTier + scr.survivalTier + scr.tacticTier) / 3.0));
                 ad.addTag(7);

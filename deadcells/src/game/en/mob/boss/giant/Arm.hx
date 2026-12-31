@@ -409,7 +409,7 @@ if (centerFactorY6 == null) {
         }
         var hand3: en.mob.boss.giant.HandBase = this.hand;
         var handY: Float = hand3.spr.y + 22.0;
-        if (hand3.isChargingSkill("chargeSuper") || hand3.cd.fastCheck.exists(20971520)) {
+        if (hand3.isChargingSkill("chargeSuper") || hand3.cd.has("superCharged")) {
             handY += 12.0;
         }
         var leftWid: Float = this.hand.getArmAttachPoint().x - this.giant.combatZoneCXMin * 24;

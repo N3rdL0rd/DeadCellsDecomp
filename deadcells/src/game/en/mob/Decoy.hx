@@ -69,11 +69,11 @@ class Decoy extends en.Mob {
         this.bumpResistance = 0.85;
         var cd2: tool.Cooldown = this.cd;
         var checkedCooldown = this.cd;
-        cd2._setF(1115684864, (0.5 + Math.random() * 0.5) * checkedCooldown.baseFps, false);
+        cd2.setF("talk", (0.5 + Math.random() * 0.5) * checkedCooldown.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         var item2: tool.InventItem = this.item;
-        cd3._setF(132120576, cast(item2.getItemData().props.duration, Float) * cd4.baseFps, false);
+        cd3.setF("alive", cast(item2.getItemData().props.duration, Float) * cd4.baseFps, false);
         this.isAlwaysUpdated = true;
         var value2: Null<Float> = 0.2;
         var value: Null<Float> = 0.3;
@@ -1728,7 +1728,7 @@ class Decoy extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !this.cd._hasSetS(1115684864, (3.0 + Math.random() * 2.0), false)) {
+        if (flag && !this.cd.hasSetS("talk", (3.0 + Math.random() * 2.0), false)) {
             var talkId: Int = this.talkId;
             var str: String = switch (talkId) {
                 case 0: Lang.t.get("Tapez moi !",null);
@@ -1744,9 +1744,9 @@ class Decoy extends en.Mob {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     var get3: tool.Cooldown.ToolCdInst;
-                    get3 = this.cd.fastCheck.get(226492416);
+                    get3 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get3 == null ? 0.0 : get3.frames);
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -1759,7 +1759,7 @@ class Decoy extends en.Mob {
             var rotation: Float = spr.rotation + (0.25 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
             spr.rotation = rotation;
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             this.detonate();
         }
     }

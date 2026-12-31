@@ -1093,7 +1093,7 @@ class ItemAltar extends en.Interactive {
             var y: Float = super.get_headY() - 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 3.0;
             icon3.y = y;
         }
-        if (this.isEnabled && !this.cd._hasSetF(610271232, 0.03 * this.cd.baseFps, false)) {
+        if (this.isEnabled && !this.cd.hasSetF("fxAura", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y + 24.0, this.item);
         }
         if (this.link != null) {

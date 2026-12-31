@@ -65,10 +65,10 @@ class DookuHead extends Entity {
             this.unlockHead();
         }
         this.recoilX = this.dooku.recoilX;
-        if (this.cd.fastCheck.exists(1069547520)) {
+        if (this.cd.has("lock")) {
             return;
         }
-        if (!this.get_shouldOpen() && !this.dooku.cd.fastCheck.exists(1614807040)) {
+        if (!this.get_shouldOpen() && !this.dooku.cd.has("headPreview")) {
             var targetPos3: tool.CPoint = this.targetPos;
             targetPos3.cx = this.hero.cx;
             targetPos3.cy = this.hero.cy;
@@ -80,7 +80,7 @@ class DookuHead extends Entity {
             targetPos2.cy = cy;
         }
         if (this.targetPos.cy < this.cy + 1) {
-            if (this.cd.fastCheck.exists(1612709888)) {
+            if (this.cd.has("waitForSprChange")) {
                 return;
             }
             if (this.targetPos.cx < this.cx) {
@@ -93,7 +93,7 @@ class DookuHead extends Entity {
             return;
         }
         this.setAngle();
-        if (this.cd.fastCheck.exists(1612709888)) {
+        if (this.cd.has("waitForSprChange")) {
             return;
         }
         this.updateSpr();
@@ -151,7 +151,7 @@ class DookuHead extends Entity {
     }
 
     public function isTargetBetween(min: Float, max: Float, inclusive: Bool = false): Bool {
-        var enlargement: Float = (this.cd.fastCheck.exists(1616904192) ? 5.0 : 0.0);
+        var enlargement: Float = (this.cd.has("justChangeSpr") ? 5.0 : 0.0);
         min += enlargement;
         max -= enlargement;
         if (inclusive) {
@@ -177,7 +177,7 @@ class DookuHead extends Entity {
             this.onChangeSpr();
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1612709888, 0.2 * this.cd.baseFps, false);
+        cd2.setF("waitForSprChange", 0.2 * this.cd.baseFps, false);
     }
 
     public function getFxSpr(): String {
@@ -199,12 +199,12 @@ class DookuHead extends Entity {
     public function waitSprFor(time: Float): Void {
         this.updateSpr();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1612709888, time * this.cd.baseFps, false);
+        cd2.setF("waitForSprChange", time * this.cd.baseFps, false);
     }
 
     public function onChangeSpr(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1616904192, 0.7 * this.cd.baseFps, false);
+        cd2.setF("justChangeSpr", 0.7 * this.cd.baseFps, false);
         if (this.get_shouldOpen()) {
             if (this.lastHeadFx != null) {
                 this.lastHeadFx.kill();
@@ -228,7 +228,7 @@ class DookuHead extends Entity {
 
     public function lock(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1069547520, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("lock", 99999.0 * this.cd.baseFps, false);
     }
 
     public function setAndlockSpr(newSpr: String, cond: (Void -> Bool), forcedTargetAngle: Null<Float>): Void {
@@ -242,13 +242,13 @@ class DookuHead extends Entity {
     }
 
     public function unlockHead(): Void {
-        if (this.cd.fastCheck.exists(1069547520)) {
+        if (this.cd.has("lock")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1069547520);
+            cd2.unset("lock");
         }
-        if (this.cd.fastCheck.exists(1612709888)) {
+        if (this.cd.has("waitForSprChange")) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(1612709888);
+            cd3.unset("waitForSprChange");
         }
     }
 

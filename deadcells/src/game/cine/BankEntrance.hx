@@ -82,13 +82,13 @@ class BankEntrance extends GameCinematic {
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
-                get2 = arg0WalkTo.cd.fastCheck.get(226492416);
+                get2 = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                cd2._setF(226492416, frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }
@@ -111,13 +111,13 @@ class BankEntrance extends GameCinematic {
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
-                get2 = arg0WalkTo.cd.fastCheck.get(226492416);
+                get2 = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                cd2._setF(226492416, frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
                 arg0WalkTo.lastSay.tf.set_textColor(16777215);
             }

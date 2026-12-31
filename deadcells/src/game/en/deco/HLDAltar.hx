@@ -78,10 +78,10 @@ class HLDAltar extends en.Deco {
         var _tween: Tween;
         if (k == "startOffToOn") {
             _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
-            this.cd._setS(1151336448, this.transitionTime + this.onTime, false);
+            this.cd.setS("startOnToOff", this.transitionTime + this.onTime, false);
         } else if (k == "startOnToOff") {
             _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
-            this.cd._setS(#if deadcells_windows 847249408 #else 845152256 #end, this.transitionTime + this.offTime, false);
+            this.cd.setS("startOffToOn", this.transitionTime + this.offTime, false);
         } else if (k == "fadePulse") {
             _tween = this.tw.create_(function(): Dynamic { return this.force; }, function(_setV: Dynamic): Void { this.force = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 15000);
             this.playSound = false;
@@ -94,7 +94,7 @@ class HLDAltar extends en.Deco {
         this.onTime = onTime;
         this.volume = cast(volume, Float);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(#if deadcells_windows 847249408 #else 845152256 #end, 1.0, false);
+        cd2.setF("startOffToOn", 1.0, false);
         this.playSound = true;
         if (snd != null) {
             var loop: Event = this._level.lAudio.playEventOn(snd, this, volume == null ? 1.0 : this.volume, 1.0, null);

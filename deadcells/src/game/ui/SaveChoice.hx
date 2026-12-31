@@ -555,7 +555,7 @@ class SaveChoice extends Process {
         if (this.curSaveId < this.saves.length - 1) {
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller6.isDownDir(13);
-            isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+            isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             isPressedDir = controller7.isPressedDir(13);
@@ -564,14 +564,14 @@ class SaveChoice extends Process {
             this.select(this.curSaveId + 1);
             var cdRecv1 = this.cd;
             var cdFps1 = this.cd;
-            cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (this.curSaveId > 0) {
             var controller8: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller8.isDownDir(11);
-            isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+            isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
             var controller9: tool.Controller.ControllerAccess = this.controller;
             isPressedDir2 = controller9.isPressedDir(11);
@@ -580,8 +580,8 @@ class SaveChoice extends Process {
             this.select(this.curSaveId - 1);
             var cdRecv2 = this.cd;
             var cdFps2 = this.cd;
-            cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var controller10: tool.Controller.ControllerAccess = this.controller;
         var isDownDir3: Bool = controller10.isDownDir(13);

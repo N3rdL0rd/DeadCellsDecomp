@@ -22,7 +22,7 @@ class TwitchPet extends Entity {
 
     public function lockAiS(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(486539264, sec * this.cd.baseFps, false);
+        cd2.setF("aiLocked", sec * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
@@ -62,8 +62,8 @@ class TwitchPet extends Entity {
         if (flag2) {
             this.target = null;
         }
-        if (!this.cd.fastCheck.exists(486539264)) {
-            if (this.target == null && !this.cd._hasSetF(488636416, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.has("aiLocked")) {
+            if (this.target == null && !this.cd.hasSetF("targetChk", 0.1 * this.cd.baseFps, false)) {
                 this.initTarget();
             }
         }

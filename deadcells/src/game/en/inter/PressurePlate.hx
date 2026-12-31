@@ -103,7 +103,7 @@ class PressurePlate extends en.Interactive {
             var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
             this.spr.set_colorMatrix(h3d.Matrix.L(values));
         }
-        if (this.active && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && !this.multiUse) {
+        if (this.active && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false) && !this.multiUse) {
             this._level.fx.pressurePlate((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16762368);
         }
     }
@@ -117,11 +117,11 @@ class PressurePlate extends en.Interactive {
         if (this.multiUse) {
             this._level.fx.pressurePlateTriggered(this);
             this.execute(by);
-            this.cd._setF(1069547520, 0.2 * this.cd.baseFps, false);
+            this.cd.setF("lock", 0.2 * this.cd.baseFps, false);
         } else {
-            this.cd._setF(1071644672, 0.17 * this.cd.baseFps, false);
-            this.cd._setF(1073741824, 0.15 * this.cd.baseFps, false);
-            this.cd._setF(1069547520, 0.3 * this.cd.baseFps, false);
+            this.cd.setF("delayedTrigger", 0.17 * this.cd.baseFps, false);
+            this.cd.setF("fxTrigger", 0.15 * this.cd.baseFps, false);
+            this.cd.setF("lock", 0.3 * this.cd.baseFps, false);
         }
         super.colorBlink(16777215, cast 1, 0.3);
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.mechanism1, null, null, null);
@@ -330,7 +330,7 @@ class PressurePlate extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1069547520)) {
+        if (!this.cd.has("lock")) {
             var onIt: Entity = null;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));

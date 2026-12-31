@@ -101,14 +101,14 @@ class PrisonFountain extends en.Deco {
             eBmp3.rotation = -1.57 + value2;
             i++;
         }
-        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.dir * 2, this.waterSurfaceY);
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, -this.dir, 12300243);
         }
-        if (!this.cd.fastCheck.exists(1124073472) && this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0) {
+        if (!this.cd.has("whfx") && this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0) {
             var cd3: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
-            cd3._setF(1124073472, (0.15 + Math.random() * 0.25) * checkedCooldown.baseFps, false);
+            cd3.setF("whfx", (0.15 + Math.random() * 0.25) * checkedCooldown.baseFps, false);
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1) - this.dir * 2, this.waterSurfaceY);
         }
     }
@@ -133,7 +133,7 @@ class PrisonFountain extends en.Deco {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd._hasSetF(1126170624, 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("shower", 0.1 * this.cd.baseFps, false)) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var flag: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {

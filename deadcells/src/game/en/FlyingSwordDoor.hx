@@ -112,7 +112,7 @@ class FlyingSwordDoor extends Entity {
     public function shake(power: Float, t: Float): Void {
         this.shakePower = power;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, t * this.cd.baseFps, false);
+        cd2.setF("shake", t * this.cd.baseFps, false);
         this._level.fx.flyingSwordDoorShake(this);
     }
 
@@ -124,12 +124,12 @@ class FlyingSwordDoor extends Entity {
             spr2.rotation = this.ang;
             this._level.fx.flyingSwordDoorDust(this.cachedPosition, this.startingPosY, 2);
             this._level.fx.flyingSwordDoorDust(this.startingPosX, this.startingPosY, 1);
-            if (!this.cd._hasSetF(916455424, 3.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("rumble", 3.0 * this.cd.baseFps, false)) {
                 this._level.lAudio.playEvent(hxd.Res.sfx.env.tumulus_rolling_stone, 0.75, null, null);
             }
         }
-        if (this.cd.fastCheck.exists(413138944)) {
-            var r: Float = this.cd._getRatio(413138944) * this.shakePower;
+        if (this.cd.has("shake")) {
+            var r: Float = this.cd._getRatio(this.cd.key("shake")) * this.shakePower;
             var spr3: HSprite = this.spr;
             var scaleX: Float = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
             spr3.scaleX = scaleX;

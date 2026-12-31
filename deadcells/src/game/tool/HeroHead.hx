@@ -368,7 +368,7 @@ class HeroHead implements hxbit.Serializable {
         var funcMode: (Void -> Bool) = switch (mode) {
             case 0: () -> true;
             case 1: function(): Bool {
-        if (!this.hero.isChargingSkill() && !this.hero.cd.fastCheck.exists(174063616)) {
+        if (!this.hero.isChargingSkill() && !this.hero.cd.has("ctrlLockSkill")) {
             return Assets.checkBackFrames(this.hero.spr, 4);
         }
         return true;
@@ -761,9 +761,9 @@ class HeroHead implements hxbit.Serializable {
         } else {
             flag = false;
         }
-        if (flag && this.hero.cd.fastCheck.exists(360710144)) {
+        if (flag && this.hero.cd.has("headMode")) {
             var lastModeDuration: Float = lastMode.duration;
-            var get2: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(360710144);
+            var get2: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("headMode"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             lastMode.duration = lastModeDuration - frames / this.hero.cd.baseFps;
         }
@@ -785,7 +785,7 @@ class HeroHead implements hxbit.Serializable {
             flag2 = false;
         }
         if (flag2 && this.headModes.length > 0) {
-            this.hero.cd._setF(360710144, this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("headMode", this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps, false);
         }
     }
 
@@ -978,7 +978,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var c1: Int;
         var c0: Int;
-        if (!this.cd._hasSetF(1023410176, 0.04 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("headFxTick", 0.04 * this.cd.baseFps, false)) {
             switch (this.get_headMode()) {
                 case None:
                 case Normal, NormalNoEye:
@@ -994,7 +994,7 @@ class HeroHead implements hxbit.Serializable {
                     this.mainElectricFx(c02, c12);
             }
         }
-        if (!this.cd._hasSetF(1029701632, 0.02 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("headTailFx", 0.02 * this.cd.baseFps, false)) {
             var heroLastHeadPos: tool.FPoint = this.hero.lastHeadPos;
             if (heroLastHeadPos.x != 0.0 || heroLastHeadPos.y != 0.0) {
                 switch (this.get_headMode()) {
@@ -1344,7 +1344,7 @@ class HeroHead implements hxbit.Serializable {
             this.customHeadFx();
             return;
         }
-        if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("headFlash", 0.2 * this.cd.baseFps, false)) {
             FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -1524,7 +1524,7 @@ class HeroHead implements hxbit.Serializable {
             this.customHeadFx();
             return;
         }
-        if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("headFlash", 0.2 * this.cd.baseFps, false)) {
             FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;

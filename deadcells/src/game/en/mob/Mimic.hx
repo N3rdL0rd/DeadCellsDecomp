@@ -94,10 +94,10 @@ class Mimic extends en.Mob {
         var get3: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Mimic0_n));
         this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
-            if (!this.cd.fastCheck.exists(73400320)) {
+            if (!this.cd.has("teleJumping")) {
                 return false;
             }
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             return frames / this.cd.baseFps >= 0.1;
         });
@@ -231,7 +231,7 @@ class Mimic extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                return this.cd.fastCheck.exists(65011712);
+                return this.cd.has("land");
             }
             return false;
         });
@@ -688,9 +688,9 @@ class Mimic extends en.Mob {
         this.spr.get_anim().play("appear", null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(262144000);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-        cd2._setF(260046848, frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
+        cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
         this.hideSpr = null;
         this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0 * cast(this.spikesInf.props.distance, Float), 16711680);
@@ -731,8 +731,8 @@ class Mimic extends en.Mob {
             this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 18.0, 20, null);
             this.hasAppearFxBeenPlayed = true;
         }
-        if (this.cd.fastCheck.exists(1931476992)) {
-            var t: Float = this.cd._getRatio(1931476992);
+        if (this.cd.has("countdown")) {
+            var t: Float = this.cd._getRatio(this.cd.key("countdown"));
             this.updateEnrageEffects((0.05 + t * t) * 0.5);
         } else {
             var flag: Bool;
@@ -743,10 +743,10 @@ class Mimic extends en.Mob {
                 cd2 = this.cd;
                 var value: Float = (2.4 + Math.random() * 1.8000000000000003) * cd2.baseFps;
                 var flag2: Bool;
-                if (cd3.fastCheck.exists(1933574144)) {
+                if (cd3.has("hiddenSmoke")) {
                     flag2 = true;
                 } else {
-                    cd3._setF(1933574144, value, false);
+                    cd3.setF("hiddenSmoke", value, false);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -760,7 +760,7 @@ class Mimic extends en.Mob {
     }
 
     public function updateEnrageEffects(delay: Float): Void {
-        if (!this.cd._hasSetF(1929379840, delay * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("instableFX", delay * this.cd.baseFps, false)) {
             super.colorBlink(16711680, cast 1, 0.15);
             this.smokeEffect(16711680);
             pr.Game.ME.curLevel.lAudio.playEventOn(this.sfxBip, this, cast 1, cast 1, null);
@@ -858,7 +858,7 @@ class Mimic extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             return;
         }
         super.behaviourAi();
@@ -870,13 +870,13 @@ class Mimic extends en.Mob {
             if (this.shouldExplode) {
                 this.explode.prepare(null);
             } else {
-                if (!this.cd.fastCheck.exists(1931476992)) {
+                if (!this.cd.has("countdown")) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var ffloor: Float = Math.ffloor(cast(this.explodeInf.props.duration, Float) * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = cd2.fastCheck.get(1931476992);
+                    get2 = cd2.fastCheck.get(cd2.key("countdown"));
                     if (!(get2 != null && ffloor < get2.frames && false)) {
                         if (ffloor <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -890,7 +890,7 @@ class Mimic extends en.Mob {
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(1931476992, ffloor);
-                                cd2.fastCheck.set(1931476992, cdInst);
+                                cd2.fastCheck.set(cd2.key("countdown"), cdInst);
                                 cd2.cdList.push(cdInst);
                             }
                         }
@@ -924,7 +924,7 @@ class Mimic extends en.Mob {
             flag = false;
         }
         var flag2: Bool;
-        if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget: Entity = this.aTarget;
             if (aTarget._level != null && (aTarget._level == null ? null : aTarget._level.map) != null) {
                 var levelMap3: LevelMap = (aTarget._level == null ? null : aTarget._level.map);
@@ -955,7 +955,7 @@ class Mimic extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(73400320);
+            return !this.cd.has("teleJumping");
         }
         return false;
     }

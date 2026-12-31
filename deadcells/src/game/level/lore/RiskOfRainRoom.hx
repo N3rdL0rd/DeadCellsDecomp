@@ -103,7 +103,7 @@ class RiskOfRainRoom extends LoreManager {
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
         this.tw.update(dt);
-        if (!this.cd._hasSetF(853540864, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("droneFlicker", 0.1 * this.cd.baseFps, false)) {
             var value: Float = this.droneLightSpr.alpha + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             this.droneLightSpr.alpha = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
         }

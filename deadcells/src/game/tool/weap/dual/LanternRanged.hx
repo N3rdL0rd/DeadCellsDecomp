@@ -117,7 +117,7 @@ class LanternRanged extends tool.weap.BaseBow {
         super.updateAmmoHud();
         var newSoul: en.SmallSoul = this.createSoulFrom(e);
         var newSoulCd: tool.Cooldown = newSoul.cd;
-        newSoulCd._setF(1438646272, newSoul.cd.baseFps, false);
+        newSoulCd.setF("naturalEase", newSoul.cd.baseFps, false);
         newSoul.bumpAwayFrom(this.owner, 3.0, null);
     }
 
@@ -303,7 +303,7 @@ class LanternRanged extends tool.weap.BaseBow {
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.8);
         this.bulletSoul = this.consumeSoul();
         var bulletSoulCd: tool.Cooldown = this.bulletSoul.cd;
-        bulletSoulCd._setF(1442840576, 0.5 * this.bulletSoul.cd.baseFps, false);
+        bulletSoulCd.setF("lockAppearance", 0.5 * this.bulletSoul.cd.baseFps, false);
         var owner3: en.Hero = this.owner;
         var th: tool.TargetHelper = owner3._team.get_targetHelper().init(owner3);
         th.filterOnlyInFront();
@@ -347,7 +347,7 @@ class LanternRanged extends tool.weap.BaseBow {
         } else {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         }
-        if (e == null && this.owner.cd.fastCheck.exists(1444937728)) {
+        if (e == null && this.owner.cd.has("magicSalveRecentTarget")) {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             ang = Math.atan2(Std.int(this.recentPos.y / 24.0) - (bulletSoul3.cy + bulletSoul3.yr), Std.int(this.recentPos.x / 24.0) - (bulletSoul3.cx + bulletSoul3.xr)) + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
@@ -360,7 +360,7 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         if (flag) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
+            ownerCd.setF("magicSalveRecentTarget", 0.5 * this.owner.cd.baseFps, false);
             var recentPos: tool.FPoint = this.recentPos;
             recentPos.x = (e.cx + e.xr) * 24.0;
             recentPos.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
@@ -514,7 +514,7 @@ class LanternRanged extends tool.weap.BaseBow {
                 this.souls[i].overrideColor(16739840, null);
                 var cd2: tool.Cooldown;
                 cd2 = this.souls[i].cd;
-                cd2._setF(1438646272, 99999.0 * this.souls[i].cd.baseFps, false);
+                cd2.setF("naturalEase", 99999.0 * this.souls[i].cd.baseFps, false);
                 this.souls[i].followFactor = 3.0;
                 var soul2: en.SmallSoul;
                 soul2 = this.souls[i];
@@ -526,7 +526,7 @@ class LanternRanged extends tool.weap.BaseBow {
                     this.souls[i].overrideColor(5583871, null);
                     var cd3: tool.Cooldown;
                     cd3 = this.souls[i].cd;
-                    cd3._unsetK(1438646272);
+                    cd3.unset("naturalEase");
                     this.souls[i].followFactor = 1.0;
                     var soul3: en.SmallSoul;
                     soul3 = this.souls[i];

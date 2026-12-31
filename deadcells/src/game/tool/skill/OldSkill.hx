@@ -398,7 +398,7 @@ class OldSkill extends Process {
             if (Std.is(this.owner, en.Mob)) {
                 var owner: en.Mob;
                 owner = (cast this.owner : en.Mob);
-                flag = !(owner.cd != null && owner.cd.fastCheck.exists(46137344));
+                flag = !(owner.cd != null && owner.cd.has("tempDeath"));
             } else {
                 flag = true;
             }

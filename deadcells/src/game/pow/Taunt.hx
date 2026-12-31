@@ -114,9 +114,9 @@ class Taunt extends Power {
                 var cd3: tool.Cooldown;
                 cd3 = owner3.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = owner3.cd.fastCheck.get(226492416);
+                get2 = owner3.cd.fastCheck.get(owner3.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
                 owner3.lastSay.hideBg();
                 owner3.lastSay.tf.set_textColor(cast(n, Int));
             }
@@ -199,7 +199,7 @@ class Taunt extends Power {
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = mCd.fastCheck;
             var get2: tool.Cooldown.ToolCdInst;
-            get2 = mCd.fastCheck.get(58720256);
+            get2 = mCd.fastCheck.get(mCd.key("taunted"));
             if (get2 != null && frames < get2.frames && false) {
             } else {
                 if (frames <= 0.0 && get2 != null) {
@@ -214,7 +214,7 @@ class Taunt extends Power {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(58720256, frames);
-                        mCd.fastCheck.set(58720256, cdInst);
+                        mCd.fastCheck.set(mCd.key("taunted"), cdInst);
                         mCd.cdList.push(cdInst);
                     }
                 }

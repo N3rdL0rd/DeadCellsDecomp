@@ -25,11 +25,11 @@ class Infection3 extends LoreManager {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
+        if (cd2.has("flies")) {
             flag = true;
         } else {
             var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("flies"));
             if (get2 == null || !(frames < get2.frames) || !false) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -43,7 +43,7 @@ class Infection3 extends LoreManager {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, frames);
-                        cd2.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
+                        cd2.fastCheck.set(cd2.key("flies"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }

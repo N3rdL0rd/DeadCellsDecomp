@@ -136,13 +136,13 @@ class Defender extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("run", 8, cast 2, function(): Bool {
         if (this.dx + this.bdx != 0.0) {
-            return this.cd.fastCheck.exists(199229440);
+            return this.cd.has("running");
         }
         return false;
     });
@@ -170,7 +170,7 @@ class Defender extends en.Mob {
         this.shieldInfos = super.getOldSkillInfos("shield");
         var inf = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !this.cd.fastCheck.exists(199229440) && this.protege == null;
+        atk.canUse = () -> !this.cd.has("running") && this.protege == null;
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeStart = function(): Void {
             var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -195,7 +195,7 @@ class Defender extends en.Mob {
         s.useSoundsFromMob(inf2);
         s.dynOnExecute = function(ratio: Float): Void {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(199229440, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
+            cd2.setF("running", cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             s.playReleaseSfx(null, null);
             this.disableRepellingForS(0.1, true);
         };
@@ -203,20 +203,20 @@ class Defender extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var speed: Null<Float> = (this.cd.fastCheck.exists(199229440) ? this.runInfos.props.speed : cast 1);
+        var speed: Null<Float> = (this.cd.has("running") ? this.runInfos.props.speed : cast 1);
         return moveSpeedMul * cast(speed, Float);
     }
 
     public override function aiLocked(): Bool {
         if (!super.aiLocked()) {
-            return this.cd.fastCheck.exists(595591168);
+            return this.cd.has("rolling");
         }
         return true;
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(199229440) && !this.cd._hasSetF(597688320, 0.03 * this.cd.baseFps, false) && this.dx + this.bdx != 0.0) {
+        if (this.cd.has("running") && !this.cd.hasSetF("onion", 0.03 * this.cd.baseFps, false) && this.dx + this.bdx != 0.0) {
             tool.OnionSkin.fromEntity(this, null, 33023);
         }
     }
@@ -251,7 +251,7 @@ class Defender extends en.Mob {
         }
         if (flag && super.getOldSkill("run").isReady()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(599785472);
+            cd2.unset("repos");
             super.getOldSkill("run").prepare(null);
             return;
         }
@@ -265,7 +265,7 @@ class Defender extends en.Mob {
         }
         if (flag2 && super.getOldSkill("run").isReady()) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(599785472);
+            cd3.unset("repos");
             super.getOldSkill("run").prepare(null);
             return;
         }
@@ -297,7 +297,7 @@ class Defender extends en.Mob {
         }
         var flag3: Bool;
         flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag3 && super.get_pf() != null && this.protege != null && !this.cd._hasSetF(599785472, 0.2 * this.cd.baseFps, false)) {
+        if (flag3 && super.get_pf() != null && this.protege != null && !this.cd.hasSetF("repos", 0.2 * this.cd.baseFps, false)) {
             var pf: Platform = super.get_pf();
             var list: Array<Int> = ([] : Array<Int>);
             var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
@@ -862,7 +862,7 @@ class Defender extends en.Mob {
         var pickFlag1: Bool = false;
         var pickLimit: Null<Int> = null;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(199229440)) {
+        if (this.cd.has("running")) {
             super.disableRepellingForS(0.1, true);
         }
         var flag: Bool;
@@ -1386,10 +1386,10 @@ class Defender extends en.Mob {
             var value: Float;
             value = cast(this.shieldInfos.props.tick, Float) * this.cd.baseFps;
             var flag21: Bool;
-            if (cd2.fastCheck.exists(601882624)) {
+            if (cd2.has("shield")) {
                 flag21 = true;
             } else {
-                cd2._setF(601882624, value, false);
+                cd2.setF("shield", value, false);
                 flag21 = false;
             }
             flag20 = !flag21;
@@ -2124,12 +2124,12 @@ class Defender extends en.Mob {
                 } else {
                     flag23 = true;
                 }
-                if (!flag23 && e._team == this._team && !e.cd.fastCheck.exists(322961408)) {
+                if (!flag23 && e._team == this._team && !e.cd.has("malaiseSpawnedMob")) {
                     this.protege = e;
                 }
             }
         }
-        if (!this.cd._hasSetF(603979776, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("shieldTick", 0.1 * this.cd.baseFps, false)) {
             this.shieldingSomeone = false;
             var flag45: Bool;
             if (this.protege != null) {

@@ -30,7 +30,7 @@ class Minimoth extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n));
-        this.spr.get_anim().registerStateAnim("roll", 12, cast 2, () -> this.cd.fastCheck.exists(595591168));
+        this.spr.get_anim().registerStateAnim("roll", 12, cast 2, () -> this.cd.has("rolling"));
         this.spr.get_anim().registerStateAnim("fall", 11, 1.5, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -110,7 +110,7 @@ class Minimoth extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -301,7 +301,7 @@ class Minimoth extends en.Mob {
         this.bump(this.dir * 0.2, -0.1, null);
         this.spr.get_anim().stopWithStateAnims();
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(595591168, cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
+        arg0Cd.setF("rolling", cast(this.rollInfo.props.duration, Float) * this.cd.baseFps, false);
         this.queueAttack(this.wave, false, null);
     };
     }
@@ -314,7 +314,7 @@ class Minimoth extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             var flag: Bool;
             if ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) {
                 flag = ((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({
@@ -326,7 +326,7 @@ class Minimoth extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag || this.cd.fastCheck.exists(39845888)) {
+            if (flag || this.cd.has("onGroundRecent")) {
                 this.dx += this.dir * 0.3;
             }
             var flag2: Bool;
@@ -482,7 +482,7 @@ class Minimoth extends en.Mob {
             this.dx = 0.0;
         }
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(595591168) && (super.moveBlocked() || super.isUnconscious())) {
+        if (this.cd.has("rolling") && (super.moveBlocked() || super.isUnconscious())) {
             this.stopRoll();
         }
     }
@@ -496,21 +496,21 @@ class Minimoth extends en.Mob {
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             this.stopRoll();
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_minimoth_wall_hit, this, cast 1, null, null);
         }
     }
 
     public function stopRoll(): Void {
-        if (!this.cd.fastCheck.exists(595591168)) {
+        if (!this.cd.has("rolling")) {
             return;
         }
         if (this.aTarget != null) {
             super.lookAt(this.aTarget);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(595591168);
+        cd2.unset("rolling");
         super.lockAiS(0.4);
     }
 

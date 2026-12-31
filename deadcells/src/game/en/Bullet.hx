@@ -413,7 +413,7 @@ class Bullet extends Entity {
     public override function beforeRender(): Void {
         super.beforeRender();
         this.onBeforeRender();
-        if (!this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tail", 0.03 * this.cd.baseFps, false)) {
             this.doTail();
         }
     }
@@ -936,11 +936,11 @@ if (t <= 0.0) {
     }
 
     public function block(byEntity: Bool): Void {
-        if (this.destroyed || this.cd.fastCheck.exists(375390208)) {
+        if (this.destroyed || this.cd.has("blockDone")) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(375390208, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("blockDone", 99999.0 * this.cd.baseFps, false);
         this.playBlockSound();
         var flag: Bool;
         if (this.parent != null) {
@@ -1001,7 +1001,7 @@ if (t <= 0.0) {
     }
 
     public function onPierce(): Void {
-        if (this.switchToMagicOnPierce && !this.cd._hasSetF(960495616, 99999.0 * this.cd.baseFps, false)) {
+        if (this.switchToMagicOnPierce && !this.cd.hasSetF("magicSwitch", 99999.0 * this.cd.baseFps, false)) {
             var flag: Bool;
             if (this.spr != null) {
                 var sprLib: SpriteLib;
@@ -1591,7 +1591,7 @@ if (t <= 0.0) {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (this.disabled || this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151))) {
+        if (this.disabled || this.cd.has("ignore" + e.__uid)) {
             return;
         }
         var flag: Bool;
@@ -1664,11 +1664,11 @@ if (t <= 0.0) {
     }
 
     public function reachMaxDist(): Void {
-        if (this.hasGravity && !this.cd.fastCheck.exists(702545920)) {
+        if (this.hasGravity && !this.cd.has("postFall")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(704643072, 0.4 * this.cd.baseFps, false);
+            cd2.setF("postDisable", 0.4 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(702545920, this.cd.baseFps, false);
+            cd3.setF("postFall", this.cd.baseFps, false);
             this.frict = 0.95;
             this.gravity = this.endGravity;
         }

@@ -32,9 +32,9 @@ class FastGrenade extends en.gr.GrenadeSkill {
         this._level.fx.sparkBomb(((this.spr != null) ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, ((this.spr != null) ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
-            this.cd._setF(364904448, 0.05 * this.cd.baseFps, false);
+            this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
         }
-        if (!this.cd.fastCheck.exists(364904448)) {
+        if (!this.cd.has("tailLock")) {
             this._level.fx.tailLine(this, 16745984, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);
         }
     }

@@ -96,7 +96,7 @@ class HomunculusAnal extends GameCinematic {
         var cdInst2: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(226492416, curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("turbo", curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
@@ -176,10 +176,10 @@ class HomunculusAnal extends GameCinematic {
         var cd2: Cooldown = this.cd;
         var value6: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(230686720)) {
+        if (cd2.has("introspect")) {
             flag = true;
         } else {
-            cd2._setF(230686720, value6, true, null);
+            cd2.setF("introspect", value6, true, null);
             flag = false;
         }
         if (!flag) {
@@ -292,10 +292,10 @@ class HomunculusAnal extends GameCinematic {
         var cd3: Cooldown = this.cd;
         var value28: Float = 0.05 * this.cd.baseFps;
         var flag2: Bool;
-        if (cd3.fastCheck.exists(234881024)) {
+        if (cd3.has("entrance")) {
             flag2 = true;
         } else {
-            cd3._setF(234881024, value28, true, null);
+            cd3.setF("entrance", value28, true, null);
             flag2 = false;
         }
         if (!flag2) {
@@ -411,7 +411,7 @@ class HomunculusAnal extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(805306368, 2.0 * this.hero.cd.baseFps, false);
+        heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = this.hero.spr.get_anim().play("rebirth", null, null);
@@ -491,7 +491,7 @@ class HomunculusAnal extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(809500672, 0.5 * this.hero.cd.baseFps, false);
+        heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -570,7 +570,7 @@ class HomunculusAnal extends GameCinematic {
         @:bypassAccessor hero.dir = rpFace;
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(809500672, 0.5 * this.hero.cd.baseFps, false);
+        heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
         var flag4: Bool;
         if (deathItemKind != null) {
             var get3: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);

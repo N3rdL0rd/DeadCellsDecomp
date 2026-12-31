@@ -147,13 +147,13 @@ class SmashCinem extends KeyframesCinematic {
         var cd2: Cooldown = this.cd;
         var topFps = this.cd;
         var topFrames: Float = (2.0 + Math.random() * 2.0) * topFps.baseFps;
-        if (cd2.fastCheck.exists(855638016)) {
+        if (cd2.has("fxLightning")) {
             flag = true;
         } else {
-            cd2._setF(855638016, topFrames, true, null);
+            cd2.setF("fxLightning", topFrames, true, null);
             flag = false;
         }
-        if (!flag && !this.cd.fastCheck.exists(33554432)) {
+        if (!flag && !this.cd.has("lock")) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxLightningA: tool.FxTileCache.FxTile = assetsFxTile2._fxLightningA[Std.random(assetsFxTile2._fxLightningA.length)];
             var value3: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
@@ -231,7 +231,7 @@ class SmashCinem extends KeyframesCinematic {
         this.endCb();
     });
             } else {
-                if ((!this.cd.fastCheck.exists(33554432) ? pr.Game.ME.controller.isPressed(14) : false) && this.waitForActionFrame.length > 0) {
+                if ((!this.cd.has("lock") ? pr.Game.ME.controller.isPressed(14) : false) && this.waitForActionFrame.length > 0) {
                     this.kfs[this.cur].pause = false;
                     this.kfs[this.cur].set_currentFrame(cast(this.waitForActionFrame.shift(), Int) + 1);
                     this.delayer.cancelById("newText");
@@ -250,7 +250,7 @@ class SmashCinem extends KeyframesCinematic {
                         this.delayer.addS("newText", () -> this.setText(this.painTexts.splice(Std.random(this.painTexts.length), 1)[0]), 0.1);
                     }
                     var kickCd = this.cd;
-                    kickCd._setF(33554432, 0.2 * this.cd.baseFps, true, null);
+                    kickCd.setF("lock", 0.2 * this.cd.baseFps, true, null);
                     _tween = this.tw.create_(function(): Dynamic { return this.shake; }, function(_setV: Dynamic): Void { this.shake = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
                 }
             }
@@ -270,10 +270,10 @@ class SmashCinem extends KeyframesCinematic {
         super.postUpdate();
         var cd2: Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(209715200)) {
+        if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2._setF(209715200, value, true, null);
+            cd2.setF("fx", value, true, null);
             flag = false;
         }
         if (!flag) {

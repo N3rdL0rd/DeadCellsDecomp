@@ -21,7 +21,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public function randomAnimCheck(): Void {
-        if (this.cd.fastCheck.exists(828375040)) {
+        if (this.cd.has("still")) {
             return;
         }
         this.spr.get_anim().play(this.group, null, null).onEnd(() -> this.spr.setFrame(0));
@@ -34,7 +34,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
         var roll: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
         var delay: Float = minDelayS2 + value * roll;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(828375040, delay * this.cd.baseFps, false);
+        cd2.setF("still", delay * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

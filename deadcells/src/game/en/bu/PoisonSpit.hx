@@ -128,7 +128,7 @@ class PoisonSpit extends en.Bullet {
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
         var spr: HSprite = this.spr;
         spr.rotation = this.r;
-        if (!this.cd._hasSetF(1811939328, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tailPoison", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailPoison((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.fxColor);
         }
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();

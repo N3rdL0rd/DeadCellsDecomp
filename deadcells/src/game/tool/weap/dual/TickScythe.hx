@@ -806,9 +806,9 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._unsetK(1298137088);
+        ownerCd.unset("tickScytheHitRight");
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._unsetK(1300234240);
+        ownerCd2.unset("tickScytheHitLeft");
     }
 
     public function deathWave(e: Entity, baseDamage: Float): Void {

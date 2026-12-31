@@ -48,8 +48,8 @@ class Rampager extends en.Mob {
         super.initSprite(this.getLib(), null, 0.5, 0.5, null, true, null, this.getNormalMap());
         this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+        if (this.cd.has("teleJumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -94,13 +94,13 @@ class Rampager extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("run", 5, 1.5, function(): Bool {
         if (this.isWalking()) {
-            return this.cd.fastCheck.exists(205520896);
+            return this.cd.has("rampage");
         }
         return false;
     });
@@ -181,9 +181,9 @@ class Rampager extends en.Mob {
     };
         this.rampageSkl.dynOnExecute = (inf) -> {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(205520896, inf2.coolDown * this.cd.baseFps, false);
+        cd2.setF("rampage", inf2.coolDown * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1692401664);
+        cd3.unset("unlockAnim");
         this.spr.get_anim().stopWithStateAnims();
         this.rampageSkl.playReleaseSfx(null, null);
         this.atkCount = 4;
@@ -213,12 +213,12 @@ class Rampager extends en.Mob {
                 if (defaultCanUse != null) {
                     eliteAtk.canUse = () -> {
         if (defaultCanUse()) {
-            return !this.cd.fastCheck.exists(205520896);
+            return !this.cd.has("rampage");
         }
         return false;
     };
                 } else {
-                    eliteAtk.canUse = () -> !this.cd.fastCheck.exists(205520896);
+                    eliteAtk.canUse = () -> !this.cd.has("rampage");
                 }
             }
         }
@@ -300,7 +300,7 @@ class Rampager extends en.Mob {
                 }
                 this.lockAiS(cast(this._infos.props.delay, Float));
                 var cd2: tool.Cooldown = this.cd;
-                cd2._unsetK(205520896);
+                cd2.unset("rampage");
                 var cd4: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;
                 if (this._infos == null) {
@@ -308,7 +308,7 @@ class Rampager extends en.Mob {
                     get4 = Data.mob.byId.get(this.type);
                     this._infos = get4;
                 }
-                cd4._setF(1692401664, cast(this._infos.props.delay, Float) * cd3.baseFps, false);
+                cd4.setF("unlockAnim", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
                 this.rampageSkl.resetCoolDown();
             }
         };
@@ -320,20 +320,20 @@ class Rampager extends en.Mob {
             e.bump(value6 * 0.5, 0.0, null);
         } else {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(205520896);
+            cd2.unset("rampage");
             var cd4: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             if (this._infos == null) {
                 get3 = Data.mob.byId.get(this.type);
                 this._infos = get3;
             }
-            cd4._setF(1692401664, cast(this._infos.props.delay, Float) * cd3.baseFps, false);
+            cd4.setF("unlockAnim", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
         }
         return;
     };
         atk.canUse = function(): Bool {
         if (this.atkCount > 0) {
-            return !this.cd.fastCheck.exists(65011712);
+            return !this.cd.has("land");
         }
         return false;
     };
@@ -344,7 +344,7 @@ class Rampager extends en.Mob {
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
-        if (this.cd.fastCheck.exists(205520896) && super.get_mvWalk().curJump == null) {
+        if (this.cd.has("rampage") && super.get_mvWalk().curJump == null) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -363,7 +363,7 @@ class Rampager extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.aTarget != null) {
-            if (this.aTarget.affects[48].length > 0 && (this.atkCount > 0 || this.cd.fastCheck.exists(205520896))) {
+            if (this.aTarget.affects[48].length > 0 && (this.atkCount > 0 || this.cd.has("rampage"))) {
                 this.cancelChain();
             }
         }
@@ -377,7 +377,7 @@ class Rampager extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             return;
         }
         super.behaviourAi();
@@ -426,7 +426,7 @@ class Rampager extends en.Mob {
             flag = false;
         }
         var flag2: Bool;
-        if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget2: Entity = this.aTarget;
             if (aTarget2._level != null) {
                 var levelMap4: level.LevelMap;
@@ -478,7 +478,7 @@ class Rampager extends en.Mob {
             this.teleJump.prepare(null);
         }
         var flag3: Bool;
-        if (!this.cd.fastCheck.exists(205520896)) {
+        if (!this.cd.has("rampage")) {
             var flag4: Bool;
             if (pr.Game.ME.curLevel == this._level) {
                 if (this._level.viewport != null) {
@@ -556,7 +556,7 @@ class Rampager extends en.Mob {
             } else {
                 flag5 = false;
             }
-            flag3 = flag5 && !this.cd.fastCheck.exists(65011712);
+            flag3 = flag5 && !this.cd.has("land");
         } else {
             flag3 = false;
         }
@@ -617,7 +617,7 @@ class Rampager extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(73400320);
+            return !this.cd.has("teleJumping");
         }
         return false;
     }
@@ -1060,7 +1060,7 @@ class Rampager extends en.Mob {
     public function cancelChain(): Void {
         this.atkCount = 0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(205520896);
+        cd2.unset("rampage");
         this.rampageSkl.resetCoolDown();
         super.resetQueuedOldSkill();
     }

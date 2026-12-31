@@ -42,7 +42,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
                     });
                 }
             }
-            this.cd._setF(511705088, 0.4 * this.cd.baseFps, true, null);
+            this.cd.setF("coming", 0.4 * this.cd.baseFps, true, null);
             500;
             pr.Game.ME.curLevel.viewport.stopTracking();
             pr.Game.ME.curLevel.viewport.goTo(1560.0, this.hero.getCenterY(), null);
@@ -155,7 +155,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function() {
         var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(515899392, this.cd.baseFps, true, null);
+        arg0Cd.setF("bossRunning", this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("run", null, null);
@@ -189,7 +189,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(() -> {
         var cdInst3: CdInst;
         var cd2: Cooldown = this.cd;
-        cd2._setF(520093696, timeToFly * this.cd.baseFps, true, null);
+        cd2.setF("takePortal", timeToFly * this.cd.baseFps, true, null);
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -203,7 +203,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(503316480, 0.5 * this.cd.baseFps, true, null);
+        arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1200, null);
@@ -238,18 +238,18 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        if (this.cd.fastCheck.exists(511705088)) {
+        if (this.cd.has("coming")) {
             this.hero.dx = 0.3 * this.hero.dir;
         }
-        if (this.cd.fastCheck.exists(515899392)) {
+        if (this.cd.has("bossRunning")) {
             this.boss.dx = 0.4 * this.boss.dir;
         }
-        if (this.cd.fastCheck.exists(520093696)) {
+        if (this.cd.has("takePortal")) {
             this.hero.dx = -0.6;
             this.hero.dy = -0.3;
         }
-        if (this.cd.fastCheck.exists(503316480)) {
-            this.hero.set_sprAlpha(this.cd._getRatio(503316480));
+        if (this.cd.has("fadeOut")) {
+            this.hero.set_sprAlpha(this.cd._getRatio(libs.Cooldown.getKey("fadeOut")));
         }
     }
 }

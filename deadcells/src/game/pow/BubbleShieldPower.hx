@@ -1360,10 +1360,10 @@ class BubbleShieldPower extends Power {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1564475392)) {
+        if (cd2.has("repelGrenades")) {
             flag = true;
         } else {
-            cd2._setF(1564475392, value, false);
+            cd2.setF("repelGrenades", value, false);
             flag = false;
         }
         if (!flag) {
@@ -1391,10 +1391,10 @@ class BubbleShieldPower extends Power {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1566572544)) {
+        if (cd2.has("shieldFxTick")) {
             flag = true;
         } else {
-            cd2._setF(1566572544, value, false);
+            cd2.setF("shieldFxTick", value, false);
             flag = false;
         }
         if (!flag) {
@@ -1496,7 +1496,7 @@ class BubbleShieldPower extends Power {
         if (a.hitResult != HitResult.Block) {
             return;
         }
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
         var frames: Float;
         if (get2 == null) {
             frames = 0.0;

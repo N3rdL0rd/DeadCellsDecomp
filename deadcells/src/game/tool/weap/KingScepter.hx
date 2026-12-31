@@ -49,7 +49,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         play.onEnd(function() { this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null); });
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(69206016, 0.5 * this.owner.cd.baseFps, false);
+        ownerCd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);
@@ -77,7 +77,7 @@ class KingScepter extends tool.Cooldown.Weapon {
 
     public function jumpAndStartSpin(e: Entity): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(69206016, 0.5 * this.owner.cd.baseFps, false);
+        ownerCd.setF("contactHit", 0.5 * this.owner.cd.baseFps, false);
         this.reset();
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.Dodge);
         this.owner.mainSkillsManager.cancelMainSkills(tool.mainSkills.DiveAttack);
@@ -87,7 +87,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.owner.spr.get_anim().play("AtkKingScepterSpin", null, null).loop(null);
         this.owner.setAffectS(13, 10.0);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._setF(1264582656, 10.0 * this.owner.cd.baseFps, false);
+        ownerCd2.setF("noVolte", 10.0 * this.owner.cd.baseFps, false);
         this.onOwnerTouch(e);
     }
 
@@ -96,7 +96,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.reset();
         this.owner.removeAllAffects(13);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._unsetK(1264582656);
+        ownerCd.unset("noVolte");
     }
 
     public function onOwnerTouchGround(): Void {
@@ -599,7 +599,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         if (pr.Game.ME != null && pr.Game.ME.hasCinematic()) {
             this.cancelAll();
         }
-        if (this.owner.cd.fastCheck.exists(1373634560) || this.owner.moveBlocked()) {
+        if (this.owner.cd.has("cliffClimbing") || this.owner.moveBlocked()) {
             this.cancelAll();
         }
         if (this.spinning) {
@@ -607,7 +607,7 @@ class KingScepter extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             owner2.dy *= cast(this.itemInf.props.speed, Float);
         }
-        if (this.spinning && !this.cd._hasSetF(1375731712, cast(this.itemInf.props.tick, Float) * this.cd.baseFps, false)) {
+        if (this.spinning && !this.cd.hasSetF("spinFx", cast(this.itemInf.props.tick, Float) * this.cd.baseFps, false)) {
             if (this.item.hasAffix("SpinToWin")) {
                 this.owner.setAffectS(5, cast(this.itemInf.props.tick, Float) * 2.0);
             }

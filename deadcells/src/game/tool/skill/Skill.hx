@@ -210,7 +210,7 @@ class Skill extends Process {
             if (Std.is(this.owner, en.Mob)) {
                 var owner: en.Mob;
                 owner = (cast this.owner : en.Mob);
-                flag = !(owner.cd != null && owner.cd.fastCheck.exists(46137344));
+                flag = !(owner.cd != null && owner.cd.has("tempDeath"));
             } else {
                 flag = true;
             }
@@ -232,7 +232,7 @@ class Skill extends Process {
         if (this.cooldownF > 0.0) {
             this.cooldownUpdate();
         }
-        if (!this.owner.cd.fastCheck.exists(54525952) && !this.owner.cd.fastCheck.exists(56623104) || !this.lockedAfter) {
+        if (!this.owner.cd.has("ai") && !this.owner.cd.has("lockCtrlSkill") || !this.lockedAfter) {
             this.lockedAfter = false;
         } else {
             this.onLockedAfter(0.0);
@@ -336,7 +336,7 @@ class Skill extends Process {
     }
 
     public function isLockedAfter(): Bool {
-        return (this.owner.cd.fastCheck.exists(54525952) || this.owner.cd.fastCheck.exists(56623104)) && this.lockedAfter;
+        return (this.owner.cd.has("ai") || this.owner.cd.has("lockCtrlSkill")) && this.lockedAfter;
     }
 
     public function lockOwner(dur: Float): Void {

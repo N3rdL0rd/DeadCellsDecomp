@@ -305,7 +305,7 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
     public function getPerfectTiming(): Bool {
         var otherWeapon: tool.Cooldown.Weapon = this.getOtherWeapon();
         if (otherWeapon != null && (otherWeapon.wInfos.item == "SnakeSwordWeapon" || otherWeapon.wInfos.item == "SnakeSwordWeaponAlt")) {
-            return otherWeapon.cd.fastCheck.exists(1350565888);
+            return otherWeapon.cd.has("swapCrit");
         }
         return false;
     }

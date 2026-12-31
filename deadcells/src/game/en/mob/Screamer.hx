@@ -101,7 +101,7 @@ class Screamer extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -154,7 +154,7 @@ class Screamer extends en.Mob {
                 }
             };
             atk.dynOnCharging = function(r: Float): Void {
-                if (!this.cd._hasSetF(473956352, 0.06 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("landFx", 0.06 * this.cd.baseFps, false)) {
                     for (i in left...right + 1) {
                         this._level.fx.screamerSwordAnnounce(i * 24, (this.cy + 1) * 24, r);
                     }
@@ -284,7 +284,7 @@ class Screamer extends en.Mob {
             this.lockAiS(2.0);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(654311424);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isScreaming"));
             if (get2 == null || !(frames < get2.frames) || !false) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -297,7 +297,7 @@ class Screamer extends en.Mob {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(654311424, frames);
-                        arg0Cd.fastCheck.set(654311424, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("isScreaming"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
@@ -368,7 +368,7 @@ class Screamer extends en.Mob {
             if (tpCounter == 0) {
                 var cd2: tool.Cooldown = this.cd;
                 var cd3: tool.Cooldown = this.cd;
-                cd2._setF(656408576, (10.0 + Math.random() * 5.0) * cd3.baseFps, false);
+                cd2.setF("forceStop", (10.0 + Math.random() * 5.0) * cd3.baseFps, false);
                 this.getOldSkill("scream").prepare(null);
             }
             return;
@@ -402,7 +402,7 @@ class Screamer extends en.Mob {
         if (flag) {
             if (!this.elite) {
                 var flag2: Bool;
-                if (this.tpCounter == 0 && !this.cd.fastCheck.exists(656408576)) {
+                if (this.tpCounter == 0 && !this.cd.has("forceStop")) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
                     var value: Float;
@@ -671,7 +671,7 @@ class Screamer extends en.Mob {
         super.onDamage(ad);
         if (!this.isAwake && ad.finalDmg > 0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(656408576, 5.0 * this.cd.baseFps, false);
+            cd2.setF("forceStop", 5.0 * this.cd.baseFps, false);
             this.isAwake = true;
             this.isAlwaysUpdated = true;
             super.setNemesisTarget(this._level.game.hero);

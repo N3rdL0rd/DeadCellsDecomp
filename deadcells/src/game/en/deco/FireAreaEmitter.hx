@@ -22,7 +22,7 @@ class FireAreaEmitter extends en.Deco {
     }
 
     public function updateFire(): Void {
-        if (this.cd._hasSetF(423624704, 0.09 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("fx", 0.09 * this.cd.baseFps, false)) {
             return;
         }
         var width: Int = this.width;

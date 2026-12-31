@@ -33,9 +33,9 @@ class ChickenGrenade extends en.Grenade {
     public override function onTouch(e: Entity): Void {
         var rtCaptured:en.Grenade = this;
         super.onTouch(e);
-        if (Std.is(e, en.inter.Door) && this.canTrigger() && this.parent != null && e._targetable && this.collisionMode != CollisionMode.None && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (Std.is(e, en.inter.Door) && this.canTrigger() && this.parent != null && e._targetable && this.collisionMode != CollisionMode.None && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             var inf2: Rows.AffixRow;
             if (super.hasReceivedAffix("OilDeploy")) {

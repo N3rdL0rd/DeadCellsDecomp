@@ -73,7 +73,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     return true;
                 }
             case 1:
-                if (!this.hero.cd.fastCheck.exists(729808896)) {
+                if (!this.hero.cd.has("diveAttackOrJumpDownHeldLock")) {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
@@ -91,20 +91,20 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         value2 = 0.0;
                     }
                     if (value2 < 0.0) {
-                        if (!this.hero.cd.fastCheck.exists(731906048)) {
-                            this.hero.cd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
+                        if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
+                            this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(731906048);
+                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
                             var frames: Float = (get3 == null ? 0.0 : get3.frames);
                             if (frames / this.hero.cd.baseFps <= 0.1) {
-                                this.hero.cd._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
+                                this.hero.cd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
                                 return true;
                             }
                         }
                     } else {
-                        if (this.hero.cd.fastCheck.exists(731906048)) {
+                        if (this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             var heroCd: tool.Cooldown = this.hero.cd;
-                            heroCd._unsetK(731906048);
+                            heroCd.unset("diveAttackOrJumpDownHeld");
                         }
                     }
                 }
@@ -112,10 +112,10 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
                 var isPressed2: Bool = heroController4.isPressed(12);
                 if (isPressed2) {
-                    if (this.hero.cd.fastCheck.exists(725614592)) {
+                    if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
                     }
-                    this.hero.cd._setF(725614592, 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", 0.25 * this.hero.cd.baseFps, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
@@ -189,7 +189,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         }
         if (flag) {
             if (!(this.hero.distToGroundCase() >= 1.5)) {
-                if (this.hero.affects[61].length <= 0 && !this.cd.fastCheck.exists(725614592)) {
+                if (this.hero.affects[61].length <= 0 && !this.cd.has("diveAttackOrJumpDownDoubleTap")) {
                     return this.hero.ignoreGround != null && this.hero.ignoreGround.untilY > this.hero.cy + 1;
                 }
             }
@@ -201,7 +201,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
     public override function onStart(): Void {
         super.onStart();
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
+        heroCd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
         this.hero.setAffectS(11, 99999.0);
         var hero3: en.Hero = this.hero;
         if (hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab) {

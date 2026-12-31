@@ -455,7 +455,7 @@ class GiantDeath4 extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(813694976, 1.5 * this.cd.baseFps, true, null);
+        arg0Cd.setF("chargeExplosion", 1.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
@@ -586,8 +586,8 @@ class GiantDeath4 extends GameCinematic {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(813694976)) {
-            var r: Float = (1.0 - this.cd._getRatio(813694976));
+        if (this.cd.has("chargeExplosion")) {
+            var r: Float = (1.0 - this.cd._getRatio(libs.Cooldown.getKey("chargeExplosion")));
             this.boss.fxChargeBulletGrid(this.boss.__uid, this.boss.spr.x, this.boss.spr.y, 128.0, r, 16737860);
         }
     }

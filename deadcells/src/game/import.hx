@@ -16,4 +16,5 @@ import Viewport;
 import Power;
 import UserStats;
 import SerializedTypes;
+using CooldownNames;
 #end

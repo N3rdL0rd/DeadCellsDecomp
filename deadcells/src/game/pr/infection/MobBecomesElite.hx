@@ -71,7 +71,7 @@ class MobBecomesElite extends pr.InfectionRule {
         } else {
             flag = true;
         }
-        if (flag || super.get_game().curLevel.map.infos.group == 1 || this.cd.fastCheck.exists(738197504) || this.currentMobTransformed != null) {
+        if (flag || super.get_game().curLevel.map.infos.group == 1 || this.cd.has("spawnElite") || this.currentMobTransformed != null) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;
@@ -111,11 +111,11 @@ class MobBecomesElite extends pr.InfectionRule {
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 && mob.getLifeRatio() > 0.5 && !mob.cd.fastCheck.exists(322961408) && !mob.hidden) {
+                    if (flag2 && mob.getLifeRatio() > 0.5 && !mob.cd.has("malaiseSpawnedMob") && !mob.hidden) {
                         this.currentMobTransformed = mob;
                         mob.setAffectS(8, this.infectionDelay);
                         mobCd = mob.cd;
-                        mobCd._setF(1134559232, this.infectionDelay * mob.cd.baseFps, false);
+                        mobCd.setF("risingEliteFx", this.infectionDelay * mob.cd.baseFps, false);
                         cd2 = this.cd;
                         value6 = this.infectionDelay * this.cd.baseFps;
                         onCompleteSpawnElite = this.onCompleteSpawnElite;
@@ -131,7 +131,7 @@ class MobBecomesElite extends pr.InfectionRule {
                                     cd2.fastCheck.remove(getCdObject.k);
                                 }
                             } else {
-                                cd2.fastCheck.set(742391808, true);
+                                cd2.fastCheck.set(libs.Cooldown.getKey("spawnEliteCD"), true);
                                 if (getCdObject != null) {
                                     getCdObject.frames = frames;
                                 } else {
@@ -182,11 +182,11 @@ class MobBecomesElite extends pr.InfectionRule {
                 elite.eliteWakeUp(hero);
             }
             elite.lockAiS(2.0);
-            if (this.currentMobTransformed.cd.fastCheck.exists(190840832)) {
+            if (this.currentMobTransformed.cd.has("accountedInMobCount")) {
                 var eliteCd: tool.Cooldown;
                 eliteCd = elite.cd;
                 var value: Float;
-                eliteCd._setF(190840832, 99999.0 * elite.cd.baseFps, false);
+                eliteCd.setF("accountedInMobCount", 99999.0 * elite.cd.baseFps, false);
             }
             elite.initLife(elite.maxLife * lifeRatio, elite.maxLife);
             for (loot in this.currentMobTransformed.loots) {
@@ -196,7 +196,7 @@ class MobBecomesElite extends pr.InfectionRule {
             this.currentMobTransformed.destroy();
         }
         var cd2: Cooldown = this.cd;
-        cd2._setF(738197504, this.generateCDforMobBecomesEliteRule() * cd2.baseFps, true, null);
+        cd2.setF("spawnElite", this.generateCDforMobBecomesEliteRule() * cd2.baseFps, true, null);
         this.currentMobTransformed = null;
     }
 

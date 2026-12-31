@@ -40,7 +40,7 @@ class LeapingDuelyst extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n));
-        this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.fastCheck.exists(1226833920));
+        this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.has("jumping"));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -75,7 +75,7 @@ class LeapingDuelyst extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -111,7 +111,7 @@ class LeapingDuelyst extends en.Mob {
             fx.animYr = 0.7;
             this.get_mvWalk().hJump(this.dir * (cast(inf.props.distance, Float) + 3.0), 1.2, 2.5, false);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1226833920, this.cd.baseFps, false);
+            cd2.setF("jumping", this.cd.baseFps, false);
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnChargeStart = () -> {
@@ -233,7 +233,7 @@ class LeapingDuelyst extends en.Mob {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(2103443456, 0.5 * this.cd.baseFps, false);
+        cd2.setF("allowJump3", 0.5 * this.cd.baseFps, false);
         this._level.fx.playEnmAnim("fxAtkLeapingDuelyst", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("jump3");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -376,7 +376,7 @@ class LeapingDuelyst extends en.Mob {
         this.disableRepellingForS(1.0, true);
         this.shortCautiousJump(cast(this.dodge.data, Int), this.dodgeDist, null);
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(2105540608, 2.0 * this.cd.baseFps, false);
+        arg0Cd.setF("dodging", 2.0 * this.cd.baseFps, false);
         this.leaveGrenade();
         this.dodge.playReleaseSfx(null, null);
     };
@@ -390,7 +390,7 @@ class LeapingDuelyst extends en.Mob {
         var gSpr: HSprite = g.spr;
         var pivot: SpritePivot;
                 gSpr.set(null, "duelystBomb");
-        g.cd._setF(369098752, cast(inf.props.triggerDelay, Float) * g.cd.baseFps, false);
+        g.cd.setF("gTimer", cast(inf.props.triggerDelay, Float) * g.cd.baseFps, false);
         g.throwFree(this.dir * 0.1, -0.3);
         this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         g.onTrigger = () -> {
@@ -874,27 +874,27 @@ class LeapingDuelyst extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this.spr.get_anim().play("land", null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
+            cd2.unset("jumping");
             super.cancelVelocities();
         }
-        if (this.cd.fastCheck.exists(2107637760)) {
+        if (this.cd.has("queueOnLand")) {
             var oldSkill: OldSkill = super.getOldSkill("jump2");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "jump2";
             }
             super.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(2107637760);
+            cd3.unset("queueOnLand");
         }
-        if (this.cd.fastCheck.exists(2105540608)) {
+        if (this.cd.has("dodging")) {
             var cd4: tool.Cooldown = this.cd;
-            cd4._unsetK(2105540608);
+            cd4.unset("dodging");
             var d: Float = super.getOldSkillInfos("dodge").lockAiAfter;
             var cd5: tool.Cooldown = this.cd;
-            cd5._setF(65011712, d * this.cd.baseFps, false);
+            cd5.setF("land", d * this.cd.baseFps, false);
             super.lockAiS(d);
         }
     }
@@ -1032,19 +1032,19 @@ class LeapingDuelyst extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(2105540608) && !this.cd._hasSetF(2109734912, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("dodging") && !this.cd.hasSetF("dodgeFx", 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 7131810);
         }
-        if (this.cd.fastCheck.exists(1226833920) && !this.cd._hasSetF(2111832064, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("jumping") && !this.cd.hasSetF("jumpFx", 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16711680);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2107637760, 0.15 * this.cd.baseFps, false);
+            cd2.setF("queueOnLand", 0.15 * this.cd.baseFps, false);
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -1055,7 +1055,7 @@ class LeapingDuelyst extends en.Mob {
             if (super.isUnconscious() || super.moveBlocked()) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._unsetK(1226833920);
+                cd3.unset("jumping");
             }
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -1323,7 +1323,7 @@ class LeapingDuelyst extends en.Mob {
                     if (a.isSuccess()) {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        cd5._unsetK(1226833920);
+                        cd5.unset("jumping");
                         var value17: Float;
                         value17 = this.dir * cast(super.getOldSkillInfos("jump1").props.bump, Float);
                         e2.bump(value17, -0.04, null);
@@ -1331,14 +1331,14 @@ class LeapingDuelyst extends en.Mob {
                         if (a.hitResult == HitResult.Block) {
                             var cd6: tool.Cooldown;
                             cd6 = this.cd;
-                            cd6._unsetK(1226833920);
+                            cd6.unset("jumping");
                             super.get_mvWalk().cancelJump();
                             e2.bump(this.dir * 0.03, 0.0, null);
                         }
                     }
                 }
             }
-            if (!this.cd.fastCheck.exists(1226833920)) {
+            if (!this.cd.has("jumping")) {
                 this._level.fx.playEnmAnim("fxJumpAtkLandLeapingDuelyst", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
                 this.spr.get_anim().play("jumpAtkLand", null, null);
             }

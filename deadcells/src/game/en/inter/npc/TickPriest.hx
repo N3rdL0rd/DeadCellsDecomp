@@ -51,7 +51,7 @@ class TickPriest extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/swampPriest.atlas"), "Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("Dance", 2, null, () -> this.cd.fastCheck.exists(876609536));
+        this.spr.get_anim().registerStateAnim("Dance", 2, null, () -> this.cd.has("dance"));
         this.spr.get_anim().registerStateAnim("IdleBloody", 1, 0.2, () -> this.sacrificed);
         this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
     }
@@ -115,9 +115,9 @@ class TickPriest extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -136,8 +136,8 @@ class TickPriest extends en.inter.Npc {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
-                    cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -158,8 +158,8 @@ class TickPriest extends en.inter.Npc {
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(226492416);
-                    cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd4.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -177,14 +177,14 @@ class TickPriest extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        this.cd._setS(876609536, 2.0, false);
+        this.cd.setS("dance", 2.0, false);
         if (!this.sacrificed) {
             this.sacrificed = true;
             this._level.game.user.story.incNpcProgress(this.npcId);

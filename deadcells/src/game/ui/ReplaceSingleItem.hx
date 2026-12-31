@@ -170,7 +170,7 @@ class ReplaceSingleItem extends Process {
 
     public function showArrow(): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setF(197132288, ReplaceSingleItem.tArrow * this.cd.baseFps, true, null);
+        cd2.setF("arrow", ReplaceSingleItem.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowLeft: HSprite = this.arrowLeft;
         arrowLeft.x = this.oiDesc.x + this.oiDesc.wid * 0.5;
@@ -192,7 +192,7 @@ class ReplaceSingleItem extends Process {
     }
 
     public function onValidate(): Void {
-        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
         if (this.oldItem != null) {
             this.item.posID = this.oldItem.posID;
         } else {
@@ -208,7 +208,7 @@ class ReplaceSingleItem extends Process {
         }
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();
-        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
@@ -347,7 +347,7 @@ class ReplaceSingleItem extends Process {
             o.y = v;
         }
         super.update();
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller5.isDown(27);
             var isDown2: Bool;
@@ -492,7 +492,7 @@ class ReplaceSingleItem extends Process {
                 var isPressed2: Bool = controller4.isPressed(16);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                    this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 
                     this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
@@ -512,7 +512,7 @@ class ReplaceSingleItem extends Process {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(197132288)) {
+        if (!this.cd.has("arrow")) {
             this.showArrow();
         }
     }

@@ -150,7 +150,7 @@ class DeathMage extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -333,11 +333,11 @@ class DeathMage extends en.Mob {
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
-        if (arg0Cd.fastCheck.exists(987758592)) {
+        if (arg0Cd.has("chargeFx")) {
             flag = true;
         } else {
             var frames2: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(987758592);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("chargeFx"));
             if (get2 == null || !(frames2 < get2.frames) || !false) {
                 if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -350,7 +350,7 @@ class DeathMage extends en.Mob {
                         get2.frames = frames2;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(987758592, frames2);
-                        arg0Cd.fastCheck.set(987758592, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("chargeFx"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }

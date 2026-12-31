@@ -109,7 +109,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_throwingspear_tp, null, null, null);
         var viewport: Viewport = this.owner._level.viewport;
         var cd2: Pkg_libs_Cooldown = viewport.cd;
-        cd2._setF(226492416, 0.5 * viewport.cd.baseFps, true, null);
+        cd2.setF("turbo", 0.5 * viewport.cd.baseFps, true, null);
         if (!this.owner.safeTpTo(tcx, tcy, txr, 1.0, true)) {
             return;
         }
@@ -122,7 +122,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         targetAmmo.startMagnet(this.owner);
         targetAmmo.unlock();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1449132032, 0.2 * this.owner.cd.baseFps, false);
+        ownerCd.setF("lockHoldToAttack", 0.2 * this.owner.cd.baseFps, false);
     }
 
     public override function onExecute(): Bool {
@@ -160,9 +160,9 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
                 e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(53, 1, 3, null));
             }
         };
-        if (this.cd.fastCheck.exists(1522532352)) {
+        if (this.cd.has("executeFromBackpack")) {
             var bCd: tool.Cooldown = b.cd;
-            bCd._setF(1512046592, 99999.0 * b.cd.baseFps, false);
+            bCd.setF("instantReturn", 99999.0 * b.cd.baseFps, false);
         }
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);

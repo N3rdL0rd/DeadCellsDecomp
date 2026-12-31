@@ -45,10 +45,10 @@ class ThrowingSpearBullet extends en.Bullet {
         var value: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         a.sprScaleX = a.sprScaleY = value * 0.8;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
-        var duration: Float = (this.cd.fastCheck.exists(1512046592) ? 0.5 : cast((cast Data.item.byId.get("ThrowingSpear") : Rows.ItemRow2).props.duration, Float));
+        var duration: Float = (this.cd.has("instantReturn") ? 0.5 : cast((cast Data.item.byId.get("ThrowingSpear") : Rows.ItemRow2).props.duration, Float));
         a.lockFor(duration);
         a.allowManualRecovery = true;
-        a.cd._setF(1954545664, 0.2 * a.cd.baseFps, false);
+        a.cd.setF("manualFx", 0.2 * a.cd.baseFps, false);
         a.doCustomFx = function() {
         var fx2: Fx = a._level.fx;
         var value5: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
@@ -57,10 +57,10 @@ class ThrowingSpearBullet extends en.Bullet {
         var aCd: tool.Cooldown = a.cd;
         var value4: Float = 0.33 * a.cd.baseFps;
         var flag: Bool;
-        if (aCd.fastCheck.exists(1514143744)) {
+        if (aCd.has("blink")) {
             flag = true;
         } else {
-            aCd._setF(1514143744, value4, false);
+            aCd.setF("blink", value4, false);
             flag = false;
         }
         fx2.spearShine(value5, value2, value3, 40.0, 5728667, !flag);

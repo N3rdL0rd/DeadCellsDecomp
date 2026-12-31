@@ -86,7 +86,7 @@ class EntranceTeleporter extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.entranceTeleporter((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 31.200000000000003, 16763904);
         }
     }
@@ -101,9 +101,9 @@ class EntranceTeleporter extends en.Interactive {
                 var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = h.cd.fastCheck.get(226492416);
+                get2 = h.cd.fastCheck.get(h.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                hCd._setF(226492416, frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
+                hCd.setF("keepSaying", frames / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);
             }

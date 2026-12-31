@@ -30,7 +30,7 @@ class Imp extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        cd2._setF(176160768, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("death", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -84,8 +84,8 @@ class Imp extends en.Mob {
             return true;
         }
         var frames: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+        if (this.cd.has("teleJumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -204,7 +204,7 @@ class Imp extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320) || this.teleJump.chargeF > 0.0) {
+        if (this.cd.has("teleJumping") || this.teleJump.chargeF > 0.0) {
             return;
         }
         var flag: Bool;
@@ -251,7 +251,7 @@ class Imp extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             this.teleJump.prepare(null);
             return;
         }
@@ -273,7 +273,7 @@ class Imp extends en.Mob {
     }
 
     public override function behaviour_platformPatrol(): Void {
-        if (super.get_pf() == null || this.cd.fastCheck.exists(73400320) || this.teleJump.chargeF > 0.0) {
+        if (super.get_pf() == null || this.cd.has("teleJumping") || this.teleJump.chargeF > 0.0) {
             return;
         }
         if (this.delayedVolte == null) {
@@ -374,7 +374,7 @@ class Imp extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {

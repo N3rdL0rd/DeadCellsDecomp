@@ -73,7 +73,7 @@ class ScoreTip extends Process {
             hs2.scaleY = pixelScale;
             this.f.addChild(this.hs);
         }
-        this.cd._setF(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, true, null);
+        this.cd.setF("delay", (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, true, null);
     }
 
     public override function onDispose(): Void {
@@ -124,7 +124,7 @@ class ScoreTip extends Process {
             var y4: Float = this.level.toGlobalY(this.fromY) + this.distance * this.get_pixelScale();
             root5.y = y4;
         }
-        if (!this.cd.fastCheck.exists(8388608)) {
+        if (!this.cd.has("delay")) {
             var f5: h2d.Flow = this.f;
             var alpha: Float = f5.alpha;
             var value: Float = (0.0 - this.f.alpha) * 0.075;

@@ -71,8 +71,8 @@ class Blowgunner extends en.Mob {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Blowgunner_tracks);
         super.setGlowColor(16744448, 16711680, null, null);
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
-            if (this.cd.fastCheck.exists(73400320)) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+            if (this.cd.has("teleJumping")) {
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 return frames / this.cd.baseFps >= 0.1;
             }
@@ -130,7 +130,7 @@ class Blowgunner extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                return this.cd.fastCheck.exists(65011712);
+                return this.cd.has("land");
             }
             return false;
         });
@@ -1401,7 +1401,7 @@ class Blowgunner extends en.Mob {
         }
         this.abortTelejump();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(65011712, this.teleJumpInf.lockAiAfter * this.cd.baseFps, false);
+        cd2.setF("land", this.teleJumpInf.lockAiAfter * this.cd.baseFps, false);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -2084,14 +2084,14 @@ class Blowgunner extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        if (!a.hasTag(4) && this.cd.fastCheck.exists(73400320)) {
+        if (!a.hasTag(4) && this.cd.has("teleJumping")) {
             this.abortTelejump();
         }
     }
 
     public function abortTelejump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(73400320);
+        cd2.unset("teleJumping");
         super.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
@@ -2192,7 +2192,7 @@ class Blowgunner extends en.Mob {
         } else {
             flag = false;
         }
-        if (!flag || this.cd.fastCheck.exists(73400320)) {
+        if (!flag || this.cd.has("teleJumping")) {
             return;
         }
         if (this.aTarget == null) {

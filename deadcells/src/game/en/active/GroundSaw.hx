@@ -293,7 +293,7 @@ class GroundSaw extends en.Active {
         var itemData3: Rows.ItemRow2;
         var itemData4: Rows.ItemRow2;
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1463812096)) {
+        if (!this.cd.has("tick")) {
             if (this.affects[37].length <= 0) {
                 var cd3: tool.Cooldown = this.cd;
                 var cd2: tool.Cooldown = this.cd;
@@ -337,7 +337,7 @@ class GroundSaw extends en.Active {
                     itemData5 = (cast item3._itemData);
                 }
                 var propsDps2: Float = cast(itemData5.props.effectCD, Float) * cd2.baseFps;
-                cd3._setF(1463812096, propsDps2, false);
+                cd3.setF("tick", propsDps2, false);
                 var tf: tool.TargetHelper = this._team.get_targetHelper().init(this);
                 tf.filterByDeltaCells(this.activeCells);
                 if (this.item == null) {

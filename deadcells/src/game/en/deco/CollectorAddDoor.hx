@@ -117,7 +117,7 @@ class CollectorAddDoor extends en.Deco {
         _tween.onEnd = () -> {
         cb();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(796917760, this.cd.baseFps, false);
+        cd2.setF("close", this.cd.baseFps, false);
         return;
     };
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

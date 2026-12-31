@@ -82,7 +82,7 @@ class AxeStatue extends en.Mob {
         this.sprScaleY = 1.0;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         if (this.isAwake) {
-            if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
+            if (this.cd != null && this.cd.has("tempDeath")) {
                 return true;
             }
             return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
@@ -134,7 +134,7 @@ class AxeStatue extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -598,7 +598,7 @@ class AxeStatue extends en.Mob {
                 }
             }
         }
-        if (!flag || inf.cd.fastCheck.exists(1923088384 | (this.__uid & 2097151))) {
+        if (!flag || inf.cd.has("slashHit" + this.__uid)) {
             return;
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
@@ -623,19 +623,19 @@ class AxeStatue extends en.Mob {
             var snd: hxd.res.Sound;
             switch (enumIndex) {
                 case 2, 11:
-                    if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetF("bleedSfx", dotCd * this.cd.baseFps, false)) {
                         snd = hxd.Res.sfx.weapon.hit_blood;
                     } else {
                         snd = null;
                     }
                 case 3:
-                    if (!this.cd._hasSetF(585105408, dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetF("poisonSfx", dotCd * this.cd.baseFps, false)) {
                         snd = hxd.Res.sfx.weapon.hit_poison;
                     } else {
                         snd = null;
                     }
                 case 5:
-                    if (!this.cd._hasSetF(587202560, dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetF("fireSfx", dotCd * this.cd.baseFps, false)) {
                         snd = hxd.Res.sfx.weapon.hit_fire;
                     } else {
                         snd = null;
@@ -778,8 +778,8 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(262144000);
-        arg0Cd._setF(260046848, ((get2 == null ? 0.0 : get2.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
+        arg0Cd.setF("risingImmunity", ((get2 == null ? 0.0 : get2.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
         this._level.cm.__add(function(): Void { this.isAwake = true; }, 0, null);
         this._level.cm.__add(() -> this.enablePhysics(), 0, null);
@@ -787,8 +787,8 @@ class AxeStatue extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(262144000) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(262144000), null);
+        if (this.cd.has("rising") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
+            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(this.cd.key("rising")), null);
         }
         if (!super.aiLocked() && !super.hasSkillCharging() && (this.spr.groupName == "atk" || this.spr.groupName == "hit" || this.spr.groupName == "atkLoad")) {
             this.spr.get_anim().stopWithStateAnims();

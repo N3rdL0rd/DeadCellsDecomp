@@ -21,7 +21,7 @@ class DookuExplosiveFireBall extends en.Bullet {
         this.radius = 6.0;
         this.explosionRadius = 2.9;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1551892480, delay * this.cd.baseFps, false);
+        cd2.setF("explode", delay * this.cd.baseFps, false);
     }
 
     public override function init(): Void {
@@ -119,7 +119,7 @@ class DookuExplosiveFireBall extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.dookuMagicBall(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color, false, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
     }

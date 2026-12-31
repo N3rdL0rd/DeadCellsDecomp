@@ -78,7 +78,7 @@ class ExitLevelBarque extends GameCinematic {
         var map3: LevelMap = hero._level.map;
         map3.collisions[hero.cx + (hero.cy + 1) * map3.wid] = collData;
         var heroCd: tool.Cooldown = hero.cd;
-        heroCd._unsetK(734003200);
+        heroCd.unset("wasOnGround");
         hero.dy = -0.1;
         var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
         curLevelLAudio.playEvent(hxd.Res.sfx.hero.jump_down, 0.5, null, null);

@@ -300,16 +300,16 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var item: tool.InventItem = this.hero.inventory.getByPermanentId(subIndex);
             var new_item: tool.InventItem = (item != null ? this.hero.transformInventoryItem(item, null) : null);
             var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
-            if (skill != null && this.hero.cd.fastCheck.exists(253755392 | (new_item.permanentId & 2097151))) {
+            if (skill != null && this.hero.cd.has("cooldownBeforeTransform" + new_item.permanentId)) {
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.hero.cd.fastCheck.get(253755392 | (new_item.permanentId & 2097151));
+                get2 = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + new_item.permanentId));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 var cdSkill: Float;
                 cdSkill = frames / this.hero.cd.baseFps;
                 var heroCd: tool.Cooldown;
                 heroCd = this.hero.cd;
                 var get3: tool.Cooldown.ToolCdInst;
-                get3 = heroCd.fastCheck.get(253755392 | (new_item.permanentId & 2097151));
+                get3 = heroCd.fastCheck.get(heroCd.key("cooldownBeforeTransform" + new_item.permanentId));
                 if (get3 != null) {
                     heroCd.cdList.remove(get3);
                     get3.frames = 0.0;
@@ -623,9 +623,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     }
 
     public function onItemTransformDone(oldItem: tool.InventItem, newItem: tool.InventItem): Void {
-        if (this.hero.cd.fastCheck.exists(251658240 | (oldItem.permanentId & 2097151))) {
+        if (this.hero.cd.has("autoTransformItem" + oldItem.permanentId)) {
             var heroCd2: tool.Cooldown = this.hero.cd;
-            var get2: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(251658240 | (oldItem.permanentId & 2097151));
+            var get2: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(heroCd2.key("autoTransformItem" + oldItem.permanentId));
             if (get2 != null) {
                 heroCd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -635,16 +635,16 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (oldItem.hasTag("AutoTransformInto")) {
             var skill: OldSkill = this.getOldSkill(newItem);
             if (skill != null) {
-                if (this.hero.cd.fastCheck.exists(253755392 | (newItem.permanentId & 2097151))) {
+                if (this.hero.cd.has("cooldownBeforeTransform" + newItem.permanentId)) {
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.hero.cd.fastCheck.get(253755392 | (newItem.permanentId & 2097151));
+                    get4 = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + newItem.permanentId));
                     var frames: Float = (get4 == null ? 0.0 : get4.frames);
                     var cdSkill: Float;
                     cdSkill = frames / this.hero.cd.baseFps;
                     var heroCd3: tool.Cooldown;
                     heroCd3 = this.hero.cd;
                     var get3: tool.Cooldown.ToolCdInst;
-                    get3 = heroCd3.fastCheck.get(253755392 | (newItem.permanentId & 2097151));
+                    get3 = heroCd3.fastCheck.get(heroCd3.key("cooldownBeforeTransform" + newItem.permanentId));
                     if (get3 != null) {
                         heroCd3.cdList.remove(get3);
                         get3.frames = 0.0;
@@ -784,7 +784,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         this.hero.weaponsManager.cancelWeaponsAnticipation();
         this.hero.onInvisibilityBreakingAction();
         this.useSkillItem(id, i);
-        if (!this.hero.cd.fastCheck.exists(482344960) && !i.hasTag("ActivatedWithDelay")) {
+        if (!this.hero.cd.has("activeSkillFailed") && !i.hasTag("ActivatedWithDelay")) {
             this.onSkillSuccess(i, id);
         }
         if (i.hasTag("SingleUse")) {
@@ -799,12 +799,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
 
     public function onSkillSuccess(i: tool.InventItem, id: Int): Void {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(482344960);
+        heroCd.unset("activeSkillFailed");
         this.hero.triggerOnUseAffixes(i);
-        if (i.hasAffix("ArrowSalve") && !this.hero.cd.fastCheck.exists(484442112)) {
+        if (i.hasAffix("ArrowSalve") && !this.hero.cd.has("arrowSalveAffix")) {
             var inf: Rows.AffixRow = Data.affix.byId.get("ArrowSalve");
             var heroCd2: tool.Cooldown = this.hero.cd;
-            heroCd2._setF(484442112, cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
+            heroCd2.setF("arrowSalveAffix", cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
             for (j in 0...n) {

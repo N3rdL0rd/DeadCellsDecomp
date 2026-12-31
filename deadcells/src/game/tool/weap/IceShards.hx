@@ -64,7 +64,7 @@ class IceShards extends tool.Cooldown.Weapon {
             b.bulletDelayF = (value5 <= 0.0 ? 0.0 : 60.0 * value5);
             b.canHit = function(e: Entity): Bool {
         if (!b.destroyed && e.canBeHitBy(b)) {
-            return !e.cd.fastCheck.exists(1509949440);
+            return !e.cd.has("iceGrenLock");
         }
         return false;
     };
@@ -509,10 +509,10 @@ class IceShards extends tool.Cooldown.Weapon {
             if (tr0_var361_2) {
                 var this3: tool.weap.IceShards = this;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this3, null);
-                a.setTag(2, e.affects[94].length > 0 || e.cd.fastCheck.exists(10485760));
+                a.setTag(2, e.affects[94].length > 0 || e.cd.has("inWater"));
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e.cd._setF(1509949440, 0.2 * e.cd.baseFps, false);
+                    e.cd.setF("iceGrenLock", 0.2 * e.cd.baseFps, false);
                     var this4: tool.weap.IceShards = this;
                     var item4: tool.InventItem = this4.item;
                     if (item4._itemData == null) {

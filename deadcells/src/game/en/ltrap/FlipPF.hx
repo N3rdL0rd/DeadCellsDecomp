@@ -92,8 +92,8 @@ class FlipPF extends en.LevelTrap {
         var hero: en.Hero = pr.Game.ME.hero;
         if (this.closed && hero != null && hero.cx >= this.xLeft && this.xRight >= hero.cx && hero.cy == this.cy - 1) {
             var cd2: tool.Cooldown = this.cd;
-            if (!cd2.fastCheck.exists(794820608)) {
-                cd2._setF(794820608, 10.0, false);
+            if (!cd2.has("openPF")) {
+                cd2.setF("openPF", 10.0, false);
             }
         }
     }
@@ -108,7 +108,7 @@ class FlipPF extends en.LevelTrap {
         arg0Spr.rotation = cast(_setV, Float);
     }, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(937426944, this.cd.baseFps, false);
+        cd2.setF("closePF", this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_rotatingPlatform, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

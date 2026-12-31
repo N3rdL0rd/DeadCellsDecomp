@@ -76,7 +76,7 @@ class Enforcer extends en.Mob {
         var n: Int;
         var n2: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag && this.cd.fastCheck.exists(65011712)) {
+        if (flag && this.cd.has("land")) {
             return this.shielded;
         }
         return false;
@@ -123,7 +123,7 @@ class Enforcer extends en.Mob {
         var n2: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -1272,7 +1272,7 @@ class Enforcer extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
             if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
@@ -1298,7 +1298,7 @@ class Enforcer extends en.Mob {
                 }
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._unsetK(1944059904);
+                cd3.unset("blocking");
                 var value2: Float;
                 value2 = -this.dir * 0.5;
                 if (this.life > 0 && !this.destroyed) {
@@ -1367,7 +1367,7 @@ class Enforcer extends en.Mob {
         if (this.affects[23].length > 0) {
             return;
         }
-        if (!this.shielded && !this.cd._hasSetF(1946157056, 0.2 * this.cd.baseFps, false)) {
+        if (!this.shielded && !this.cd.hasSetF("smokeFx", 0.2 * this.cd.baseFps, false)) {
             this._level.fx.simpleSmoke(super.get_headX(), super.get_headY(), 1447446);
         }
     }
@@ -1423,14 +1423,14 @@ class Enforcer extends en.Mob {
             flag = false;
         }
         var flag2: Bool;
-        if ((flag && !super.isUnconscious() && !super.moveBlocked() && (this.isHeroDirectAttacking() || this.isArrowIncoming() || this.isBarrelIncoming())) && !this.cd._hasSetF(1948254208, 2.0 * this.cd.baseFps, false)) {
+        if ((flag && !super.isUnconscious() && !super.moveBlocked() && (this.isHeroDirectAttacking() || this.isArrowIncoming() || this.isBarrelIncoming())) && !this.cd.hasSetF("blockedRecently", 2.0 * this.cd.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
             var value: Float = 0.6 * this.cd.baseFps;
             var flag3: Bool;
-            if (cd3.fastCheck.exists(1944059904)) {
+            if (cd3.has("blocking")) {
                 flag3 = true;
             } else {
-                cd3._setF(1944059904, value, false);
+                cd3.setF("blocking", value, false);
                 flag3 = false;
             }
             flag2 = !flag3;

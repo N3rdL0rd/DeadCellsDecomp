@@ -52,9 +52,9 @@ class RootTrap extends en.Active {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.victim != null) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-            if (frames / this.cd.baseFps <= 2.0 && !this.cd._hasSetS(1514143744, 0.2, false)) {
+            if (frames / this.cd.baseFps <= 2.0 && !this.cd.hasSetS("blink", 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
             if (!this.cd._hasSetS(-1889533952, Math.random() * 0.2, false)) {
@@ -131,7 +131,7 @@ class RootTrap extends en.Active {
             if (flag) {
                 this.remove();
             } else {
-                if (!this.cd.fastCheck.exists(132120576)) {
+                if (!this.cd.has("alive")) {
                     this.remove();
                 }
             }
@@ -619,7 +619,7 @@ class RootTrap extends en.Active {
                         var ffloor: Float = Math.ffloor(value5 * cd2.baseFps * 1000.0);
                         var frames: Float = ffloor / 1000.0;
 
-                        var get2: Dynamic = cd3.fastCheck.get(132120576);
+                        var get2: Dynamic = cd3.fastCheck.get(cd3.key("alive"));
                         var get3: tool.Cooldown.ToolCdInst = get2;
                         if (get3 == null || !(frames < get3.frames) || !false) {
                             if (frames <= 0.0 && get3 != null) {
@@ -633,7 +633,7 @@ class RootTrap extends en.Active {
                                     get3.frames = frames;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
-                                    cd3.fastCheck.set(132120576, cdInst);
+                                    cd3.fastCheck.set(cd3.key("alive"), cdInst);
                                     cd3.cdList.push(cdInst);
                                 }
                             }

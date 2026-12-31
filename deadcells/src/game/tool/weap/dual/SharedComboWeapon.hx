@@ -60,10 +60,10 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
 
     public override function setCycleLossCD(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1451229184, (cast 1) * this.owner.cd.baseFps, false);
+        ownerCd.setF("atkCycleLossShared", (cast 1) * this.owner.cd.baseFps, false);
     }
 
     public override function hasCycleLossCD(): Bool {
-        return this.owner.cd.fastCheck.exists(1451229184);
+        return this.owner.cd.has("atkCycleLossShared");
     }
 }

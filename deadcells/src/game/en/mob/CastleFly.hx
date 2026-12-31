@@ -29,10 +29,10 @@ class CastleFly extends en.mob.Fly {
         if (this.master != null) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
-            if (cd2.fastCheck.exists(643825664)) {
+            if (cd2.has("updateMasterAttach")) {
                 flag = true;
             } else {
-                cd2._setF(643825664, value, false);
+                cd2.setF("updateMasterAttach", value, false);
                 flag = false;
             }
         } else {
@@ -42,7 +42,7 @@ class CastleFly extends en.mob.Fly {
             var master: en.mob.Screamer = this.master;
             this.attach = new tool.FPoint((master.cx + master.xr) * 24.0, (master.cy + master.yr) * 24.0 - master.hei * 0.5);
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(645922816);
+            cd3.unset("wander");
         }
         super.behaviourAi();
     }

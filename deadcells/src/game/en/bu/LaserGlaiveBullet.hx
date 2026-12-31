@@ -102,7 +102,7 @@ class LaserGlaiveBullet extends en.Bullet {
         }
         this.isFreeze = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1367343104, 3.0, false);
+        cd2.setF("laserGlaiveFreeze", 3.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

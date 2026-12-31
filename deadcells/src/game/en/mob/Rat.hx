@@ -114,7 +114,7 @@ class Rat extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -237,7 +237,7 @@ class Rat extends en.Mob {
         if (!this.moveBlocked()) {
             this.get_mvWalk().hJump(this.dir * inf.radius, 0.75, 1.0, false);
         }
-        this.cd._setF(1226833920, this.cd.baseFps, false);
+        this.cd.setF("jumping", this.cd.baseFps, false);
         atk.playReleaseSfx(null, null);
     };
         atk.dynOnInterrupt = function(r: Float) {
@@ -366,7 +366,7 @@ class Rat extends en.Mob {
     public override function behaviour_platformPatrol(): Void {
         super.behaviour_platformPatrol();
         var cd = this.cd;
-        if (!cd._hasSetF(1935671296, (1.5 + Math.random()) * cd.baseFps, false)) {
+        if (!cd.hasSetF("ratWalk", (1.5 + Math.random()) * cd.baseFps, false)) {
             super.lockAiS(0.8 + Math.random() * 0.3999999999999999);
             this.move.stop();
         }
@@ -377,7 +377,7 @@ class Rat extends en.Mob {
     }
 
     public override function canHaveRepellingWith(e: Entity): Bool {
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             return false;
         }
         var value: Float;
@@ -436,11 +436,11 @@ class Rat extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(65011712);
+            cd2.unset("jumping");
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
@@ -448,7 +448,7 @@ class Rat extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
             var levelMap: LevelMap;
@@ -464,7 +464,7 @@ class Rat extends en.Mob {
             if (super.isUnconscious() || super.moveBlocked()) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1226833920);
+                cd2.unset("jumping");
             }
             this.applyJumpHit();
             if (this._infos == null) {
@@ -743,14 +743,14 @@ class Rat extends en.Mob {
                         if (Std.is(e, en.Hero)) {
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            cd3._unsetK(1226833920);
+                            cd3.unset("jumping");
                         }
                         e.bump(this.dir * 0.3, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
-                            cd4._unsetK(1226833920);
+                            cd4.unset("jumping");
                             super.get_mvWalk().cancelJump();
                             e.bump(this.dir * 0.03, 0.0, null);
                         }

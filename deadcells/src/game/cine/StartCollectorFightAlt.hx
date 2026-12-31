@@ -124,7 +124,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(507510784, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("heroElectric"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -145,7 +145,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.has("heroElectric"), true, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -208,7 +208,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        this.cd._setF(163577856, 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setF("collectorElectric", 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -251,7 +251,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(167772160, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -307,7 +307,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        this.boss.cd._unsetK(526385152);
+        this.boss.cd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function(): Void {
         var roomAt: Room;
@@ -434,7 +434,7 @@ class StartCollectorFightAlt extends GameCinematic {
             } else {
                 this.cm.create({
                     pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
-                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                 });
@@ -453,7 +453,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(167772160, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -509,7 +509,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function() {
-        this.boss.cd._unsetK(526385152);
+        this.boss.cd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function(): Void {
         var roomAt: Room;
@@ -631,20 +631,20 @@ class StartCollectorFightAlt extends GameCinematic {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(167772160)) {
+        if (this.cd.has("fxSwitchPhase")) {
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.boss);
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.hero);
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(507510784)) {
+        if (this.cd.has("heroElectric")) {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.2 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(574619648)) {
+            if (cd2.has("tickLightning")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setF(574619648, value, true, null);
+                cd2.setF("tickLightning", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -660,16 +660,16 @@ class StartCollectorFightAlt extends GameCinematic {
             pr.Game.ME.curLevel.fx.lightningBolt((boss3.cx + boss3.xr) * 24.0 + 25 * this.boss.dir, (boss2.cy + boss2.yr) * 24.0 - boss2.hei * 0.5 - 25.0, (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
         }
         var flag3: Bool;
-        if (this.cd.fastCheck.exists(163577856)) {
+        if (this.cd.has("collectorElectric")) {
             var cd3: Cooldown = this.cd;
             var cd4: Cooldown = this.cd;
             var value3: Float = (0.1 + Math.random() * 0.19999999999999998) * cd4.baseFps;
             var flag4: Bool;
-            if (cd3.fastCheck.exists(180355072)) {
+            if (cd3.has("electricFx")) {
                 flag4 = true;
             } else {
                 var value4: Float;
-                cd3._setF(180355072, value3, true, null);
+                cd3.setF("electricFx", value3, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;

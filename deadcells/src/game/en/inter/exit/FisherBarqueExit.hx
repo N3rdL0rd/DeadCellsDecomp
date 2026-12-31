@@ -62,7 +62,7 @@ class FisherBarqueExit extends en.inter.Exit {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanBoat/fishermanBoatIdle", 0.5, 0.8074, Const.DP_FOREGROUND, null, null, null);
         this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatIdle", 0, 0.2, null);
-        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.fastCheck.exists(226492416));
+        this.spr.get_anim().registerStateAnim("fishermanBoat/fishermanBoatTalk", 1, 0.2, () -> this.cd.has("keepSaying"));
         this.baseY = (this.cy + this.yr) * 24.0;
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
@@ -173,7 +173,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 h.spr.get_anim().stopWithStateAnims();
                 this.closeSay();
                 this._level.viewport.track(h, null);
-                this.cd._unsetK(899678208);
+                this.cd.unset("keepTalking");
                 gc.destroyed = true;
             });
             var user: User = this._level == null ? null : this._level.game.user;
@@ -658,7 +658,7 @@ class FisherBarqueExit extends en.inter.Exit {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }

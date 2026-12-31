@@ -19,7 +19,7 @@ class QuickSword extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        if (!this.cd.fastCheck.exists(1270874112)) {
+        if (!this.cd.has("quickSwordCombo")) {
             this.chainHits = 0;
         }
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
@@ -87,7 +87,7 @@ class QuickSword extends tool.Cooldown.Weapon {
         if (atk.isSuccess()) {
             this.chainHits++;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1270874112, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
+            cd2.setF("quickSwordCombo", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
             if (this.chainHits > cast(this.itemInf.props.count, Int)) {
                 super.setCritFeedback(this.itemInf.props.duration);
             }
@@ -98,7 +98,7 @@ class QuickSword extends tool.Cooldown.Weapon {
         if (a.isSuccess()) {
             this.chainHits = 0;
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1270874112);
+            cd2.unset("quickSwordCombo");
             super.stopCritFeedback();
         }
     }

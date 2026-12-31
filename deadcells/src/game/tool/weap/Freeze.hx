@@ -77,7 +77,7 @@ class Freeze extends tool.Cooldown.Weapon {
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, e2);
                 }
-                if (!e2.cd.fastCheck.exists(1465909248)) {
+                if (!e2.cd.has("recentFrostBlast")) {
                     e2.diminishingReturns[3] = 0;
                     e2.diminishingReturnsTimers[3] = 0.0;
                 }
@@ -88,7 +88,7 @@ class Freeze extends tool.Cooldown.Weapon {
                 if (f > 0.0) {
                     var e1Cd: tool.Cooldown;
                     e1Cd = e2.cd;
-                    e1Cd._setF(1465909248, 18.0 * e2.cd.baseFps, false);
+                    e1Cd.setF("recentFrostBlast", 18.0 * e2.cd.baseFps, false);
                 } else {
                     e2.popText(Lang.t.get("Résiste",null), 16748823);
                 }

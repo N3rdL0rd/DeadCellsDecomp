@@ -15,10 +15,10 @@ class PreciseBow extends tool.weap.BaseBow {
 
     public override function onBowCharging(r: Float): Void {
         super.onBowCharging(r);
-        if (r >= 0.1 && !this.owner.cd._hasSetF(1533018112, 0.03 * this.owner.cd.baseFps, false)) {
+        if (r >= 0.1 && !this.owner.cd.hasSetF("preciseBowFx", 0.03 * this.owner.cd.baseFps, false)) {
             this.owner._level.fx.chargeSweetSpot(this.owner.dir, super.get_shootX() + this.owner.dir * (this.owner.affects[0].length > 0 ? 5 : 7), super.get_shootY(), super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float), super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? cast(super.get_curSkillInf().fxProps.fxOuterColor, Int) : cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         }
-        if (super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) && !this.owner.cd._hasSetF(1535115264, 0.3 * this.owner.cd.baseFps, false)) {
+        if (super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) && !this.owner.cd.hasSetF("sweetSpotFx", 0.3 * this.owner.cd.baseFps, false)) {
             if (this.owner.getSkinInfo().consoleCmdId == "sklaus") {
                 Audio.ME.playUIEvent(hxd.Res.sfx.weapon.xmas_crit, 0.3);
             } else {

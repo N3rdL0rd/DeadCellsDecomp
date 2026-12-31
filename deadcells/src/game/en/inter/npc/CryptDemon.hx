@@ -123,20 +123,20 @@ class CryptDemon extends en.inter.Npc {
         var get2: tool.Cooldown.ToolCdInst;
         var frames: Float;
         super.onActivate(by, lp);
-        if (this.cd.fastCheck.exists(878706688)) {
+        if (this.cd.has("chatted")) {
             var text: String = Lang.t.get("Suivez la lumière.",null);
             if (this.life > 0 && !this.destroyed) {
                 this.say(text, null, null, null);
                 if (this.lastSay != null) {
                     var cd3: tool.Cooldown = this.cd;
                     cd2 = this.cd;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     if (get2 == null) {
                         frames = 0.0;
                     } else {
                         frames = get2.frames;
                     }
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -245,7 +245,7 @@ class CryptDemon extends en.inter.Npc {
     };
         }
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(878706688, 99999.0 * this.cd.baseFps, false);
+        cd4.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {
@@ -726,10 +726,10 @@ class CryptDemon extends en.inter.Npc {
         } else {
             flag16 = false;
         }
-        if (flag16 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
+        if (flag16 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var flag17: Bool;

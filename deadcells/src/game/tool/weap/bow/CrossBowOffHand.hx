@@ -6,7 +6,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
     }
 
     public override function playReleaseSfx(volume: Null<Float>, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Null<Float> = null, pitch: Null<Float> = null): Void {
-        if (!this.owner.cd.fastCheck.exists(1530920960)) {
+        if (!this.owner.cd.has("crossBowCrit")) {
             super.customPlaySfx("Release", null, volume, holdCond, loop, fadeOutTime, pitch);
         }
     }
@@ -23,7 +23,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
         }
         if (crossBowWeapon != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            hasSetF = ownerCd._hasSetF(1530920960, 99999.0 * this.owner.cd.baseFps, false);
+            hasSetF = ownerCd.hasSetF("crossBowCrit", 99999.0 * this.owner.cd.baseFps, false);
             if (!hasSetF) {
                 crossBowWeapon.setCritFeedback(null);
             }

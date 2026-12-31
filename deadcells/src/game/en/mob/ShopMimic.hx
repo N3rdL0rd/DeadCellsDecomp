@@ -319,7 +319,7 @@ class ShopMimic extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(1736441856);
+            return this.cd.has("walkBouncePrepare");
         }
         return false;
     }, false, null);
@@ -389,7 +389,7 @@ class ShopMimic extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -1267,16 +1267,16 @@ class ShopMimic extends en.Mob {
         this.jumpAway = super.createOldMobSkill(this.jumpAwayInf);
         this.jumpAway.dynOnChargeStart = function() {
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(1738539008, 99999.0 * this.cd.baseFps, false);
+            arg0Cd.setF("jumpingAway", 99999.0 * this.cd.baseFps, false);
             this.teleJump.prepare(null);
             this.delayer.addS(null, () -> this.jumpAway.playReleaseSfx(null, null), this.teleJumpInf.charge);
         };
         this.teleJump.onJumpEndCallback = function() {
-            if (this.cd.fastCheck.exists(1738539008)) {
+            if (this.cd.has("jumpingAway")) {
                 this.lockAiS(this.jumpAwayInf.lockAiAfter * 2.0);
                 this.delayer.addS(null, function():Void { (this.rangedDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null); }, this.jumpAwayInf.lockAiAfter);
                 var arg0Cd: tool.Cooldown = this.cd;
-                arg0Cd._unsetK(1738539008);
+                arg0Cd.unset("jumpingAway");
             }
         };
         this.walkBounceInf = super.getOldSkillInfos("walkBounce");
@@ -1686,7 +1686,7 @@ class ShopMimic extends en.Mob {
             this.bAtkShield.dynOnCharging = function(_arg: Float) {
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
-                if (!this.cd._hasSetF(1740636160, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("parryFx", 0.03 * this.cd.baseFps, false)) {
                     this._level.fx.frontShield(this, cast(this.bAtkShieldInf.props.width, Float) * 24.0, 11184895);
                 }
             };
@@ -2197,13 +2197,13 @@ class ShopMimic extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320) || this.cd.fastCheck.exists(492830720)) {
+        if (this.cd.has("teleJumping") || this.cd.has("tJumpLock")) {
             return;
         }
         super.behaviourAi();
         if ((this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; })))) {
             var flag: Bool;
-            if (this.aTarget != null && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && !this.cd.fastCheck.exists(73400320) && this.teleJump.isReady()) {
+            if (this.aTarget != null && !super.moveBlocked() && !this.cd.has("tJumpLock") && !this.cd.has("teleJumping") && this.teleJump.isReady()) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 flag = aTarget2._level != null && (aTarget2._level == null ? null : aTarget2._level.map) != null && ((aTarget2._level == null ? null : aTarget2._level.map).hasColl(aTarget2.cx, aTarget2.cy + 1) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0 || !aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map); var slopeX: Int = aTarget2.cx; var slopeY: Int = aTarget2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -2299,7 +2299,7 @@ class ShopMimic extends en.Mob {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(65011712, 0.1 * this.cd.baseFps, false);
+        cd2.setF("land", 0.1 * this.cd.baseFps, false);
         this.landCount++;
     }
 
@@ -2318,14 +2318,14 @@ class ShopMimic extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             this.teleJump.updateJump();
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1738539008)) {
+        if (this.cd.has("jumpingAway")) {
             super.lookAt(this.aTarget);
         }
     }
@@ -2350,7 +2350,7 @@ class ShopMimic extends en.Mob {
             list.push({ x: point.cx, y: point.cy });
         }
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast list : Array<Dynamic>));
-        if (this.cd.fastCheck.exists(1738539008)) {
+        if (this.cd.has("jumpingAway")) {
             for (i in 0...(dh.elementsCount)) {
                 if (!dh.all[i].out) {
                     var value: Float;

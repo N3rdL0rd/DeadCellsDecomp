@@ -48,7 +48,7 @@ class GotoClockTower extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(503316480, 0.5 * this.cd.baseFps, true, null);
+        arg0Cd.setF("fadeOut", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
@@ -75,8 +75,8 @@ class GotoClockTower extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        if (this.cd.fastCheck.exists(503316480)) {
-            this.hero.set_sprAlpha(this.cd._getRatio(503316480));
+        if (this.cd.has("fadeOut")) {
+            this.hero.set_sprAlpha(this.cd._getRatio(libs.Cooldown.getKey("fadeOut")));
         }
     }
 }

@@ -183,7 +183,7 @@ class CollectorSpin extends Power {
                 item12 = this.item;
                 itemData10 = (cast item12.getItemData());
             }
-            cd2._setF(1264582656, (cast(propsCastTime4, Float) + cast(itemData10.props.duration, Float) + 1.0) * cd3.baseFps, false);
+            cd2.setF("noVolte", (cast(propsCastTime4, Float) + cast(itemData10.props.duration, Float) + 1.0) * cd3.baseFps, false);
             var owner4: en.Hero = (cast this.owner : en.Hero);
             var itemData11: Rows.ItemRow2;
             if (this.item == null) {
@@ -278,7 +278,7 @@ class CollectorSpin extends Power {
                 item19 = this.item;
                 itemData17 = (cast item19.getItemData());
             }
-            cd6._setF(1264582656, (timeLeft + cast(itemData17.props.duration, Float) + 1.0) * cd7.baseFps, false);
+            cd6.setF("noVolte", (timeLeft + cast(itemData17.props.duration, Float) + 1.0) * cd7.baseFps, false);
             Audio.ME.playUIEvent(hxd.Res.sfx.active.absorb2, null);
             var level2: pr.Level = (cast this.owner : en.Hero)._level;
             var owner7: en.Hero = (cast this.owner : en.Hero);
@@ -411,10 +411,10 @@ class CollectorSpin extends Power {
         }
         this.item.getCountdown = () -> null;
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._unsetK(1375731712);
+        ownerCd.unset("spinFx");
         (cast this.owner : en.Hero).spr.get_anim().setStateAnimSpeed("atkSpin", 1.0);
         var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
-        cd2._unsetK(1264582656);
+        cd2.unset("noVolte");
         (cast this.owner : en.Hero).removeAllAffects(62);
         (cast this.owner : en.Hero).removeAllAffects(13);
         var itemData: Rows.ItemRow2;
@@ -2903,15 +2903,15 @@ class CollectorSpin extends Power {
                 FlashLight.create((cast this.owner : en.Hero)._level, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 16733440, 240.0, cast 2, 0.1, null);
             }
         }
-        var cdFx: Bool = this.owner.cd.fastCheck.exists(1375731712);
+        var cdFx: Bool = this.owner.cd.has("spinFx");
         var charging: Bool = this.cd.fastCheck.exists(-1967128576);
         var ownerCd: tool.Cooldown = this.owner.cd;
         var value3: Float = tick * this.owner.cd.baseFps;
         var flag2: Bool;
-        if (ownerCd.fastCheck.exists(1375731712)) {
+        if (ownerCd.has("spinFx")) {
             flag2 = true;
         } else {
-            ownerCd._setF(1375731712, value3, false);
+            ownerCd.setF("spinFx", value3, false);
             flag2 = false;
         }
         if (!flag2 && !this.cd.fastCheck.exists(-1967128576)) {

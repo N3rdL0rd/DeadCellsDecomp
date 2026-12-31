@@ -112,7 +112,7 @@ class GardenerSeed extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var hasSetS:Bool = this.cd._hasSetS(1975517184, 0.05, false);
+        var hasSetS:Bool = this.cd.hasSetS("smog", 0.05, false);
         if (!hasSetS) {
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -0.5 + Math.random(), 7682459, null);
         }

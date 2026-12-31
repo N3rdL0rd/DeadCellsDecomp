@@ -183,7 +183,7 @@ class ItemDrop extends en.Interactive {
         var item6: tool.InventItem = this.item;
         if (cast(item6.getItemData().commonProps.enableAutoPick, Bool)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(232783872, 0.5 * this.cd.baseFps, false);
+            cd2.setF("pickOnTouchLock", 0.5 * this.cd.baseFps, false);
             this.pickOnTouch = true;
         } else {
             super.setAffectS(31, 99999.0);
@@ -214,7 +214,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag = false;
             }
-            var flag5: Bool = flag && !this.cd.fastCheck.exists(234881024);
+            var flag5: Bool = flag && !this.cd.has("disableHidden");
             flag2 = !flag5;
         } else {
             flag2 = false;
@@ -262,7 +262,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag3 = false;
         }
-        this.wasHidden = flag3 && !this.cd.fastCheck.exists(234881024);
+        this.wasHidden = flag3 && !this.cd.has("disableHidden");
         if (this._level == null) {
             levelMap5 = null;
         } else {
@@ -280,7 +280,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag4 = false;
         }
-        if (flag4 && !this.cd.fastCheck.exists(234881024)) {
+        if (flag4 && !this.cd.has("disableHidden")) {
             this.visible = false;
         }
         if (pr.Game.ME.hero != null) {
@@ -368,7 +368,7 @@ class ItemDrop extends en.Interactive {
         this.hasGravity = false;
         this.rspd = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(912261120, s * this.cd.baseFps, false);
+        cd2.setF("itemFloat", s * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -572,7 +572,7 @@ class ItemDrop extends en.Interactive {
         } else {
             flag = false;
         }
-        if (!flag || this.cd.fastCheck.exists(234881024)) {
+        if (!flag || this.cd.has("disableHidden")) {
             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
             if (!levelMap3.hasMarker("NoMinimap", this.cx, this.cy)) {
                 var minimap: MiniMap;
@@ -1712,14 +1712,14 @@ class ItemDrop extends en.Interactive {
             flag2 = false;
         }
         if (flag2 && !this.pickLocked) {
-            return !this.cd.fastCheck.exists(425721856);
+            return !this.cd.has("useLocked");
         }
         return false;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.life <= 0 || this.destroyed || this.pickLocked || this.cd.fastCheck.exists(425721856)) {
+        if (this.life <= 0 || this.destroyed || this.pickLocked || this.cd.has("useLocked")) {
             return;
         }
         if (lp && !this.longPressPickup) {
@@ -1849,10 +1849,10 @@ class ItemDrop extends en.Interactive {
         } else {
             flag3 = false;
         }
-        if (flag3 && !this.cd._hasSetF(608174080, 0.09 * this.cd.baseFps, false)) {
+        if (flag3 && !this.cd.hasSetF("auraFx", 0.09 * this.cd.baseFps, false)) {
             this._level.fx.itemTierAura(this.icon.x, this.icon.y - this.hei * 0.5 + 3.0, this.item);
         }
-        if (this.item.getUpgradeLevel() > 0 && !this.cd._hasSetF(627048448, 0.03 * this.cd.baseFps, false)) {
+        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetF("upgradeFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y, this.item, this.midFx);
         }
     }
@@ -2209,7 +2209,7 @@ class ItemDrop extends en.Interactive {
         var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         super.fixedUpdate();
             this.needsLongPress = this.longPressPickup || ((this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0 ? this._level.game.data.cgData.numRecycling > 0 : (this._level == null ? null : this._level.game.user).itemMeta.canRecycle()) && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle");
-        if (!this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("patch", this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
         var flag: Bool;
@@ -2224,7 +2224,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag2 = false;
             }
-            var flag3: Bool = flag2 && !this.cd.fastCheck.exists(234881024);
+            var flag3: Bool = flag2 && !this.cd.has("disableHidden");
             flag = !flag3;
         } else {
             flag = false;
@@ -2264,7 +2264,7 @@ class ItemDrop extends en.Interactive {
         }
         var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         var flag5: Bool;
-        if (flag4 && !this.cd._hasSetF(467664896, 0.35 * this.cd.baseFps, false)) {
+        if (flag4 && !this.cd.hasSetF("deinterlace", 0.35 * this.cd.baseFps, false)) {
             var item4: tool.InventItem = this.item;
             flag5 = item4.getItemData().group != 11;
         } else {
@@ -2286,8 +2286,8 @@ class ItemDrop extends en.Interactive {
                     var dir: Int = this.dir;
                     super.bump(dir * this.deinterlaceBumpStrength * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
                     this.landed = false;
-                    e.cd._setF(467664896, 0.4 * e.cd.baseFps, false);
-                    this.cd._setF(467664896, 0.1 * this.cd.baseFps, false);
+                    e.cd.setF("deinterlace", 0.4 * e.cd.baseFps, false);
+                    this.cd.setF("deinterlace", 0.1 * this.cd.baseFps, false);
                 }
             }
         }
@@ -2306,7 +2306,7 @@ class ItemDrop extends en.Interactive {
             flag8 = false;
         }
         var flag9: Bool;
-        if (flag8 && !this.cd.fastCheck.exists(232783872) && this._level.game.hero != null) {
+        if (flag8 && !this.cd.has("pickOnTouchLock") && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             flag9 = gameHero.life > 0 && !gameHero.destroyed;
         } else {
@@ -2344,7 +2344,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 flag12 = false;
             }
-            var flag13: Bool = flag12 && !this.cd.fastCheck.exists(234881024);
+            var flag13: Bool = flag12 && !this.cd.has("disableHidden");
             flag11 = !flag13;
         } else {
             flag11 = false;

@@ -281,7 +281,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
                     flag = false;
                 }
                 if (flag) {
-                    return !e.cd.fastCheck.exists(1392508928);
+                    return !e.cd.has("hitByWreckingBallDirectStrike");
                 }
                 return false;
             };
@@ -291,7 +291,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
             this.owner.weaponsManager.addWeaponLock("wreckingBall", this.item.posID);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(1394606080, cast(super.get_curSkillInf().props.limit, Float) * cd3.baseFps, false);
+            cd2.setF("weaponLock", cast(super.get_curSkillInf().props.limit, Float) * cd3.baseFps, false);
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
@@ -341,7 +341,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
             if (super.get_cycle() == 2 && e.life > 0 && !e.destroyed) {
                 var eCd: tool.Cooldown;
                 eCd = e.cd;
-                eCd._setF(1392508928, 0.5 * e.cd.baseFps, false);
+                eCd.setF("hitByWreckingBallDirectStrike", 0.5 * e.cd.baseFps, false);
             }
             var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
             if (props2.bump != null) {

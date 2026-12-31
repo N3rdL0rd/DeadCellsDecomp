@@ -66,7 +66,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         var plants: Array<en.ltrap.CarnivorousPlant> = cast this.hero._level.entitiesByClass.get(4550);
         for (plant in plants) {
             var flag: Bool;
-            if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
+            if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
                 var hero5: en.Hero = this.hero;
                 flag = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
             } else {

@@ -393,21 +393,21 @@ class TierSelectFree extends TierSelect {
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller4.isDownDir(10);
-            if (isDownDir && !this.cd.fastCheck.exists(54525952)) {
+            if (isDownDir && !this.cd.has("moveLock")) {
                 this.increaseChosenTier(1, this.tiers[this.curTierId].tier);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller2.isDownDir(12);
-            if (isDownDir2 && !this.cd.fastCheck.exists(54525952)) {
+            if (isDownDir2 && !this.cd.has("moveLock")) {
                 this.increaseChosenTier(-1, this.tiers[this.curTierId].tier);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isPressed: Bool = controller3.isPressed(16);

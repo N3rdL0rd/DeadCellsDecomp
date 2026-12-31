@@ -538,7 +538,7 @@ class CursedChest extends en.Interactive {
         this.opener = by;
         super.closeSay();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1115684864, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("talk", 99999.0 * this.cd.baseFps, false);
         new cine.CursedTreasureOpening(by, this);
     }
 
@@ -564,15 +564,15 @@ class CursedChest extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
+        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(859832320, 0.4 * this.cd.baseFps, false);
+        cd3.setF("dropContent", 0.4 * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(1191182336, 1.9 * this.cd.baseFps, false);
+        cd4.setF("curse", 1.9 * this.cd.baseFps, false);
         var userUserStats: UserStats = this._level.game.user.userStats;
         userUserStats.cursedChestOpened++;
         var spr: HSprite = this.spr;
@@ -616,9 +616,9 @@ class CursedChest extends en.Interactive {
 
     public function gagS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1186988032, 5.0 * this.cd.baseFps, false);
+        cd2.setF("convulse", 5.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1189085184, t * this.cd.baseFps, false);
+        cd3.setF("gag", t * this.cd.baseFps, false);
         this.headSurprise.set_visible(true);
         this.headTop.set_visible(this.headBot.set_visible(false));
         var eye02: HSprite = this.eye0;
@@ -671,7 +671,7 @@ class CursedChest extends en.Interactive {
                 }
                 if (this.contents.length > 0) {
                     cd2 = this.cd;
-                    cd2._setF(859832320, 0.15 * this.cd.baseFps, false);
+                    cd2.setF("dropContent", 0.15 * this.cd.baseFps, false);
                 } else {
                     viewport = this._level.viewport;
                     viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
@@ -745,11 +745,11 @@ class CursedChest extends en.Interactive {
         super.postUpdate();
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            if (!this.cd._hasSetS(146800640, (0.1 + Math.random() * 0.1), false)) {
+            if (!this.cd.hasSetS("shine", (0.1 + Math.random() * 0.1), false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetS(910163968, 0.06, false)) {
+        if (this.cd.has("openShining") && !this.cd.hasSetS("openShineFx", 0.06, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
         }
@@ -762,15 +762,15 @@ class CursedChest extends en.Interactive {
                 value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                 value = value2 * value2 + value3 * value3;
             }
-            var afraid: Bool = value <= 49.0 && !this.cd.fastCheck.exists(1186988032);
+            var afraid: Bool = value <= 49.0 && !this.cd.has("convulse");
             if (afraid) {
-                if (!this.cd.fastCheck.exists(1193279488)) {
+                if (!this.cd.has("afraidFx")) {
                     this._level.fx.wakeUp(this);
                 }
-                this.cd._setS(1193279488, 99999.0, false);
+                this.cd.setS("afraidFx", 99999.0, false);
             }
             if (!afraid) {
-                get5 = this.cd.fastCheck.get(1193279488);
+                get5 = this.cd.fastCheck.get(this.cd.key("afraidFx"));
                 if (get5 == null) {
                     frames = 0.0;
                 } else {
@@ -781,17 +781,17 @@ class CursedChest extends en.Interactive {
                 flag = false;
             }
             if (flag) {
-                this.cd._setS(1193279488, 2.0, false);
+                this.cd.setS("afraidFx", 2.0, false);
             }
             var top2: HSprite = this.top;
             top2.posChanged = true;
             @:bypassAccessor top2.x = this.spr.x;
             top2.posChanged = true;
             @:bypassAccessor top2.y = this.spr.y - 37.0;
-            if (!this.cd._hasSetS(1195376640, (0.7 + Math.random() * 0.5), false)) {
-                this.cd._setS(1197473792, (0.1 + Math.random() * 0.19999999999999998), false);
+            if (!this.cd.hasSetS("topShake", (0.7 + Math.random() * 0.5), false)) {
+                this.cd.setS("topShaking", (0.1 + Math.random() * 0.19999999999999998), false);
             }
-            if (this.cd.fastCheck.exists(1197473792)) {
+            if (this.cd.has("topShaking")) {
                 top3 = this.top;
                 y2 = top3.y;
                 random = Math.random();
@@ -813,7 +813,7 @@ class CursedChest extends en.Interactive {
             @:bypassAccessor headSurprise.x = x;
             headSurprise.posChanged = true;
             @:bypassAccessor headSurprise.y = y3;
-            this.eye0.set_visible(this.eye1.set_visible(!this.cd.fastCheck.exists(1189085184)));
+            this.eye0.set_visible(this.eye1.set_visible(!this.cd.has("gag")));
             if (afraid) {
                 headBot2 = this.headBot;
                 headX2 = this.get_headX();
@@ -828,7 +828,7 @@ class CursedChest extends en.Interactive {
                 headBot3.posChanged = true;
                 @:bypassAccessor headBot3.scaleY = scaleY;
             } else {
-                if (this.cd.fastCheck.exists(1189085184)) {
+                if (this.cd.has("gag")) {
                     headBot4 = this.headBot;
                     headX3 = this.get_headX();
                     headBot4.posChanged = true;
@@ -880,13 +880,13 @@ class CursedChest extends en.Interactive {
             eye13.posChanged = true;
             @:bypassAccessor eye13.y = this.eye0.y;
             flag2 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag2 && afraid && !this.cd._hasSetS(140509184, (0.1 + Math.random() * 0.19999999999999998), false)) {
-                if (!this.cd._hasSetS(1199570944, (0.2 + Math.random() * 0.39999999999999997), false)) {
+            if (flag2 && afraid && !this.cd.hasSetS("jump", (0.1 + Math.random() * 0.19999999999999998), false)) {
+                if (!this.cd.hasSetS("jumpX", (0.2 + Math.random() * 0.39999999999999997), false)) {
                     this.dx = Math.random() * 0.04 * (this.originX < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
                 this.dy = -(0.12 + Math.random() * 0.08000000000000002);
             }
-            if (this.cd.fastCheck.exists(1186988032)) {
+            if (this.cd.has("convulse")) {
                 ox = Math.random() * (Std.random(2) * 2 - 1);
                 oy = Math.random() * (Std.random(2) * 2 - 1);
                 spr2 = this.spr;
@@ -961,7 +961,7 @@ class CursedChest extends en.Interactive {
         @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(914358272)) {
+        if (!this.cd.has("announce")) {
             var gameHero: en.Hero = this._level.game.hero;
             var value: Float;
             if (gameHero == null) {
@@ -1397,7 +1397,7 @@ class CursedChest extends en.Interactive {
             flag2 = false;
         }
         if (flag2) {
-            this.cd._setS(914358272, 99999.0, false);
+            this.cd.setS("announce", 99999.0, false);
             this._level.game.log.text(Lang.t.get("Trésor maudit découvert",null), 16777215, Assets.ui.getTile("chestCurse"), 0.6);
             if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                 new tool.vote.DoOrDont(Lang.t.get("Un coffre maudit a été trouvé !",null));
@@ -2281,8 +2281,8 @@ class CursedChest extends en.Interactive {
                 this.isFocused = false;
             }
         }
-        if (this.talkId < this.talks.length && this.isFocused && !this.cd.fastCheck.exists(1115684864)) {
-            this.cd._setS(1115684864, (4.3 + Math.random() * 0.2999999999999998), false);
+        if (this.talkId < this.talks.length && this.isFocused && !this.cd.has("talk")) {
+            this.cd.setS("talk", (4.3 + Math.random() * 0.2999999999999998), false);
             var talk: String = this.talks[this.talkId++];
             if (this.life > 0 && !this.destroyed) {
                 super.say(talk, null, null, null);
@@ -2292,9 +2292,9 @@ class CursedChest extends en.Interactive {
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(226492416);
+                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -2304,8 +2304,8 @@ class CursedChest extends en.Interactive {
 
     public override function onAttackMissedEarly(atk: tool.atk.AttackData): Void {
         var atkSource: Entity = atk.source;
-        if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd._hasSetS(1201668096, 8.0, false)) {
-            this.cd._setS(1115684864, (4.3 + Math.random() * 0.2999999999999998), false);
+        if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd.hasSetS("lastCatReact", 8.0, false)) {
+            this.cd.setS("talk", (4.3 + Math.random() * 0.2999999999999998), false);
             var catReact: String = this.catReacts[Std.random(this.catReacts.length)];
             if (this.life > 0 && !this.destroyed) {
                 super.say(catReact, null, null, null);
@@ -2315,9 +2315,9 @@ class CursedChest extends en.Interactive {
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(226492416);
+                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

@@ -97,7 +97,7 @@ class DeadCultist extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(840957952, 0.3 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fxBlood", 0.3 * this.cd.baseFps, false)) {
             var offsetX: Int = 0;
             var offsetY: Int = 0;
             var deadCultistID2: Int = this.deadCultistID;

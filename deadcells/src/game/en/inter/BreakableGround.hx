@@ -383,7 +383,7 @@ class BreakableGround extends en.Interactive {
 
     public function refuse(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(394264576, 1.5 * this.cd.baseFps, false);
+        cd2.setF("refusal", 1.5 * this.cd.baseFps, false);
         var cwid: Int = this.cwid;
         for (x in 0...cwid) {
             this.shakes.set(x, 0.5 + Math.random() * 0.5);
@@ -463,8 +463,8 @@ class BreakableGround extends en.Interactive {
         var rune2: HSprite = this.rune;
         rune2.x = (this.cx + this.cwid * 0.5) * 24.0;
         rune2.y = (this.cy + 0.5) * 24.0;
-        if (this.cd.fastCheck.exists(394264576)) {
-            var r: Float = this.cd._getRatio(394264576);
+        if (this.cd.has("refusal")) {
+            var r: Float = this.cd._getRatio(this.cd.key("refusal"));
             var rune3: HSprite = this.rune;
             var x2: Float = rune3.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
             rune3.x = x2;
@@ -483,7 +483,7 @@ class BreakableGround extends en.Interactive {
             runeColor.z = (n2 & 255) / 255.0;
             runeColor.w = (n2 >>> 24) / 255.0;
         }
-        if (!this.cd.fastCheck.exists(394264576) && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.has("refusal") && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
@@ -572,7 +572,7 @@ class BreakableGround extends en.Interactive {
                 }
                 value18 = Math.sqrt(value19);
             }
-            if (value18 <= 4.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+            if (value18 <= 4.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 16754176, 1.0);
             }
         }

@@ -166,7 +166,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });

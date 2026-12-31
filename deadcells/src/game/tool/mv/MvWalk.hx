@@ -533,7 +533,7 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function updateWalk(): Void {
-        if (!this.parent.cd.fastCheck.exists(1686110208) && !this.parent.cd.fastCheck.exists(-1537212416)) {
+        if (!this.parent.cd.has("stepIdle") && !this.parent.cd.fastCheck.exists(-1537212416)) {
             var parentCd: tool.Cooldown = this.parent.cd;
             parentCd._setF(-1537212416, (15 + Std.random(3)), false);
             this.onStep();

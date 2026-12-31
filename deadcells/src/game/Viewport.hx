@@ -205,12 +205,12 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function track(e: Entity, immediate: Null<Bool> = false): Void {
-        if (this.destroyed || e == null || e.life <= 0 || e.destroyed || this.cd.fastCheck.exists(41943040) || ui.Console.ME.flags.exists("noTrack")) {
+        if (this.destroyed || e == null || e.life <= 0 || e.destroyed || this.cd.has("noChangeTrack") || ui.Console.ME.flags.exists("noTrack")) {
             return;
         }
         this.tracked = e;
         var cd2: Cooldown = this.cd;
-        cd2._setF(46137344, 0.2 * this.cd.baseFps, true, null);
+        cd2.setF("suspendSmart", 0.2 * this.cd.baseFps, true, null);
         if (cast(immediate, Bool)) {
             var tracked2: Entity = this.tracked;
             var tracked3: Entity = this.tracked;
@@ -262,7 +262,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = ang + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
+        cd2.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
     }
 
     public function bumpDir(dir: Int, pow: Null<Float> = 1.0): Void {
@@ -272,7 +272,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.bAng = (dir == 1 ? 0.0 : 3.14) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.bDist = cast(pow, Float) * 15.0;
         var cd2: Cooldown = this.cd;
-        cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
+        cd2.setF("bumpFrict", 0.1 * this.cd.baseFps, true, null);
     }
 
     public function shakeS(xPow: Float, yPow: Float, d: Float): Void {
@@ -535,7 +535,7 @@ class Viewport extends Process implements hxbit.Serializable {
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
         this.goTo(x, y, null);
         var cd2: Cooldown = this.cd;
-        cd2._setF(457179136, this.cd.baseFps, true, null);
+        cd2.setF("strictFocus", this.cd.baseFps, true, null);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.bmpFocus.alpha; },function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); },cast 0,alpha, null,200.0);
     }
@@ -554,17 +554,17 @@ class Viewport extends Process implements hxbit.Serializable {
     public override function update(): Void {
         super.update();
         var customSlowSpeed: Float;
-        if (this.cd.fastCheck.exists(159383552)) {
+        if (this.cd.has("slow")) {
             if (this.customSlowSpeed > 0.0) {
                 customSlowSpeed = this.customSlowSpeed;
             } else {
                 customSlowSpeed = 0.33;
             }
         } else {
-            customSlowSpeed = (this.cd.fastCheck.exists(226492416) ? 4.5 : 1.0);
+            customSlowSpeed = (this.cd.has("turbo") ? 4.5 : 1.0);
         }
         var speedMul: Float = customSlowSpeed * Main.ME.options.playerCameraSpeed;
-        if (this.cd.fastCheck.exists(155189248)) {
+        if (this.cd.has("linearMovement")) {
             return;
         }
         if (this.tracked != null && this.tracked.destroyed) {
@@ -598,7 +598,7 @@ class Viewport extends Process implements hxbit.Serializable {
             var targetDampRate: Float = 8.0 * Main.ME.options.playerCameraSpeed;
             var poiDampRate: Float = 8.0 * Main.ME.options.poiCameraSpeed;
             var game: pr.Game = this.tracked._level.game;
-            if (this.cd != null && this.cd.fastCheck.exists(717225984) || game != null && game.hasCinematic()) {
+            if (this.cd != null && this.cd.has("recentTiltX") || game != null && game.hasCinematic()) {
                 this.horizontal *= Math.pow(0.7, this.tmod);
             } else {
                 if (!Std.is(this.tracked, en.Hero)) {
@@ -635,7 +635,7 @@ class Viewport extends Process implements hxbit.Serializable {
                     this.vertical = Viewport.damp(vertical, -300.0 * this.tracked.getHighestAffectDurationS(45), targetDampRate * 2.0, this.tmod);
                     speedMul *= 3.0;
                 } else {
-                    if (this.cd != null && this.cd.fastCheck.exists(562036736) || game != null && game.hasCinematic()) {
+                    if (this.cd != null && this.cd.has("recentTiltY") || game != null && game.hasCinematic()) {
                         this.vertical *= Math.pow(0.7, this.tmod);
                     } else {
                         var tracked8: Entity;
@@ -670,7 +670,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                 this.vertical = Viewport.damp(this.vertical, 100.0, targetDampRate, this.tmod);
                                 speedMul *= 1.5;
                             } else {
-                                if (!this.tracked.cd.fastCheck.exists(39845888) && this.tracked.dy >= 0.25 ){var ta=this.tracked; if(ta.dy+ta.bdy>0.0){
+                                if (!this.tracked.cd.has("onGroundRecent") && this.tracked.dy >= 0.25 ){var ta=this.tracked; if(ta.dy+ta.bdy>0.0){
                                         this.vertical = Viewport.damp(this.vertical, 55.0, targetDampRate * 2.0, this.tmod);
                                     }}
                                 var tracked11: Entity;
@@ -769,7 +769,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     if (flag6) {
                                         verticalTarget -= 30.0;
                                     }
-                                    if (this.tracked.cd.fastCheck.exists(941621248)) {
+                                    if (this.tracked.cd.has("onElevator")) {
                                         for (e in (cast this.level.entitiesByClass.get(63654) : Array<en.inter.Elevator>)) {
                                             if (e.isSnapping(this.tracked)) {
                                                 var q: Float;
@@ -801,7 +801,7 @@ class Viewport extends Process implements hxbit.Serializable {
             this.tx += (tiltX2 < -1.0 ? -1.0 : (tiltX2 > 1.0 ? 1.0 : tiltX2)) * this.tiltDistX;
             var tiltY2: Float = this.tiltY;
             this.ty += (tiltY2 < -1.0 ? -1.0 : (tiltY2 > 1.0 ? 1.0 : tiltY2)) * this.tiltDistY;
-            if (this.cd.fastCheck.exists(557842432)) {
+            if (this.cd.has("recentTilt")) {
                 speedMul *= 1.5;
             }
             var poiStrength: Float = 1.0;
@@ -3377,7 +3377,7 @@ class Viewport extends Process implements hxbit.Serializable {
             this.tx = this.tx * (1.0 - 0.5 * poiStrength) + this.poi.x * 0.5;
             this.ty = this.ty * (1.0 - 0.5 * poiStrength) + this.poi.y * 0.5;
             var combatX: Float = this.combat.x;
-            if (combatX == -1.0 || this.cd.fastCheck.exists(46137344)) {
+            if (combatX == -1.0 || this.cd.has("suspendSmart")) {
                 var combat2: tool.FPoint;
                 combat2 = this.combat;
                 combat2.x = this.tx;
@@ -3588,11 +3588,11 @@ class Viewport extends Process implements hxbit.Serializable {
             this.x = nx;
             this.y = ny;
         }
-        if (!this.cd.fastCheck.exists(20971520)) {
+        if (!this.cd.has("bumpFrict")) {
             this.bDist *= Math.pow(0.7, this.tmod);
         }
         this.updateRealPos();
-        if (!this.cd.fastCheck.exists(557842432)) {
+        if (!this.cd.has("recentTilt")) {
             this.tiltX *= Math.pow(0.97, this.tmod);
             this.tiltY *= Math.pow(0.97, this.tmod);
         }

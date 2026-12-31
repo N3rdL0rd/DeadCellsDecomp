@@ -67,7 +67,7 @@ class RichterPause extends Pause {
         var controller: tool.Controller = Boot.ME.controller;
         this.controller = controller.createAccess("pause", true);
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.1 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.1 * this.cd.baseFps, true, null);
         pr.Game.ME.hud.hide(true);
         pr.Game.ME.modalPause();
         this.bg = new BG(this, false);
@@ -759,11 +759,11 @@ class RichterPause extends Pause {
 
     public override function update(): Void {
         super.update();
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
             if (this.curOptionId < this.options.length - 1) {
                 var controller7: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir = ((controller7.isDownDir(13)) : Bool) && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = ((controller7.isDownDir(13)) : Bool) && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
                 isPressedDir = controller8.isPressedDir(13);
@@ -816,14 +816,14 @@ class RichterPause extends Pause {
                 selection3.y = y;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4273 = this.cd;
-                cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4273.baseFps, true, null);
+                cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer4273.baseFps, true, null);
                 var cd3: Cooldown = this.cd;
-                cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curOptionId > 0) {
                 var controller9: tool.Controller.ControllerAccess = this.controller;
-                isPressedDir2 = ((controller9.isDownDir(11)) : Bool) && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = ((controller9.isDownDir(11)) : Bool) && !this.cd.has("moveLock");
             } else {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
                 isPressedDir2 = controller10.isPressedDir(11);
@@ -876,9 +876,9 @@ class RichterPause extends Pause {
                 selection5.y = y2;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8653 = this.cd;
-                cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8653.baseFps, true, null);
+                cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer8653.baseFps, true, null);
                 var cd5: Cooldown = this.cd;
-                cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(12);

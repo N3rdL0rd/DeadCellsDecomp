@@ -229,10 +229,10 @@ class Pointer extends Process {
         var cd2: Cooldown = this.cd;
         var value12: Float = 0.06 * this.cd.baseFps;
         var flag2: Bool;
-        if (cd2.fastCheck.exists(188743680)) {
+        if (cd2.has("fxArea")) {
             flag2 = true;
         } else {
-            cd2._setF(188743680, value12, true, null);
+            cd2.setF("fxArea", value12, true, null);
             flag2 = false;
         }
         if (!flag2) {

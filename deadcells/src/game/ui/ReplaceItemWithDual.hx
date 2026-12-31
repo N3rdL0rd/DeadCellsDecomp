@@ -117,7 +117,7 @@ class ReplaceItemWithDual extends Process {
         this.liInter.onClick = function(e: hxd.Event) {
         if (!this.closing) {
             this.select(this.liDesc, true);
-            if (!this.cd.fastCheck.exists(33554432)) {
+            if (!this.cd.has("lock")) {
                 this.onValidate();
             }
         }
@@ -131,7 +131,7 @@ class ReplaceItemWithDual extends Process {
         this.riInter.onClick = function(e: hxd.Event) {
         if (!this.closing) {
             this.select(this.riDesc, true);
-            if (!this.cd.fastCheck.exists(33554432)) {
+            if (!this.cd.has("lock")) {
                 this.onValidate();
             }
         }
@@ -346,7 +346,7 @@ class ReplaceItemWithDual extends Process {
         var itemData2: Rows.ItemRow2;
 
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.3 * this.cd.baseFps, true, null);
         this.select(this.curDesc, true);
         this.item.posID = (this.curDesc == this.liDesc ? 0 : 1);
         if (this.curDesc.ii != null) {
@@ -425,7 +425,7 @@ class ReplaceItemWithDual extends Process {
         var itemRight: tool.InventItem;
         var liDesc: NewItemDesc;
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.3 * this.cd.baseFps, true, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -621,7 +621,7 @@ class ReplaceItemWithDual extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setF(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, true, null);
+        cd2.setF("arrow", ReplaceItemWithDual.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowDown: HSprite = this.arrowDown;
         arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
@@ -645,10 +645,10 @@ class ReplaceItemWithDual extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.5 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(201326592)) {
+        if (cd2.has("noValidationFeedback")) {
             flag = true;
         } else {
-            cd2._setF(201326592, value, true, null);
+            cd2.setF("noValidationFeedback", value, true, null);
             flag = false;
         }
         if (flag) {
@@ -903,7 +903,7 @@ class ReplaceItemWithDual extends Process {
     public override function update(): Void {
         var itemData: Rows.ItemRow2;
         super.update();
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller7.isDown(27);
             var isDown2: Bool;
@@ -1172,7 +1172,7 @@ class ReplaceItemWithDual extends Process {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(197132288)) {
+        if (!this.cd.has("arrow")) {
             this.showArrow();
         }
     }

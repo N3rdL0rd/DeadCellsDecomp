@@ -1160,11 +1160,11 @@ class Fx extends Process {
         var flag: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var eCd: tool.Cooldown = e.cd;
-            if (eCd.fastCheck.exists(576716800)) {
+            if (eCd.has("bloodHitFx")) {
                 flag = true;
             } else {
                 var value: Float;
-                eCd._setF(576716800, 3.0, false);
+                eCd.setF("bloodHitFx", 3.0, false);
                 flag = false;
             }
         } else {
@@ -1413,11 +1413,11 @@ class Fx extends Process {
         var flag: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var eCd: tool.Cooldown = e.cd;
-            if (eCd.fastCheck.exists(578813952)) {
+            if (eCd.has("bleedFx")) {
                 flag = true;
             } else {
                 var value: Float;
-                eCd._setF(578813952, 3.0, false);
+                eCd.setF("bleedFx", 3.0, false);
                 flag = false;
             }
         } else {
@@ -24572,7 +24572,7 @@ class Fx extends Process {
             var pData: Float = p.data1;
             var pData2: Float = pData;
             p.data1 = pData - 1.0;
-            if (pData <= 0.0 && !this.cd.fastCheck.exists(29360128 | (p.poolIdx & 4194303))) {
+            if (pData <= 0.0 && !this.cd.has("bounce" + p.poolIdx)) {
                 levelMap = this.level.map;
                 n = Std.int((p.x + p.dx * this.tmod) / 24.0);
                 n2 = Std.int((p.y + p.dy * this.tmod) / 24.0);
@@ -24624,7 +24624,7 @@ class Fx extends Process {
             var pData: Float = p.data1;
             var pData2: Float = pData;
             p.data1 = pData - 1.0;
-            if (pData <= 0.0 && !this.cd.fastCheck.exists(29360128 | (p.poolIdx & 4194303))) {
+            if (pData <= 0.0 && !this.cd.has("bounce" + p.poolIdx)) {
                 levelMap = this.level.map;
                 n = Std.int((p.x + p.dx * this.tmod) / 24.0);
                 n2 = Std.int((p.y + p.dy * this.tmod) / 24.0);
@@ -31342,39 +31342,39 @@ class Fx extends Process {
         if (dir > 0) {
             var cd2: Cooldown = this.cd;
             var value5: Float = 0.6 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(595591168)) {
+            if (cd2.has("fireThrowSmokeRight")) {
                 flag = true;
             } else {
-                cd2._setF(595591168, value5, true, null);
+                cd2.setF("fireThrowSmokeRight", value5, true, null);
                 flag = false;
             }
             smoke = !flag;
         } else {
             var cd3: Cooldown = this.cd;
             var value6: Float = 0.6 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(599785472)) {
+            if (cd3.has("fireThrowSmokeLeft")) {
                 flag2 = true;
             } else {
-                cd3._setF(599785472, value6, true, null);
+                cd3.setF("fireThrowSmokeLeft", value6, true, null);
                 flag2 = false;
             }
             smoke = !flag2;
         }
         if (dir > 0) {
             var cd4: Cooldown = this.cd;
-            if (cd4.fastCheck.exists(603979776)) {
+            if (cd4.has("fireThrowDispRight")) {
                 flag3 = true;
             } else {
-                cd4._setF(603979776, 3.0, true, null);
+                cd4.setF("fireThrowDispRight", 3.0, true, null);
                 flag3 = false;
             }
             displace = !flag3;
         } else {
             var cd5: Cooldown = this.cd;
-            if (cd5.fastCheck.exists(608174080)) {
+            if (cd5.has("fireThrowDispLeft")) {
                 flag4 = true;
             } else {
-                cd5._setF(608174080, 3.0, true, null);
+                cd5.setF("fireThrowDispLeft", 3.0, true, null);
                 flag4 = false;
             }
             displace = !flag4;
@@ -33069,10 +33069,10 @@ class Fx extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.01 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(461373440)) {
+        if (cd2.has("spoutCellBoss")) {
             flag = true;
         } else {
-            cd2._setF(461373440, value, true, null);
+            cd2.setF("spoutCellBoss", value, true, null);
             flag = false;
         }
         if (flag) {
@@ -39933,10 +39933,10 @@ class Fx extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(864026624)) {
+        if (cd2.has("fireWallPrepare")) {
             flag = true;
         } else {
-            cd2._setF(864026624, value, true, null);
+            cd2.setF("fireWallPrepare", value, true, null);
             flag = false;
         }
         if (flag) {
@@ -49430,10 +49430,10 @@ class Fx extends Process {
         }
         var cd2: Cooldown = this.cd;
         var flag: Bool;
-        if (cd2.fastCheck.exists(713031680)) {
+        if (cd2.has("holyFireDisp")) {
             flag = true;
         } else {
-            cd2._setF(713031680, 1.0, true, null);
+            cd2.setF("holyFireDisp", 1.0, true, null);
             flag = false;
         }
         var displace: Bool = !flag;
@@ -49712,39 +49712,39 @@ class Fx extends Process {
         if (dir > 0) {
             var cd2: Cooldown = this.cd;
             var value5: Float = 0.6 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(595591168)) {
+            if (cd2.has("fireThrowSmokeRight")) {
                 flag = true;
             } else {
-                cd2._setF(595591168, value5, true, null);
+                cd2.setF("fireThrowSmokeRight", value5, true, null);
                 flag = false;
             }
             smoke = !flag;
         } else {
             var cd3: Cooldown = this.cd;
             var value6: Float = 0.6 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(599785472)) {
+            if (cd3.has("fireThrowSmokeLeft")) {
                 flag2 = true;
             } else {
-                cd3._setF(599785472, value6, true, null);
+                cd3.setF("fireThrowSmokeLeft", value6, true, null);
                 flag2 = false;
             }
             smoke = !flag2;
         }
         if (dir > 0) {
             var cd4: Cooldown = this.cd;
-            if (cd4.fastCheck.exists(603979776)) {
+            if (cd4.has("fireThrowDispRight")) {
                 flag3 = true;
             } else {
-                cd4._setF(603979776, 3.0, true, null);
+                cd4.setF("fireThrowDispRight", 3.0, true, null);
                 flag3 = false;
             }
             displace = !flag3;
         } else {
             var cd5: Cooldown = this.cd;
-            if (cd5.fastCheck.exists(608174080)) {
+            if (cd5.has("fireThrowDispLeft")) {
                 flag4 = true;
             } else {
-                cd5._setF(608174080, 3.0, true, null);
+                cd5.setF("fireThrowDispLeft", 3.0, true, null);
                 flag4 = false;
             }
             displace = !flag4;
@@ -50548,11 +50548,11 @@ class Fx extends Process {
                     var value2: Float;
                     value2 = 0.05 * this.cd.baseFps;
                     var flag: Bool;
-                    if (cd2.fastCheck.exists(482344960)) {
+                    if (cd2.has("purpleTpOrb")) {
                         flag = true;
                     } else {
                         var value3: Float;
-                        cd2._setF(482344960, value2, true, null);
+                        cd2.setF("purpleTpOrb", value2, true, null);
                         flag = false;
                     }
                     if (!flag) {

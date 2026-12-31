@@ -44,7 +44,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        if (!this.cd._hasSetF(1734344704, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("batBlink", 0.1 * this.cd.baseFps, false)) {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };
@@ -59,7 +59,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
 
     public override function dropLoot(): Void {
         super.dropLoot();
-        if (this.cd.fastCheck.exists(668991488)) {
+        if (this.cd.has("suicided")) {
             var doDrop: ((Int, Float) -> Void) = function(amount: Int, speed: Float) {
         var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this._level, this.cx, this.cy);
         droppedGold.dy = Math.random() * speed * (Std.random(2) * 2 - 1);

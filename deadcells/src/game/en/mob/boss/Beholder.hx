@@ -140,7 +140,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (s.inGround) {
                 s.goOut(false, true);
                 sCd = s.cd;
-                sCd._unsetK(167772160);
+                sCd.unset("goOut");
             }
         }
     };
@@ -160,7 +160,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (s.inGround) {
                 s.goOut(false, true);
                 sCd = s.cd;
-                sCd._unsetK(167772160);
+                sCd.unset("goOut");
             }
         }
     };
@@ -2017,7 +2017,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function fixedUpdate(): Void {
         this.bdx = this.bdy = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(335544320, this.cd.baseFps, false);
+        cd2.setF("inWallTolerance", this.cd.baseFps, false);
         if (this.speedDash != null) {
             var value: Float = (this.cx + this.xr) * 24.0;
             var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -2045,10 +2045,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: Cooldown = this._level.cd;
             var value3: Float = 0.2 * this._level.cd.baseFps;
             var flag: Bool;
-            if (cd3.fastCheck.exists(775946240)) {
+            if (cd3.has("shockDmg")) {
                 flag = true;
             } else {
-                cd3._setF(775946240, value3, true, null);
+                cd3.setF("shockDmg", value3, true, null);
                 flag = false;
             }
             if (!flag) {
@@ -2065,10 +2065,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd4: Cooldown = this._level.cd;
             var value4: Float = 0.2 * this._level.cd.baseFps;
             var flag2: Bool;
-            if (cd4.fastCheck.exists(780140544)) {
+            if (cd4.has("fxShock")) {
                 flag2 = true;
             } else {
-                cd4._setF(780140544, value4, true, null);
+                cd4.setF("fxShock", value4, true, null);
                 flag2 = false;
             }
             if (!flag2) {
@@ -2429,7 +2429,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rseed2: Rand = this.rseed;
         var seed: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = seed;
-        if (!cd2._hasSetF(1514143744, (2.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 2.0) * cd3.baseFps, false)) {
+        if (!cd2.hasSetF("blink", (2.0 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 2.0) * cd3.baseFps, false)) {
             var play: AnimManager = this.eyelid.get_anim().play("peaupiere", null, null);
             var rseed3: Rand = this.rseed;
             var seed2: Float = (rseed3.seed * 16807.0) % 2147483647.0;

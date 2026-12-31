@@ -119,7 +119,7 @@ class ForceField extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.closed && !this.cd._hasSetS(1006632960, 0.06, false)) {
+        if (this.closed && !this.cd.hasSetS("colFx", 0.06, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
         var flag: Bool;
@@ -145,7 +145,7 @@ class ForceField extends en.Interactive {
         } else {
             flag = false;
         }
-        if (flag && !this.cd._hasSetS(520093696, 99999.0, false)) {
+        if (flag && !this.cd.hasSetS("greet", 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var text: String = Lang.t.get("Il y a sûrement quelque part un moyen d'ouvrir cette barrière...",null);
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
@@ -156,9 +156,9 @@ class ForceField extends en.Interactive {
                     var cd5: tool.Cooldown;
                     cd5 = gameHero2.cd;
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = gameHero2.cd.fastCheck.get(226492416);
+                    get4 = gameHero2.cd.fastCheck.get(gameHero2.cd.key("keepSaying"));
                     var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4.setF("keepSaying", frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);
                 }
@@ -184,7 +184,7 @@ class ForceField extends en.Interactive {
             if (value5 > 4.0) {
                 var cd6: tool.Cooldown;
                 cd6 = this.cd;
-                cd6._unsetK(520093696);
+                cd6.unset("greet");
             }
         }
     }

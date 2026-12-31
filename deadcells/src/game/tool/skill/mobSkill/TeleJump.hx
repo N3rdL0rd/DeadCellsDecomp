@@ -97,13 +97,13 @@ class TeleJump extends tool.skill.OldMobSkill {
                 }
                 if (flag) {
                     var eCd: tool.Cooldown = e.cd;
-                    eCd._setF(492830720, cast(this.infos.props.lock, Float) * e.cd.baseFps, false);
+                    eCd.setF("tJumpLock", cast(this.infos.props.lock, Float) * e.cd.baseFps, false);
                 }
             }
             this.owner.setDepth(Const.DP_FOREGROUND);
             this.owner.spr.get_anim().stopWithStateAnims();
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(73400320, 99999.0 * this.owner.cd.baseFps, false);
+            ownerCd.setF("teleJumping", 99999.0 * this.owner.cd.baseFps, false);
             (cast this.owner : en.Mob).interruptRunningEliteSkills();
             super.playReleaseSfx(null, null);
             this.onExecuteSucceed();
@@ -114,7 +114,7 @@ class TeleJump extends tool.skill.OldMobSkill {
     }
 
     public function updateJump(): Void {
-        if (!this.owner.cd.fastCheck.exists(73400320) && !this.owner.cd.fastCheck.exists(511705088)) {
+        if (!this.owner.cd.has("teleJumping") && !this.owner.cd.has("forceTelejump")) {
             return;
         }
         var x: Float = this.jumpData.jumpFrom.x + (this.jumpData.jumpTo.x - this.jumpData.jumpFrom.x) * this.jumpData.jumpRatio;
@@ -297,9 +297,9 @@ class TeleJump extends tool.skill.OldMobSkill {
         }
         super.playHitSfx(null, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._unsetK(73400320);
+        ownerCd.unset("teleJumping");
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._unsetK(511705088);
+        ownerCd2.unset("forceTelejump");
         this.owner.setDepth(Const.DP_ROOM_MAIN);
         this.owner.collisionMode = CollisionMode.Normal;
         this.owner.hasGravity = true;
@@ -307,7 +307,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         super.startCooldown(null);
         (cast this.owner : en.Mob).lockAiS(this.infos.lockAiAfter);
         var ownerCd3: tool.Cooldown = this.owner.cd;
-        ownerCd3._setF(65011712, this.infos.lockAiAfter * this.owner.cd.baseFps, false);
+        ownerCd3.setF("land", this.infos.lockAiAfter * this.owner.cd.baseFps, false);
         var owner5: Entity = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner5._team == null) {

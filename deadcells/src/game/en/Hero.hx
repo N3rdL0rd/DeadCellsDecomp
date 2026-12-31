@@ -216,7 +216,7 @@ class Hero extends Entity {
 
     public function get_isRollParry(): Bool {
         if (this.inventory.hasItem("P_Backpack_Shield") && this.weaponsManager.hasInBackpack(tool.weap.BaseShield)) {
-            return this.cd.fastCheck.exists(0);
+            return this.cd.has("BackPack_Shield_Active");
         }
         return false;
     }
@@ -249,7 +249,7 @@ class Hero extends Entity {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(450887680, 0.25 * this.cd.baseFps, false);
+        cd2.setF("recentDarknessReduce", 0.25 * this.cd.baseFps, false);
         this.darknessCounter *= 1.0 - factor;
     }
 
@@ -488,7 +488,7 @@ class Hero extends Entity {
             return;
         }
         this.speedComboRun = 0.4;
-        this.cd._setF(773849088, this.cd.baseFps, false);
+        this.cd.setF("lifeFeedback", this.cd.baseFps, false);
         this.controller = Boot.ME.controller.createAccess("hero", null);
         this.controller.rightDeadZone = cast 0;
         this.onEquipedItemsChange(false, true);
@@ -881,7 +881,7 @@ class Hero extends Entity {
         var tierInfectionValue: Float = this.getInfectionMax() / this.getTierInfectionCount();
         this._level.game.data.infectionTier = Std.int(this._level.game.data.heroInfection / tierInfectionValue);
         this.refreshInfectionHud();
-        if (oldTier < this._level.game.data.infectionTier && !this.cd._hasSetF(247463936, 5.0 * this.cd.baseFps, false)) {
+        if (oldTier < this._level.game.data.infectionTier && !this.cd.hasSetF("notificationCD", 5.0 * this.cd.baseFps, false)) {
             this._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tier, null, null, null);
             this.notifyAboutInfectionTier(cast(notify, Bool));
         }
@@ -896,10 +896,10 @@ class Hero extends Entity {
         if (notify && this.life > 0 && !this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = cast((cast Data.truelle.byId.get("InfectionTierAnnounceCD") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) * cd2.baseFps;
-            if (cd2.fastCheck.exists(249561088)) {
+            if (cd2.has("tierChangedAnounceCD")) {
                 flag = true;
             } else {
-                cd2._setF(249561088, value, false);
+                cd2.setF("tierChangedAnounceCD", value, false);
                 flag = false;
             }
         } else {
@@ -1058,9 +1058,9 @@ class Hero extends Entity {
         this.addKillCount(mob);
         this.mainSkillsManager.onMobDeath(mob);
         this.weaponsManager.onMobDeath(mob);
-        if (this.cd.fastCheck.exists(671088640) && !mob.cd.fastCheck.exists(668991488)) {
+        if (this.cd.has("damnedVigor") && !mob.cd.has("suicided")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(671088640);
+            cd2.unset("damnedVigor");
             Audio.ME.fadeModalEffect(0.0);
             this._level.lAudio.playEvent(Audio.a.get("damned_vigor_success", SoundType.GpFeedback), null, null, null);
         }
@@ -1509,8 +1509,8 @@ class Hero extends Entity {
         }
         var cd2: tool.Cooldown = this.cd;
         var cdBaseFps: Float = this.cd.baseFps;
-        if (!cd2.fastCheck.exists(469762048)) {
-            cd2._setF(469762048, cdBaseFps, false);
+        if (!cd2.has("comboGold")) {
+            cd2.setF("comboGold", cdBaseFps, false);
         }
         this.goldCombo += v;
         var gameHud: HUD = this._level.game.hud;
@@ -1674,7 +1674,7 @@ class Hero extends Entity {
             }
         } else {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._unsetK(67108864);
+            heroCd.unset("circCollIgnore");
             this.hasRepelling = true;
             this._level.game.hero.removeAllAffects(5);
             this._level.game.hero.setAffectS(5, 0.3);
@@ -4894,7 +4894,7 @@ class Hero extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         this.heroSignals.damagedSignal.dispatch(a);
-        this.cd._setF(1581252608, 0.65 * this.cd.baseFps, false);
+        this.cd.setF("heroTakeDamage", 0.65 * this.cd.baseFps, false);
         if (!a.hasTag(16)) {
             this.resetKillCount();
         }
@@ -4904,8 +4904,8 @@ class Hero extends Entity {
             this._level.game.hud.comboCount.reset();
         }
         if (a.dmgType == DamageType.Physical) {
-            this.cd._setF(1256194048 | (this.dir & 2097151), 1.1 * this.cd.baseFps, false);
-            this.cd._setF(1256194048 | (-this.dir & 2097151), 1.1 * this.cd.baseFps, false);
+            this.cd.setF("wallGrabLock" + this.dir, 1.1 * this.cd.baseFps, false);
+            this.cd.setF("wallGrabLock" + -this.dir, 1.1 * this.cd.baseFps, false);
             if (this.collisionMode == CollisionMode.WallGrab) {
                 this.stopClimbing();
             }
@@ -4975,11 +4975,11 @@ class Hero extends Entity {
         if (this._level.game.hasGameplayMod(GameplayMod.FullPoison) && a.dmgType == DamageType.Physical) {
             this.setAffectS(90, cast 2, Const.scaleMobValueToTier(((cast 3) : Float), this._level.map.mobDmgTier), null);
         }
-        this.cd._setF(377487360, 0.3 * this.cd.baseFps, true);
-        this.cd._unsetK(494927872);
+        this.cd.setF("tail", 0.3 * this.cd.baseFps, true);
+        this.cd.unset("tailDelay");
         this.tailUpdate = function() {
-        if (this.cd.fastCheck.exists(377487360) && !this.cd.fastCheck.exists(494927872)) {
-            this._level.fx.tailLine(this, 16755712, 0.5 * (0.1 + 0.9 * this.cd._getRatio(377487360)), 4.0, null);
+        if (this.cd.has("tail") && !this.cd.has("tailDelay")) {
+            this._level.fx.tailLine(this, 16755712, 0.5 * (0.1 + 0.9 * this.cd._getRatio(this.cd.key("tail"))), 4.0, null);
             return;
         }
     };
@@ -5013,7 +5013,7 @@ class Hero extends Entity {
                         this.setAffectS(8, 0.5 * f);
                     }
                 }
-                this.cd._setF(1589641216, 2.0 * this.cd.baseFps, false);
+                this.cd.setF("lastHitStun", 2.0 * this.cd.baseFps, false);
             }
             if ((a.carrier != null ? a.carrier : a.source) != null && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !a.hasTag(4)) {
                 var f: Float = (a.isSuccess() ? 1.0 : 0.3);
@@ -5113,13 +5113,13 @@ class Hero extends Entity {
     public function checkCursedWeaponHit(a: tool.atk.AttackData): Void {
         if (a.isSuccess() && a.dmgType != DamageType.DarkMatter && !a.hasTag(11)) {
             if (this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd._hasSetF(765460480, (cast 45) * this.cd.baseFps, false)) {
+                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetF("suddenDeath", (cast 45) * this.cd.baseFps, false)) {
                     this.life = 1;
                     this.oneHitProtectionTrigger();
                     return;
                 }
                 if (this.inventory.hasItem("P_DamnedVigor")) {
-                    if (this.cd.fastCheck.exists(1583349760)) {
+                    if (this.cd.has("appliedDamnedVigor")) {
                         return;
                     }
                     if (!this.hasPerkCooldownFor(null, "P_DamnedVigor")) {
@@ -5383,13 +5383,13 @@ class Hero extends Entity {
         var value: Float;
         var value2: Float;
         this._level.game.log.text(this._level.game.isScoring() ? Lang.t.get("Malédiction levée (::pts:: points !)",{ _pts: Std.int(cast 25) }) : Lang.t.get("Malédiction levée.",null), null, null, null);
-        if (this.cd.fastCheck.exists(681574400)) {
+        if (this.cd.has("curseEndSound")) {
             Audio.ME.playJingle(Audio.a.get("U35_CurseEnd", SoundType.GpFeedback));
         } else {
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.curse_end);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(681574400, 15.0 * this.cd.baseFps, false);
+        cd2.setF("curseEndSound", 15.0 * this.cd.baseFps, false);
         super.removeAllAffects(32);
         Achievements.setAchievement(EAchievement.FEAT_SURVIVE_CURSE);
         var userStats: UserStats = (this._level == null ? null : this._level.game.user).userStats;
@@ -5449,9 +5449,9 @@ class Hero extends Entity {
         var inf: Rows.ItemRow2 = Data.item.byId.get("P_DamnedVigor");
         this.life = 1;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(671088640, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("damnedVigor", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1583349760, 0.1 * this.cd.baseFps, false);
+        cd3.setF("appliedDamnedVigor", 0.1 * this.cd.baseFps, false);
         this.setPerkCooldownS(null, "P_DamnedVigor", 99999.0);
         this._level.game.log.text(Lang.t.get(inf.name, null), null, Assets.getItem(inf.id), null);
         Audio.ME.fadeModalEffect(1.0);
@@ -5483,10 +5483,10 @@ class Hero extends Entity {
                 var value: Float;
                 value = 45 * this.cd.baseFps;
                 var flag2: Bool;
-                if (cd2.fastCheck.exists(765460480)) {
+                if (cd2.has("suddenDeath")) {
                     flag2 = true;
                 } else {
-                    cd2._setF(765460480, value, false);
+                    cd2.setF("suddenDeath", value, false);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -5503,7 +5503,7 @@ class Hero extends Entity {
             }
         }
         var flag3: Bool;
-        if (this.cd.fastCheck.exists(1063256064) && this._level.boss != null) {
+        if (this.cd.has("queenDeathProtection") && this._level.boss != null) {
             var boss: en.mob.Boss = this._level.boss;
             flag3 = boss.life > 0 && !boss.destroyed;
         } else {
@@ -5517,14 +5517,14 @@ class Hero extends Entity {
                 super.removeAllAffects(28);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(767557632, 1.0, false);
+                cd3.setF("isFakingDeath", 1.0, false);
                 var heroDeathChannel: hxd.snd.Channel;
                 heroDeathChannel = Audio.ME.playUIEvent(hxd.Res.load(this.get_infos().sounds.death).toSound(), null);
-                new cine.FakeHeroDeath(this, (cast this._level.boss : en.mob.boss.Queen), this.cd.fastCheck.exists(264241152), this._level.boss.getOldSkillInfos("grabHero"), heroDeathChannel);
+                new cine.FakeHeroDeath(this, (cast this._level.boss : en.mob.boss.Queen), this.cd.has("fatalFalling"), this._level.boss.getOldSkillInfos("grabHero"), heroDeathChannel);
                 HUD.ME.hide(null);
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                cd4._unsetK(1063256064);
+                cd4.unset("queenDeathProtection");
                 return true;
             }
         }
@@ -5533,7 +5533,7 @@ class Hero extends Entity {
                 this.applyDamnedVigorEffect();
                 return true;
             }
-            if (this.cd.fastCheck.exists(1583349760)) {
+            if (this.cd.has("appliedDamnedVigor")) {
                 this.life = 1;
                 return true;
             }
@@ -5549,11 +5549,11 @@ class Hero extends Entity {
     }
 
     public function deathRespawn(): Void {
-        if (this.cd.fastCheck.exists(264241152)) {
+        if (this.cd.has("fatalFalling")) {
             this.respawnOnLastStable(false, 0.0);
             this.spr.get_anim().stopWithStateAnims();
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(767557632, 1.0, false);
+            cd2.setF("isFakingDeath", 1.0, false);
         }
         this.life = 1;
         this.clearFocus();
@@ -5578,14 +5578,14 @@ class Hero extends Entity {
             super.removeAllAffects(28);
             a.addTag(11);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(767557632, 99999.0, false);
+            cd2.setF("isFakingDeath", 99999.0, false);
         } else {
             return false;
         }
         this.onDieDone = true;
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(671088640);
-        new HeroDeathContinue(this, this.cd.fastCheck.exists(264241152));
+        cd3.unset("damnedVigor");
+        new HeroDeathContinue(this, this.cd.has("fatalFalling"));
         HUD.ME.hide(null);
         return true;
     }
@@ -6700,7 +6700,7 @@ class Hero extends Entity {
         var prevLife: Int = this.life;
         super.applyAttackResult(a);
         var preventDeathThreshold: Float = this.maxLife * 0.25;
-        if (this.life > 0 && !this.cd.fastCheck.exists(765460480) && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
+        if (this.life > 0 && !this.cd.has("suddenDeath") && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
             this.cd._setF(-1759510528, 0.6 * this.cd.baseFps, false);
         }
         this.heroSignals.attackReceivedSignal.dispatch(a);
@@ -6907,7 +6907,7 @@ class Hero extends Entity {
         }
         this.setAffectS(0, sec);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(65011712, (sec + 0.05) * this.cd.baseFps, false);
+        cd2.setF("land", (sec + 0.05) * this.cd.baseFps, false);
         if (stun) {
             this.setAffectS(8, sec);
             this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.stun).toSound(), null, null, null);
@@ -6971,7 +6971,7 @@ class Hero extends Entity {
         this.diminishingReturns[0] = 0;
         this.diminishingReturnsTimers[0] = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(736100352);
+        cd2.unset("climbLock");
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(-1845493760);
         var flag: Bool;
@@ -7039,13 +7039,13 @@ class Hero extends Entity {
     }
 
     public override function onLeaveMap(): Void {
-        if (!this.cd.fastCheck.exists(264241152) && this.lastStablePt != null && !this.cd.fastCheck.exists(354418688)) {
+        if (!this.cd.has("fatalFalling") && this.lastStablePt != null && !this.cd.has("imAChickenNow")) {
             this.setPosCase(this.lastStablePt.cx, this.lastStablePt.cy, null, null);
         }
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
-        if (this.cd != null && this.cd.fastCheck.exists(815792128)) {
+        if (this.cd != null && this.cd.has("ignoreFatalFalls")) {
             return;
         }
         super.onFatalFallStart(delay);
@@ -7082,7 +7082,7 @@ class Hero extends Entity {
         }
         var lx: Int = this.cx;
         var rx: Int = this.cx;
-        if (!this.cd.fastCheck.exists(836763648)) {
+        if (!this.cd.has("shouldFatalFallTpHigher")) {
             while (true) {
                 var levelMap: LevelMap;
                 if (this._level == null) {
@@ -7188,7 +7188,7 @@ class Hero extends Entity {
                 this._level.fx.markerCaseDot(pt.cx, pt.cy, 47615, cast 10);
             }
         }
-        if (this.lastStablePt != null && !this.cd.fastCheck.exists(182452224)) {
+        if (this.lastStablePt != null && !this.cd.has("ignoreLastStablePt")) {
             pts.push(this.lastStablePt);
         }
         var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
@@ -7263,7 +7263,7 @@ class Hero extends Entity {
             }
             return flag6 ? 2.0 : 0.0;
         });
-        if (this.cd.fastCheck.exists(836763648)) {
+        if (this.cd.has("shouldFatalFallTpHigher")) {
             dh.score(function(element4) return element4.cy < this.cy - 6 ? 20.0 : 0.0);
         }
         dh.score(function(element5) {
@@ -7293,7 +7293,7 @@ class Hero extends Entity {
             a.addTag(9);
             tool.atk.AttackUtils.hit(a, this);
         }
-        if (this.life <= 0 || this.cd.fastCheck.exists(767557632)) {
+        if (this.life <= 0 || this.cd.has("isFakingDeath")) {
             this._level.fx.outOfScreenDeath(this, 16711680);
         } else {
             this.cd._setF(-1753219072, 0.5 * this.cd.baseFps, false);
@@ -7673,7 +7673,7 @@ class Hero extends Entity {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(264241152);
+        cd2.unset("fatalFalling");
         this.unlockControls();
         this.ignoreGround = null;
         super.cancelVelocities();
@@ -7792,7 +7792,7 @@ class Hero extends Entity {
                     flag2 = true;
                 }
                 if (flag2 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei && (this.cy + this.yr) * 24.0 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 && (this.dir == -1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 30.0 && (this.cx + this.xr) * 24.0 + 10.0 >= (e.cx + e.xr) * 24.0 || this.dir == 1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 10.0 && (this.cx + this.xr) * 24.0 + 30.0 >= (e.cx + e.xr) * 24.0)) {
-                    if (!this.cd._hasSetF(362807296, 0.2 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetF("gRepel", 0.2 * this.cd.baseFps, false)) {
                         if (Std.is(e.parent, en.Mob)) {
                             this.weaponsManager.tryToCounterGrenade(e);
                         } else {
@@ -8034,7 +8034,7 @@ class Hero extends Entity {
                     flag2 = false;
                 }
                 if (flag2) {
-                    flag = item.getKindId() == "Shovel" || !this.cd.fastCheck.exists(362807296);
+                    flag = item.getKindId() == "Shovel" || !this.cd.has("gRepel");
                 } else {
                     flag = false;
                 }
@@ -8058,7 +8058,7 @@ class Hero extends Entity {
         }
         if (hasRepelled) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(362807296, 0.2 * this.cd.baseFps, false);
+            cd2.setF("gRepel", 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -8099,7 +8099,7 @@ class Hero extends Entity {
     public function setHeadMode(m: tool.HeadMode, durationS: Float, id: Null<Int>): Void {
         this.heroHead.pushHeadMode(m, durationS, id);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(360710144, durationS * this.cd.baseFps, false);
+        cd2.setF("headMode", durationS * this.cd.baseFps, false);
     }
 
     public function setHeadDepth(layer: Int): Void {
@@ -8389,7 +8389,7 @@ class Hero extends Entity {
     public function lockControlsF(frames: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(255852544);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLock"));
         if (get2 != null && frames2 < get2.frames) {
             return;
         }
@@ -8404,7 +8404,7 @@ class Hero extends Entity {
                 get2.frames = frames2;
             } else {
                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(255852544, frames2);
-                cd2.fastCheck.set(255852544, cdInst);
+                cd2.fastCheck.set(cd2.key("ctrlLock"), cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
@@ -8413,7 +8413,7 @@ class Hero extends Entity {
     public function lockControlsS(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(255852544);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLock"));
         if (get2 != null && frames < get2.frames) {
             return;
         }
@@ -8428,7 +8428,7 @@ class Hero extends Entity {
                 get2.frames = frames;
             } else {
                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(255852544, frames);
-                cd2.fastCheck.set(255852544, cdInst);
+                cd2.fastCheck.set(cd2.key("ctrlLock"), cdInst);
                 cd2.cdList.push(cdInst);
             }
         }
@@ -8437,7 +8437,7 @@ class Hero extends Entity {
     public function lockControlFromSkill(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(174063616);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ctrlLockSkill"));
         if (get2 == null || !(frames < get2.frames)) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -8451,7 +8451,7 @@ class Hero extends Entity {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(174063616, frames);
-                    cd2.fastCheck.set(174063616, cdInst);
+                    cd2.fastCheck.set(cd2.key("ctrlLockSkill"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -8460,7 +8460,7 @@ class Hero extends Entity {
 
     public function cancelSkillControlLock(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(174063616);
+        cd2.unset("ctrlLockSkill");
     }
 
     public function applyHudLockFade(): Void {
@@ -8470,7 +8470,7 @@ class Hero extends Entity {
 
     public function controlsLocked(isMenu: Bool = false): Bool {
         var flag: Bool;
-        if (!this.destroyed && this.awake && this._level != null && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(255852544) && (isMenu || !this.cd.fastCheck.exists(174063616))) {
+        if (!this.destroyed && this.awake && this._level != null && !this._level.game.hasCinematic() && !this.cd.has("ctrlLock") && (isMenu || !this.cd.has("ctrlLockSkill"))) {
             var controller: tool.Controller.ControllerAccess = this.controller;
             flag = controller.manualLock || controller.parent.isLocked || controller.parent.exclusiveId != null && controller.parent.exclusiveId != controller.id || Sys.time() < controller.parent.suspendTimer;
         } else {
@@ -8501,7 +8501,7 @@ class Hero extends Entity {
     }
 
     public function moveControlled(): Bool {
-        return this.cd.fastCheck.exists(1231028224);
+        return this.cd.has("dirLocked");
     }
 
     public override function kill(): Void {
@@ -8565,7 +8565,7 @@ class Hero extends Entity {
         user.consecutiveCompletedRuns = 0;
         this.clearFocus();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(671088640);
+        cd2.unset("damnedVigor");
         this.startDeathCine();
         HUD.ME.hide(null);
         this._level.game.killTwitchVotes(null);
@@ -8587,9 +8587,9 @@ class Hero extends Entity {
 
     public function startDeathCine(): Void {
         if (this.hasAPurpleSkin()) {
-            new HeroDeathDLCP(this, this.cd.fastCheck.exists(264241152));
+            new HeroDeathDLCP(this, this.cd.has("fatalFalling"));
         } else {
-            new HeroDeath(this, this.cd.fastCheck.exists(264241152));
+            new HeroDeath(this, this.cd.has("fatalFalling"));
         }
     }
 
@@ -8646,7 +8646,7 @@ class Hero extends Entity {
 
     public function blink(frames: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1514143744, frames, false);
+        cd2.setF("blink", frames, false);
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
@@ -10784,7 +10784,7 @@ class Hero extends Entity {
     }
 
     public function _hasPerkCooldownFor(item: tool.InventItem): Bool {
-        return this.cd.fastCheck.exists(239075328 | (item.permanentId & 2097151));
+        return this.cd.has("perkCooldown" + item.permanentId);
     }
 
     public function hasPerkCooldownFor(item: tool.InventItem, perkKind: String): Bool {
@@ -10819,7 +10819,7 @@ class Hero extends Entity {
 
     public function _unsetPerkCooldown(item: tool.InventItem): Void {
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(239075328 | (item.permanentId & 2097151));
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("perkCooldown" + item.permanentId));
         if (get2 != null) {
             cd2.cdList.remove(get2);
             get2.frames = 0.0;
@@ -10891,7 +10891,7 @@ class Hero extends Entity {
                 }
                 super.removeAllAffects(4);
             case "fatalFallRepop":
-                if (this.cd.fastCheck.exists(769654784)) {
+                if (this.cd.has("isTrainingRespawning")) {
                     return;
                 }
                 this.respawnOnLastStable(true, 2.5);
@@ -10917,7 +10917,7 @@ class Hero extends Entity {
         var flag: Bool;
         if (user.itemMeta.hasPermanentItem("WallJumpKey")) {
             if (this.affects[61].length <= 0) {
-                if (this.affects[13].length <= 0 && !this.controlsLocked() && !this.cd.fastCheck.exists(264241152)) {
+                if (this.affects[13].length <= 0 && !this.controlsLocked() && !this.cd.has("fatalFalling")) {
                     if (this.affects[11].length <= 0 && this.mainSkillsManager.canWallGrab() && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                         var flag2: Bool;
                         if (this._level != null) {
@@ -10977,7 +10977,7 @@ class Hero extends Entity {
             flag = false;
         }
         if (flag) {
-            return !this.cd.fastCheck.exists(1256194048 | (this.dir & 2097151));
+            return !this.cd.has("wallGrabLock" + this.dir);
         }
         return false;
     }
@@ -11045,13 +11045,13 @@ class Hero extends Entity {
     public function unlockControls(): Void {
         if (this.life > 0 && !this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(255852544);
+            cd2.unset("ctrlLock");
         }
     }
 
     public function airControl(): Void {
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1090519040) && !this.cd.fastCheck.exists(1092616192)) {
+        if (this.cd.has("airControlAvail") && !this.cd.has("airControlBlocker")) {
             var flag2: Bool;
             if (this._level != null) {
                 var levelMap: LevelMap;
@@ -11139,7 +11139,7 @@ class Hero extends Entity {
             var flag: Bool;
             if (Std.is(e, en.Mob)) {
                 var e1_2: en.Mob = (cast e : en.Mob);
-                flag = !(e1_2.cd != null && e1_2.cd.fastCheck.exists(46137344));
+                flag = !(e1_2.cd != null && e1_2.cd.has("tempDeath"));
             } else {
                 flag = false;
             }
@@ -11663,19 +11663,19 @@ class Hero extends Entity {
 
     public function onInvisibilityBreakingAction(): Void {
         this.invisibilityTimer = 0.0;
-        if (this.affects[48].length > 0 && !this.cd.fastCheck.exists(218103808)) {
+        if (this.affects[48].length > 0 && !this.cd.has("forcedInvisibility")) {
             this._level.fx.invisiblityEnd((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12175323);
             super.removeAllAffects(48);
             super.removeAllAffects(123);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(220200960, 1.0, false);
+            cd2.setF("invisiblityEnd", 1.0, false);
         }
     }
 
     public function onCombatAction(): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(44040192);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("inCombat"));
         if (get2 == null || !(frames < get2.frames)) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -11689,13 +11689,13 @@ class Hero extends Entity {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(44040192, frames);
-                    cd2.fastCheck.set(44040192, cdInst);
+                    cd2.fastCheck.set(cd2.key("inCombat"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
         }
         this.invisibilityTimer = 0.0;
-        this.cd._setS(1587544064, 5.0, false);
+        this.cd.setS("combatRun", 5.0, false);
     }
 
     public function inCombat(): Bool {
@@ -11710,18 +11710,18 @@ class Hero extends Entity {
         var flag2: Bool;
         var frames2: Float;
         var cdInst: tool.Cooldown.ToolCdInst;
-        if ((this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.cd.fastCheck.exists(44040192)) {
+        if ((this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) && this.cd.has("inCombat")) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(44040192);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("inCombat"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
                 frames = get2.frames;
             }
-            cd3._setF(44040192, frames / this.cd.baseFps * 0.6 * cd2.baseFps, false);
+            cd3.setF("inCombat", frames / this.cd.baseFps * 0.6 * cd2.baseFps, false);
         }
-        if (this.cd.fastCheck.exists(44040192)) {
+        if (this.cd.has("inCombat")) {
             any = false;
             if (this._team == null) {
                 e = null;
@@ -11748,7 +11748,7 @@ class Hero extends Entity {
             }
             if (flag) {
                 var e1_2: en.Mob = (cast e : en.Mob);
-                flag2 = !(e1_2.cd != null && e1_2.cd.fastCheck.exists(46137344));
+                flag2 = !(e1_2.cd != null && e1_2.cd.has("tempDeath"));
             } else {
                 flag2 = false;
             }
@@ -11760,17 +11760,17 @@ class Hero extends Entity {
         if (!any) {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(44040192);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("inCombat"));
             if (get4 == null) {
                 frames2 = 0.0;
             } else {
                 frames2 = get4.frames;
             }
-            cd4._setF(44040192, frames2 / this.cd.baseFps * 0.8 * cd5.baseFps, false);
+            cd4.setF("inCombat", frames2 / this.cd.baseFps * 0.8 * cd5.baseFps, false);
         } else {
             var cd6: tool.Cooldown = this.cd;
             var frames3: Float = Math.ffloor(5.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get6: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(44040192);
+            var get6: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(cd6.key("inCombat"));
             if (get6 == null || !(frames3 < get6.frames)) {
                 if (frames3 <= 0.0 && get6 != null) {
                     if (get6 != null) {
@@ -11783,7 +11783,7 @@ class Hero extends Entity {
                         get6.frames = frames3;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(44040192, frames3);
-                        cd6.fastCheck.set(44040192, cdInst);
+                        cd6.fastCheck.set(cd6.key("inCombat"), cdInst);
                         cd6.cdList.push(cdInst);
                     }
                 }
@@ -11794,7 +11794,7 @@ class Hero extends Entity {
 
     public function commonCliffGrabEffect(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(377487360);
+        cd2.unset("tail");
         super.removeAllAffects(45);
         var cd3: tool.Cooldown = this.cd;
         var n: Int = 1256194048 | (this.dir & 2097151);
@@ -11950,7 +11950,7 @@ class Hero extends Entity {
                             }
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            cd3._setF(1373634560, 0.25 * this.cd.baseFps, false);
+                            cd3.setF("cliffClimbing", 0.25 * this.cd.baseFps, false);
                             this.lockControlsS(0.25);
                             this.setAffectS(5, 0.23);
                             super.disableRepellingForS(0.8, null);
@@ -12021,7 +12021,7 @@ class Hero extends Entity {
         this.interruptHeroSkills();
         this.heroSignals.startHoldPullSignal.dispatch();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(377487360);
+        cd2.unset("tail");
         this.cancelMainSkills(null);
         super.cancelVelocities();
         this.ignoreGround = null;
@@ -12029,7 +12029,7 @@ class Hero extends Entity {
         super.disableRepellingForS(0.3, true);
         this.climbPushDir = 0;
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(538968064, 0.5 * this.cd.baseFps, false);
+        cd3.setF("jumpLock", 0.5 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.Pully;
         this.setAffectS(80, 2.5);
         this.lockControlsS(0.5);
@@ -12042,7 +12042,7 @@ class Hero extends Entity {
         }
         this.heroSignals.startClimbingSignal.dispatch(onLadder);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(377487360);
+        cd2.unset("tail");
         this.cancelMainSkills(null);
         if (onLadder) {
             super.cancelVelocities();
@@ -12056,7 +12056,7 @@ class Hero extends Entity {
         this.climbPushDir = 0;
         if (onLadder) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(538968064, 0.1 * this.cd.baseFps, false);
+            cd3.setF("jumpLock", 0.1 * this.cd.baseFps, false);
         }
         var flag: Bool;
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
@@ -12101,9 +12101,9 @@ class Hero extends Entity {
         this.hasGravity = true;
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(734003200);
+        cd2.unset("wasOnGround");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(736100352, 0.25 * this.cd.baseFps, false);
+        cd3.setF("climbLock", 0.25 * this.cd.baseFps, false);
         this.heroSignals.stopClimbingSignal.dispatch();
     }
 
@@ -12435,7 +12435,7 @@ class Hero extends Entity {
                         var flag: Bool;
                         flag =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (flag) {
-                            if (this.affects[0].length <= 0 && !this.cd.fastCheck.exists(1264582656)) {
+                            if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
                             }
                         }
@@ -12452,7 +12452,7 @@ class Hero extends Entity {
                     var frameWalkSpd = this.frameWalkSpd;
                     if (frameWalkSpd < 0.7) {
                         var cd2: tool.Cooldown = this.cd;
-                        cd2._setF(222298112, 3.0, false);
+                        cd2.setF("walking", 3.0, false);
                     }
                 }
                 var controller6: tool.Controller.ControllerAccess = this.controller;
@@ -12465,7 +12465,7 @@ class Hero extends Entity {
                         var flag2: Bool;
                         flag2 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (flag2) {
-                            if (this.affects[0].length <= 0 && !this.cd.fastCheck.exists(1264582656)) {
+                            if (this.affects[0].length <= 0 && !this.cd.has("noVolte")) {
                                 this.spr.get_anim().play("volte", null, null);
                             }
                         }
@@ -12481,7 +12481,7 @@ class Hero extends Entity {
                     {var speed=value2;                this.frameWalkSpd = (speed < 0.0 ? -speed : speed);}
                     var frameWalkSpd2 = this.frameWalkSpd;
                     if (frameWalkSpd2 < 0.7) {
-                        this.cd._setF(222298112,2.,false);
+                        this.cd.setF("walking", 2., false);
                     }
                 }
             }
@@ -12547,7 +12547,7 @@ class Hero extends Entity {
         var flag8: Bool;
         flag8 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag8) {
-            {var cd=this.cd; var fps=this.cd; cd._setF(734003200,this.get_infos().props.coyoteTime*fps.baseFps,false);}
+            {var cd=this.cd; var fps=this.cd; cd.setF("wasOnGround", this.get_infos().props.coyoteTime*fps.baseFps, false);}
         }
         var flag9: Bool;
         if (!super.moveBlocked()) {
@@ -12556,7 +12556,7 @@ class Hero extends Entity {
             flag9 = false;
         }
         var flag10: Bool;
-        if (flag9 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked() && !this.cd.fastCheck.exists(736100352) && !this.cd.fastCheck.exists(-1845493760)) {
+        if (flag9 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked() && !this.cd.has("climbLock") && !this.cd.fastCheck.exists(-1845493760)) {
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var n39: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller10.getMovementSticks(true);
@@ -12606,7 +12606,7 @@ class Hero extends Entity {
             flag14 = false;
         }
         var flag16: Bool;
-        if (flag14 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked() && !this.cd.fastCheck.exists(736100352) && !this.cd.fastCheck.exists(-1845493760) && this.affects[11].length<=0 && this.affects[13].length<=0){
+        if (flag14 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !this.controlsLocked() && !this.cd.has("climbLock") && !this.cd.fastCheck.exists(-1845493760) && this.affects[11].length<=0 && this.affects[13].length<=0){
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var n43: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller12.getMovementSticks(true);
@@ -13154,7 +13154,7 @@ class Hero extends Entity {
             flag41 = false;
         }
         var flag42: Bool;
-        if (flag41 && !this.cd.fastCheck.exists(736100352) && !this.cd.fastCheck.exists(-1845493760)) {
+        if (flag41 && !this.cd.has("climbLock") && !this.cd.fastCheck.exists(-1845493760)) {
             var controller20: tool.Controller.ControllerAccess = this.controller;
             var n88: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             controller20.getMovementSticks(true);
@@ -13396,7 +13396,7 @@ class Hero extends Entity {
             }
             if (flag55) {
                 this.stopClimbing();
-                this.cd._setF(736100352,0.7*this.cd.baseFps,false);
+                this.cd.setF("climbLock", 0.7*this.cd.baseFps, false);
                 this.dy = 0.2;
             }
         }
@@ -13799,12 +13799,12 @@ class Hero extends Entity {
                 default: this.footStepWoodSounds;
             }
         } else {
-            if (this.cd.fastCheck.exists(10485760)) {
+            if (this.cd.has("inWater")) {
                 deck = cast this.footStepWaterSounds;
             }
         }
         var wetGround: Bool;
-        if (!this.cd.fastCheck.exists(10485760)) {
+        if (!this.cd.has("inWater")) {
             var level2: pr.Level = this._level;
             var map1: LevelMap = level2.map;
             var fastAoeAcces: tool.LevelAreaAffect = (this.cx >= 0 && this.cx < map1.wid && this.cy >= 0 && this.cy < map1.hei ? level2.fastAoeAccess[this.cx + this.cy * level2.map.wid] : null);
@@ -13861,7 +13861,7 @@ class Hero extends Entity {
         }
         super.postUpdate();
         var flag: Bool;
-        if (this.cd.fastCheck.exists(270532608)) {
+        if (this.cd.has("inDeepWater")) {
             if (!this.isPlayingRunAnim()) {
                 var anim4: AnimManager = this.spr.get_anim();
                 flag = !anim4.destroyed && anim4.stack.length > 0 && anim4.stack[0].group == "walk";
@@ -13889,8 +13889,8 @@ class Hero extends Entity {
         if (this.affects[48].length > 0) {
             maxAlpha*=0.5;
         }
-        if (this.cd.fastCheck.exists(1514143744)) {
-            if (!this.cd._hasSetF(1568669696, 2.0, false)) {
+        if (this.cd.has("blink")) {
+            if (!this.cd.hasSetF("blinkPhase", 2.0, false)) {
                 this.spr.alpha = (this.spr.alpha == maxAlpha ? maxAlpha * 0.3 : maxAlpha);
             }
         } else {
@@ -13921,7 +13921,7 @@ class Hero extends Entity {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (this.cd.fastCheck.exists(805306368) && !this.cd._hasSetF(1570766848, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("hDrip") && !this.cd.hasSetF("hDripTick", 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var homonculusMainColor: Int = this.homonculusMainColor;
             var cr=homonculusMainColor>>16&255;var cg=homonculusMainColor>>8&255;var cb=homonculusMainColor&255;var value2=cr/255.;var value3=cg/255.;var value4=cb/255.;
@@ -13992,13 +13992,13 @@ class Hero extends Entity {
                 green=Math.round(fg*255.);
                 blue=Math.round(fb*255.);
             }
-            fx2.homunculusHeadDrip(this, red << 16 | green << 8 | blue, this.cd._getRatio(805306368));
+            fx2.homunculusHeadDrip(this, red << 16 | green << 8 | blue, this.cd._getRatio(this.cd.key("hDrip")));
         }
         if (this.tailUpdate != null) {
             this.tailUpdate();
         }
         this.heroHead.postUpdate();
-        if (this.affects[44].length > 0 && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+        if (this.affects[44].length > 0 && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.superPower(this, 6607075, 3);
         }
         this.updateLifeBar();
@@ -14291,8 +14291,8 @@ class Hero extends Entity {
         if (this.scarf != null) {
             this.scarf.postUpdate();
         }
-        if (this.cd.fastCheck.exists(826277888)) {
-            if (!this.cd.fastCheck.exists(1572864000)) {
+        if (this.cd.has("newSubscriber")) {
+            if (!this.cd.has("subscriberFx")) {
                 var fx3: Fx = this._level.fx;
                 var value14: Float = (this.cx + this.xr) * 24.0;
                 var value15: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -14329,7 +14329,7 @@ class Hero extends Entity {
                     blue=Math.round(fb*255.);
                 }
                 fx3.firework(value14,value15,red<<16|green<<8|blue,Std.random(100)<15?2+Std.random(2):1);
-                var cdRef=this.cd;var cdRef2=this.cd;cdRef._setF(1572864000, (0.4 + Math.random() * 0.19999999999999996) * cdRef2.baseFps, false);
+                var cdRef=this.cd;var cdRef2=this.cd;cdRef.setF("subscriberFx", (0.4 + Math.random() * 0.19999999999999996) * cdRef2.baseFps, false);
             }
             var value18: Float = this.dx + this.bdx;
             var flag5: Bool;
@@ -14339,7 +14339,7 @@ class Hero extends Entity {
             } else {
                 flag5 = true;
             }
-            if (flag5 && !this.cd._hasSetF(1574961152, 0.06 * this.cd.baseFps, false)) {
+            if (flag5 && !this.cd.hasSetF("subscriberOnion", 0.06 * this.cd.baseFps, false)) {
                 var value20: Null<Float> = cast 1;
                 var value21: Null<Float> = cast 1;
                 if (value21 == null) {
@@ -14681,7 +14681,7 @@ class Hero extends Entity {
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
         var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
         var dps: Float;
-        if (!this.awake || this.cd.fastCheck.exists(771751936)) {
+        if (!this.awake || this.cd.has("noUpdate")) {
             return;
         }
         if (this.lastHitTimer > 0.0) {
@@ -15022,12 +15022,12 @@ class Hero extends Entity {
                     }
                     if (flag21) {
                         var cd6: tool.Cooldown = this.cd;
-                        cd6._setF(1258291200,0.4 * this.cd.baseFps,false);
+                        cd6.setF("wallClimbMomentum", 0.4 * this.cd.baseFps, false);
                         this.bump(0.0, -0.2, null);
                         this._level.fx.wallGrabPush(this, null);
                         this._level.lAudio.playEvent(hxd.Res.sfx.hero.climb1, 0.4, null, null);
                         var cd7: tool.Cooldown = this.cd;
-                        cd7._setF(1260388352,0.2 * this.cd.baseFps,false);
+                        cd7.setF("wallRunOnionSkin", 0.2 * this.cd.baseFps, false);
                     } else {
                         if (this.dy + this.bdy > 0.4) {
                             this.bump(0.0, 0.1, null);
@@ -15039,9 +15039,9 @@ class Hero extends Entity {
         if (this.collisionMode == CollisionMode.WallGrab) {
             this.xr = 0.5 + this.dir * 0.1;
         }
-        if (!this.controlsLocked() && this.collisionMode == CollisionMode.WallGrab && this.cd.fastCheck.exists(1258291200) && !this.cd.fastCheck.exists(-1826619392) && super.distToCeilCase(true) > 4.0) {
-            this.bump(0.0, -0.09 - 0.05 * this.cd._getRatio(1258291200), null);
-            this._level.fx.wallGrabPush(this, 0.4 + 0.6 * this.cd._getRatio(1258291200));
+        if (!this.controlsLocked() && this.collisionMode == CollisionMode.WallGrab && this.cd.has("wallClimbMomentum") && !this.cd.fastCheck.exists(-1826619392) && super.distToCeilCase(true) > 4.0) {
+            this.bump(0.0, -0.09 - 0.05 * this.cd._getRatio(this.cd.key("wallClimbMomentum")), null);
+            this._level.fx.wallGrabPush(this, 0.4 + 0.6 * this.cd._getRatio(this.cd.key("wallClimbMomentum")));
             var cd8: tool.Cooldown = this.cd;
             cd8._setF(-1826619392,0.2 * this.cd.baseFps,false);
             var climbPhase2: Bool = this.climbPhase;
@@ -15055,7 +15055,7 @@ class Hero extends Entity {
             }
             this._level.lAudio.playEvent(hxd.Res.sfx.hero.climb2, 0.4, null, null);
         }
-        if (this.collisionMode == CollisionMode.WallGrab && !this.cd.fastCheck.exists(1258291200) && this.bdy < 0.0) {
+        if (this.collisionMode == CollisionMode.WallGrab && !this.cd.has("wallClimbMomentum") && this.bdy < 0.0) {
             this.bdy *= 0.7;
         }
         var flag24: Bool;
@@ -15218,7 +15218,7 @@ class Hero extends Entity {
             cd9._setF(newKey1158,0.4 * this.cd.baseFps,false);
             this.stopClimbing();
         }
-        if (this.collisionMode == CollisionMode.WallGrab && this.cd.fastCheck.exists(264241152)) {
+        if (this.collisionMode == CollisionMode.WallGrab && this.cd.has("fatalFalling")) {
             this.stopClimbing();
             this.lockControlsS(1.0);
         }
@@ -15240,23 +15240,23 @@ class Hero extends Entity {
         if(this._level!=null && (this._level==null?null:this._level.map)!=null){       var ground:LevelMap=(this._level==null?null:this._level.map);       var sx=this.cx;var sy=this.cy+1;       if(!(ground.hasColl(sx,sy) && this.yr>=(this._level==null?null:this._level.map).getGroundYr(this.cx,this.cy,this.xr,this.yr) && this.dy==0.0)){         if(!this.ignoreSlopes && Math.abs(this.dy)<0.1){           var slope:LevelMap=(this._level==null?null:this._level.map);           var mx=this.cx;var my=this.cy;           flag35=mx>=0 && mx<slope.wid && my>=0 && my<slope.hei && slope.collisions[mx+my*slope.wid]&512!=0;         }else flag35=false;       }else flag35=true;     }else flag35=false;
         if (flag35) {
             var cd12: tool.Cooldown = this.cd;
-            cd12._setF(1090519040,1.1 * this.cd.baseFps,false);
+            cd12.setF("airControlAvail", 1.1 * this.cd.baseFps, false);
         }
         if (this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab) {
             var cd13: tool.Cooldown = this.cd;
-            cd13._setF(1090519040,0.8 * this.cd.baseFps,false);
+            cd13.setF("airControlAvail", 0.8 * this.cd.baseFps, false);
         }
         super.fixedUpdate();
         var value9: Float;
         var value10: Float;
-        if(this.frameWalkSpd>0.0 && this.affects[11].length<=0 && this.affects[3].length<=0 && !this.cd.fastCheck.exists(1233125376)){
+        if(this.frameWalkSpd>0.0 && this.affects[11].length<=0 && this.affects[3].length<=0 && !this.cd.has("moveLock")){
             this.accelFactor+=(1.0-this.accelFactor)*0.15;
             this.walkCycle++;
             if (this.weaponsManager.isPlayingAttackAnim()) {
                 this.spr.get_anim().stopWithStateAnims();
             }
-            this.dx+=this.runSpd*this.accelFactor*this.dir*this.frameWalkSpd*(1.0+this.speedComboRun*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+(this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul())*(this.affects[0].length>0?0:1)*(this.cd.fastCheck.exists(222298112)?0.75+0.25*Math.sin(this.walkCycle*0.55):1.0)*(this.cd.fastCheck.exists(270532608)?0.6:(this.cd.fastCheck.exists(10485760)?0.8:1.0));
-            if (this.cd.fastCheck.exists(10485760)) {
+            this.dx+=this.runSpd*this.accelFactor*this.dir*this.frameWalkSpd*(1.0+this.speedComboRun*(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs?1.0:(this.spdComboKills>=this.get_infos().props.speedComboMaxMobs*0.5?0.5:0.0))+(this.affects[116].length>0?super.getHighestAffectValue(116):0.0)+(this.affects[72].length>0?this.runSpeedOnTrap:0.0)+(this.affects[69].length>0?0.4:0.0)+(this.affects[71].length>0?0.2:0.0)+(this.affects[70].length>0?0.2:0.0)+this.activeSkillsManager.getRunSpeedMul())*(this.affects[0].length>0?0:1)*(this.cd.has("walking")?0.75+0.25*Math.sin(this.walkCycle*0.55):1.0)*(this.cd.has("inDeepWater")?0.6:(this.cd.has("inWater")?0.8:1.0));
+            if (this.cd.has("inWater")) {
                 var levelMap21: LevelMap;
                 if (this._level == null) {
                     levelMap21 = null;
@@ -15346,7 +15346,7 @@ class Hero extends Entity {
                 play4.stack[play4.stack.length - 1].speed = 1.5;
             }
             var cd15: tool.Cooldown = this.cd;
-            cd15._setF(1562378240,0.35 * this.cd.baseFps,false);
+            cd15.setF("forceRunAnim", 0.35 * this.cd.baseFps, false);
             super.disableRepellingForS(0.5, null);
         }
         var flag40: Bool;
@@ -15552,7 +15552,7 @@ class Hero extends Entity {
                                 false;
                             };
                             var flag50: Bool;
-                            if (flag49 && this.ignoreGround == null && !this.cd.fastCheck.exists(1235222528)) {
+                            if (flag49 && this.ignoreGround == null && !this.cd.has("jumpThroughUp")) {
                                 var levelMap33: LevelMap;
                                 if (this._level == null) {
                                     levelMap33 = null;
@@ -15602,7 +15602,7 @@ class Hero extends Entity {
                                         this.spr.get_anim().play("rise", null, null);
                                     }
                                     var cd16: tool.Cooldown = this.cd;
-                                    cd16._setF(1235222528,0.5 * this.cd.baseFps,false);
+                                    cd16.setF("jumpThroughUp", 0.5 * this.cd.baseFps, false);
                                     this._level.lAudio.playEvent(this.edgeClimbSounds[Std.random(this.edgeClimbSounds.length)],0.25,null,null);
                                 }
                             }
@@ -15786,15 +15786,15 @@ class Hero extends Entity {
             var viewport2: Viewport = this._level.viewport;
             viewport2.tiltX+=(tx-viewport2.tiltX)*0.12;
             var cd2: Cooldown = viewport2.cd;
-            cd2._setF(557842432, 0.2 * viewport2.cd.baseFps, true, null);
+            cd2.setF("recentTilt", 0.2 * viewport2.cd.baseFps, true, null);
             var cd21: Cooldown = viewport2.cd;
-            cd21._setF(717225984, 0.2 * viewport2.cd.baseFps, true, null);
+            cd21.setF("recentTiltX", 0.2 * viewport2.cd.baseFps, true, null);
             var viewport3: Viewport = this._level.viewport;
             viewport3.tiltY+=(-ty-viewport3.tiltY)*0.12;
             var cd22: Cooldown = viewport3.cd;
-            cd22._setF(557842432, 0.2 * viewport3.cd.baseFps, true, null);
+            cd22.setF("recentTilt", 0.2 * viewport3.cd.baseFps, true, null);
             var cd23: Cooldown = viewport3.cd;
-            cd23._setF(562036736, 0.2 * viewport3.cd.baseFps, true, null);
+            cd23.setF("recentTiltY", 0.2 * viewport3.cd.baseFps, true, null);
         }
         if (this.controlsLocked() || this.weaponsManager.hasChargingWeapon()) {
             var cd24: tool.Cooldown = this.cd;
@@ -15859,9 +15859,9 @@ class Hero extends Entity {
                     var viewport5: Viewport = this._level.viewport;
                     viewport5.tiltY+=(-1.0-viewport5.tiltY)*0.12;
                     var cd29: Cooldown = viewport5.cd;
-                    cd29._setF(557842432, 0.2 * viewport5.cd.baseFps, true, null);
+                    cd29.setF("recentTilt", 0.2 * viewport5.cd.baseFps, true, null);
                     var cd30: Cooldown = viewport5.cd;
-                    cd30._setF(562036736, 0.2 * viewport5.cd.baseFps, true, null);
+                    cd30.setF("recentTiltY", 0.2 * viewport5.cd.baseFps, true, null);
                 }
             } else {
                 var cd31: tool.Cooldown = this.cd;
@@ -15893,7 +15893,7 @@ class Hero extends Entity {
             }
         }
         if (isToxic) {
-            if (this.cd.fastCheck.exists(10485760)) {
+            if (this.cd.has("inWater")) {
                 if (this.inventory.hasItem("ASP_ToxinLover")) {
                     this.toxinLoverAspect(true);
                 } else {
@@ -15935,7 +15935,7 @@ class Hero extends Entity {
                     }
                 }
             }
-            if (flag58 && this.cd.fastCheck.exists(10485760)) {
+            if (flag58 && this.cd.has("inWater")) {
                 this.setAffectS(75, 99999.0);
             }}
         if (super.getLifeRatio() <= 0.33 && !({var c=this.cd; var rate=this.cd; c._hasSetF(-1807745024,((0.1 + Math.random() * 0.19999999999999998))*rate.baseFps,false);}) && this.visible) {
@@ -15945,7 +15945,7 @@ class Hero extends Entity {
                 this._level.fx.bloodDrop(this, (this.cx + this.xr) * 24.0 + Math.random() * 9.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-20.0 + Math.random() * 30.0));
             }
         }
-        if (!this.cd.fastCheck.exists(1033895936)) {
+        if (!this.cd.has("ignoreVignette")) {
             if(this._level.game.hasCinematic()||!this.visible){
                 var game2: pr.Game = this._level.game;
                 if (ui.Console.ME.flags.exists("noVignette")) {
@@ -15973,7 +15973,7 @@ class Hero extends Entity {
                 }
             } else {
                 var game3: pr.Game = this._level.game;
-                var value22: Float = (this.cd.fastCheck.exists(773849088) ? 0.0 : (this.cd.fastCheck.exists(671088640) ? 0.7 : (super.getLifeRatio() <= 0.2 ? 0.3 : (super.getLifeRatio() <= 0.33 ? 0.2 : 0.0))));
+                var value22: Float = (this.cd.has("lifeFeedback") ? 0.0 : (this.cd.has("damnedVigor") ? 0.7 : (super.getLifeRatio() <= 0.2 ? 0.3 : (super.getLifeRatio() <= 0.33 ? 0.2 : 0.0))));
                 if (ui.Console.ME.flags.exists("noVignette")) {
                     var outlineColor4: h3d.Vector = game3.outlineColor;
                     var value23: Null<Float> = cast 0;
@@ -16426,7 +16426,7 @@ class Hero extends Entity {
             this.tryToShieldRepelGrenades();
         }
         var hasColl3: Bool;
-        if (this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls && !this.cd.fastCheck.exists(264241152)) {
+        if (this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls && !this.cd.has("fatalFalling")) {
             var levelMap37: LevelMap;
             if (this._level == null) {
                 levelMap37 = null;
@@ -16468,17 +16468,17 @@ class Hero extends Entity {
             flag61 = false;
         }
         if (flag61 && !this.mainSkillsManager.canPreventStuckInWall(this.cx, this.cy)) {
-            if (!this.cd.fastCheck.exists(333447168)) {
-                this.cd._setF(333447168,(99999.0)*this.cd.baseFps,false);
-                this.cd._setF(335544320,(0.1)*this.cd.baseFps,false);
+            if (!this.cd.has("inWall")) {
+                this.cd.setF("inWall", (99999.0)*this.cd.baseFps, false);
+                this.cd.setF("inWallTolerance", (0.1)*this.cd.baseFps, false);
             }
-            var stuck:Bool;        if (!this.cd.fastCheck.exists(335544320)) {
+            var stuck:Bool;        if (!this.cd.has("inWallTolerance")) {
                 var cd37: tool.Cooldown = this.cd;
                 var cdBaseFps: Float = this.cd.baseFps;
-                var stuckCheck:Bool;            if (cd37.fastCheck.exists(337641472)) {
+                var stuckCheck:Bool;            if (cd37.has("inWallFix")) {
                     stuckCheck = true;
                 } else {
-                    cd37._setF(337641472, cdBaseFps, false);
+                    cd37.setF("inWallFix", cdBaseFps, false);
                     stuckCheck = false;
                 }
                 stuck=!stuckCheck;
@@ -16489,7 +16489,7 @@ class Hero extends Entity {
                 this.setPosCase(this.lastStablePt.cx, this.lastStablePt.cy, null, null);
             }
         }
-        var moved:Bool;    if (this.cd.fastCheck.exists(333447168)) {
+        var moved:Bool;    if (this.cd.has("inWall")) {
             var levelMap39: LevelMap;
             if (this._level == null) {
                 levelMap39 = null;
@@ -16504,9 +16504,9 @@ class Hero extends Entity {
         }
         if (moved) {
             var cd38: tool.Cooldown = this.cd;
-            cd38._unsetK(333447168);
+            cd38.unset("inWall");
         }
-        if (!this.cd.fastCheck.exists(1589641216)) {
+        if (!this.cd.has("lastHitStun")) {
             var iReturn=1;        this.diminishingReturns[iReturn] = 0;
             this.diminishingReturnsTimers[iReturn] = 0.0;
         }
@@ -16959,7 +16959,7 @@ class Hero extends Entity {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(469762048) && !this.hasAnySpeedBuff() && this.goldCombo > 0) {
+        if (!this.cd.has("comboGold") && !this.hasAnySpeedBuff() && this.goldCombo > 0) {
             this.addMoney(this.goldCombo);
             this.goldCombo = 0;
             var gameHud: HUD = this._level.game.hud;
@@ -16974,7 +16974,7 @@ class Hero extends Entity {
         if (!this._level.game.isGameTimeRunning() || this._level.game.curLevel != null && this._level.game.curLevel.map.infos.group == 3) {
             var cd40: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get30: tool.Cooldown.ToolCdInst = cd40.fastCheck.get(673185792);
+            var get30: tool.Cooldown.ToolCdInst = cd40.fastCheck.get(cd40.key("bloodThirstLock"));
             if (get30 == null || !(frames < get30.frames)) {
                 if (frames <= 0.0 && get30 != null) {
                     if (get30 != null) {
@@ -16987,13 +16987,13 @@ class Hero extends Entity {
                         get30.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(673185792, frames);
-                        cd40.fastCheck.set(673185792, cdInst);
+                        cd40.fastCheck.set(cd40.key("bloodThirstLock"), cdInst);
                         cd40.cdList.push(cdInst);
                     }
                 }
             }
         }
-        if (this._level.game.hasGameplayMod(GameplayMod.BloodThirst) && !this.cd.fastCheck.exists(673185792) && super.getLifeRatio() >= this.modBloodthirstMinLife) {
+        if (this._level.game.hasGameplayMod(GameplayMod.BloodThirst) && !this.cd.has("bloodThirstLock") && super.getLifeRatio() >= this.modBloodthirstMinLife) {
             var levelById: haxe.ds.StringMap<Dynamic> = Data.level.byId;
             var group: Int = (cast levelById.get((this._level==null?null:this._level.map).id) : Rows.LevelRow2).group;
             if (group != 1) {
@@ -17055,14 +17055,14 @@ class Hero extends Entity {
                 a.dmgType = DamageType.DarkMatter;
                 tool.atk.AttackUtils.hit(a, this);
             }
-            if (!this.cd.fastCheck.exists(450887680) && !this._level.game.hasCinematic()) {
+            if (!this.cd.has("recentDarknessReduce") && !this._level.game.hasCinematic()) {
                 this.darknessCounter += 1.0;
             }
         }
         if (this.inventory.hasItem("ASP_ToxinLover")) {
             this.toxinLoverAspect();
         }
-        var desatAmount: Float = (this.cd.fastCheck.exists(671088640) ? 0.8 : 0.0);
+        var desatAmount: Float = (this.cd.has("damnedVigor") ? 0.8 : 0.0);
         this._level.scroller.desatAmount = desatAmount;
         if (this.life > 1 && this.hasPerkCooldownFor(null, "P_DamnedVigor")) {
             this.unsetPerkCooldown(null, "P_DamnedVigor");
@@ -17221,7 +17221,7 @@ class Hero extends Entity {
         super.heal(v);
         if (!wasMax && this.life == this.maxLife) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(765460480);
+            cd2.unset("suddenDeath");
         }
     }
 
@@ -17366,12 +17366,12 @@ class Hero extends Entity {
     }
 
     public function createGrenadeFromAffix(item: tool.InventItem): Void {
-        if (this.cd.fastCheck.exists(1107296256)) {
+        if (this.cd.has("grenadeAffix")) {
             return;
         }
         var inf: Rows.AffixRow = Data.affix.byId.get("Grenade");
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1107296256, cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
+        cd2.setF("grenadeAffix", cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
         var g: en.Grenade = new en.Grenade(this, 3.0);
         g.init();
         g.color = 13674063;
@@ -17379,7 +17379,7 @@ class Hero extends Entity {
                 gSpr.set(null, "alchemyGrenade");
         g.isMinorGrenade = true;
         var gCd: tool.Cooldown = g.cd;
-        gCd._setF(369098752, cast(inf.props.duration, Float) * g.cd.baseFps, false);
+        gCd.setF("gTimer", cast(inf.props.duration, Float) * g.cd.baseFps, false);
         g.triggerOnTouchOpponent = true;
         g.throwClassic(true);
         g.onTrigger = function() {var e: tool.Team.TeamIterator;

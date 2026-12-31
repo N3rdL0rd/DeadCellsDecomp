@@ -24,7 +24,7 @@ class RepeledGrenade extends en.Grenade {
         this.gravity = 0.065 * 0.6;
         this.frict = 0.99;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(369098752, 0.5 * this.cd.baseFps, false);
+        cd2.setF("gTimer", 0.5 * this.cd.baseFps, false);
         super.setPosPixel((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5);
         this._level.fx.repeledGrenade(this);
     }

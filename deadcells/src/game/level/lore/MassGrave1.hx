@@ -44,18 +44,18 @@ class MassGrave1 extends LoreManager {
 
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
-        if (!this.cd._hasSetS(417333248, 0.06, false)) {
+        if (!this.cd.hasSetS("smoke", 0.06, false)) {
             var fx: Fx = this.get_fx();
             fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (3.0 + Math.random() * 3.0)), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         }
         var cd3: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
+        if (cd3.has("flies")) {
             flag = true;
         } else {
             var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
+            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("flies"));
             if (get3 == null || !(frames < get3.frames) || !false) {
                 if (frames <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -69,7 +69,7 @@ class MassGrave1 extends LoreManager {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, frames);
-                        cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
+                        cd3.fastCheck.set(cd3.key("flies"), cdInst);
                         cd3.cdList.push(cdInst);
                     }
                 }

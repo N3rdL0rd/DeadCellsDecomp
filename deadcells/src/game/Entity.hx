@@ -930,7 +930,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var value: Float;
-                    cd2._setF(41943040, cast(forS, Float) * this.cd.baseFps, false);
+                    cd2.setF("stopIntengible", cast(forS, Float) * this.cd.baseFps, false);
                 }
                 this.intengibleShader = new Intengible(noiseTex);
                 (cast this.spr.addShader(this.intengibleShader) : Intengible);
@@ -1072,7 +1072,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             return null;
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(37748736)) {
+        if (this.cd.has("pfReset")) {
             var flag2: Bool;
             if (this._level != null) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -1133,7 +1133,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             flag3 = false;
         }
         if (flag3 || this.distToGroundCase() <= 2.0) {
-            this.cd._setF(37748736, 0.5 * this.cd.baseFps, false);
+            this.cd.setF("pfReset", 0.5 * this.cd.baseFps, false);
             var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
             var groundY: Int = levelMap10.getGroundY(cx4, this.cy);
@@ -1614,9 +1614,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(356515840, 0.3 * this.cd.baseFps, false);
+        cd2.setF("recentDmgPop", 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(272629760, 0.4 * this.cd.baseFps, false);
+        cd3.setF("dmgPop", 0.4 * this.cd.baseFps, false);
         this.dmgIdx++;
         if (this.dmgIdx > 4) {
             this.dmgIdx = 0;
@@ -1626,7 +1626,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function popText(str: String, col: Int): PopText {
         var pop: PopText = new PopText(this, str, col, this.textIdx, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(8388608, 2.0 * this.cd.baseFps, false);
+        cd2.setF("textPop", 2.0 * this.cd.baseFps, false);
         var t: Int = ++this.textIdx;
         if (t > 2) {
             this.textIdx = 0;
@@ -1655,7 +1655,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
-        if (this.lastSay != null && this.lastSay.text == str && this.cd.fastCheck.exists(224395264)) {
+        if (this.lastSay != null && this.lastSay.text == str && this.cd.has("noRepeatSay")) {
             return;
         }
         if (this.lastSay != null) {
@@ -1667,9 +1667,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.lastSay = new Saying(this, str, bgCol, this.speechSfxDeck, null, offsetX, offsetY);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(226492416, (1.4 + str.length * 0.07) * this.cd.baseFps, false);
+        cd2.setF("keepSaying", (1.4 + str.length * 0.07) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(224395264, this.cd.baseFps, false);
+        cd3.setF("noRepeatSay", this.cd.baseFps, false);
     }
 
     public function popError(str: String, col: Null<Int> = 16711680): Bool {
@@ -1679,10 +1679,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 3.0 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(48234496)) {
+        if (cd2.has("popError")) {
             flag = true;
         } else {
-            cd2._setF(48234496, value, false);
+            cd2.setF("popError", value, false);
             flag = false;
         }
         if (!flag) {
@@ -1963,7 +1963,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         dmgToCap = dmgToInflict + a.volleyDmg;
                         addedVolley = true;
                     }
-                    if (!this.cd.fastCheck.exists(419430400) && this.dmgSoftCapMin >= 0.0 && this.dmgSoftCapMax >= 0.0 && !Math.isNaN(this.dmgSoftCapMin) && !Math.isNaN(this.dmgSoftCapMax) && dmgToCap > this.dmgSoftCapMin * this.maxLife) {
+                    if (!this.cd.has("softCapSuspended") && this.dmgSoftCapMin >= 0.0 && this.dmgSoftCapMax >= 0.0 && !Math.isNaN(this.dmgSoftCapMin) && !Math.isNaN(this.dmgSoftCapMax) && dmgToCap > this.dmgSoftCapMin * this.maxLife) {
                         dmgToInflict = this.getCappedFinalDamage(dmgToCap) - (addedVolley ? a.volleyDmg : 0);
                         var life: Int = this.life;
                         inflictedDmg += dmgToInflict < 0 ? 0 : (life < dmgToInflict ? life : dmgToInflict);
@@ -2040,11 +2040,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var gameCd: Cooldown = this._level.game.cd;
             var value: Float = 0.2 * this._level.game.cd.baseFps;
             var flag2: Bool;
-            if (gameCd.fastCheck.exists(92274688)) {
+            if (gameCd.has("critFlash")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                gameCd._setF(92274688, value, true, null);
+                gameCd.setF("critFlash", value, true, null);
                 flag2 = false;
             }
             if (!flag2 && !a.hasTag(28)) {
@@ -2505,7 +2505,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.life <= 0 || this.destroyed || Math.isNaN(t) || t <= 0.0) {
             return;
         }
-        if (x == 88 && this.cd.fastCheck.exists(10485760)) {
+        if (x == 88 && this.cd.has("inWater")) {
             this._level.fx.fireWatered(this);
             return;
         }
@@ -2514,7 +2514,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.setAffectS(90, sec, val, ignoreResist);
             return;
         }
-        var flag: Bool = x == 93 && !this.cd._hasSetF(12582912, 7.0 * this.cd.baseFps, false);
+        var flag: Bool = x == 93 && !this.cd.hasSetF("elecStun", 7.0 * this.cd.baseFps, false);
         if (flag) {
             this.setAffectS(8, 2.0 + Math.random() * 2.0);
         }
@@ -2525,9 +2525,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (x == 28) {
             if (sec > 1.5) {
-                this.cd._setF(14680064, sec * this.cd.baseFps, false);
+                this.cd.setF("longGlobalShield", sec * this.cd.baseFps, false);
             } else {
-                this.cd._unsetK(14680064);
+                this.cd.unset("longGlobalShield");
             }
         }
         var stackingType: AffectStacking = switch (x) {
@@ -3186,10 +3186,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.6 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(6291456)) {
+        if (cd2.has("oilExp")) {
             flag = true;
         } else {
-            cd2._setF(6291456, value, false);
+            cd2.setF("oilExp", value, false);
             flag = false;
         }
         if (flag) {
@@ -3277,7 +3277,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function globalShieldFx(): Void {
-        this._level.fx.globalShield(this, 15305619, 1.0, this.getHighestAffectDurationS(28) <= 1.0 && this.cd.fastCheck.exists(14680064), null);
+        this._level.fx.globalShield(this, 15305619, 1.0, this.getHighestAffectDurationS(28) <= 1.0 && this.cd.has("longGlobalShield"), null);
     }
 
     public function postUpdateIcons(): Void {
@@ -3422,11 +3422,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd2: tool.Cooldown = this.cd;
             var value5: Float = 0.1 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(211812352)) {
+            if (cd2.has("invisDisp")) {
                 flag2 = true;
             } else {
                 var value6: Float;
-                cd2._setF(211812352, value5, false);
+                cd2.setF("invisDisp", value5, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -3441,11 +3441,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd3: tool.Cooldown = this.cd;
             var value7: Float = 0.06 * this.cd.baseFps;
             var flag4: Bool;
-            if (cd3.fastCheck.exists(213909504)) {
+            if (cd3.has("globalShieldFx")) {
                 flag4 = true;
             } else {
                 var value8: Float;
-                cd3._setF(213909504, value7, false);
+                cd3.setF("globalShieldFx", value7, false);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -3461,11 +3461,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var rtMotionClock = this.cd;
             var value9: Float = (0.3 + Math.random() * 0.3) * rtMotionClock.baseFps;
             var flag6: Bool;
-            if (cd4.fastCheck.exists(216006656)) {
+            if (cd4.has("necromancySparkleFx")) {
                 flag6 = true;
             } else {
                 var value10: Float;
-                cd4._setF(216006656, value9, false);
+                cd4.setF("necromancySparkleFx", value9, false);
                 flag6 = false;
             }
             flag5 = !flag6;
@@ -3546,10 +3546,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             spr10.x += this.recoilX;
             var cd2: tool.Cooldown = this.cd;
             var value4: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(207618048)) {
+            if (cd2.has("recoilDecay")) {
                 flag = true;
             } else {
-                cd2._setF(207618048, value4, false);
+                cd2.setF("recoilDecay", value4, false);
                 flag = false;
             }
             if (flag) {
@@ -3561,10 +3561,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             spr11.scaleY = this.sprScaleY + this.hitDistort * 0.1;
             var cd3: tool.Cooldown = this.cd;
             var value5: Float = 0.1 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(209715200)) {
+            if (cd3.has("distortDecay")) {
                 flag2 = true;
             } else {
-                cd3._setF(209715200, value5, false);
+                cd3.setF("distortDecay", value5, false);
                 flag2 = false;
             }
             if (flag2) {
@@ -3820,9 +3820,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function onFatalFallStart(delay: Float = 1.0): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(264241152, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("fatalFalling", 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(266338304, delay * this.cd.baseFps, false);
+        cd3.setF("fatalFallDmg", delay * this.cd.baseFps, false);
     }
 
     public function onFatalFallDamage(): Void {
@@ -3887,7 +3887,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spotK: Int = 12;
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
         }
-        if (flag && !this.cd.fastCheck.exists(264241152)) {
+        if (flag && !this.cd.has("fatalFalling")) {
             this.onFatalFallStart();
         }
     }
@@ -3899,11 +3899,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function onTouchGround(): Void {
-        if (this.cd.fastCheck.exists(268435456)) {
+        if (this.cd.has("landBraking")) {
             this.dx *= 0.15;
             this.bdx *= 0.05;
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(268435456);
+            cd2.unset("landBraking");
         }
         this.dy = this.bdy = 0.0;
     }
@@ -4002,7 +4002,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function getCurFallHeight(): Float {
         var value: Float = (this.cy + this.yr) * 24.0 - this.fallStartY;
-        var value2: Float = (this.cd.fastCheck.exists(270532608) ? 0.5 : 1.0);
+        var value2: Float = (this.cd.has("inDeepWater") ? 0.5 : 1.0);
         return (value < 0.0 ? 0.0 : value) / 24.0 / (cast 6) * value2;
     }
 
@@ -5237,7 +5237,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var value=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (value) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(37748736);
+            cd2.unset("pfReset");
             var levelMap: LevelMap;
             if (this._level == null) {
                 levelMap = null;
@@ -5286,10 +5286,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.lastRoomId = rId;
         }
         this.updatePositionXY();
-        if (this.textIdx > 0 && !this.cd.fastCheck.exists(8388608)) {
+        if (this.textIdx > 0 && !this.cd.has("textPop")) {
             this.textIdx = 0;
         }
-        if (this.dmgIdx > 0 && !this.cd.fastCheck.exists(272629760)) {
+        if (this.dmgIdx > 0 && !this.cd.has("dmgPop")) {
             this.dmgIdx = 0;
         }
         for(i in 0...Entity.maxAffects){
@@ -5298,7 +5298,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var affInfA: Int = affInf.a;
                 switch (affInfA) {
                     case 88:
-                        if(!this.cd._hasSetF(283115520,0.06*this.cd.baseFps,false))this._level.fx.fireAffect(this,this.affects[94].length>0);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(285212672|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(88)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Fire);tool.atk.AttackUtils.hit(atk,this);if(this.affects[94].length>0)this.oilExplosion();}
+                        if(!this.cd.hasSetF("fireFx", 0.06*this.cd.baseFps, false))this._level.fx.fireAffect(this,this.affects[94].length>0);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(285212672|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(88)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Fire);tool.atk.AttackUtils.hit(atk,this);if(this.affects[94].length>0)this.oilExplosion();}
                     case 89:
                         var dps=affInf.val;var tick=0.2;if(!this.cd._hasSetF(278921216|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
                     case 90:
@@ -5311,14 +5311,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var is3: Bool = Std.is(this, en.Hero);
                         if (is3 && (cast this : en.Hero).inventory.hasEquipedAffix("PoisonHeal")) {
                             dps = 0.0;
-                            var cd=this.cd;var cd2=this.cd;var affix: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");if(!cd._hasSetF(274726912,cast(affix.props.coolDown,Float)*cd2.baseFps,false)){var affix2: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");var power=affix2.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
+                            var cd=this.cd;var cd2=this.cd;var affix: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");if(!cd.hasSetF("poisonHeal", cast(affix.props.coolDown,Float)*cd2.baseFps, false)){var affix2: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");var power=affix2.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
                         }
                         var should=dps>0.0&&!this.cd._hasSetF(276824064|(affInf.uniqId&2097151),tick*this.cd.baseFps,false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
                     case 91:
-                        if(!this.cd._hasSetF(287309824,0.06*this.cd.baseFps,false))this._level.fx.shockAffect(this);var dps=affInf.val;var tick=0.3;var range:Float=cast 5;var targets=0;var maxTargets=99999;var canSuperConduct=false;
+                        if(!this.cd.hasSetF("shockFx", 0.06*this.cd.baseFps, false))this._level.fx.shockAffect(this);var dps=affInf.val;var tick=0.3;var range:Float=cast 5;var targets=0;var maxTargets=99999;var canSuperConduct=false;
                         if(!this.cd._hasSetF(289406976|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(91)<1.0){
-                            if(this._level.game.hero.inventory.hasItem("ASP_Superconductor")&&!this.cd.fastCheck.exists(291504128)&&!this.cd.fastCheck.exists(293601280)){
-                                canSuperConduct=true;this.cd._setF(291504128,(cast 3)*this.cd.baseFps,false);
+                            if(this._level.game.hero.inventory.hasItem("ASP_Superconductor")&&!this.cd.has("noSuperConductor")&&!this.cd.has("noSuperConductorOnFirstTick")){
+                                canSuperConduct=true;this.cd.setF("noSuperConductor", (cast 3)*this.cd.baseFps, false);
                             }
                             for(e in this._team.members){
                                 var newRange: Float = range;
@@ -5327,8 +5327,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 }
                                 var dist=if(e==null)99999.0 else {var d2=if(e==null)99999.0 else {var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(e.cx+e.xr);var dy=this.cy+this.yr-ratio*this.hei-(e.cy+e.yr-ratio*e.hei);dx*dx+dy*dy;};Math.sqrt(d2);};
                                 if(newRange<dist || !Std.is(e,en.Mob))continue;
-                                if (canSuperConduct && e != this && !e.cd.fastCheck.exists(291504128)) {
-                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd._setF(293601280,tick*e.cd.baseFps,false);
+                                if (canSuperConduct && e != this && !e.cd.has("noSuperConductor")) {
+                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd.setF("noSuperConductorOnFirstTick", tick*e.cd.baseFps, false);
                                     e.setAffectS(91, ((cast 3) : Float), dps * (1.0 + cast(dmgMult, Float)), null);
                                     targets++;
                                     if (targets >= maxTargets) {
@@ -5341,7 +5341,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 this._level.fx.lightningBoltWhip(midX,midY,(e.cx+e.xr)*24.,(e.cy+e.yr)*24.-e.hei*0.5,Math.random()*2.5,8158428,16770905,true);
                             }}
                     case 93:
-                        if(!this.cd._hasSetF(295698432,0.06*this.cd.baseFps,false))this._level.fx.electricityAffect(this);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(297795584|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
+                        if(!this.cd.hasSetF("electricityFx", 0.06*this.cd.baseFps, false))this._level.fx.electricityAffect(this);var dps=affInf.val;var tick=0.4;if(!this.cd._hasSetF(297795584|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
                     case 102:
                         var inf: Rows.ItemRow2=Data.item.byId.get("RootBomb");var dps=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
                     case 130:
@@ -5354,10 +5354,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd27: tool.Cooldown = this.cd;
             var value2: Float = (cast 1) * this.cd.baseFps;
             var flag2: Bool;
-            if (cd27.fastCheck.exists(301989888)) {
+            if (cd27.has("permanentPoisonTick")) {
                 flag2 = true;
             } else {
-                cd27._setF(301989888, value2, false);
+                cd27.setF("permanentPoisonTick", value2, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -5388,10 +5388,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd28: tool.Cooldown = this.cd;
             var value3: Float = 0.06 * this.cd.baseFps;
             var flag6: Bool;
-            if (cd28.fastCheck.exists(304087040)) {
+            if (cd28.has("fWaterFx")) {
                 flag6 = true;
             } else {
-                cd28._setF(304087040, value3, false);
+                cd28.setF("fWaterFx", value3, false);
                 flag6 = false;
             }
             flag4 = !flag6;
@@ -5409,17 +5409,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var f=cast(inf.props.tick,Float)-frostCount*0.02;var tick=f<0.1?0.1:(f>0.2?0.2:f);
                 var d=Const.scaleHeroValueToTier(inf.props.dps,this._level.game.hero.getRelevantPerkTier(inf.id))*frostCount;
                 var dps=Std.int(d>0.0?d+0.5:(d<0.0?d-0.5:0.));
-                if(!this.cd._hasSetF(306184192,tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Frost);tool.atk.AttackUtils.hit(atk,this);}}
+                if(!this.cd.hasSetF("coldDmgHitTick", tick*this.cd.baseFps, false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps,DamageType.Frost);tool.atk.AttackUtils.hit(atk,this);}}
         }
         var flag7: Bool;
         if (this.affects[94].length > 0) {
             var cd29: tool.Cooldown = this.cd;
             var value4: Float = 0.06 * this.cd.baseFps;
             var flag8: Bool;
-            if (cd29.fastCheck.exists(308281344)) {
+            if (cd29.has("oilFx")) {
                 flag8 = true;
             } else {
-                cd29._setF(308281344, value4, false);
+                cd29.setF("oilFx", value4, false);
                 flag8 = false;
             }
             flag7 = !flag8;
@@ -5464,9 +5464,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             flag10 = false;
         }
-        if (flag10 && !this.cd.fastCheck.exists(264241152)) {
+        if (flag10 && !this.cd.has("fatalFalling")) {
             var cd30: tool.Cooldown = this.cd;
-            cd30._setF(39845888, 0.25 * this.cd.baseFps, false);
+            cd30.setF("onGroundRecent", 0.25 * this.cd.baseFps, false);
             var lastStablePt: tool.CPoint = this.lastStablePt;
             lastStablePt.cx = this.cx;
             lastStablePt.cy = this.cy;
@@ -5476,10 +5476,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cd31: tool.Cooldown = this.cd;
             var value6: Float = 0.06 * this.cd.baseFps;
             var flag13: Bool;
-            if (cd31.fastCheck.exists(310378496)) {
+            if (cd31.has("wetFx")) {
                 flag13 = true;
             } else {
-                cd31._setF(310378496, value6, false);
+                cd31.setF("wetFx", value6, false);
                 flag13 = false;
             }
             flag12 = !flag13;
@@ -5513,7 +5513,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 this.lastWaterY = levelMap8.getWaterSurfaceY(this.cx, this.cy);
                 if ((this.cy + this.yr) * 24.0 >= this.lastWaterY) {
-                    if (!this.cd.fastCheck.exists(10485760)) {
+                    if (!this.cd.has("inWater")) {
                         this.onEnterWater();
                         this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
                     }
@@ -5533,21 +5533,21 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     if (flag5) {
                         var cd32: tool.Cooldown = this.cd;
-                        cd32._setF(270532608, 0.3 * this.cd.baseFps, false);
+                        cd32.setF("inDeepWater", 0.3 * this.cd.baseFps, false);
                     }
                     var cd33: tool.Cooldown = this.cd;
-                    cd33._setF(10485760, 0.3 * this.cd.baseFps, false);
+                    cd33.setF("inWater", 0.3 * this.cd.baseFps, false);
                 }
             }
-            if (this.cd.fastCheck.exists(10485760) && (this.cy + this.yr) * 24.0 < this.lastWaterY) {
+            if (this.cd.has("inWater") && (this.cy + this.yr) * 24.0 < this.lastWaterY) {
                 this.onLeaveWater();
                 var cd34: tool.Cooldown = this.cd;
-                cd34._unsetK(10485760);
+                cd34.unset("inWater");
                 var cd35: tool.Cooldown = this.cd;
-                cd35._unsetK(270532608);
+                cd35.unset("inDeepWater");
                 this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
             }
-            if (this.cd.fastCheck.exists(10485760)) {
+            if (this.cd.has("inWater")) {
                 if (this.affects[88].length > 0) {
                     this._level.fx.fireWatered(this);
                     this.removeAllAffects(88);
@@ -5561,7 +5561,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             flag15 = false;
         }
-        if (flag15 && !this.cd.fastCheck.exists(226492416) && (this.lastAnswer == null || this.lastAnswer.destroyed) && (!this._level.game.hasCinematic() || this.dx + this.bdx != 0.0 || this.dy + this.bdy != 0.0)) {
+        if (flag15 && !this.cd.has("keepSaying") && (this.lastAnswer == null || this.lastAnswer.destroyed) && (!this._level.game.hasCinematic() || this.dx + this.bdx != 0.0 || this.dy + this.bdy != 0.0)) {
             this.closeSay();
         }
         if (this.affects[36].length > 0) {
@@ -5599,10 +5599,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var cd36: tool.Cooldown = this.cd;
                         var value11: Float = 0.06 * this.cd.baseFps;
                         var flag18: Bool;
-                        if (cd36.fastCheck.exists(312475648)) {
+                        if (cd36.has("powerFx")) {
                             flag18 = true;
                         } else {
-                            cd36._setF(312475648, value11, false);
+                            cd36.setF("powerFx", value11, false);
                             flag18 = false;
                         }
                         flag17 = !flag18;
@@ -5619,10 +5619,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var cd37: tool.Cooldown = this.cd;
                         var value12: Float = 0.3 * this.cd.baseFps;
                         var flag20: Bool;
-                        if (cd37.fastCheck.exists(312475648)) {
+                        if (cd37.has("powerFx")) {
                             flag20 = true;
                         } else {
-                            cd37._setF(312475648, value12, false);
+                            cd37.setF("powerFx", value12, false);
                             flag20 = false;
                         }
                         flag19 = !flag20;
@@ -5652,7 +5652,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function disableRepellingForS(d: Float, includeContactAtk: Null<Bool> = false): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(67108864);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("circCollIgnore"));
         if (get2 == null || !(frames < get2.frames)) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -5666,7 +5666,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(67108864, frames);
-                    cd2.fastCheck.set(67108864, cdInst);
+                    cd2.fastCheck.set(cd2.key("circCollIgnore"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -5675,7 +5675,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (cast(includeContactAtk, Bool)) {
             var cd3: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(69206016);
+            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("contactHit"));
             if (get3 == null || !(frames2 < get3.frames)) {
                 if (frames2 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -5689,7 +5689,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     } else {
                         var cdInst2: tool.Cooldown.ToolCdInst;
                         cdInst2 = new tool.Cooldown.ToolCdInst(69206016, frames2);
-                        cd3.fastCheck.set(69206016, cdInst2);
+                        cd3.fastCheck.set(cd3.key("contactHit"), cdInst2);
                         cd3.cdList.push(cdInst2);
                     }
                 }
@@ -5699,10 +5699,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function enableRepelling(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(67108864);
+        cd2.unset("circCollIgnore");
         this.hasRepelling = true;
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(69206016);
+        cd3.unset("contactHit");
     }
 
     public function canApplyRepelling(): Bool {

@@ -449,10 +449,10 @@ class ShopBooth extends en.Interactive {
             this.oldMoney = this._level.game.data.money;
             this.pText.set_textColor((this._level.game.data.money >= this.price ? cast Text.COLORS.get("GO") : cast Text.COLORS.get("LO")));
         }
-        if (!this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("shine", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
         }
-        if (this.item.getUpgradeLevel() > 0 && !this.cd._hasSetF(627048448, 0.03 * this.cd.baseFps, false)) {
+        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetF("upgradeFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.itemUpgradeAura(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 8.0, this.item);
         }
     }
@@ -493,7 +493,7 @@ class ShopBooth extends en.Interactive {
                     itemDrop.init();
                     var itemDropCd: tool.Cooldown;
                     itemDropCd = itemDrop.cd;
-                    itemDropCd._setF(425721856, 99999.0 * itemDrop.cd.baseFps, false);
+                    itemDropCd.setF("useLocked", 99999.0 * itemDrop.cd.baseFps, false);
                     this.mimicManager.itemToEat = itemDrop;
                     this.mimicManager.setItemReward(this.item, (this.item.isHealingOrFlask() ? 2 : 1));
                     this.mimicManager.triggerMimic();
@@ -507,7 +507,7 @@ class ShopBooth extends en.Interactive {
     });
                 }
             } else {
-                if (!this.cd._hasSetF(629145600, this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("tooExpensive", this.cd.baseFps, false)) {
                     super.popError(Lang.t.get("Pas assez d'or !",null), null);
                     this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
                 }
@@ -583,7 +583,7 @@ class ShopBooth extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.item != null && !this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
+        if (this.item != null && !this.cd.hasSetF("patch", this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
     }

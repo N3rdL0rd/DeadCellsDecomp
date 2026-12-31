@@ -122,11 +122,11 @@ class Librarian extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         var value3: Float = 0.01 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(2080374784)) {
+        if (cd2.has("chargeLaserBeam")) {
             flag2 = true;
         } else {
             var frames: Float = Math.ffloor(value3 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2080374784);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("chargeLaserBeam"));
             if (get2 == null || !(frames < get2.frames) || !false) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -139,7 +139,7 @@ class Librarian extends en.Mob {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(2080374784, frames);
-                        cd2.fastCheck.set(2080374784, cdInst);
+                        cd2.fastCheck.set(cd2.key("chargeLaserBeam"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -231,7 +231,7 @@ class Librarian extends en.Mob {
             this.fxPentacle = null;
         }
         this.laserBeamSkill.playReleaseSfx(null, null);
-        this.cd._setF(23068672, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("laserBeam", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugArea(this.laserBeamArea, 16711680);
         }
@@ -1159,7 +1159,7 @@ class Librarian extends en.Mob {
                 }
                 return;
             }
-            if (!this.cd.fastCheck.exists(23068672)) {
+            if (!this.cd.has("laserBeam")) {
                 if (this.affects[8].length <= 0) {
                     if (this.affects[23].length <= 0) {
                         super.lookAt(this.aTarget);
@@ -1239,7 +1239,7 @@ class Librarian extends en.Mob {
             var n: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
             var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
             fxLaserBeam3.alpha = alpha2 + (n - fxLaserBeamAlpha) / 10.0;
-            if (this.cd.fastCheck.exists(23068672) && !this.cd._hasSetF(2082471936, 0.03 * this.cd.baseFps, false)) {
+            if (this.cd.has("laserBeam") && !this.cd.hasSetF("tickLaser", 0.03 * this.cd.baseFps, false)) {
                 var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
                 var value: Float;

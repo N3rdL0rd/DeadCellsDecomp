@@ -116,7 +116,7 @@ class Shield extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -248,9 +248,9 @@ class Shield extends en.Mob {
         if (!flag) {
             return;
         }
-        this.cd._setF(1170210816, 0.5 * this.cd.baseFps, false);
+        this.cd.setF("dashing", 0.5 * this.cd.baseFps, false);
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), 0.0, 3.0, false);
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1170210816);
+        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
         this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + cast(inf.props.duration, Float));
         atk.playReleaseSfx(null, null);
         return;
@@ -279,7 +279,7 @@ class Shield extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
             if (!a.hasTag(18) && (a.source == null || !Std.is(a.source, en.Hero) || a.carrier != null || a.hasTag(14) || a.hasTag(29)) || a.hasTag(22)) {
@@ -312,12 +312,12 @@ class Shield extends en.Mob {
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
+        cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
     }
 
     public override function onStep(): Void {
         super.onStep();
-        if (this.cd.fastCheck.exists(1170210816) && super.canApplyRepelling()) {
+        if (this.cd.has("dashing") && super.canApplyRepelling()) {
             if (this.affects[8].length <= 0) {
                 for (e in this._level.entities) {
                     if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower) || Std.is(e, en.Active)) && e._team != this._team) {
@@ -341,7 +341,7 @@ class Shield extends en.Mob {
                                 super.bump(-this.dir * 0.1, -0.2, null);
                                 var cd2: tool.Cooldown;
                                 cd2 = this.cd;
-                                cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
+                                cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
                                 e.cancelVelocities();
                                 var value4: Float;
                                 value4 = this.dir * 0.6;
@@ -355,7 +355,7 @@ class Shield extends en.Mob {
                                 }
                                 var cd3: tool.Cooldown;
                                 cd3 = this.cd;
-                                cd3._unsetK(1170210816);
+                                cd3.unset("dashing");
                             }
                         }
                     }
@@ -369,7 +369,7 @@ class Shield extends en.Mob {
         super.fixedUpdate();
         var dir: Int = (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab ? this.dir : -this.dir);
         this.shieldDir = dir;
-        if (this.cd.fastCheck.exists(1170210816)) {
+        if (this.cd.has("dashing")) {
             this._level.fx.tailLine(this, 16711680, 1.0, 2.0, null);
         }
     }
@@ -433,7 +433,7 @@ class Shield extends en.Mob {
                         }
                         var d: Int;
                         d = Std.int(value2);
-                        if (d < minDist && !this.cd._hasSetF(2136997888, 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
+                        if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             var mvWalk: tool.mv.MobWalk;
                             mvWalk = super.get_mvWalk();
                             var aTarget2: Entity;
@@ -476,10 +476,10 @@ class Shield extends en.Mob {
                         var value8: Float;
                         value8 = 1.2 * this.cd.baseFps;
                         var flag2: Bool;
-                        if (cd3.fastCheck.exists(2136997888)) {
+                        if (cd3.has("backDash")) {
                             flag2 = true;
                         } else {
-                            cd3._setF(2136997888, value8, false);
+                            cd3.setF("backDash", value8, false);
                             flag2 = false;
                         }
                         if (!flag2 && !super.hasSkillCharging()) {

@@ -56,7 +56,7 @@ class Hook extends Power {
         this.hasReachedSomething = true;
         if (e.getDiminishingFactor(20, 4, 8, null) > 0.0) {
             var stunDuration: Float = 0.2 * e.getDiminishingFactor(37, 1, 3, null);
-            e.cd._setF(1717567488, stunDuration * e.cd.baseFps, false);
+            e.cd.setF("skillHooked", stunDuration * e.cd.baseFps, false);
             e.cancelVelocities();
             e.bump((chain.dir * 0.2), 0.0, null);
             if (this.item == null) {
@@ -77,7 +77,7 @@ class Hook extends Power {
             }
             cd3._setF(-1977614336, cast(item11.props.castTime, Float) * cd4.baseFps, false);
         } else {
-            chain.cd._setF(637534208, 0.1 * chain.cd.baseFps, true, null);
+            chain.cd.setF("maintaining", 0.1 * chain.cd.baseFps, true, null);
         }
         var tier: Int = this.owner.getRelevantTierFor(this.item);
         if (this.item == null) {

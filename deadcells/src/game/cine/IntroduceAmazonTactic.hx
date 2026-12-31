@@ -109,7 +109,7 @@ class IntroduceAmazonTactic extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var servanteCd: tool.Cooldown = this.servante.cd;
-        servanteCd._setF(1040187392, 2.0 * this.servante.cd.baseFps, false);
+        servanteCd.setF("prepareTeleJump", 2.0 * this.servante.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function() {
         var viewport: Viewport = this.hero._level.viewport;

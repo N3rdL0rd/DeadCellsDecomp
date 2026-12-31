@@ -41,12 +41,12 @@ class MagicBowArrow extends en.Bullet {
             this.currAng = Math.atan2(this.dy, this.dx);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1419771904);
+        cd2.unset("disabledTracking");
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.spr.groupName == "magicArrow" || this.cd.fastCheck.exists(1419771904)) {
+        if (this.spr.groupName == "magicArrow" || this.cd.has("disabledTracking")) {
             return;
         }
         if (!this.distanceCheckPassed) {
@@ -647,7 +647,7 @@ class MagicBowArrow extends en.Bullet {
 
     public function disableTracking(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1419771904, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("disabledTracking", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

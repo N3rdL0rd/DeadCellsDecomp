@@ -15,7 +15,7 @@ class MobWalkBounce extends tool.mv.MobWalk {
         if ((value < 0.0 ? -value : value) < cast(this.inf.props.distance, Float)) {
             super.updateWalk();
         } else {
-            if (!this.parent.cd.fastCheck.exists(1686110208) && !this.parent.cd.fastCheck.exists(-1537212416)) {
+            if (!this.parent.cd.has("stepIdle") && !this.parent.cd.fastCheck.exists(-1537212416)) {
                 var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
                 parentCd._setF(-1537212416, (15 + Std.random(3)), false);
@@ -31,10 +31,10 @@ class MobWalkBounce extends tool.mv.MobWalk {
                     targetCx = this.parent.cx + offsetCx;
                     var parentCd2: tool.Cooldown;
                     parentCd2 = this.parent.cd;
-                    parentCd2._setF(1736441856, cast(this.inf.props.delay, Float) * this.parent.cd.baseFps, false);
+                    parentCd2.setF("walkBouncePrepare", cast(this.inf.props.delay, Float) * this.parent.cd.baseFps, false);
                     var parentCd3: tool.Cooldown;
                     parentCd3 = this.parent.cd;
-                    parentCd3._setF(715128832, 99999.0 * this.parent.cd.baseFps, false);
+                    parentCd3.setF("walkBounceJumping", 99999.0 * this.parent.cd.baseFps, false);
                     this.parent.delayer.addS(null, () -> {
         this.hJumpTo(targetCx * 24.0, cast(this.inf.props.height, Float), cast(this.inf.props.speed, Float));
         var parent2: Entity = this.parent;
@@ -50,6 +50,6 @@ class MobWalkBounce extends tool.mv.MobWalk {
     public override function cancelJump(): Void {
         super.cancelJump();
         var parentCd: tool.Cooldown = this.parent.cd;
-        parentCd._unsetK(715128832);
+        parentCd.unset("walkBounceJumping");
     }
 }

@@ -159,7 +159,7 @@ class FlyingShooter extends en.Mob {
         super.onDamage(a);
         if (a.source != null && Std.is(a.source, en.Hero)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(2139095040);
+            cd2.unset("autoChange");
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -183,7 +183,7 @@ class FlyingShooter extends en.Mob {
     public override function behaviourAi(): Void {
         var flag: Bool;
         if (!super.isUnconscious() && this.aTarget != null) {
-            if (this.cd.fastCheck.exists(2139095040)) {
+            if (this.cd.has("autoChange")) {
                 var targetPt2: tool.FPoint = this.targetPt;
                 var aTarget3: Entity = this.aTarget;
                 var value: Float;
@@ -222,7 +222,7 @@ class FlyingShooter extends en.Mob {
                     }
                     flag2 = value6 / 24.0 >= 12.0;
                 }
-                flag = flag2 && !this.cd.fastCheck.exists(2141192192);
+                flag = flag2 && !this.cd.has("targetLock");
             } else {
                 flag = true;
             }
@@ -231,10 +231,10 @@ class FlyingShooter extends en.Mob {
         }
         if (flag) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2139095040, 5.0 * this.cd.baseFps, false);
+            cd2.setF("autoChange", 5.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
-            cd3._setF(2141192192, (1.0 + Math.random()) * checkedCooldown.baseFps, false);
+            cd3.setF("targetLock", (1.0 + Math.random()) * checkedCooldown.baseFps, false);
             var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.aTarget.cx, this.aTarget.cy, 12);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {

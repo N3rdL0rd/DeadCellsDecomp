@@ -23,7 +23,7 @@ class DookuMagmaBall extends en.Bullet {
     public override function init(): Void {
         super.init();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1684013056, 0.1 * this.cd.baseFps, false);
+        cd2.setF("noTouch", 0.1 * this.cd.baseFps, false);
         super.disableOutline();
     }
 
@@ -51,7 +51,7 @@ class DookuMagmaBall extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        if (this.cd.fastCheck.exists(1684013056)) {
+        if (this.cd.has("noTouch")) {
             return;
         }
         super.onTouchValidTarget(e);

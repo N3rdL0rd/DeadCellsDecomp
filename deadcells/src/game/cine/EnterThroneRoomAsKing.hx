@@ -202,7 +202,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(536870912, 0.7 * this.cd.baseFps, true, null);
+        arg0Cd.setF("walking", 0.7 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
@@ -236,7 +236,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
                     cd2.fastCheck.remove(getCdObject2.k);
                 }
             } else {
-                cd2.fastCheck.set(541065216, true);
+                cd2.fastCheck.set(libs.Cooldown.getKey("runningShield"), true);
                 if (getCdObject2 != null) {
                     getCdObject2.frames = frames;
                 } else {
@@ -303,7 +303,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(545259520, 0.4 * this.cd.baseFps, true, null);
+        arg0Cd.setF("heroRolling", 0.4 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var reverse: AnimManager = this.hero.spr.get_anim().play("rolling", null, null).reverse();
@@ -323,7 +323,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(549453824, 0.5 * this.cd.baseFps, true, null);
+        arg0Cd.setF("heroSliding", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
@@ -338,7 +338,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function() {
         var cdInst2: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(553648128, this.cd.baseFps, true, null);
+        arg0Cd.setF("comingBack", this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
@@ -374,7 +374,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(157286400);
+        bossCd.unset("introWait");
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -384,7 +384,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
     public override function update(): Void {
         super.update();
         var animFrame: Int;
-        if (this.cd.fastCheck.exists(536870912)) {
+        if (this.cd.has("walking")) {
             this.boss.dx = 0.1 * this.boss.dir;
             var anim: AnimManager = this.boss.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
@@ -400,7 +400,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_step, null, null, null);
             }
         }
-        if (this.cd.fastCheck.exists(541065216)) {
+        if (this.cd.has("runningShield")) {
             this.boss.dx = 0.6 * this.boss.dir;
             var anim2: AnimManager = this.boss.spr.get_anim();
             if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
@@ -416,15 +416,15 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_step, null, null, null);
             }
         }
-        if (this.cd.fastCheck.exists(545259520)) {
-            var value: Float = 0.25 + 0.75 * this.cd._getRatio(545259520);
+        if (this.cd.has("heroRolling")) {
+            var value: Float = 0.25 + 0.75 * this.cd._getRatio(libs.Cooldown.getKey("heroRolling"));
             this.hero.dx = -2.3 * value;
         }
-        if (this.cd.fastCheck.exists(549453824)) {
-            var value2: Float = 0.3 + 0.7 * this.cd._getRatio(549453824);
+        if (this.cd.has("heroSliding")) {
+            var value2: Float = 0.3 + 0.7 * this.cd._getRatio(libs.Cooldown.getKey("heroSliding"));
             this.hero.dx = -0.5 * value2;
         }
-        if (this.cd.fastCheck.exists(553648128)) {
+        if (this.cd.has("comingBack")) {
             this.hero.dx = 0.4;
             if (!this.forceFieldsClosed && this.hero.cx > 38) {
                 for (e in this.forceFields) {

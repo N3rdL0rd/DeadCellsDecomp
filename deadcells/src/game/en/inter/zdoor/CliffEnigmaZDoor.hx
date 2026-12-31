@@ -48,7 +48,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     public override function initGfx(): Void {
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(918552576, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("shineFx", 99999.0 * this.cd.baseFps, false);
         if (this.hsFront != null) {
             var hsFront: HSprite = this.hsFront;
             if (hsFront != null && hsFront.parent != null) {

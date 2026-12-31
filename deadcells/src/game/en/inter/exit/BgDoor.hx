@@ -497,9 +497,9 @@ class BgDoor extends en.inter.Exit {
         } else {
             flag = false;
         }
-        if (flag && this.cd.fastCheck.exists(901775360)) {
+        if (flag && this.cd.has("closeOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(901775360);
+            cd2.unset("closeOnce");
             this.open();
         }
     }

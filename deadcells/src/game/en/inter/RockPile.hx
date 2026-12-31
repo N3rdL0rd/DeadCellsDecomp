@@ -107,7 +107,7 @@ class RockPile extends en.Interactive {
 
     public function shakeForS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1163919360, t * this.cd.baseFps, false);
+        cd2.setF("pileShake", t * this.cd.baseFps, false);
     }
 
     public function explode(): Void {
@@ -145,23 +145,23 @@ class RockPile extends en.Interactive {
         eE2 = e.e;
         eE2.y = e.y;
         e.e.set_visible(this.visible);
-        if (this.cd.fastCheck.exists(1163919360)) {
+        if (this.cd.has("pileShake")) {
             var eE3: HSprite;
             eE3 = e.e;
             var value: Float;
-            value = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(1163919360);
+            value = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
             eE3.x = value;
             var eE4: HSprite;
             eE4 = e.e;
             var value2: Float;
-            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(1163919360);
+            value2 = eE4.y + Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
             eE4.y = value2;
         }
         i++;
     }
-    if (this.cd.fastCheck.exists(1163919360)) {
+    if (this.cd.has("pileShake")) {
         var spr3: HSprite = this.spr;
-        var value: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(1163919360);
+        var value: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(this.cd.key("pileShake"));
         spr3.x = value;
     }
 }

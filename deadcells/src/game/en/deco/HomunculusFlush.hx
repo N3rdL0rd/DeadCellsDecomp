@@ -137,16 +137,16 @@ class HomunculusFlush extends en.Deco {
             emit.hei = ewid;
         }
         this.emit.onUpdate = function() {
-        if (!this.emit.cd.fastCheck.exists(465567744)) {
+        if (!this.emit.cd.has("drips")) {
             var emitCd2: Cooldown = this.emit.cd;
             var emitCd: Cooldown = this.emit.cd;
-            emitCd2._setF(465567744, (0.2 + Math.random() * 1.8) * emitCd.baseFps, true, null);
+            emitCd2.setF("drips", (0.2 + Math.random() * 1.8) * emitCd.baseFps, true, null);
             this._level.fx.drips(this.emit.x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.emit.y, 1 + Std.random(4), (Std.random(3) == 0 ? 13144360 : 6849710), null, null);
         }
     };
         this.emit.activeCond = function(): Bool {
         if (!this.isOutOfGame) {
-            return this.cd.fastCheck.exists(721420288);
+            return this.cd.has("active");
         }
         return false;
     };
@@ -208,7 +208,7 @@ class HomunculusFlush extends en.Deco {
             if (flag) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(721420288, this.cd.baseFps, false);
+                cd2.setF("active", this.cd.baseFps, false);
                 break;
             }
         }
@@ -240,11 +240,11 @@ class HomunculusFlush extends en.Deco {
             if (n3 == n4) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(721420288, this.cd.baseFps, false);
+                cd3.setF("active", this.cd.baseFps, false);
                 break;
             }
         }
-        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(893386752, (1.0 + Math.random() * 3.0), false)) {
+        if (this.cd.has("active") && !this.cd.hasSetS("part", (1.0 + Math.random() * 3.0), false)) {
             var i: Int = 0;
             var n5: Int = 1 + Std.random(2);
             while (i < n5) {
@@ -282,7 +282,7 @@ class HomunculusFlush extends en.Deco {
                 var fastCheck: haxe.ds.IntMap<Dynamic>;
                 fastCheck = e2Cd.fastCheck;
                 var get5: Dynamic;
-                get5 = e2Cd.fastCheck.get(132120576);
+                get5 = e2Cd.fastCheck.get(e2Cd.key("alive"));
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = get5;
                 if (get2 == null || !(frames < get2.frames) || !false) {
@@ -298,7 +298,7 @@ class HomunculusFlush extends en.Deco {
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
-                            e2Cd.fastCheck.set(132120576, cdInst);
+                            e2Cd.fastCheck.set(e2Cd.key("alive"), cdInst);
                             e2Cd.cdList.push(cdInst);
                         }
                     }

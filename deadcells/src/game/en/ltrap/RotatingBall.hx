@@ -258,7 +258,7 @@ class RotatingBall extends en.LevelTrap {
             var value3: Float = (e.cx + e.xr) * 24.0;
             var value4: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e.radius >= value5 && !e.cd._hasSetF(926941184, (cast 1) * e.cd.baseFps, false)) {
+            if (this.bRadius + e.radius >= value5 && !e.cd.hasSetF("ballHit", (cast 1) * e.cd.baseFps, false)) {
                 var values: Array<Float> = [15.0];
                 var rand: libs.Rand = null;
                 var value6: Float;
@@ -305,8 +305,8 @@ class RotatingBall extends en.LevelTrap {
                     e.bump(dir * 0.35, -0.15, null);
                     if (Std.is(e, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
-                        this.cd._setF(931135488, this.cd.baseFps, false);
-                        if (!this.cd._hasSetF(1000341504, 99999.0 * this.cd.baseFps, false) && Main.ME != null && Main.ME.options.noBlood == false) {
+                        this.cd.setF("bloodTail", this.cd.baseFps, false);
+                        if (!this.cd.hasSetF("blood", 99999.0 * this.cd.baseFps, false) && Main.ME != null && Main.ME.options.noBlood == false) {
                             this.setBloodSprite();
                         }
                     }
@@ -362,7 +362,7 @@ class RotatingBall extends en.LevelTrap {
         var ball4: HSprite = this.ball;
         var rotation: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
         ball4.rotation = rotation;
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(931135488), 0.4, null);
+        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail"), 0.4, null);
     }
 
     public override function _isOnScreen(): Bool {

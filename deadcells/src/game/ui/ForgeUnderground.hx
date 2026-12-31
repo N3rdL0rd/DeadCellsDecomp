@@ -70,7 +70,7 @@ class ForgeUnderground extends Process {
         this.choices = ([] : Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
@@ -885,9 +885,9 @@ class ForgeUnderground extends Process {
     public function onValidate(): Void {
         if (!this.choices[this.currentIdx].canBeUsed()) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, cast 1);
-            if (!this.cd.fastCheck.exists(75497472)) {
+            if (!this.cd.has("nopeEffect")) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
-                this.cd._setF(75497472, 0.4 * this.cd.baseFps, true, function(): Float {
+                this.cd.setF("nopeEffect", 0.4 * this.cd.baseFps, true, function(): Float {
         var f2: FlowBox = this.choices[this.currentIdx].f;
         var arg0CBaseX: Float = this.cBaseX;
         f2.x = arg0CBaseX;
@@ -1105,7 +1105,7 @@ class ForgeUnderground extends Process {
 
     public override function update(): Void {
         super.update();
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var flag: Bool;
             if (this.choices.length != 0) {
                 var fn: Array<{ var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); }>;
@@ -1126,7 +1126,7 @@ class ForgeUnderground extends Process {
                     controller5 = this.controller;
                     var rtInputAction1100: Int = 12;
                     var isDownDir: Bool = controller5.isDownDir(12);
-                    isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                    isPressedDir = isDownDir && !this.cd.has("moveLock");
                 } else {
                     var controller6: tool.Controller.ControllerAccess;
                     controller6 = this.controller;
@@ -1169,8 +1169,8 @@ class ForgeUnderground extends Process {
                     }
                     var cdRecv1 = this.cd;
                     var cdFps1 = this.cd;
-                    cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                    this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                    cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                    this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var isPressedDir2: Bool;
                 if (!this.currentIsFirst()) {
@@ -1178,7 +1178,7 @@ class ForgeUnderground extends Process {
                     controller7 = this.controller;
                     var rtInputAction7953: Int = 10;
                     var isDownDir2: Bool = controller7.isDownDir(10);
-                    isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                    isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
                 } else {
                     var controller8: tool.Controller.ControllerAccess;
                     controller8 = this.controller;
@@ -1221,8 +1221,8 @@ class ForgeUnderground extends Process {
                     }
                     var cdRecv2 = this.cd;
                     var cdFps2 = this.cd;
-                    cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                    this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                    cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                    this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
@@ -1376,7 +1376,7 @@ class ForgeUnderground extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(75497472)) {
+        if (this.cd.has("nopeEffect")) {
             var f2: FlowBox = this.choices[this.currentIdx].f;
             var x: Float = this.cBaseX + Math.cos(this.ftime / 1.25) * 10.0;
             f2.x = x;

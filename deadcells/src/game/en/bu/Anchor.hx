@@ -352,11 +352,11 @@ class Anchor extends en.Bullet {
     }
 
     public override function block(byEntity: Bool): Void {
-        if (this.destroyed || this.cd.fastCheck.exists(375390208)) {
+        if (this.destroyed || this.cd.has("blockDone")) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(375390208, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("blockDone", 99999.0 * this.cd.baseFps, false);
         super.playBlockSound();
         this.hasBeenBlocked = true;
     }

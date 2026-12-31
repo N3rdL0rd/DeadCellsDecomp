@@ -110,7 +110,7 @@ class ReplaceItem extends Process {
         this.liInter.onClick = function(e: hxd.Event) {
         if (!this.closing) {
             this.select(this.liDesc, true);
-            if (!this.cd.fastCheck.exists(33554432)) {
+            if (!this.cd.has("lock")) {
                 this.onValidate();
             }
         }
@@ -124,7 +124,7 @@ class ReplaceItem extends Process {
         this.riInter.onClick = function(e: hxd.Event) {
         if (!this.closing) {
             this.select(this.riDesc, true);
-            if (!this.cd.fastCheck.exists(33554432)) {
+            if (!this.cd.has("lock")) {
                 this.onValidate();
             }
         }
@@ -305,7 +305,7 @@ class ReplaceItem extends Process {
     }
 
     public function onValidate(): Void {
-        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
         this.select(this.curDesc, true);
         this.item.posID = this.curDesc.ii.posID;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
@@ -314,7 +314,7 @@ class ReplaceItem extends Process {
         pr.Game.ME.hero.onEquipedItemsChange(true);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
-        this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -334,7 +334,7 @@ class ReplaceItem extends Process {
         var layoutKey: String;
         var liDesc: NewItemDesc;
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.3 * this.cd.baseFps, true, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
         var xLeft: Float = this.liDesc.x;
         var xRight: Float = this.riDesc.x;
@@ -487,7 +487,7 @@ class ReplaceItem extends Process {
             return;
         }
         var cd2: Cooldown = this.cd;
-        cd2._setF(197132288, ReplaceItem.tArrow * this.cd.baseFps, true, null);
+        cd2.setF("arrow", ReplaceItem.tArrow * this.cd.baseFps, true, null);
         var m: Int = 15;
         var arrowDown: HSprite = this.arrowDown;
         arrowDown.x = this.curDesc.x + this.curDesc.wid * 0.5;
@@ -509,10 +509,10 @@ class ReplaceItem extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.5 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(201326592)) {
+        if (cd2.has("noValidationFeedback")) {
             flag = true;
         } else {
-            cd2._setF(201326592, value, true, null);
+            cd2.setF("noValidationFeedback", value, true, null);
             flag = false;
         }
         if (flag) {
@@ -782,7 +782,7 @@ class ReplaceItem extends Process {
         var fn15: ((Dynamic) -> Void);
         var fn16: ((Float) -> Void);
         super.update();
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             var isDown: Bool = controller7.isDown(27);
             var isDown2: Bool;
@@ -1046,7 +1046,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd2: Cooldown = this.cd;
-                                cd2._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+                                cd2.setF("lock", 0.3 * this.cd.baseFps, true, null);
                                 var tw2: Tweenie = this.tw;
                                 tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                                 var tw3: Tweenie = this.tw;
@@ -1073,7 +1073,7 @@ class ReplaceItem extends Process {
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd3: Cooldown = this.cd;
-                                cd3._setF(33554432, 0.3 * this.cd.baseFps, true, null);
+                                cd3.setF("lock", 0.3 * this.cd.baseFps, true, null);
                                 var tw4: Tweenie = this.tw;
                                 tw4.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
                                 var tw5: Tweenie = this.tw;
@@ -1095,7 +1095,7 @@ class ReplaceItem extends Process {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(197132288)) {
+        if (!this.cd.has("arrow")) {
             this.showArrow();
         }
     }

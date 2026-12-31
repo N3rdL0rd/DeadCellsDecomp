@@ -23,7 +23,7 @@ class SoulOrb extends Entity {
         this.angOffset = offset;
         super.disableAllPhysics(true);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(757071872, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("initPos", 99999.0 * this.cd.baseFps, false);
     }
 
     public function get_parentDeath(): en.mob.boss.death.Death {
@@ -90,7 +90,7 @@ class SoulOrb extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1604321280)) {
+        if (this.cd.has("initAnim")) {
             return;
         }
         var curAng: Float = pr.Game.ME.ftime * this.speed + this.angOffset;

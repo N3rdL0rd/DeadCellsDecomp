@@ -642,11 +642,11 @@ class Spiker extends en.Mob {
         var value: Bool;
         var arg0Cd: tool.Cooldown = this.cd;
         var value2: Float = 0.06 * this.cd.baseFps;
-        if (arg0Cd.fastCheck.exists(473956352)) {
+        if (arg0Cd.has("landFx")) {
             value = true;
         } else {
             var frames: Float = Math.ffloor(value2 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(473956352);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("landFx"));
             if (get2 == null || !(frames < get2.frames) || !false) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -659,7 +659,7 @@ class Spiker extends en.Mob {
                         get2.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, frames);
-                        arg0Cd.fastCheck.set(473956352, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("landFx"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }

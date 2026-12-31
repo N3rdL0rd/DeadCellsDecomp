@@ -101,7 +101,7 @@ class ShopMimicManager extends Entity {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_shopmimic_transform, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
                 var e2Cd: tool.Cooldown;
                 e2Cd = e.cd;
-                e2Cd._setF(616562688, 99999.0 * e.cd.baseFps, false);
+                e2Cd.setF("merchantMimicTransformation", 99999.0 * e.cd.baseFps, false);
                 this._level.fx.attackAnnounceFree(e.cx * 24, e.cy * 24, null);
                 this._level.fx.dispShockWave(e.cx * 24, e.cy * 24, 36.0, cast 1, 0.15);
                 this.delayer.addS(null, () -> {

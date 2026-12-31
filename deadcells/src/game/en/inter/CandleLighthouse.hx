@@ -72,7 +72,7 @@ class CandleLighthouse extends en.Interactive {
             super.bump(0.1, 0.0, null);
             Boot.ME.slowMo(1.0, 0.3, null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1149239296, 0.5 * this.cd.baseFps, false);
+            cd2.setF("fireStart", 0.5 * this.cd.baseFps, false);
         }
     }
 

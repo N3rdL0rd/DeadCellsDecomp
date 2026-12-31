@@ -606,7 +606,7 @@ class HiddenTrigger extends en.Interactive {
                                     } else {
                                         if (e.customId == "hole") {
                                             var e1Cd: tool.Cooldown = e.cd;
-                                            var get2: Dynamic = e1Cd.fastCheck.get(811597824);
+                                            var get2: Dynamic = e1Cd.fastCheck.get(e1Cd.key("autoUse"));
                                             var get4: tool.Cooldown.ToolCdInst = get2;
                                             if (get4 != null) {
                                                 e1Cd.cdList.remove(get4);
@@ -614,7 +614,7 @@ class HiddenTrigger extends en.Interactive {
                                                 e1Cd.fastCheck.remove(get4.k);
                                             }
                                             var e1Cd2: tool.Cooldown = e.cd;
-                                            var get3: Dynamic = e1Cd2.fastCheck.get(813694976);
+                                            var get3: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("noTip"));
                                             var get5: tool.Cooldown.ToolCdInst = get3;
                                             if (get5 != null) {
                                                 e1Cd2.cdList.remove(get5);

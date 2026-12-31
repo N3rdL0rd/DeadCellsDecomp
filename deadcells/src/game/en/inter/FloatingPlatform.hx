@@ -428,7 +428,7 @@ class FloatingPlatform extends en.Interactive {
             e.cy = this.get_floorY() - 1;
             e.yr = this.yr;
         }
-        if (this.cy != this.attractPoint.cy && !this.cd.fastCheck.exists(786432000)) {
+        if (this.cy != this.attractPoint.cy && !this.cd.has("waitToMove")) {
             var value2: Float = this.cx + this.xr;
             var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
             var value4: Float = this.attractPoint.cx + 0.5;

@@ -214,9 +214,9 @@ class EnterDookuBossRoom {
         var tw3: Tweenie = viewport.tw;
         tw3.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._setF(1031798784, 5.0 * this.boss.cd.baseFps, false);
+        bossCd.setF("taunt", 5.0 * this.boss.cd.baseFps, false);
         var bossCd2: tool.Cooldown = this.boss.cd;
-        bossCd2._unsetK(180355072);
+        bossCd2.unset("waitTime");
         var boss5: en.mob.Boss = this.boss;
         if (boss5.onDirChange != null && boss5.dir != 1) {
             boss5.onDirChange(1);

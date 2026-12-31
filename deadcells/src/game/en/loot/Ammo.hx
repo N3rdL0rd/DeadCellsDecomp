@@ -205,7 +205,7 @@ class Ammo extends en.Loot {
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         this.snappedEnt = e;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(958398464, (cast 12) * this.cd.baseFps, false);
+        cd2.setF("snapMaintain", (cast 12) * this.cd.baseFps, false);
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         this._level.scroller.addChildAt(this.spr, Const.DP_ROOM_BACK);
         super.disableAllPhysics();
@@ -340,7 +340,7 @@ class Ammo extends en.Loot {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1889533952);
+        cd2.unset("locateTip");
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
@@ -413,7 +413,7 @@ class Ammo extends en.Loot {
                 if (flag && ({
                     var ownerCd: tool.Cooldown = this.cd;
                     var ownerCd2: tool.Cooldown = this.cd;
-                    !ownerCd._hasSetF(413138944, (0.1 + Math.random() * 0.1) * ownerCd2.baseFps, false);
+                    !ownerCd.hasSetF("shake", (0.1 + Math.random() * 0.1) * ownerCd2.baseFps, false);
                 })) {
                     this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
                     this.shakeRotSpd = 0.07;
@@ -516,7 +516,7 @@ class Ammo extends en.Loot {
         }
         if (this.snappedEnt != null) {
             var snappedEnt2: Entity = this.snappedEnt;
-            flag = snappedEnt2.life <= 0 || snappedEnt2.destroyed || !this.cd.fastCheck.exists(958398464);
+            flag = snappedEnt2.life <= 0 || snappedEnt2.destroyed || !this.cd.has("snapMaintain");
         } else {
             flag = false;
         }

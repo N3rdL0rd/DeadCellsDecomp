@@ -62,7 +62,7 @@ class CupidityDagger extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, super.get_curSkillInf().canCrit && this.owner.cd.fastCheck.exists(1306525696));
+        atk.setTag(2, super.get_curSkillInf().canCrit && this.owner.cd.has("goldDaggerCrit"));
         tool.atk.AttackUtils.hit(atk, e);
         e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
         if (super.isLastCycle()) {
@@ -75,7 +75,7 @@ class CupidityDagger extends tool.Cooldown.Weapon {
     }
 
     public function dropAdditionalGold(m: en.Mob): Void {
-        if (m.cd.fastCheck.exists(668991488) || m.isTrashMob()) {
+        if (m.cd.has("suicided") || m.isTrashMob()) {
             return;
         }
         var inf: Rows.AffixRow = Data.affix.byId.get("GoldRain");
@@ -104,7 +104,7 @@ class CupidityDagger extends tool.Cooldown.Weapon {
 
     public function onOwnerGainedMoney(v: Int): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1306525696, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        ownerCd.setF("goldDaggerCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         super.setCritFeedback(this.itemInf.props.duration);
     }
 

@@ -206,7 +206,7 @@ class TriggerTrap extends en.LevelTrap {
     public function trigger(): Void {
         this.triggered = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(924844032, 0.32 * this.cd.baseFps, false);
+        cd2.setF("triggerCD", 0.32 * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius);
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null);
         this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_log, null, null, null);
@@ -285,7 +285,7 @@ class TriggerTrap extends en.LevelTrap {
                 value3 = (e2.cx + e2.xr) * 24.0;
                 var value4: Float;
                 value4 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
+                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd.hasSetF("ballHit", (cast 1) * e2.cd.baseFps, false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;
@@ -324,7 +324,7 @@ class TriggerTrap extends en.LevelTrap {
                             hero.setAffectS(8, 0.15);
                             hero.bump(-dir * 3.0, -0.25, null);
                             Boot.ME.slowMo(0.4, 0.3, null, null);
-                            this.cd._setF(931135488, this.cd.baseFps, false);
+                            this.cd.setF("bloodTail", this.cd.baseFps, false);
                             anyHit = true;
                         }
                     } else {
@@ -364,7 +364,7 @@ class TriggerTrap extends en.LevelTrap {
                                 mob.setAffectS(104, 0.66, cast 10, null);
                                 mob.setAffectS(8, 0.5);
                                 mob.bump(-dir * 3.0, -0.25, null);
-                                this.cd._setF(931135488, this.cd.baseFps, false);
+                                this.cd.setF("bloodTail", this.cd.baseFps, false);
                                 anyHit = true;
                             }
                         }
@@ -400,7 +400,7 @@ class TriggerTrap extends en.LevelTrap {
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;
-            if (!this.cd._hasSetF(929038336, 99999.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("broken", 99999.0 * this.cd.baseFps, false)) {
                 var ball: HSprite;
                 ball = this.ball;
                                 ball.set(null, "rondinBroken");

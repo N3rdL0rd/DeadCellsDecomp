@@ -299,7 +299,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         this.backpackRollParryArea.setRelativePos(this.hero, 0.0, 0.0);
                         var heroCd3: tool.Cooldown;
                         heroCd3 = this.hero.cd;
-                        heroCd3._setF(0, duration * this.hero.cd.baseFps, false);
+                        heroCd3.setF("BackPack_Shield_Active", duration * this.hero.cd.baseFps, false);
                     }
             }
         }
@@ -319,7 +319,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         this.applyBackpackMeleeEffect();
                     }
                 case 6:
-                    if (this.hero.inventory.hasItem("P_Backpack_Shield") && this.hero.cd.fastCheck.exists(0)) {
+                    if (this.hero.inventory.hasItem("P_Backpack_Shield") && this.hero.cd.has("BackPack_Shield_Active")) {
                         this.backpackParryInArea(this.backpackRollParryArea, true);
                     }
             }
@@ -1020,7 +1020,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             } else {
                 flag14 = false;
             }
-            if (flag14 && !e2.cd.fastCheck.exists(1237319680)) {
+            if (flag14 && !e2.cd.has("backpackHitCD")) {
                 var fx2: Fx = this.hero._level.fx;
                 var p: HSprite = fx2.playWeaponFx(e2, "fxRollslashhit", 1.0, null, null, null);
                 p.alpha = 0.9;

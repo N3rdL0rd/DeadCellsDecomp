@@ -609,7 +609,7 @@ class FireTurret extends en.active.Turret {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-1900019712) && !this.cd._hasSetF(1463812096, 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(-1900019712) && !this.cd.hasSetF("tick", 0.3 * this.cd.baseFps, false)) {
             if (this.affects[37].length <= 0) {
                 for (d in 2...Std.int(this.rangeCase + 1)) {
                     var level2: pr.Level = this._level;

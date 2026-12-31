@@ -40,7 +40,7 @@ class ExitToQueenTrigger extends en.Interactive {
             this.used = true;
             new ExitToQueen(this._level.game, this._level.game.hero, this.levelId);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(52428800, this.cd.baseFps, false);
+            cd2.setF("destroy", this.cd.baseFps, false);
         }
     }
 

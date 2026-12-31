@@ -84,7 +84,7 @@ class Katana extends tool.Cooldown.Weapon {
             this.owner._level.fx.playWeaponFx(this.owner, "fxBeheadedKatanaA", (null : Array<Int>), null, null);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1038090240, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("dashTrail", cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.owner.lockControlsS(0.7);
             super.setCritFeedback(0.7);
         } else {
@@ -789,7 +789,7 @@ class Katana extends tool.Cooldown.Weapon {
             this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
             var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
             var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
-            cd2._setF(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
+            cd2.setF("execute", super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
             var getCdObject: CdInst = super.get_curSkill().cd._getCdObject(524288000);
             if (getCdObject == null) {
                 throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
@@ -844,7 +844,7 @@ class Katana extends tool.Cooldown.Weapon {
                 }
             }
         }
-        if (this.owner.cd.fastCheck.exists(1038090240)) {
+        if (this.owner.cd.has("dashTrail")) {
             this.owner.setAffectS(4, 0.1);
             tool.OnionSkin.fromEntity(this.owner, null, 12851455, cast 1, 0.3, false);
             this.owner._level.fx.tailLine(this.owner, 12851455, 0.6, 2.5, null);

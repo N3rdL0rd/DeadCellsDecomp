@@ -221,7 +221,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 3.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 3.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
@@ -382,7 +382,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
@@ -454,11 +454,11 @@ class EndCollectorPostSmash extends GameCinematic {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.15 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(834666496)) {
+            if (cd2.has("heroDissolutionFX")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setF(834666496, value, true, null);
+                cd2.setF("heroDissolutionFX", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

@@ -145,7 +145,7 @@ class AnchorGuy extends en.Mob {
     }
 
     public function isStun(): Bool {
-        if (this.affects[8].length > 0 && super.getHighestAffectDurationS(8) > 0.15 || this.cd.fastCheck.exists(555745280)) {
+        if (this.affects[8].length > 0 && super.getHighestAffectDurationS(8) > 0.15 || this.cd.has("crouching")) {
             return true;
         }
         var flag: Bool = false;
@@ -179,7 +179,7 @@ class AnchorGuy extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     }
@@ -223,8 +223,8 @@ class AnchorGuy extends en.Mob {
             return true;
         }
         var frames: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+        if (this.cd.has("teleJumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -1080,7 +1080,7 @@ class AnchorGuy extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-		if (this.cd.fastCheck.exists(73400320)) {
+		if (this.cd.has("teleJumping")) {
 			return;
 		}
 		if (this.canRunToAnchorAmmo()) {
@@ -1111,7 +1111,7 @@ class AnchorGuy extends en.Mob {
 		} else {
 			canJump = false;
 		}
-		if (canJump && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+		if (canJump && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
 			super.setAttackTarget(this.anchorAmmo);
 			this.teleJump.prepare(null);
 			return;
@@ -1174,7 +1174,7 @@ class AnchorGuy extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(73400320);
+            return !this.cd.has("teleJumping");
         }
         return false;
     }
@@ -1182,7 +1182,7 @@ class AnchorGuy extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function onOutOfGameChange(): Void {
@@ -1205,7 +1205,7 @@ class AnchorGuy extends en.Mob {
                     this.chain.setMode(tool.ChainMode.ForwardKinematic);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(1891631104, 5.0 * this.cd.baseFps, false);
+                    cd2.setF("draggedByAnchor", 5.0 * this.cd.baseFps, false);
                 }
             } else {
                 if (chainLength < this.tenseChainLength * 0.8) {
@@ -1216,7 +1216,7 @@ class AnchorGuy extends en.Mob {
                         spr2.rotation = 0.0;
                     }
                 } else {
-                    if (!this.cd.fastCheck.exists(1891631104)) {
+                    if (!this.cd.has("draggedByAnchor")) {
                         this.chain.setMode(tool.ChainMode.InverseKinematic);
                         if (this.spr != null) {
                             var spr3: HSprite;
@@ -1270,22 +1270,22 @@ class AnchorGuy extends en.Mob {
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (levelMap.hasColl(cx2, cy2)) {
-            if (!this.cd.fastCheck.exists(333447168)) {
+            if (!this.cd.has("inWall")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(333447168, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("inWall", 99999.0 * this.cd.baseFps, false);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(335544320, this.cd.baseFps, false);
+                cd3.setF("inWallTolerance", this.cd.baseFps, false);
             }
-            if (!this.cd.fastCheck.exists(335544320)) {
+            if (!this.cd.has("inWallTolerance")) {
                 super.kill();
             }
         } else {
-            if (this.cd.fastCheck.exists(333447168)) {
+            if (this.cd.has("inWall")) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                cd4._unsetK(333447168);
+                cd4.unset("inWall");
             }
         }
     }

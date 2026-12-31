@@ -83,10 +83,10 @@ class TimeKeeperShuriken extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1769996288)) {
+        if (cd2.has("ot")) {
             flag = true;
         } else {
-            cd2._setF(1769996288, value, false);
+            cd2.setF("ot", value, false);
             flag = false;
         }
         if (!flag && this.spr.alpha > 0.0) {

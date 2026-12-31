@@ -403,7 +403,7 @@ class Spawner extends en.Mob {
         var sprScaleX: Float = this.spr.scaleX;
         spr.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         var flag: Bool;
-        if (!this.cd._hasSetF(1002438656, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("check", 0.1 * this.cd.baseFps, false)) {
             var life: Int = this.life;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -505,7 +505,7 @@ class Spawner extends en.Mob {
                             var value18: Float = element.cx - e.cx;
                             return -(value18 < 0.0 ? -value18 : value18) + Std.random(3);
                         });
-                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) return this.cd.fastCheck.exists(436207616 | (element.cx & 2097151)) ? -6.0 : 0.0);
+                        (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) return this.cd.has("recent" + element.cx) ? -6.0 : 0.0);
                         break;
                     }
                 }
@@ -517,7 +517,7 @@ class Spawner extends en.Mob {
                     if (!this.cd.fastCheck.exists(-2080374784)) {
                         var pt: tool.CPoint = (cast this.dh : tool.DecisionHelper<tool.CPoint>).getBest();
                         if (pt != null) {
-                            this.cd._setF(436207616 | (pt.cx & 2097151), 5.0 * this.cd.baseFps, false);
+                            this.cd.setF("recent" + pt.cx, 5.0 * this.cd.baseFps, false);
                             var cdB = this.cd;
                             var cdBFps = this.cd;
                             cdB._setF(-2080374784, (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);

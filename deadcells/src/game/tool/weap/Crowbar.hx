@@ -69,7 +69,7 @@ class Crowbar extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1302331392) || Std.is(e, en.Mob) && (cast e : en.Mob).hasTag("Monster"));
+        atk.setTag(2, this.owner.cd.has("crowbarCrit") || Std.is(e, en.Mob) && (cast e : en.Mob).hasTag("Monster"));
         tool.atk.AttackUtils.hit(atk, e);
     }
 
@@ -77,7 +77,7 @@ class Crowbar extends tool.Cooldown.Weapon {
         if (Std.is(target, en.inter.Door) || Std.is(target, en.inter.door.EtheralDoor)) {
             var duration: Null<Float> = this.itemInf.props.duration;
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1302331392, cast(duration, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("crowbarCrit", cast(duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(duration);
         }
     }

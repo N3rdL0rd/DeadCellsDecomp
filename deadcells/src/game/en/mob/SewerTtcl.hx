@@ -238,7 +238,7 @@ class SewerTtcl extends en.Mob {
             default:
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
-        cd2._setF(2074083328, lockAiAfter3 * value * cd3.baseFps, false);
+        cd2.setF("endStroke", lockAiAfter3 * value * cd3.baseFps, false);
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_beholder_tentaclepop, this, null, null, null);
         return;
     };
@@ -409,12 +409,12 @@ class SewerTtcl extends en.Mob {
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(2074083328);
+                get2 = this.cd.fastCheck.get(this.cd.key("endStroke"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 this.timeLeftOffGround = frames / this.cd.baseFps;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(2074083328);
+                cd2.unset("endStroke");
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.0);
                 }
@@ -422,7 +422,7 @@ class SewerTtcl extends en.Mob {
                 if (this.fxSweep != null) {
                     this.setGenSpeed(this.fxSweep.get_anim(), 0.5);
                 }
-                this.cd._setS(2074083328, this.timeLeftOffGround, false);
+                this.cd.setS("endStroke", this.timeLeftOffGround, false);
             }
         }
         if (x == 24 && this.fxSweep != null) {
@@ -571,7 +571,7 @@ class SewerTtcl extends en.Mob {
                 line.visible = lifeBar.visible;
             }
         }
-        if (this.isInGround && !this.cd._hasSetF(2076180480, 0.05 * this.cd.baseFps, false)) {
+        if (this.isInGround && !this.cd.hasSetF("dirtSpout", 0.05 * this.cd.baseFps, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         if (this.fxSweep != null) {
@@ -631,7 +631,7 @@ class SewerTtcl extends en.Mob {
             if (Std.is(e, en.Hero)) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(2078277632, 0.2 * this.cd.baseFps, false);
+                cd2.setF("endSweeping", 0.2 * this.cd.baseFps, false);
             }
         }
     }

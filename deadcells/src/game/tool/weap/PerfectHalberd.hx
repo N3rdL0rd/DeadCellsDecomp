@@ -73,12 +73,12 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, super.get_curSkillInf().canCrit && !this.owner.cd.fastCheck.exists(1296039936));
+        atk.setTag(2, super.get_curSkillInf().canCrit && !this.owner.cd.has("perfectHalberdRecentHit"));
         atk.addTag(15);
         tool.atk.AttackUtils.hit(atk, e);
-        if (e.life <= 0 && this.owner.cd.fastCheck.exists(1293942784)) {
+        if (e.life <= 0 && this.owner.cd.has("perfectHalberdHitDelay")) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._unsetK(1293942784);
+            ownerCd.unset("perfectHalberdHitDelay");
         }
     }
 
@@ -171,7 +171,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
                 }
                 almostPerfectDelay = propsPrct3 + 0.5;
                 ownerCd = this.owner.cd;
-                ownerCd._setF(1293942784, almostPerfectDelay * this.owner.cd.baseFps, false);
+                ownerCd.setF("perfectHalberdHitDelay", almostPerfectDelay * this.owner.cd.baseFps, false);
             } else {
                 this.stopCrit();
             }
@@ -181,8 +181,8 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var flag: Bool;
-        if (this.owner.cd.fastCheck.exists(1293942784)) {
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1293942784);
+        if (this.owner.cd.has("perfectHalberdHitDelay")) {
+            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("perfectHalberdHitDelay"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             flag = frames / this.owner.cd.baseFps < 0.5;
         } else {
@@ -190,17 +190,17 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         }
         if (flag) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._unsetK(1293942784);
+            ownerCd.unset("perfectHalberdHitDelay");
             this.stopCrit();
         }
-        if (!this.owner.cd.fastCheck.exists(1296039936)) {
+        if (!this.owner.cd.has("perfectHalberdRecentHit")) {
             super.setCritFeedback(cast 99999);
         }
     }
 
     public function stopCrit(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1296039936, cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps, false);
+        ownerCd.setF("perfectHalberdRecentHit", cast(this.itemInf.props.lock, Float) * this.owner.cd.baseFps, false);
         super.stopCritFeedback();
     }
 }

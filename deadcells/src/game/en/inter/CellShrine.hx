@@ -765,7 +765,7 @@ class CellShrine extends en.Interactive {
         this._level.fx.brokenGlass((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_scroll_breakglass, null, null, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1004535808, 0.4 * this.cd.baseFps, false);
+        cd2.setF("spout", 0.4 * this.cd.baseFps, false);
         var spr: HSprite = this.spr;
                 spr.set(null, "steleCellBroken");
         this.spouting = true;
@@ -841,9 +841,9 @@ class CellShrine extends en.Interactive {
         var e2: { var e: HSprite; var off: Float; };
         var e1E: HSprite;
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1004535808) && this.spouting && this.cells > 0) {
+        if (!this.cd.has("spout") && this.spouting && this.cells > 0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1004535808, 0.1 * this.cd.baseFps, false);
+            cd2.setF("spout", 0.1 * this.cd.baseFps, false);
             var cells: Int = this.cells;
             var n2: Int = (this.cells >= 10 ? 3 : (this.cells >= 5 ? 2 : 1));
             if (cells < n2) {

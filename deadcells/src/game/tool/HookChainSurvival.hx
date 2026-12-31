@@ -296,7 +296,7 @@ class HookChainSurvival extends Process {
             }
         }
         var cd6: Pkg_libs_Cooldown = this.cd;
-        cd6._setF(633339904, 0.5 * this.cd.baseFps, true, null);
+        cd6.setF("extending", 0.5 * this.cd.baseFps, true, null);
         var cd7: Pkg_libs_Cooldown = this.cd;
         var cd8: Pkg_libs_Cooldown = this.cd;
         var getCdObject: CdInst = this.cd._getCdObject(633339904);
@@ -308,7 +308,7 @@ class HookChainSurvival extends Process {
         handLeftX /= this.cd.baseFps;
         handLeftX += 0.2;
         handLeftX *= cd8.baseFps;
-        cd7._setF(637534208, handLeftX, true, null);
+        cd7.setF("maintaining", handLeftX, true, null);
         this.grappling.set_visible(true);
         for (p in this.parts) {
             p.set_visible(true);
@@ -325,13 +325,13 @@ class HookChainSurvival extends Process {
 
     public function isExtending(): Bool {
         if (!this.destroyed) {
-            return this.cd.fastCheck.exists(633339904);
+            return this.cd.has("extending");
         }
         return false;
     }
 
     public function isRetracting(): Bool {
-        if (!this.destroyed && !this.cd.fastCheck.exists(633339904) && !this.cd.fastCheck.exists(637534208)) {
+        if (!this.destroyed && !this.cd.has("extending") && !this.cd.has("maintaining")) {
             return !this.isBack;
         }
         return false;
@@ -348,7 +348,7 @@ class HookChainSurvival extends Process {
         grappling2.y = this.wy;
         var grappling3: HSprite = this.grappling;
         grappling3.scaleY = (this.dx > 0.0 ? 1.0 : -1.0);
-        if (!this.cd.fastCheck.exists(637534208)) {
+        if (!this.cd.has("maintaining")) {
             if (this.hand == "right") {
                 var grappling4: HSprite;
                 grappling4 = this.grappling;
@@ -464,14 +464,14 @@ class HookChainSurvival extends Process {
             lastY = cur.y;
         }
         var flag: Bool;
-        if (this.enableOnionTrail && this.cd.fastCheck.exists(633339904)) {
+        if (this.enableOnionTrail && this.cd.has("extending")) {
             var cd2: Pkg_libs_Cooldown = this.cd;
             var value12: Float = 0.02 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(771751936)) {
+            if (cd2.has("onionTrail")) {
                 flag2 = true;
             } else {
-                cd2._setF(771751936, value12, true, null);
+                cd2.setF("onionTrail", value12, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -581,7 +581,7 @@ class HookChainSurvival extends Process {
                     }
                     var cd3: Pkg_libs_Cooldown;
                     cd3 = this.cd;
-                    cd3._setF(637534208, 0.06 * this.cd.baseFps, true, null);
+                    cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                     this.wx = this.lastWx;
                     this.wy = this.lastWy;
                 }
@@ -624,7 +624,7 @@ class HookChainSurvival extends Process {
         }
         var owner2: en.mob.AmazonSurvival = this.owner;
         if (owner2.life > 0 && !owner2.destroyed) {
-            if (this.cd.fastCheck.exists(633339904)) {
+            if (this.cd.has("extending")) {
                 this.dx *= Math.pow(1.1, this.tmod);
                 this.dy *= Math.pow(1.1, this.tmod);
                 this.lastWx = this.wx;
@@ -763,7 +763,7 @@ class HookChainSurvival extends Process {
                         this.owner._level.fx.hookedMultSurvival(this, false);
                         var cd2: Pkg_libs_Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(637534208, 0.5 * this.cd.baseFps, true, null);
+                        cd2.setF("maintaining", 0.5 * this.cd.baseFps, true, null);
                         if (this.atkType == en.mob.BallAtkType.Top) {
                             this.owner.pullBack(this.atkType);
                         }
@@ -773,7 +773,7 @@ class HookChainSurvival extends Process {
                         this.owner._level.fx.hookTensionSurvival(this);
                         var cd3: Pkg_libs_Cooldown;
                         cd3 = this.cd;
-                        cd3._setF(637534208, 0.2 * this.cd.baseFps, true, null);
+                        cd3.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                     var cd4: Pkg_libs_Cooldown;
                     cd4 = this.cd;
@@ -789,7 +789,7 @@ class HookChainSurvival extends Process {
                 }
             } else {
                 var flag7: Bool;
-                if (!this.cd.fastCheck.exists(637534208)) {
+                if (!this.cd.has("maintaining")) {
                     var owner3: en.mob.AmazonSurvival;
                     owner3 = this.owner;
                     var wx6: Float;
@@ -810,10 +810,10 @@ class HookChainSurvival extends Process {
                     var value3: Float;
                     value3 = 99999.0 * this.cd.baseFps;
                     var flag8: Bool;
-                    if (cd5.fastCheck.exists(666894336)) {
+                    if (cd5.has("retract")) {
                         flag8 = true;
                     } else {
-                        cd5._setF(666894336, value3, true, null);
+                        cd5.setF("retract", value3, true, null);
                         flag8 = false;
                     }
                     if (!flag8) {
@@ -861,7 +861,7 @@ class HookChainSurvival extends Process {
             return;
         }
         var tensionOverride: Null<Float>;
-        if (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904)) {
+        if (this.cd.has("maintaining") && !this.cd.has("extending")) {
             tensionOverride = cast 1;
         } else {
             tensionOverride = null;

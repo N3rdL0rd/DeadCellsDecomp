@@ -220,7 +220,7 @@ class TeleportExit extends en.inter.Exit {
         this.root.set_visible(this.visible);
         if (this.visible) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 5.0;
-            if (!this.cd._hasSetF(897581056, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("portalFx", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, 8450041);
             }
         }

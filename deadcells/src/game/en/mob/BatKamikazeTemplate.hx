@@ -746,7 +746,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
 
     public override function canWakeUp(): Bool {
         if (super.canWakeUp()) {
-            return !this.cd.fastCheck.exists(2126512128);
+            return !this.cd.has("wakeLock");
         }
         return false;
     }
@@ -777,7 +777,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         if (flag) {
             var eCd: tool.Cooldown = e.cd;
             var frames: Float = Math.ffloor((0.7 + Math.random() * 0.20000000000000007) * eCd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(2126512128);
+            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("wakeLock"));
             if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
@@ -792,7 +792,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                     get2.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2126512128, frames);
-                    eCd.fastCheck.set(2126512128, cdInst);
+                    eCd.fastCheck.set(eCd.key("wakeLock"), cdInst);
                     eCd.cdList.push(cdInst);
                 }
             }
@@ -802,9 +802,9 @@ class BatKamikazeTemplate extends en.mob.Bat {
 
     public override function behaviourAi(): Void {
         this.offAng += 0.25 * this.offAngDir;
-        if (!this.cd.fastCheck.exists(2122317824)) {
+        if (!this.cd.has("offDir")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2122317824, (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setF("offDir", (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
             this.offAngDir = Std.random(2) * 2 - 1;
         }
         if (this.aTarget != null && this.awake) {
@@ -820,7 +820,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
             this.dx *= 0.5;
             this.dy *= 0.5;
         }
-        if (!this.awake && !this.cd._hasSetF(2124414976, 0.1 * this.cd.baseFps, false)) {
+        if (!this.awake && !this.cd.hasSetF("deinterlaceBat", 0.1 * this.cd.baseFps, false)) {
             for (e in (cast this._level.entitiesByClass.get(12619) : Array<en.mob.BatKamikazeTemplate>)) {
                 var flag: Bool;
                 if (e != this && e.life > 0 && !e.destroyed && !e.awake) {

@@ -75,11 +75,11 @@ class KingsSpear extends tool.Cooldown.Weapon {
         var item: tool.InventItem = this.item;
         var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1543503872));
+        atk.setTag(2, this.owner.cd.has("spearForceCrit"));
         tool.atk.AttackUtils.hit(atk, e);
         if (e.life <= 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1545601024, cast(inf.props.duration2, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("spearDeathReset", cast(inf.props.duration2, Float) * this.owner.cd.baseFps, false);
             if (Std.is(e, en.Mob)) {
                 this.recentDeaths++;
             }
@@ -88,7 +88,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
                 this.owner._level.fx.kingsSpearPowerUp(this.owner);
                 var ownerCd2: tool.Cooldown;
                 ownerCd2 = this.owner.cd;
-                ownerCd2._setF(1543503872, cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
+                ownerCd2.setF("spearForceCrit", cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
                 this.setWeaponGlow();
                 super.setCritFeedback(inf.props.duration);
                 this.recentDeaths = 0;
@@ -108,7 +108,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
     }
 
     public override function setWeaponGlow(): Void {
-        if (this.owner.cd.fastCheck.exists(1543503872)) {
+        if (this.owner.cd.has("spearForceCrit")) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
             colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: 16665857 });
             this.owner.setGlowDatas(colorsData, null);

@@ -44,7 +44,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         switch (this.tpId) {
             case "BankFloorTP1", "BankFloorTP2":
                 if (!this.get_heroHasCard() && !this.activated) {
-                    if (!this.cd.fastCheck.exists(8388608)) {
+                    if (!this.cd.has("textPop")) {
                         super.popText(Lang.t.get("U28_END_TP_NEED_KEY",null), cast(Text.COLORS.get("LO"), Int));
                     }
                     return;

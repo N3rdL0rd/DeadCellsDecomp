@@ -204,14 +204,14 @@ class PetMob extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             var flesh: Int = cast(this._infos.flesh1, Int);
-            this.cd._setF(377487360, 99999.0 * this.cd.baseFps, true);
+            this.cd.setF("tail", 99999.0 * this.cd.baseFps, true);
             var arg0Cd2: tool.Cooldown = this.cd;
-            arg0Cd2._unsetK(494927872);
+            arg0Cd2.unset("tailDelay");
             var self = this;
             this.tailUpdate = () -> {
-        if (self.cd.fastCheck.exists(377487360) && !self.cd.fastCheck.exists(494927872)) {
+        if (self.cd.has("tail") && !self.cd.has("tailDelay")) {
             var fx2: Fx = self._level.fx;
-            var value9: Float = 0.1 + 0.9 * self.cd._getRatio(377487360);
+            var value9: Float = 0.1 + 0.9 * self.cd._getRatio(self.cd.key("tail"));
             fx2.tailLine(self, flesh, value9, 0.5, null);
             return;
         }
@@ -292,7 +292,7 @@ class PetMob extends en.Mob {
     }
 
     public override function canApplyRepelling(): Bool {
-        if (!this.cd.fastCheck.exists(73400320)) {
+        if (!this.cd.has("teleJumping")) {
             return super.canApplyRepelling();
         }
         return false;
@@ -374,7 +374,7 @@ class PetMob extends en.Mob {
                 buffedInfCache = item7;
             }
         }
-        cd2._setF(230686720, cast(buffedInfCache.props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("buffed", cast(buffedInfCache.props.duration, Float) * cd3.baseFps, false);
         this.onBuff();
     }
 
@@ -840,7 +840,7 @@ class PetMob extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
                 var aSource: Entity;
                 aSource = a.source;
                 var fx2: Fx;
@@ -889,7 +889,7 @@ class PetMob extends en.Mob {
         } else {
             flag = true;
         }
-        if (!(!flag && itemInParentInventory && this.item != null || this.cd.fastCheck.exists(517996544))) {
+        if (!(!flag && itemInParentInventory && this.item != null || this.cd.has("forceExistence"))) {
             this.depop();
             return;
         }
@@ -908,10 +908,10 @@ class PetMob extends en.Mob {
     }
 
     public function tpTo(target: Entity): Void {
-        if (target != null && this._level != null && !this.cd._hasSetF(490733568, 0.5 * this.cd.baseFps, false)) {
+        if (target != null && this._level != null && !this.cd.hasSetF("tpToHero", 0.5 * this.cd.baseFps, false)) {
             this.teleJump.interrupt();
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(73400320);
+            cd3.unset("teleJumping");
             super.setPosCase(target.cx, target.cy, null, null);
             this._level.fx.petSpawn(this, 14504226);
             this._level.lAudio.playEventOn(this.getUseSound(), this, null, null, null);

@@ -64,7 +64,7 @@ class DookuInteraction {
         var isDisabled: Bool = this.phase == 0;
         var active: Bool = (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).active;
         var hasUses: Bool = this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
-        var isInCd: Bool = this.parent.cd.fastCheck.exists(1130364928 | (this.ID & 2097151));
+        var isInCd: Bool = this.parent.cd.has("interactionRetryCd" + this.ID);
         var isInCinematic: Bool = this.parent._level.game.hasCinematic();
         var flag: Bool;
         if (this.parent._level.game.hero != null) {
@@ -98,7 +98,7 @@ class DookuInteraction {
     }
 
     public function onTriggerFail(): Void {
-        if (!this.parent.cd.fastCheck.exists(1130364928 | (this.ID & 2097151))) {
+        if (!this.parent.cd.has("interactionRetryCd" + this.ID)) {
             var parentCd2: tool.Cooldown = this.parent.cd;
             var n: Int = 1130364928 | (this.ID & 2097151);
             var parentCd: tool.Cooldown = this.parent.cd;
@@ -172,9 +172,9 @@ class DookuInteraction {
                     var cd3: tool.Cooldown;
                     cd3 = parent4.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = parent4.cd.fastCheck.get(226492416);
+                    get2 = parent4.cd.fastCheck.get(parent4.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2.setF("keepSaying", frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);
                 }

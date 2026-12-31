@@ -131,7 +131,7 @@ class Scorpio extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -270,8 +270,8 @@ class Scorpio extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(262144000) && !this.cd._hasSetF(507510784, 0.06 * this.cd.baseFps, false)) {
-            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(262144000), null);
+        if (this.cd.has("rising") && !this.cd.hasSetF("riseFx", 0.06 * this.cd.baseFps, false)) {
+            this._level.fx.riseFromGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cd._getRatio(this.cd.key("rising")), null);
         }
     }
 

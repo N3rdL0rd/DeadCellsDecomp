@@ -589,7 +589,7 @@ class SwitchBossRune extends en.Interactive {
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(891289600, 0.2 * this.cd.baseFps, false);
+        cd2.setF("lockControl", 0.2 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { this.ttbr = new en.inter.SwitchBossRune.ToolTipBossRune(this); }, 0.2);
     }
 
@@ -714,7 +714,7 @@ class SwitchBossRune extends en.Interactive {
         if (this.summary != null) {
             this.summary.update();
         }
-        if (this.isActivated && !this.cd.fastCheck.exists(891289600)) {
+        if (this.isActivated && !this.cd.has("lockControl")) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller2.getMovementSticks(null);
@@ -976,7 +976,7 @@ class SwitchBossRune extends en.Interactive {
             cRoot2.scaleY = scaleX;
             i++;
         }
-        if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tubeFx", 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var value4: Float = this.cx + this.xr;
             var value5: Float = this.cy + this.yr;

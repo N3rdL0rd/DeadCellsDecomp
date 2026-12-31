@@ -1935,7 +1935,7 @@ class Cliff extends DynamicBiomeDisp {
                         cd2.fastCheck.remove(getCdObject.k);
                     }
                 } else {
-                    cd2.fastCheck.set(432013312, true);
+                    cd2.fastCheck.set(libs.Cooldown.getKey("parallaxFlash"), true);
                     if (getCdObject != null) {
                         getCdObject.frames = frames;
                     } else {
@@ -1970,7 +1970,7 @@ class Cliff extends DynamicBiomeDisp {
                         cd3.fastCheck.remove(getCdObject3.k);
                     }
                 } else {
-                    cd3.fastCheck.set(436207616, true);
+                    cd3.fastCheck.set(libs.Cooldown.getKey("lightningFlash"), true);
                     if (getCdObject3 != null) {
                         getCdObject3.frames = frames2;
                     } else {
@@ -1994,7 +1994,7 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function thunder(index: Int, lowPitch: Bool): Void {
-    this.cd._setF(427819008 | (index & 4194303), (index + 1) * 0.33 * this.cd.baseFps, true, () -> {
+    this.cd.setF("thunder" + index, (index + 1) * 0.33 * this.cd.baseFps, true, () -> {
         var ratio: Float = this.getCurrentNearBorderRatio();
         var volume: Float = ratio * (1.0 - index * 0.1);
         if (volume > 0.0) {
@@ -2125,7 +2125,7 @@ class Cliff extends DynamicBiomeDisp {
                     cd2.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                cd2.fastCheck.set(432013312, true);
+                cd2.fastCheck.set(libs.Cooldown.getKey("parallaxFlash"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -2293,7 +2293,7 @@ class Cliff extends DynamicBiomeDisp {
         if (flag) {
             var ctlWidth = this.level.viewport.wid / 24.0;
             var ctlCell = hero.cx;
-            if (this.lmap.wid - Std.int(ctlWidth) < ctlCell && !hero.cd.fastCheck.exists(264241152)) {
+            if (this.lmap.wid - Std.int(ctlWidth) < ctlCell && !hero.cd.has("fatalFalling")) {
                     var stillInTheMap: Bool = false;
                 for (i in 1...20) {
                     var lmap: LevelMap;

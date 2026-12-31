@@ -21,7 +21,7 @@ class HolyFire extends Entity {
         super.setPosPixel(px, py);
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(52428800, cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
         super.disableAllPhysics();
     }

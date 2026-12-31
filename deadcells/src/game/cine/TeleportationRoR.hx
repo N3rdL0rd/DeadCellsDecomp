@@ -21,14 +21,14 @@ class TeleportationRoR extends GameCinematic {
         hero.cancelVelocities();
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
-        this.cd._setF(788529152, (ds - 0.1) * this.cd.baseFps, true, function() {
+        this.cd.setF("heroFx", (ds - 0.1) * this.cd.baseFps, true, function() {
             pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 96.0, 1, 1.5, null, null);
         });
-        this.cd._setF(792723456, ds * this.cd.baseFps, true, function() {
+        this.cd.setF("preMove", ds * this.cd.baseFps, true, function() {
             hero.visible = false;
-            this.cd._setF(796917760, 0.6 * this.cd.baseFps, true, this.move);
+            this.cd.setF("move", 0.6 * this.cd.baseFps, true, this.move);
         });
-        this.cd._setF(809500672, (ds + 0.3) * this.cd.baseFps, true, function() {
+        this.cd.setF("fade", (ds + 0.3) * this.cd.baseFps, true, function() {
             pr.Game.ME.curLevel.fx.customMask(0, 1.0, 0.3, 0.4, 0.3, false);
         });
     }
@@ -37,17 +37,17 @@ class TeleportationRoR extends GameCinematic {
         this.hero.setPosCase(this.to.cx, this.to.cy, null, null);
         this.hero.onTeleportation();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
-        this.cd._setF(801112064, 0.4 * this.cd.baseFps, true, function() {
+        this.cd.setF("tpFx", 0.4 * this.cd.baseFps, true, function() {
             if (Std.is(this.to, en.inter.Teleport)) {
                 pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);
             }
         });
-        this.cd._setF(788529152, 0.7 * this.cd.baseFps, true, function() {
+        this.cd.setF("heroFx", 0.7 * this.cd.baseFps, true, function() {
             var arg0Hero: en.Hero = this.hero;
             var arg0Hero2: en.Hero = this.hero;
             pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5 - 96.0, 1, 1.5, null, null);
         });
-        this.cd._setF(805306368, 0.8 * this.cd.baseFps, true, this.end);
+        this.cd.setF("end", 0.8 * this.cd.baseFps, true, this.end);
         for (e in (cast this.hero._level.entitiesByClass.get(584) : Array<en.TwitchPet>)) {
             e.onHeroTeleport();
         }
@@ -73,7 +73,7 @@ class TeleportationRoR extends GameCinematic {
                     cd2.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                cd2.fastCheck.set(268435456, true);
+                cd2.fastCheck.set(libs.Cooldown.getKey("destroy"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {

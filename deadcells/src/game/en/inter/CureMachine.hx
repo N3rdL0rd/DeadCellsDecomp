@@ -355,7 +355,7 @@ class CureMachine extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tubeFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.runeTubeCureMachine(this.cellsContainer.x, this.cellsContainer.y, this.cellsContainer.width, this.cellsContainer.height, Math.random());
         }
         for (c in this.cells) {
@@ -383,12 +383,12 @@ class CureMachine extends en.Interactive {
             }
         }
         if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank) {
-            if (!this.cd._hasSetF(543162368, 0.3 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("groundShockFxBig", 0.3 * this.cd.baseFps, false)) {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-10.0 + Math.random() * 90.0), (this.cy + this.yr) * 24.0, super.get_headX() + (-10.0 + Math.random() * 90.0), super.get_headY() + 10.0, 10.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
         if (this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1) {
-            if (!this.cd._hasSetF(545259520, 0.4 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("groundShockFxSmall", 0.4 * this.cd.baseFps, false)) {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0, (this.cx + this.xr) * 24.0 + (-155.0 + Math.random() * 30.0), (this.cy + this.yr) * 24.0 - 90.0 - 65.0 * (this.smallTankFill.scaleY / 61.0), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
             }
         }
@@ -396,18 +396,18 @@ class CureMachine extends en.Interactive {
             var smallTankFill: HSprite = this.smallTankFill;
             smallTankFill.scaleY = 61.0 * (1.0 - this.cells.length / this.maxCells);
         }
-        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912) && !this.cd._hasSetF(547356672, ({ var rate: tool.Cooldown = this.cd; (0.01 + Math.random() * 0.019999999999999997) * rate.baseFps; }), false)) {
+        if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.has("emptyLittleTank") && !this.cd.hasSetF("drop", ({ var rate: tool.Cooldown = this.cd; (0.01 + Math.random() * 0.019999999999999997) * rate.baseFps; }), false)) {
             this.dropFall();
         }
         var rtClock = this.cd;
         var rtRate = this.cd;
-        if (!rtClock._hasSetF(549453824, (5.0 + Math.random() * 5.0) * rtRate.baseFps, false)) {
+        if (!rtClock.hasSetF("randomSteamCD", (5.0 + Math.random() * 5.0) * rtRate.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
-            cd3._setF(551550976, (1.0 + Math.random() * 2.0) * checkedCooldown.baseFps, false);
+            cd3.setF("randomSteam", (1.0 + Math.random() * 2.0) * checkedCooldown.baseFps, false);
         }
-        if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank || this.cd.fastCheck.exists(551550976)) {
-            if (!this.cd._hasSetF(553648128, 0.01 * this.cd.baseFps, false)) {
+        if (this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank || this.cd.has("randomSteam")) {
+            if (!this.cd.hasSetF("steamCureMachine", 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.steamCureMachine(super.get_headX() + 61.0 - (this.wid >> 1), super.get_headY() + 87.0, -Math.PI * 3.0 / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));
                 this._level.fx.steamCureMachine(super.get_headX() + 311.0 - (this.wid >> 1), super.get_headY() + 204.0, -Math.PI / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));
                 this._level.fx.steamCureMachine(super.get_headX() + 130.0 - (this.wid >> 1), super.get_headY() + 227.0, Math.PI / 4.0, (Std.random(2) == 0 ? 16777215 : 11974326));

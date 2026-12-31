@@ -47,12 +47,12 @@ class CustomSocketConnection {
         if (!this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = this.exponentialWait * this.cd.baseFps;
-            if (cd2.fastCheck.exists(822083584)) {
+            if (cd2.has("exponentialWait")) {
                 flag = true;
             } else {
                 var frames: Float;
                 frames = Math.ffloor(value * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(822083584);
+                get2 = cd2.fastCheck.get(cd2.key("exponentialWait"));
                 var get3: tool.Cooldown.ToolCdInst;
                 get3 = get2;
                 if (get3 == null || !(frames < get3.frames) || !false) {
@@ -68,7 +68,7 @@ class CustomSocketConnection {
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(822083584, frames);
-                            cd2.fastCheck.set(822083584, cdInst);
+                            cd2.fastCheck.set(cd2.key("exponentialWait"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }

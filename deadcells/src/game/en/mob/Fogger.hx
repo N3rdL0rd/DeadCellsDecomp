@@ -66,7 +66,7 @@ class Fogger extends en.Mob {
         if (inView) {
             var smokeEmitInterval:Float = 0.2;
             var allowSmoke:Bool = true;
-            if (allowSmoke && !this.cd._hasSetF(417333248, smokeEmitInterval * this.cd.baseFps, false)) {
+            if (allowSmoke && !this.cd.hasSetF("smoke", smokeEmitInterval * this.cd.baseFps, false)) {
                 var fx2:Fx = this._level.fx;
                 var smokeX:Float = (this.cx + this.xr) * 24.0;
                 var smokeY:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -95,10 +95,10 @@ class Fogger extends en.Mob {
         super.fixedUpdate();
         if (!super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
-                if (!this.cd._hasSetF(2099249152, 0.1 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("emitShield", 0.1 * this.cd.baseFps, false)) {
                     this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 5074065);
                 }
-                if (!this.cd._hasSetF(1463812096, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("tick", 0.2 * this.cd.baseFps, false)) {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
@@ -135,7 +135,7 @@ class Fogger extends en.Mob {
                             if (e2._infos == null) {
                                 e2._infos = Data.mob.byId.get(e2.type);
                             }
-                            if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.fastCheck.exists(322961408)) {
+                            if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob")) {
                                 e2.setAffectS(48, 0.3);
                             }
                         }

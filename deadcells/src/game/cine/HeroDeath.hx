@@ -118,7 +118,7 @@ class HeroDeath extends HeroDeathBase {
             this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var cd2: Cooldown = Main.ME.cd;
-        cd2._setF(243269632, 25.0 * Main.ME.cd.baseFps, true, null);
+        cd2.setF("justDied", 25.0 * Main.ME.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
@@ -133,7 +133,7 @@ class HeroDeath extends HeroDeathBase {
     }
 
     public function homunculusExit(): Void {
-        if (this.corpse.destroyed || this.corpse.cd.fastCheck.exists(264241152) || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
+        if (this.corpse.destroyed || this.corpse.cd.has("fatalFalling") || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);

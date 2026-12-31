@@ -39,7 +39,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                     if (this.hero.affects[23].length <= 0 && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length == 0) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(744488960, 0.3 * this.cd.baseFps, false);
+                        cd2.setF("anticipateDodge", 0.3 * this.cd.baseFps, false);
                     }
                 }
             }
@@ -118,7 +118,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             }
         }
         if (!isDown) {
-            return this.cd.fastCheck.exists(744488960);
+            return this.cd.has("anticipateDodge");
         }
         return true;
     }
@@ -129,17 +129,17 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
 
     public override function onStart(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(744488960);
+        cd2.unset("anticipateDodge");
         (new en.PerfectDodgeCollision(this, this.hero._level, this.hero.cx, this.hero.cy, this.hero, cast(this.skillInfos.props.duration2, Float))).init();
         this.hero.setAffectS(3, this.duration);
         this.hero.weaponsManager.cancelWeaponsAnticipation();
         this.hero.interruptHeroSkills();
         var value: Float;
         var value2: Float;
-        if (this.hero.inventory.hasEquipedAffix("BombDodge") && !this.cd.fastCheck.exists(746586112)) {
+        if (this.hero.inventory.hasEquipedAffix("BombDodge") && !this.cd.has("bombDodge")) {
             var inf: Rows.AffixRow = Data.affix.byId.get("BombDodge");
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(746586112, cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
+            cd3.setF("bombDodge", cast(inf.props.coolDown, Float) * this.cd.baseFps, false);
             var g: en.Grenade = new en.Grenade(this.hero, 3.0);
             g.init();
             var gSpr: HSprite = g.spr;
@@ -204,7 +204,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             g.throwFree(-this.hero.dir * 0.05, -0.15);
             g.color = 13674063;
             var gCd: tool.Cooldown = g.cd;
-            gCd._setF(369098752, cast(inf.props.duration, Float) * g.cd.baseFps, false);
+            gCd.setF("gTimer", cast(inf.props.duration, Float) * g.cd.baseFps, false);
             g.onTrigger = () -> {
         var hero2: en.Hero = this.hero;
         if (hero2.destroyed) {
@@ -746,7 +746,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(744488960);
+        cd2.unset("anticipateDodge");
         this.hero.removeAllAffects(3);
         this.hero.spr.get_anim().stopWithStateAnims();
     }
@@ -757,8 +757,8 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         }
         this.hero.colorBlink(16724787, 0.9, 0.3);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(738197504, 0.3 * this.cd.baseFps, false);
-        var hasSetF: Bool = this.cd._hasSetF(740294656, 0.5 * this.cd.baseFps, false);
+        cd2.setF("perfectDodge", 0.3 * this.cd.baseFps, false);
+        var hasSetF: Bool = this.cd.hasSetF("playPerfectDodgeFX", 0.5 * this.cd.baseFps, false);
         var playFX: Bool = !hasSetF;
         if (playFX) {
             this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge, null, null, null);

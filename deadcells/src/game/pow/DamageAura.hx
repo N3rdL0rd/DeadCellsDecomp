@@ -106,10 +106,10 @@ class DamageAura extends Power {
         }
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(423624704)) {
+        if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2._setF(423624704, value, false);
+            cd2.setF("fx", value, false);
             flag = false;
         }
         if (!flag) {

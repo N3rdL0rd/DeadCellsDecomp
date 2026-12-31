@@ -94,9 +94,9 @@ class TailorDaughter extends en.inter.Npc {
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -114,9 +114,9 @@ class TailorDaughter extends en.inter.Npc {
                 if (this.lastSay != null) {
                     var cd4: tool.Cooldown = this.cd;
                     var cd5: tool.Cooldown = this.cd;
-                    var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                    var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                    cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -192,9 +192,9 @@ class TailorDaughter extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -203,7 +203,7 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function openHeadSelectUI(): Void {
-        if (!this.cd._hasSetF(1021313024, 1.5 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("lockUI", 1.5 * this.cd.baseFps, false)) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(cd2: Dynamic): Void { viewport2.set_zoom(cast(cd2, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
@@ -214,7 +214,7 @@ class TailorDaughter extends en.inter.Npc {
             viewport3.tw.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, value, null, 500.0);
             viewport3.tw.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, value2, null, 500.0);
             var cd2: Cooldown = viewport3.cd;
-            cd2._setF(155189248, 0.5 * viewport3.cd.baseFps, true, null);
+            cd2.setF("linearMovement", 0.5 * viewport3.cd.baseFps, true, null);
             viewport3.goTo(value, value2, true);
             this.delayer.addS(null, function(): Void { new HeadSelector(); }, 0.25);
         }

@@ -97,7 +97,7 @@ class Examinable extends en.Interactive {
         icon2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this.icon.set_visible(this.visible && !this._level.game.hasCinematic());
         var gameHero: en.Hero = this._level.game.hero;
-        if (gameHero.focused != null && this == gameHero.focused && !this.cd.fastCheck.exists(811597824) && !this.cd.fastCheck.exists(813694976)) {
+        if (gameHero.focused != null && this == gameHero.focused && !this.cd.has("autoUse") && !this.cd.has("noTip")) {
             var icon3: HSprite = this.icon;
             var alpha2: Float = icon3.alpha;
             var value: Float = (1.0 - this.icon.alpha) * 0.5;
@@ -153,7 +153,7 @@ class Examinable extends en.Interactive {
             flag = false;
         }
         var hasColl: Bool;
-        if (flag && !this.cd.fastCheck.exists(811597824)) {
+        if (flag && !this.cd.has("autoUse")) {
             var flag2: Bool = false;
             var n2: Null<Int> = null;
             var by2: Entity = by;
@@ -534,17 +534,17 @@ class Examinable extends en.Interactive {
 
     public function enableAutoUse(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(811597824, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("autoUse", 99999.0 * this.cd.baseFps, false);
     }
 
     public function hideToolTip(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(813694976, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("noTip", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.onActivate(by, longPress);
-        if (this.cd._hasSetF(641728512, this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("used", this.cd.baseFps, false)) {
             return;
         }
         if (Main.GAME_VERSION < 8) {
@@ -552,9 +552,9 @@ class Examinable extends en.Interactive {
         }
         this.triggerability = Triggerability.Never;
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(811597824);
+        cd3.unset("autoUse");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(813694976);
+        cd4.unset("noTip");
         if (this.loreMan != null) {
             this.loreMan.onExaminableActivation(this.customId, this, by);
         }
@@ -562,7 +562,7 @@ class Examinable extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(811597824)) {
+        if (this.cd.has("autoUse")) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var level2: pr.Level;
                 level2 = this._level;

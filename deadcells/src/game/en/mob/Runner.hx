@@ -171,7 +171,7 @@ class Runner extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -656,7 +656,7 @@ class Runner extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

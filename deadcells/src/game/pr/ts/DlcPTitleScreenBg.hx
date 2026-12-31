@@ -1388,11 +1388,11 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rpBat = this.cd;
             var value22: Float = (4.0 + Math.random() * 6.0) * rpBat.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(314572800)) {
+            if (cd2.has("batWave")) {
                 flag2 = true;
             } else {
                 var value23: Float;
-                cd2._setF(314572800, value22, true, null);
+                cd2.setF("batWave", value22, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -1693,10 +1693,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.1 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(318767104)) {
+        if (cd2.has("dustParticlesFX")) {
             flag = true;
         } else {
-            cd2._setF(318767104, value, true, null);
+            cd2.setF("dustParticlesFX", value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -1709,10 +1709,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var cd3: Cooldown = this.cd;
         var value2: Float = (0.05 + Math.random() * 0.05) * cd3.baseFps;
         var flag2: Bool;
-        if (cd3.fastCheck.exists(322961408)) {
+        if (cd3.has("flickerWindow")) {
             flag2 = true;
         } else {
-            cd3._setF(322961408, value2, true, null);
+            cd3.setF("flickerWindow", value2, true, null);
             flag2 = false;
         }
         if (flag2) {

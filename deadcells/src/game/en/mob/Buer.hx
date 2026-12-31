@@ -43,8 +43,8 @@ class Buer extends en.Mob {
         var get2: SpriteLib = Assets.lib.get("atlas/buer.atlas");
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n));
         this.spr.get_anim().registerStateAnim("Atk", 4, null, function(): Bool {
-        if (!this.cd.fastCheck.exists(1700790272)) {
-            return this.cd.fastCheck.exists(1702887424);
+        if (!this.cd.has("rushing")) {
+            return this.cd.has("sRushing");
         }
         return true;
     });
@@ -63,8 +63,8 @@ class Buer extends en.Mob {
             this._level.scroller.addChildAt(this.backFx, Const.DP_ROOM_BACK_FX);
         }
         this.backFx.get_anim().registerStateAnim("fxBuerAtk", 4, null, function(): Bool {
-        if (!this.cd.fastCheck.exists(1700790272)) {
-            return this.cd.fastCheck.exists(1702887424);
+        if (!this.cd.has("rushing")) {
+            return this.cd.has("sRushing");
         }
         return true;
     });
@@ -101,7 +101,7 @@ class Buer extends en.Mob {
             atk.dynOnChargeComplete = () -> {
             atk.playReleaseSfx(null, null);
             this.bump(this.dir * 0.2, -0.1, null);
-            this.cd._setF(1702887424, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("sRushing", cast(inf.props.duration, Float) * this.cd.baseFps, false);
             var propsDuration: Null<Float> = inf.props.duration;
             var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
             this.setAffectS(96, cast(propsDuration, Float), n, null);
@@ -118,7 +118,7 @@ class Buer extends en.Mob {
             atk.dynOnChargeComplete = () -> {
             atk.playReleaseSfx(null, null);
             this.bump(this.dir * 0.2, -0.1, null);
-            this.cd._setF(1700790272, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("rushing", cast(inf.props.duration, Float) * this.cd.baseFps, false);
             return;
         };
             this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -177,13 +177,13 @@ class Buer extends en.Mob {
         }
         this.bumpFrict = (flag ? 0.82 : 0.92);
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             return;
         }
-        if (this.cd.fastCheck.exists(1700790272)) {
+        if (this.cd.has("rushing")) {
             this.rushUpdate(false);
         } else {
-            if (this.cd.fastCheck.exists(1702887424)) {
+            if (this.cd.has("sRushing")) {
                 this.rushUpdate(true);
             }
         }
@@ -221,7 +221,7 @@ class Buer extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.teleJump.updateJump();
-        if (this.cd.fastCheck.exists(1702887424)) {
+        if (this.cd.has("sRushing")) {
             this._level.fx.frontShield(this, this.radius, 10522555);
             var flag: Bool;
             if (this._level != null) {
@@ -321,10 +321,10 @@ class Buer extends en.Mob {
             flag = true;
         }
         if (flag) {
-            if (this.cd.fastCheck.exists(1700790272)) {
+            if (this.cd.has("rushing")) {
                 this.stopRush(false, null);
             } else {
-                if (this.cd.fastCheck.exists(1702887424)) {
+                if (this.cd.has("sRushing")) {
                     this.stopSRush(false, null);
                 }
             }
@@ -365,7 +365,7 @@ class Buer extends en.Mob {
         } else {
             flag2 = false;
         }
-        if ((flag2 || this.cd.fastCheck.exists(39845888)) && !this.cd.fastCheck.exists(73400320)) {
+        if ((flag2 || this.cd.has("onGroundRecent")) && !this.cd.has("teleJumping")) {
             this.dx += this.dir * cast(inf.props.speed, Float);
         }
         var flag3: Bool;
@@ -438,7 +438,7 @@ class Buer extends en.Mob {
         }
         if (flag4) {
             if (sRush) {
-                if (!this.cd._hasSetF(1704984576, 0.5 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("triedTelejump", 0.5 * this.cd.baseFps, false)) {
                     this.teleJump.prepare(null);
                 }
             } else {
@@ -477,7 +477,7 @@ class Buer extends en.Mob {
                 } else {
                     flag5 = false;
                 }
-                if (flag5 && !this.cd.fastCheck.exists(1707081728 | (e2.__uid & 2097151))) {
+                if (flag5 && !this.cd.has("rushHit" + e2.__uid)) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     tool.atk.AttackUtils.hit(a, e2);
@@ -499,8 +499,8 @@ class Buer extends en.Mob {
     }
 
     public override function aiLocked(): Bool {
-        if (!super.aiLocked() && !this.cd.fastCheck.exists(1700790272) && !this.cd.fastCheck.exists(1702887424)) {
-            return this.cd.fastCheck.exists(73400320);
+        if (!super.aiLocked() && !this.cd.has("rushing") && !this.cd.has("sRushing")) {
+            return this.cd.has("teleJumping");
         }
         return true;
     }
@@ -517,10 +517,10 @@ class Buer extends en.Mob {
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        if (this.cd.fastCheck.exists(1700790272)) {
+        if (this.cd.has("rushing")) {
             this.stopRush(true, -this.dir);
         } else {
-            if (this.cd.fastCheck.exists(1702887424)) {
+            if (this.cd.has("sRushing")) {
                 this.stopSRush(true, -this.dir);
             }
         }
@@ -528,7 +528,7 @@ class Buer extends en.Mob {
 
     public function stopRush(turnBack: Bool, bumpDir: Null<Int> = 0): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1700790272);
+        cd2.unset("rushing");
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("rush");
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.8, 0.4, 0.5);
@@ -549,7 +549,7 @@ class Buer extends en.Mob {
 
     public function stopSRush(turnBack: Bool, bumpDir: Null<Int> = 0): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1702887424);
+        cd2.unset("sRushing");
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("superRush");
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.9, 0.6, 0.5);

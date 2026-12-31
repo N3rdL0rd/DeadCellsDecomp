@@ -14,8 +14,8 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
             return;
         }
         this.onSwapCreate();
-        if (this.owner.cd.fastCheck.exists(1312817152)) {
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1312817152);
+        if (this.owner.cd.has("snakeSwordCritTime")) {
+            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("snakeSwordCritTime"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             super.setCritFeedback(frames / this.owner.cd.baseFps);
         }
@@ -46,7 +46,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var n: Int = 1310720000 | (super.get_cycle() & 2097151);
         ownerCd._setF(n, 99999.0 * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._setF(1312817152, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        ownerCd2.setF("snakeSwordCritTime", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
         this.owner.transformInventoryItem(this.item, this.item.altItem);
         this.item.altItem.setPairedItem(this.item.get_pairedItem());
     }
@@ -59,11 +59,11 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     public function getLastWeaponCycle(): Int {
         var skillsLength: Int = this.skills.length;
         for (i in 0...skillsLength) {
-            if (this.owner.cd.fastCheck.exists(1310720000 | (i & 2097151))) {
+            if (this.owner.cd.has("snakeSwordCycle" + i)) {
                 var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = ownerCd.fastCheck.get(1310720000 | (i & 2097151));
+                get2 = ownerCd.fastCheck.get(ownerCd.key("snakeSwordCycle" + i));
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
                     get2.frames = 0.0;
@@ -89,7 +89,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         var duration: Null<Float> = (this.item.hasAffix("LongerCrit") ? (cast Data.affix.byId.get("LongerCrit") : Rows.AffixRow).props.duration : super.get_curSkillInf().props.duration);
         var critDuration: Float = cast(duration, Float) + super.get_curSkillInf().lockCtrlAfter;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1350565888, critDuration * this.cd.baseFps, false);
+        cd2.setF("swapCrit", critDuration * this.cd.baseFps, false);
         this.owner.tryToPlayAtkSound();
         var anyHit: Bool = false;
         var owner: en.Hero = this.owner;
@@ -115,7 +115,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk = this.onCreateAttack(atk);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1312817152));
+        atk.setTag(2, this.owner.cd.has("snakeSwordCritTime"));
         tool.atk.AttackUtils.hit(atk, e);
     }
 

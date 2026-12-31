@@ -71,13 +71,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -102,13 +102,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -130,13 +130,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -161,13 +161,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -191,13 +191,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -225,13 +225,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames2 = 0.0;
                 } else {
                     frames2 = get2.frames;
                 }
-                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
             }
@@ -258,13 +258,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames2 = 0.0;
                 } else {
                     frames2 = get2.frames;
                 }
-                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
             }
@@ -291,13 +291,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames2 = 0.0;
                 } else {
                     frames2 = get2.frames;
                 }
-                byCd._setF(226492416, frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(cast(n, Int));
             }
@@ -323,13 +323,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -355,13 +355,13 @@ class Gardener extends en.Interactive {
             if (by.lastSay != null) {
                 byCd = by.cd;
                 byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }

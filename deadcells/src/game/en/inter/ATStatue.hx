@@ -304,7 +304,7 @@ class ATStatue extends Entity {
         this._level.cm.__add(function() {
         this.isReleased = true;
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(52428800, 0.2 * this.cd.baseFps, false);
+        arg0Cd.setF("destroy", 0.2 * this.cd.baseFps, false);
         var attachMob: en.Mob = this._level.attachMob(this.lMob);
         attachMob.setPosCase(this.cx, this.cy, null, null);
         var dir: Int = (this.dir >= 0 ? 1 : -1);

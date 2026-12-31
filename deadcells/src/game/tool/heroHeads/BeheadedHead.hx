@@ -120,10 +120,10 @@ class BeheadedHead extends tool.HeroHead {
                 color.z = (n & 255) / 255.0;
                 color.w = (n >>> 24) / 255.0;
             }
-            if (this.eye.visible && !this.cd.fastCheck.exists(1558183936) && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
+            if (this.eye.visible && !this.cd.has("eyeShine") && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setS(1558183936, (3.0 + Math.random() * 12.0), false);
+                cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
                 super.eyeShine(16760576);
             }
         }
@@ -170,10 +170,10 @@ class BeheadedHead extends tool.HeroHead {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.2 * this.cd.baseFps;
         var flag2: Bool;
-        if (cd2.fastCheck.exists(1027604480)) {
+        if (cd2.has("headFlash")) {
             flag2 = true;
         } else {
-            cd2._setF(1027604480, value, false);
+            cd2.setF("headFlash", value, false);
             flag2 = false;
         }
         if (!flag2) {

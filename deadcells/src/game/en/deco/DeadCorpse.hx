@@ -104,9 +104,9 @@ class DeadCorpse extends en.deco.Pendulum {
         if (en.deco.DeadCorpse.tingleSounds == null) {
             en.deco.DeadCorpse.tingleSounds = [hxd.Res.sfx.env.chain_flesh1, hxd.Res.sfx.env.chain_flesh2, hxd.Res.sfx.env.chain_flesh3, hxd.Res.sfx.env.chain_flesh4];
         }
-        if (fromHero && !this.cd.fastCheck.exists(832569344)) {
+        if (fromHero && !this.cd.has("tingleSound")) {
             this._level.lAudio.playEventAt(en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
-            this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
+            this.cd.setF("tingleSound", 0.2 * this.cd.baseFps, false);
         }
     }
 

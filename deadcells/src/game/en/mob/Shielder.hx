@@ -123,20 +123,20 @@ class Shielder extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(2101346304)) {
-            this.cd._setS(721420288, 4.0, false);
+        if (!this.cd.has("active") && !this.cd.has("coolDown")) {
+            this.cd.setS("active", 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(721420288);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
-            cd3._setF(2101346304, (frames / this.cd.baseFps + 1.5) * cd4.baseFps, false);
+            cd3.setF("coolDown", (frames / this.cd.baseFps + 1.5) * cd4.baseFps, false);
         }
         if (!super.isUnconscious()) {
-            if (this.affects[23].length <= 0 && this.cd.fastCheck.exists(721420288)) {
+            if (this.affects[23].length <= 0 && this.cd.has("active")) {
                 if (this.isOnScreen) {
                     this._level.fx.emitShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 14436179);
                 }
-                if (!this.cd._hasSetS(1463812096, 0.2, false)) {
+                if (!this.cd.hasSetS("tick", 0.2, false)) {
                     this.shieldingSomeone = false;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -189,7 +189,7 @@ class Shielder extends en.Mob {
                                 if (e2._infos == null) {
                                     e2._infos = Data.mob.byId.get(e2.type);
                                 }
-                                if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.fastCheck.exists(322961408) && !e2.hidden) {
+                                if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.has("malaiseSpawnedMob") && !e2.hidden) {
                                     e2.setAffectS(28, 0.4);
                                     if (!this.isOnScreen && !e2.isOnScreen) {
                                         continue;

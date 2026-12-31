@@ -39,8 +39,8 @@ class Stomper extends en.Mob {
     this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1226833920)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1226833920);
+        if (this.cd.has("jumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("jumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -52,8 +52,8 @@ class Stomper extends en.Mob {
         }
         if (!flag) {
             var frames2: Float;
-            if (this.cd.fastCheck.exists(73400320)) {
-                var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+            if (this.cd.has("teleJumping")) {
+                var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
                 if (get3 == null) {
                     frames2 = 0.0;
                 } else {
@@ -93,7 +93,7 @@ class Stomper extends en.Mob {
             flag2 = false;
         }
         if (flag2) {
-            return this.cd.fastCheck.exists(2086666240);
+            return this.cd.has("delayedRocks");
         }
         return false;
     });
@@ -156,7 +156,7 @@ class Stomper extends en.Mob {
             flag2 = false;
         }
         if (flag2) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -188,7 +188,7 @@ class Stomper extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(73400320);
+            return !this.cd.has("teleJumping");
         }
         return false;
     }
@@ -220,7 +220,7 @@ class Stomper extends en.Mob {
         var n3: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            return !this.cd.fastCheck.exists(1226833920);
+            return !this.cd.has("jumping");
         }
         return false;
     };
@@ -355,7 +355,7 @@ class Stomper extends en.Mob {
         }
         this.get_mvWalk().hJump(this.dir * d, cast(inf2.props.height, Float), cast(inf2.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("jumping", 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         s.playReleaseSfx(null, null);
         return;
@@ -374,11 +374,11 @@ class Stomper extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this._level.viewport.bumpAng(1.57, cast 2);
             this._level.viewport.shakeS(0.0, 0.3, 1.0);
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
+            cd2.unset("jumping");
             super.getOldSkill("jump").playHitSfx(null, null);
             var t: Float = this.jumpInf.lockAiAfter;
             var cd3: tool.Cooldown = this.cd;
@@ -412,7 +412,7 @@ class Stomper extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.fastCheck.exists(1226833920) && !e.cd.fastCheck.exists(-2061500416)) {
+        if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.has("jumping") && !e.cd.fastCheck.exists(-2061500416)) {
             if (e.affects[3].length <= 0 && !Std.is(e, en.Interactive)) {
                 var eCd: tool.Cooldown;
                 eCd = e.cd;
@@ -424,7 +424,7 @@ class Stomper extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             return;
         }
         if (this.aTarget == null || !this.aTarget.canBeDetected()) {
@@ -856,7 +856,7 @@ class Stomper extends en.Mob {
                 if (flag18) {
                     this.move.stop();
                     var flag19: Bool;
-                    if (!super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+                    if (!super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
                         var aTarget4: Entity = this.aTarget;
                         if (aTarget4._level != null && (aTarget4._level == null ? null : aTarget4._level.map) != null) {
                             var groundMap: LevelMap = (aTarget4._level == null ? null : aTarget4._level.map);
@@ -910,9 +910,9 @@ class Stomper extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.cd.fastCheck.exists(1226833920) && (super.isUnconscious() || super.moveBlocked())) {
+        if (this.cd.has("jumping") && (super.isUnconscious() || super.moveBlocked())) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
+            cd2.unset("jumping");
         }
         super.fixedUpdate();
         var flag: Bool;

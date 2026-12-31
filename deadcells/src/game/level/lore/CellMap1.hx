@@ -25,7 +25,7 @@ class CellMap1 extends LoreManager {
 
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
-        if (!this.cd._hasSetS(417333248, 0.1, false)) {
+        if (!this.cd.hasSetS("smoke", 0.1, false)) {
             var fx: Fx = this.get_fx();
             fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - Math.random() * 50.0, 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         }

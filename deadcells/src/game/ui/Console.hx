@@ -142,10 +142,10 @@ class Console extends h2d.Console {
         if (pr.Game.ME != null && pr.Game.ME.hero.awake) {
             if (v) {
                 var heroCd: tool.Cooldown = pr.Game.ME.hero.cd;
-                heroCd._setF(765460480, 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
+                heroCd.setF("suddenDeath", 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
             } else {
                 var heroCd2: tool.Cooldown = pr.Game.ME.hero.cd;
-                heroCd2._unsetK(765460480);
+                heroCd2.unset("suddenDeath");
             }
         }
         this.log("market mode" + (v ? " ON" : " OFF"), null);

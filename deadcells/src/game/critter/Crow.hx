@@ -39,13 +39,13 @@ class Crow extends Critter {
         this.fleeing = false;
         var cd2: Cooldown = this.cd;
         var owner585 = this.cd;
-        cd2._setF(331350016, Math.random() * owner585.baseFps, true, null);
+        cd2.setF("idle", Math.random() * owner585.baseFps, true, null);
         var cd3: Cooldown = this.cd;
         var owner586: Cooldown = this.cd;
-        cd3._setF(335544320, (2.0 + Math.random() * 8.0) * owner586.baseFps, true, null);
+        cd3.setF("switchDir", (2.0 + Math.random() * 8.0) * owner586.baseFps, true, null);
         var cd4: Cooldown = this.cd;
         var owner587: Cooldown = this.cd;
-        cd4._setF(339738624, Math.random() * 0.3 * owner587.baseFps, true, null);
+        cd4.setF("proxCheck", Math.random() * 0.3 * owner587.baseFps, true, null);
         var spr2: HSpriteBE = this.spr;
         var pivot: SpritePivot = spr2.pivot;
         pivot.centerFactorX = 0.5;
@@ -74,7 +74,7 @@ class Crow extends Critter {
                 spr3.onAnimManAlloc(spr3._animManager);
             }
         }
-        spr3._animManager.registerStateAnim("critterCrowPick", 2, null, () -> this.cd.fastCheck.exists(343932928));
+        spr3._animManager.registerStateAnim("critterCrowPick", 2, null, () -> this.cd.has("picking"));
         var spr4: HSpriteBE = this.spr;
         if (spr4._animManager == null) {
             spr4._animManager = new AnimManager(spr4);
@@ -85,7 +85,7 @@ class Crow extends Critter {
                 spr4.onAnimManAlloc(spr4._animManager);
             }
         }
-        spr4._animManager.registerStateAnim("critterCrowIdleBack", 1, null, () -> this.cd.fastCheck.exists(348127232));
+        spr4._animManager.registerStateAnim("critterCrowIdleBack", 1, null, () -> this.cd.has("lookingBack"));
         var spr5: HSpriteBE = this.spr;
         if (spr5._animManager == null) {
             spr5._animManager = new AnimManager(spr5);
@@ -196,7 +196,7 @@ class Crow extends Critter {
         this.dx = this.dy = 0.0;
         this.yr = 0.7 + Math.random() * 0.10000000000000009;
         this.onScreenPersistenceS = 1.0;
-        if (!this.level.cd.fastCheck.exists(352321536)) {
+        if (!this.level.cd.has("fleeSoundCrow")) {
             this.sndSpace = new hxd.snd.effect.Spatialization();
             this.sndSpace.referenceDistance = 16.0;
             this.sndSpace.rollOffFactor = 4.0;
@@ -205,7 +205,7 @@ class Crow extends Critter {
             c.fadeTo(0.5, 0.25, null);
             (cast c.addEffect(this.sndSpace) : hxd.snd.effect.Spatialization);
             var levelCd: Cooldown = this.level.cd;
-            levelCd._setF(352321536, 0.66 * this.level.cd.baseFps, true, null);
+            levelCd.setF("fleeSoundCrow", 0.66 * this.level.cd.baseFps, true, null);
         }
     }
 
@@ -225,36 +225,36 @@ class Crow extends Critter {
             var value: Float = this.fleeSpd + 0.07;
             this.fleeSpd = (value > 1.0 ? 1.0 : value);
         } else {
-            if (this.fixed || this.cd.fastCheck.exists(331350016)) {
-                if (!this.cd.fastCheck.exists(360710144)) {
+            if (this.fixed || this.cd.has("idle")) {
+                if (!this.cd.has("lookBackLock")) {
                     var cd2: Cooldown = this.cd;
                     var value2: Float;
                     var rpFpscd2 = this.cd;
-                    cd2._setF(348127232, (0.3 + Math.random() * 0.3) * rpFpscd2.baseFps, true, null);
+                    cd2.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpFpscd2.baseFps, true, null);
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = this.cd;
                     var getCdObject: CdInst = this.cd._getCdObject(348127232);
                     var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
                     var value3: Float;
-                    cd3._setF(360710144, (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps, true, null);
+                    cd3.setF("lookBackLock", (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps, true, null);
                 }
-                if (!this.cd.fastCheck.exists(348127232) && !this.cd.fastCheck.exists(364904448)) {
+                if (!this.cd.has("lookingBack") && !this.cd.has("pickLock")) {
                     var cd5: Cooldown = this.cd;
                     var value4: Float;
                     var rpFpscd5 = this.cd;
-                    cd5._setF(343932928, (0.15 + Math.random() * 0.25) * rpFpscd5.baseFps, true, null);
+                    cd5.setF("picking", (0.15 + Math.random() * 0.25) * rpFpscd5.baseFps, true, null);
                     if (Std.random(100) < 15) {
                         var cd6: Cooldown = this.cd;
                         var value5: Float;
                         var rpFpscd6 = this.cd;
-                        cd6._setF(364904448, (3.0 + Math.random() * 3.0) * rpFpscd6.baseFps, true, null);
+                        cd6.setF("pickLock", (3.0 + Math.random() * 3.0) * rpFpscd6.baseFps, true, null);
                     } else {
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = this.cd;
                         var getCdObject2: CdInst = this.cd._getCdObject(343932928);
                         var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
                         var value6: Float;
-                        cd7._setF(364904448, (frames2 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps, true, null);
+                        cd7.setF("pickLock", (frames2 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps, true, null);
                     }
                 }
             } else {
@@ -276,13 +276,13 @@ class Crow extends Critter {
                     var cd9: Cooldown = this.cd;
                     var value7: Float;
                     var rpFpscd9 = this.cd;
-                    cd9._setF(335544320, (3.0 + Math.random() * 5.0) * rpFpscd9.baseFps, true, null);
+                    cd9.setF("switchDir", (3.0 + Math.random() * 5.0) * rpFpscd9.baseFps, true, null);
                 }
-                if (!this.cd.fastCheck.exists(335544320)) {
+                if (!this.cd.has("switchDir")) {
                     var cd10: Cooldown = this.cd;
                     var value8: Float;
                     var rpFpscd10 = this.cd;
-                    cd10._setF(335544320, (3.0 + Math.random() * 5.0) * rpFpscd10.baseFps, true, null);
+                    cd10.setF("switchDir", (3.0 + Math.random() * 5.0) * rpFpscd10.baseFps, true, null);
                     var rpCrow474 = this;
                     var n3: Int = rpCrow474.dir * -1;
                     @:bypassAccessor rpCrow474.dir = n3 > 0 ? 1 : n3 < 0 ? -1 : rpCrow474.dir;
@@ -302,14 +302,14 @@ class Crow extends Critter {
                 } else {
                     flag2 = false;
                 }
-                if (flag2 && !this.cd.fastCheck.exists(369098752)) {
+                if (flag2 && !this.cd.has("step")) {
                     this.jumps--;
                     this.dx = (0.1 + Math.random() * 0.1) * this.dir * this.spd;
                     this.dy = -(0.1 + Math.random() * 0.06);
                     var cd11: Cooldown = this.cd;
                     var value9: Float;
                     var rpFpscd11 = this.cd;
-                    cd11._setF(369098752, (0.3 + Math.random() * 0.3) * rpFpscd11.baseFps, true, null);
+                    cd11.setF("step", (0.3 + Math.random() * 0.3) * rpFpscd11.baseFps, true, null);
                 }
                 var hasColl2: Bool;
                 if (this.yr == 1.0) {
@@ -325,7 +325,7 @@ class Crow extends Critter {
                     var cd12: Cooldown = this.cd;
                     var value10: Float;
                     var rpFpscd12 = this.cd;
-                    cd12._setF(331350016, (1.0 + Math.random() * 2.0) * rpFpscd12.baseFps, true, null);
+                    cd12.setF("idle", (1.0 + Math.random() * 2.0) * rpFpscd12.baseFps, true, null);
                 }
             }
             var hasColl3: Bool;
@@ -342,11 +342,11 @@ class Crow extends Critter {
             } else {
                 this.dy += 0.04;
             }
-            if (!this.cd.fastCheck.exists(339738624)) {
+            if (!this.cd.has("proxCheck")) {
                 var cd13: Cooldown = this.cd;
                 var value11: Float;
 
-                cd13._setF(339738624, 0.3 * this.cd.baseFps, true, null);
+                cd13.setF("proxCheck", 0.3 * this.cd.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
                     var value12: Float = this.cx + this.xr;
                     var value13: Float = this.cy + this.yr - this.radius / 24.0;

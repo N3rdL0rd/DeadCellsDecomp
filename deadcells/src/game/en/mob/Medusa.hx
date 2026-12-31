@@ -128,7 +128,7 @@ class Medusa extends en.mob.Boss {
         this.onDirChange = (_arg) -> this.changeDirAnim();
         if (!super.isReady()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(178257920, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("headSnakesCooldown", 99999.0 * this.cd.baseFps, false);
         }
         if (this.isPlayingDeathAnim) {
             this.kill();
@@ -138,7 +138,7 @@ class Medusa extends en.mob.Boss {
     public override function setReady(): Void {
         super.setReady();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(178257920);
+        cd2.unset("headSnakesCooldown");
     }
 
     public function changeDirAnim(): Void {
@@ -321,7 +321,7 @@ class Medusa extends en.mob.Boss {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -405,7 +405,7 @@ class Medusa extends en.mob.Boss {
                     execAnim.stack[execAnim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
                 execAnim.onEnd(function() {
-                if (this.cd.fastCheck.exists(1694498816)) {
+                if (this.cd.has("medusaLook")) {
                     this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, 90, 1.0, 1.0);
                 }
             });
@@ -420,7 +420,7 @@ class Medusa extends en.mob.Boss {
         this._level.lDisp.tgSmoke.alpha = 1.0;
         FlashLight.create(this._level, this.get_headX(), this.get_headY(), 16714250, 240.0, 5.0, 0.5, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1694498816, cast(inf.props.duration2, Float) * this.cd.baseFps, false);
+        cd2.setF("medusaLook", cast(inf.props.duration2, Float) * this.cd.baseFps, false);
         this.sightCone.alpha = 4.0;
         this.lookDarkness.alpha = 0.5;
         return;
@@ -671,7 +671,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.cd.fastCheck.exists(1694498816)) {
+        if (this.cd.has("medusaLook")) {
             this.medusaLookUpdate();
             return;
         }
@@ -684,13 +684,13 @@ class Medusa extends en.mob.Boss {
     public override function postUpdate(): Void {
         super.postUpdate();
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1694498816)) {
+        if (this.cd.has("medusaLook")) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.5 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1696595968)) {
+            if (cd2.has("lookShockwave")) {
                 flag = true;
             } else {
-                cd2._setF(1696595968, value, false);
+                cd2.setF("lookShockwave", value, false);
                 flag = false;
             }
         } else {
@@ -744,7 +744,7 @@ class Medusa extends en.mob.Boss {
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir != this.dir) {
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(1694498816);
+                get2 = this.cd.fastCheck.get(this.cd.key("medusaLook"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 flag = frames / this.cd.baseFps > 0.3;
             } else {
@@ -755,8 +755,8 @@ class Medusa extends en.mob.Boss {
         }
         if (flag) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1694498816);
-            this.cd._setS(1694498816, 0.3, false);
+            cd2.unset("medusaLook");
+            this.cd.setS("medusaLook", 0.3, false);
             return;
         }
         this.updateSightCone();
@@ -778,18 +778,18 @@ class Medusa extends en.mob.Boss {
                     if (Std.is(e2, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
                         var get5: tool.Cooldown.ToolCdInst;
-                        get5 = this.cd.fastCheck.get(1694498816);
+                        get5 = this.cd.fastCheck.get(this.cd.key("medusaLook"));
                         var frames2: Float = (get5 == null ? 0.0 : get5.frames);
                         if (frames2 / this.cd.baseFps > 0.3) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
-                            cd4._unsetK(1694498816);
+                            cd4.unset("medusaLook");
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
                             var frames3: Float;
                             frames3 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
                             var get7: tool.Cooldown.ToolCdInst;
-                            get7 = cd5.fastCheck.get(1694498816);
+                            get7 = cd5.fastCheck.get(cd5.key("medusaLook"));
                             if (get7 != null && frames3 < get7.frames && false) {
                                 continue;
                             }
@@ -805,7 +805,7 @@ class Medusa extends en.mob.Boss {
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst;
                                     cdInst = new tool.Cooldown.ToolCdInst(1694498816, frames3);
-                                    cd5.fastCheck.set(1694498816, cdInst);
+                                    cd5.fastCheck.set(cd5.key("medusaLook"), cdInst);
                                     cd5.cdList.push(cdInst);
                                 }
                             }
@@ -923,7 +923,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public function prepareheadSnakes(): Void {
-        if (this.cd._hasSetF(178257920, (cast(this.headSnakesInf.props.effectCD, Float) + cast(this.headSnakesInf.props.delay, Float)) * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("headSnakesCooldown", (cast(this.headSnakesInf.props.effectCD, Float) + cast(this.headSnakesInf.props.delay, Float)) * this.cd.baseFps, false)) {
             return;
         }
         this.delayer.addS(null, this.executeheadSnakes, cast(this.headSnakesInf.props.delay, Float));
@@ -950,11 +950,11 @@ class Medusa extends en.mob.Boss {
         super.cancelVelocities();
         super.setAffectS(5, 99999.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(178257920, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("headSnakesCooldown", 99999.0 * this.cd.baseFps, false);
         this.delayer.cancelEverything();
         this.tw.completeAll();
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1694498816);
+        cd3.unset("medusaLook");
         if (this.lookAtkFx != null) {
             this.lookAtkFx.kill();
             this.lookAtkFx = null;

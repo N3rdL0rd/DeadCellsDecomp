@@ -36,7 +36,7 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
         super.applyAttackResult(a);
         if (this._closed && !this._breakable && a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.ThrowingSpearWeapon)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(635437056, 0.2 * this.cd.baseFps, false);
+            cd2.setF("resetTpItems", 0.2 * this.cd.baseFps, false);
         }
     }
 

@@ -121,7 +121,7 @@ class MoneyDoor extends en.inter.Door {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.gradient.alpha = 0.93;
-        if (!this.cd._hasSetF(864026624, 0.5 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("priceUpdate", 0.5 * this.cd.baseFps, false)) {
             var pText: Text = this.pText;
             pText.set_textColor((cast(this.get_price(), Int) <= this._level.game.data.money ? 16777100 : 16730152));
         }

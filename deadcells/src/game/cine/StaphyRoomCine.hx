@@ -103,11 +103,11 @@ class StaphyRoomCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.lilStaphy.cd._setF(517996544, 99999.0 * this.lilStaphy.cd.baseFps, false);
+        this.lilStaphy.cd.setF("forceExistence", 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.lilStaphy.cd._setF(490733568, 99999.0 * this.lilStaphy.cd.baseFps, false);
+        this.lilStaphy.cd.setF("tpToHero", 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.lilStaphy.setAffectS(15, 99999.0);

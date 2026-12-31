@@ -106,7 +106,7 @@ class CollectorEnergyBall extends Entity {
         super.postUpdate();
         var spr: HSprite = this.spr;
         spr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.radius;
-        if (this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("onion", 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
         }
         this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);

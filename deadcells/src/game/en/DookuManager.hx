@@ -98,7 +98,7 @@ class DookuManager extends Entity {
         }
         if (this.hero != null && this.hero.cd != null) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._setF(182452224, 99999.0 * this.hero.cd.baseFps, false);
+            heroCd.setF("ignoreLastStablePt", 99999.0 * this.hero.cd.baseFps, false);
         }
         this.phase = 1;
         this.hero.lockMap = true;
@@ -106,7 +106,7 @@ class DookuManager extends Entity {
         var lvlDisp: DookuArena = (cast this._level.lDisp : DookuArena);
         lvlDisp.startPhase(this.phase, noParralax);
         var lvlDispCd: Cooldown = lvlDisp.cd;
-        lvlDispCd._setF(650117120, 10.0 * lvlDisp.cd.baseFps, true, null);
+        lvlDispCd.setF("dissolveAllFallingObj", 10.0 * lvlDisp.cd.baseFps, true, null);
         dooku.anchorPoint = lvlDisp.getParallax("DBA_moon");
     }
 
@@ -118,7 +118,7 @@ class DookuManager extends Entity {
         if (this.dookuHeadTex != null) {
             this.dookuHeadTex.preventAutoDispose();
         }
-        if (this.cd.fastCheck.exists(1665138688) && this.roomMiddle != null && !this.cd._hasSetF(1667235840, 0.15 * this.cd.baseFps, false)) {
+        if (this.cd.has("doFallingRocks") && this.roomMiddle != null && !this.cd.hasSetF("fallingRocks", 0.15 * this.cd.baseFps, false)) {
             this._level.fx.fallingRocks(this.roomMiddle.cx * 24, this.roomMiddle.cy * 24, 0.1);
         }
     }
@@ -232,7 +232,7 @@ class DookuManager extends Entity {
                     this.prepareDookuBeast(0);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(1665138688, 10.0 * this.cd.baseFps, false);
+                    cd2.setF("doFallingRocks", 10.0 * this.cd.baseFps, false);
                     this._level.game.delayer.addS(null, function() {
         this.prepareDookuBeast(1);
         this._level.game.delayer.addS(null, function() {

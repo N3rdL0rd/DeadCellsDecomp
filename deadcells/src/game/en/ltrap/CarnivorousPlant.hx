@@ -136,9 +136,9 @@ class CarnivorousPlant extends en.LevelTrap {
 
     public function open(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(796917760);
+        cd2.unset("close");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(201326592);
+        cd3.unset("open");
         this.setCollisionState(true);
         this.setOpenSprites();
         this.plantStretch = 0.75;
@@ -149,9 +149,9 @@ class CarnivorousPlant extends en.LevelTrap {
     public function close(): Void {
         var fn: (Void -> Void);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(796917760);
+        cd2.unset("close");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(201326592);
+        cd3.unset("open");
         this.setCollisionState(false);
         this.setClosedSprites();
         var values: Array<Float> = [30.0];
@@ -918,7 +918,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 pr.Game.ME.hero.setAffectS(45, 0.25);
             }
         }
-        this.cd._setS(201326592, 1.25, false);
+        this.cd.setS("open", 1.25, false);
         this._level.lAudio.playEventOn(hxd.Res.sfx.inter.garden_plant_bite, this, 1.0, null, null);
         var previousStretch: Float = this.plantStretch;
         var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.33, null, null);
@@ -928,7 +928,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var fn3: (Void -> Tween) = function(): Tween {
         var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(201326592);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("open"));
         var _tween = arg0Tw.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.2, TType.TEase, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 1000.0);
             return _tween;
     };
@@ -1020,7 +1020,7 @@ class CarnivorousPlant extends en.LevelTrap {
             this.heroWasInside = true;
         }
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(201326592)) {
+        if (!this.cd.has("open")) {
             if (e._level != null) {
                 var levelMap: LevelMap;
                 if (e._level == null) {
@@ -1067,13 +1067,13 @@ class CarnivorousPlant extends en.LevelTrap {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(1965031424) && !this.cd._hasSetF(796917760, 0.5 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.has("delayClosing") && !this.cd.hasSetF("close", 0.5 * this.cd.baseFps, false)) {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 0.75, TType.TEaseOut, 500.0);
             this.announced = false;
         }
         var flag2: Bool;
-        if (this.cd.fastCheck.exists(201326592)) {
+        if (this.cd.has("open")) {
             var eCd: tool.Cooldown = e.cd;
             var n2: Int = 1962934272 | (this.__uid & 2097151);
             var value: Float = 0.5 * e.cd.baseFps;
@@ -1094,7 +1094,7 @@ class CarnivorousPlant extends en.LevelTrap {
     }
 
     public function bumpEntity(e: Entity): Void {
-        if (!this.cd.fastCheck.exists(201326592)) {
+        if (!this.cd.has("open")) {
             return;
         }
         e.cancelVelocities();
@@ -1107,7 +1107,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var jumpBB: tool.mainSkills.blackboards.JumpBlackBoard = (cast hero.mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard) : tool.mainSkills.blackboards.JumpBlackBoard);
             jumpBB.airJumps = 0;
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(1235222528, 0.35 * e.cd.baseFps, false);
+            eCd.setF("jumpThroughUp", 0.35 * e.cd.baseFps, false);
         }
         e.setAffectS(45, 0.45);
         this.bumpAnimRatio = 1.0;
@@ -1123,7 +1123,7 @@ class CarnivorousPlant extends en.LevelTrap {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(201326592) && !this.cd.fastCheck.exists(1965031424)) {
+        if (!this.cd.has("open") && !this.cd.has("delayClosing")) {
             for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 var hitArea2: tool.Area;
                 hitArea2 = this.hitArea;
@@ -1143,15 +1143,15 @@ class CarnivorousPlant extends en.LevelTrap {
             } else {
                 flag = false;
             }
-            if (flag && pr.Game.ME.hero.cy < this.cy && !pr.Game.ME.hero.cd.fastCheck.exists(1256194048 | (pr.Game.ME.hero.dir & 2097151))) {
+            if (flag && pr.Game.ME.hero.cy < this.cy && !pr.Game.ME.hero.cd.has("wallGrabLock" + pr.Game.ME.hero.dir)) {
                 this.onTouch(pr.Game.ME.hero);
             }
         }
         if (pr.Game.ME.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(796917760);
+            cd2.unset("close");
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1965031424, 0.5 * this.cd.baseFps, false);
+            cd3.setF("delayClosing", 0.5 * this.cd.baseFps, false);
             this.tw.completeAll();
             this.open();
         }
@@ -1164,7 +1164,7 @@ class CarnivorousPlant extends en.LevelTrap {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.cd.fastCheck.exists(796917760)) {
+        if (flag2 && this.cd.has("close")) {
             this.close();
         }
     }
@@ -1172,8 +1172,8 @@ class CarnivorousPlant extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var flag: Bool;
-        if (!this.announced && this.cd.fastCheck.exists(796917760)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(796917760);
+        if (!this.announced && this.cd.has("close")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("close"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             flag = frames / this.cd.baseFps <= 0.32;
         } else {
@@ -1288,7 +1288,7 @@ class CarnivorousPlant extends en.LevelTrap {
             var frontSprite4: HSprite = this.frontSprite;
             frontSprite4.scaleY = 1.0 + difform;
         } else {
-            if (!this.cd.fastCheck.exists(796917760) && !this.cd.fastCheck.exists(201326592)) {
+            if (!this.cd.has("close") && !this.cd.has("open")) {
                 var frontSprite8: HSprite;
                 frontSprite8 = this.frontSprite;
                 var iPoint3: h2d.col.IPoint;

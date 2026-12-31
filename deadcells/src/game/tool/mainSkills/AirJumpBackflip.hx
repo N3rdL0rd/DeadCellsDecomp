@@ -19,7 +19,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var hero2: en.Hero = this.hero;
             var flag: Bool;
             if (hero2._level != null) {
@@ -196,10 +196,10 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         super.onStart();
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = -this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
-        this.cd._setF(1226833920, 0.6 * this.cd.baseFps, false);
+        this.cd.setF("jumping", 0.6 * this.cd.baseFps, false);
         this.hero.tempFrict = 1.0;
-        this.hero.cd._setF(1231028224, 0.6 * this.hero.cd.baseFps, false);
-        this.hero.cd._setF(1233125376, 0.6 * this.hero.cd.baseFps, false);
+        this.hero.cd.setF("dirLocked", 0.6 * this.hero.cd.baseFps, false);
+        this.hero.cd.setF("moveLock", 0.6 * this.hero.cd.baseFps, false);
         this.hero.spr.get_anim().play("richterMode_backflip", null, null);
         this.hero.ignoreGround = null;
         var hero3: en.Hero = this.hero;
@@ -235,7 +235,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         var plants: Array<en.ltrap.CarnivorousPlant> = cast this.hero._level.entitiesByClass.get(4550);
         for (plant in plants) {
             var flag: Bool;
-            if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
+            if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
                 var hero5: en.Hero;
                 hero5 = this.hero;
                 flag = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
@@ -261,12 +261,12 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
 
     public function onEndJump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1226833920);
+        cd2.unset("jumping");
         this.hero.tempFrict = -1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(1231028224);
+        heroCd.unset("dirLocked");
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._unsetK(1233125376);
+        heroCd2.unset("moveLock");
         if (this.hero.spr != null) {
             var hero: en.Hero = this.hero;
             var flag: Bool;
@@ -315,7 +315,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
                 var heroCd3: tool.Cooldown;
                 heroCd3 = this.hero.cd;
-                heroCd3._setF(1233125376, 0.2 * this.hero.cd.baseFps, false);
+                heroCd3.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
             }
         }
     }

@@ -31,7 +31,7 @@ class SpikedSatyr extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n));
-        this.spr.get_anim().registerStateAnim("roll", 12, null, () -> this.cd.fastCheck.exists(595591168));
+        this.spr.get_anim().registerStateAnim("roll", 12, null, () -> this.cd.has("rolling"));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -53,7 +53,7 @@ class SpikedSatyr extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -68,12 +68,12 @@ class SpikedSatyr extends en.Mob {
         var n3: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 4, null, this.isWalking);
-        this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.fastCheck.exists(2113929216) && this.delayedVolte == null);
+        this.spr.get_anim().registerStateAnim("defend", 2, null, () -> this.cd.has("defending") && this.delayedVolte == null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         {
             var groupAnim: AnimManager = this.spr.get_anim();
@@ -196,7 +196,7 @@ class SpikedSatyr extends en.Mob {
             this._level.lAudio.playEventAt(sfxRelease, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(65011712, this.getAiLockS() * 0.8 * cd3.baseFps, false);
+            cd2.setF("land", this.getAiLockS() * 0.8 * cd3.baseFps, false);
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var pf: Platform = levelMap.platformGrid[this.cx + this.cy * levelMap.wid];
             if (pf != null && pf.wid <= 7) {
@@ -218,7 +218,7 @@ class SpikedSatyr extends en.Mob {
         atk.canUse = function(): Bool {
         var pf: Platform;
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(2113929216) && this.get_pf() != null) {
+        if (!this.cd.has("defending") && this.get_pf() != null) {
             var arg0Dir: Int = this.dir;
             var value2: Float;
             if (this.get_pf() == null) {
@@ -252,10 +252,10 @@ class SpikedSatyr extends en.Mob {
                 this.bump(this.dir * 0.2, -0.1, null);
                 this.spr.get_anim().stopWithStateAnims();
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(595591168, cast(inf4.props.duration, Float) * this.cd.baseFps, false);
+                cd2.setF("rolling", cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_loop, this, 0.5, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
-                    return this.cd.fastCheck.exists(595591168);
+                    return this.cd.has("rolling");
                 }
                 return false;
             }, true, (null : hxd.snd.Channel -> Void));
@@ -273,7 +273,7 @@ class SpikedSatyr extends en.Mob {
                 @:bypassAccessor this2.dir = dir3;
                 this.spr.get_anim().play("chillDefend", null, null);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(2113929216, cast(inf4.props.duration, Float) * this.cd.baseFps, false);
+                cd2.setF("defending", cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 s.playReleaseSfx(null, null);
             }
         };
@@ -284,14 +284,14 @@ class SpikedSatyr extends en.Mob {
             }
             var chargeF2: Float = s.chargeF;
             var framesToSec: Float = (chargeF2 > 0.0 ? s.framesToSec(s.chargeF) : 0.0);
-            if (framesToSec <= 0.32 && !this.cd._hasSetF(2116026368, this.cd.baseFps, false)) {
+            if (framesToSec <= 0.32 && !this.cd.hasSetF("turnAnnounce", this.cd.baseFps, false)) {
                 this._level.fx.attackAnnounce(this);
             }
         };
         s.setTimers(inf4.charge, inf4.coolDown, null);
         s.dynOnChargeStart = function(): Void {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(2116026368);
+            cd2.unset("turnAnnounce");
             this.spr.get_anim().play("chill", null, null).loop(null);
             s.playChargeSfx(null, null);
         };
@@ -318,7 +318,7 @@ class SpikedSatyr extends en.Mob {
         this.get_mvWalk().hJump(this.dir * cast(inf3.props.distance, Float), 2.4, 1.6, false);
         this.disableRepellingForS(1.0, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(2113929216, 1.7 * this.cd.baseFps, false);
+        cd2.setF("defending", 1.7 * this.cd.baseFps, false);
         this.lockAiS(1.7);
         s2.playReleaseSfx(null, null);
         return;
@@ -341,8 +341,8 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function aiLocked(): Bool {
-        if (!super.aiLocked() && !this.cd.fastCheck.exists(2113929216)) {
-            return this.cd.fastCheck.exists(595591168);
+        if (!super.aiLocked() && !this.cd.has("defending")) {
+            return this.cd.has("rolling");
         }
         return true;
     }
@@ -356,14 +356,14 @@ class SpikedSatyr extends en.Mob {
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             this.stopRoll(true, -this.dir);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_hit, this, cast 1, null, null);
         }
     }
 
     public function stopRoll(turnBack: Bool, bumpDir: Null<Int> = 0): Void {
-        if (!this.cd.fastCheck.exists(595591168)) {
+        if (!this.cd.has("rolling")) {
             return;
         }
         if (turnBack) {
@@ -375,7 +375,7 @@ class SpikedSatyr extends en.Mob {
             @:bypassAccessor self.dir = dir;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(595591168);
+        cd2.unset("rolling");
         super.setAffectS(8, (bumpDir != 0 ? 0.6 : 0.4));
         if (bumpDir != 0) {
             this._level.viewport.shakeS(0.8, 0.4, 0.5);
@@ -394,7 +394,7 @@ class SpikedSatyr extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(595591168)) {
+        if (flag && !this.cd.has("rolling")) {
             if (this._level.game.hero != null && this._level.game.hero.inventory.hasItem("P_Backpack_Melee") && this._level.game.hero.inventory.hasWeaponInBackpack() && a.sourceWeapon != null && a.sourceWeapon.item == this._level.game.hero.inventory.getBackpackWeapon()) {
                 return;
             }
@@ -412,7 +412,7 @@ class SpikedSatyr extends en.Mob {
             }
             this.move.stop();
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2113929216, this.cd.baseFps, false);
+            cd2.setF("defending", this.cd.baseFps, false);
         }
         var flag2: Bool;
         if (a.source != null && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
@@ -423,17 +423,17 @@ class SpikedSatyr extends en.Mob {
         } else {
             flag2 = false;
         }
-        if (flag2 && super.get_mvWalk().curJump == null && !super.moveBlocked() && !super.isUnconscious() && !this.cd.fastCheck.exists(595591168) && super.getOldSkill("turnBack").isReady()) {
+        if (flag2 && super.get_mvWalk().curJump == null && !super.moveBlocked() && !super.isUnconscious() && !this.cd.has("rolling") && super.getOldSkill("turnBack").isReady()) {
             super.interruptSkills();
             super.unlockAi();
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(2113929216);
+            cd3.unset("defending");
             super.getOldSkill("turnBack").prepare(null);
         }
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(2113929216)) {
+        if (this.cd.has("defending")) {
             return;
         }
         var flag: Bool;
@@ -486,7 +486,7 @@ class SpikedSatyr extends en.Mob {
                     super.lookAtDelayed(this.aTarget);
                     this.move.stop();
                     var flag2: Bool;
-                    if (!this.cd.fastCheck.exists(2113929216) && !super.hasSkillCharging()) {
+                    if (!this.cd.has("defending") && !super.hasSkillCharging()) {
                         var aTarget4: Entity;
                         aTarget4 = this.aTarget;
                         var value5: Float;
@@ -675,7 +675,7 @@ class SpikedSatyr extends en.Mob {
             nrmShaderScale__.z = 1.0;
             nrmShaderScale__.w = 1.0;
         }
-        this.spin.set_visible(this.cd.fastCheck.exists(595591168));
+        this.spin.set_visible(this.cd.has("rolling"));
         if (this.spin.visible) {
             var spin2: HSprite = this.spin;
             spin2.scaleX = 1.85;
@@ -698,10 +698,10 @@ class SpikedSatyr extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(595591168) && (super.moveBlocked() || super.isUnconscious())) {
+        if (this.cd.has("rolling") && (super.moveBlocked() || super.isUnconscious())) {
             this.stopRoll(false, null);
         }
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             var flag: Bool;
             if (this._level != null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -736,7 +736,7 @@ class SpikedSatyr extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag || this.cd.fastCheck.exists(39845888)) {
+            if (flag || this.cd.has("onGroundRecent")) {
                 this.dx += this.dir * 0.3;
             }
             var flag2: Bool;
@@ -816,10 +816,10 @@ class SpikedSatyr extends en.Mob {
                 super.lockAiS(d);
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(555745280, d * this.cd.baseFps, false);
+                cd2.setF("crouching", d * this.cd.baseFps, false);
             }
         }
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             if (this.affects[23].length <= 0) {
                 var e: tool.Team.TeamIterator;
                 if (this._team == null) {
@@ -852,7 +852,7 @@ class SpikedSatyr extends en.Mob {
                     } else {
                         flag4 = false;
                     }
-                    if (flag4 && !this.cd.fastCheck.exists(421527552 | (e2.__uid & 2097151))) {
+                    if (flag4 && !this.cd.has("rollHit" + e2.__uid)) {
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("roll").power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                         tool.atk.AttackUtils.hit(a, e2);

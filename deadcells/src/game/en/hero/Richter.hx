@@ -86,14 +86,14 @@ class Richter extends en.Hero {
             var levelMap4: LevelMap;
             var n2: Int;
             var flag2: Bool;
-            if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
                 flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag2 = !flag;
             } else {
                 flag2 = false;
             }
             if (flag2 && this.dy >= 0.0) {
-                return !this.cd.fastCheck.exists(734003200);
+                return !this.cd.has("wasOnGround");
             }
             return false;
         });
@@ -111,12 +111,12 @@ class Richter extends en.Hero {
             var n4: Int;
             var n5: Int;
             var n5: Int;
-            if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
         });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
             var levelMap3: LevelMap;
             var arg0Cx: Int;
@@ -151,9 +151,9 @@ class Richter extends en.Hero {
             var n10: Int;
             flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag4: Bool;
-            if(flag3||this.cd.fastCheck.exists(1562378240)){var dx=this.dx;flag4=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag4=false;
+            if(flag3||this.cd.has("forceRunAnim")){var dx=this.dx;flag4=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag4=false;
             if (flag4) {
-                return this.cd.fastCheck.exists(222298112);
+                return this.cd.has("walking");
             }
             return false;
         });
@@ -165,7 +165,7 @@ class Richter extends en.Hero {
                     var exists:Bool;
                     if((dx<0.?-dx:dx)>=this.runSpd*0.25 || this.affects[68].length>0){
                         var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                        exists=ground||this.cd.fastCheck.exists(1562378240);
+                        exists=ground||this.cd.has("forceRunAnim");
                     }else exists=false;
                     if(exists){
                         var controller2=this.controller;
@@ -451,7 +451,7 @@ class Richter extends en.Hero {
         } else {
             flag = false;
         }
-        if (!flag && !this.cd.fastCheck.exists(734003200)) {
+        if (!flag && !this.cd.has("wasOnGround")) {
             this.frameWalkSpd *= 0.5;
         }
     }
@@ -497,7 +497,7 @@ class Richter extends en.Hero {
                 this.cd._setS(-1793064960, 1.5, false);
             }
         }
-        if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetS(1577058304, 0.06, false)) {
+        if (this.cd.fastCheck.exists(-1793064960) && !this.cd.hasSetS("speedOnion", 0.06, false)) {
             var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-1793064960);
             var frames: Float = (get5 == null ? 0.0 : get5.frames);
             var timeLeft: Float = frames / this.cd.baseFps;
@@ -530,7 +530,7 @@ class Richter extends en.Hero {
     public override function landStun(sec: Float, stun: Bool): Void {
         super.setAffectS(0, 0.016666666666666666);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(65011712, 1.0, false);
+        cd2.setF("land", 1.0, false);
     }
 
     public override function canJumpThroughUp(): Bool {
@@ -633,7 +633,7 @@ class Richter extends en.Hero {
     }
 
     public override function startDeathCine(): Void {
-        new RichterDeath(this, this.cd.fastCheck.exists(264241152));
+        new RichterDeath(this, this.cd.has("fatalFalling"));
     }
 
     public override function prepareSave(): Bool {

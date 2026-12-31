@@ -39,7 +39,7 @@ class CaptainChicken extends en.TwitchPet {
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
+        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -61,9 +61,9 @@ class CaptainChicken extends en.TwitchPet {
         if (this.lastSay != null) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-            cd2._setF(226492416, (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
+            cd2.setF("keepSaying", (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }
     }
@@ -207,7 +207,7 @@ class CaptainChicken extends en.TwitchPet {
                 grounded = false;
             }
             if (grounded) {
-                return this.cd.fastCheck.exists(1216348160);
+                return this.cd.has("chickPicking");
             }
             return false;
         });
@@ -240,7 +240,7 @@ class CaptainChicken extends en.TwitchPet {
 
     public function startFlight(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.None;
         this.frict = 0.8;
         this.dx *= 0.3;
@@ -250,7 +250,7 @@ class CaptainChicken extends en.TwitchPet {
 
     public function stopFlight(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(838860800);
+        cd2.unset("flying");
         this.collisionMode = CollisionMode.Normal;
         this.frict = 0.9;
         if (this.spr != null) {
@@ -266,7 +266,7 @@ class CaptainChicken extends en.TwitchPet {
         }
         this.delayedDirVal = d;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1218445312, 0.1 * this.cd.baseFps, false);
+        cd2.setF("delayedDir", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -327,23 +327,23 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function fixedUpdate(): Void {
-        this.hasGravity = !this.cd.fastCheck.exists(838860800) && !this.cd.fastCheck.exists(1220542464);
+        this.hasGravity = !this.cd.has("flying") && !this.cd.has("gravityLock");
         super.fixedUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(838860800)) {
+        if (!this.cd.has("flying")) {
             flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(1222639616)) {
-            var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1._setF(1216348160, (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps,false);
+        if (flag && !this.cd.has("chickPickLock")) {
+            var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1.setF("chickPicking", (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1216348160);
-            cd3._setF(1222639616, ((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("chickPicking"));
+            cd3.setF("chickPickLock", ((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
         }
-        if (!this.cd.fastCheck.exists(486539264)) {
-            if (this.cd.fastCheck.exists(838860800)) {
+        if (!this.cd.has("aiLocked")) {
+            if (this.cd.has("flying")) {
                 var bpf: Platform = this.getBeneathPf();
                 var parent2: Entity = this.parent;
                 var value: Float;
@@ -373,7 +373,7 @@ class CaptainChicken extends en.TwitchPet {
                 if (flag2) {
                     this.stopFlight();
                 } else {
-                    if (!this.cd._hasSetF(694157312, 0.3 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetF("trackParent", 0.3 * this.cd.baseFps, false)) {
                         this.dx *= 0.3;
                         this.dy *= 0.3;
                         if (this.ty > (this.cy+this.yr)*24.) {
@@ -432,7 +432,7 @@ class CaptainChicken extends en.TwitchPet {
             }
             this.delayedDir(dir);
             var flag4: Bool;
-            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetF(1224736768, 0.2 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
+            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd.hasSetF("atkCheck", 0.2 * this.cd.baseFps, false) && !this.cd.has("atkLock") && this._level.game.hero != null) {
                 var gameHero3: en.Hero = this._level.game.hero;
                 flag4 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
@@ -911,7 +911,7 @@ class CaptainChicken extends en.TwitchPet {
                 }
                 if (target != null) {
                     var cd7: tool.Cooldown = this.cd;
-                    cd7._unsetK(1216348160);
+                    cd7.unset("chickPicking");
                     var values: Array<Float> = [100.0];
                     var rpRand:libs.Rand = null;
                     var dps: Float;
@@ -1024,10 +1024,10 @@ class CaptainChicken extends en.TwitchPet {
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);
                     this._level.fx.lightningBoltWhip((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, target.get_headX(), target.get_headY(), 4.0 + Math.random() * 6.0, 15571756, 2944464, a.isSuccess());
-                    this.cd._setF(689963008,0.7*this.cd.baseFps,false);
+                    this.cd.setF("atkLock", 0.7*this.cd.baseFps, false);
                     super.cancelVelocities();
                     super.lockAiS(0.2);
-                    this.cd._setF(1220542464,0.2*this.cd.baseFps,false);
+                    this.cd.setF("gravityLock", 0.2*this.cd.baseFps, false);
                 }
             }
         }

@@ -75,7 +75,7 @@ class BaseBow extends tool.Cooldown.Weapon {
             }
         }
         if (inf.dynamicCharge == 1 || inf.dynamicCharge == 2) {
-            if (sr >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
+            if (sr >= 1.0 && !this.owner.cd.hasSetF("bowAutoFire", this.autoFireTickS * this.owner.cd.baseFps, false)) {
                     var item: tool.InventItem = this.item;
                     var flag3: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) && ({
                     item.getKindId() != null;
@@ -199,7 +199,7 @@ class BaseBow extends tool.Cooldown.Weapon {
             this.dynamicChargeExecute();
         }
         super.interrupt();
-        if (this.owner.cd.fastCheck.exists(1279262720) && this.owner.spr.groupName != this.getAnimId()) {
+        if (this.owner.cd.has("bowMaintain") && this.owner.spr.groupName != this.getAnimId()) {
             var sprLib: SpriteLib = this.owner.spr.lib;
             var animId: String = this.getAnimId();
             var currentGroup: LibGroup;
@@ -314,7 +314,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         if (super.get_curSkillInf().lockCtrlAfter > 0.0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1279262720, super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
+            ownerCd.setF("bowMaintain", super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
         }
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null);

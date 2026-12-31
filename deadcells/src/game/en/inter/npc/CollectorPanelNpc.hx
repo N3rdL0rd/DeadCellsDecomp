@@ -59,7 +59,7 @@ class CollectorPanelNpc extends en.inter.Npc {
         super.closeSay();
         this.openPanel();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(522190848, 0.3 * this.cd.baseFps, false);
+        cd2.setF("doorCheck", 0.3 * this.cd.baseFps, false);
     }
 
     public override function onGreet(h: en.Hero): Void {
@@ -86,7 +86,7 @@ class CollectorPanelNpc extends en.inter.Npc {
             }
             value = Math.sqrt(value2);
         }
-        if (value <= 15.0 && !this.cd._hasSetF(522190848, 2.0 * this.cd.baseFps, false)) {
+        if (value <= 15.0 && !this.cd.hasSetF("doorCheck", 2.0 * this.cd.baseFps, false)) {
             if (this._level.game.hero.cells > 0 && this._level.game.user.itemMeta.hasItemToUnlock() || this._level.game.hero.blueprints.length != 0) {
                 this.setDoor(false);
             } else {

@@ -149,10 +149,10 @@ class Window extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 99999.0 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(750780416)) {
+        if (cd2.has("closing")) {
             flag = true;
         } else {
-            cd2._setF(750780416, value, true, null);
+            cd2.setF("closing", value, true, null);
             flag = false;
         }
         if (!flag) {

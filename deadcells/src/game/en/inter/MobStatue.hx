@@ -300,7 +300,7 @@ class MobStatue extends Entity {
         this._level.cm.__add(() -> {
         this.isReleased = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(52428800, 0.2 * this.cd.baseFps, false);
+        cd2.setF("destroy", 0.2 * this.cd.baseFps, false);
         var attachMob: en.Mob = this._level.attachMob(this.lMob);
         var dir: Int = (this.dir >= 0 ? 1 : -1);
         if (attachMob.onDirChange != null && attachMob.dir != dir) {

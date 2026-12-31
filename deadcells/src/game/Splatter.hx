@@ -64,7 +64,7 @@ class Splatter {
                     eCd = e.cd;
                     var value4: Float;
                     value4 = value3 * e.cd.baseFps;
-                    eCd._setF(8388608, value4, true, function(): Void {
+                    eCd.setF("delay", value4, true, function(): Void {
                         e.spr.visible = true;
                     });
                     e.spr.visible = false;
@@ -132,7 +132,7 @@ class Splatter {
                                 eCd.fastCheck.remove(getCdObject.k);
                             }
                         } else {
-                            eCd.fastCheck.set(8388608, true);
+                            eCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
                             if (getCdObject != null) {
                                 getCdObject.frames = frames;
                             } else {
@@ -210,7 +210,7 @@ class Splatter {
                                 e1Cd.fastCheck.remove(getCdObject.k);
                             }
                         } else {
-                            e1Cd.fastCheck.set(8388608, true);
+                            e1Cd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
                             if (getCdObject != null) {
                                 getCdObject.frames = frames;
                             } else {
@@ -268,7 +268,7 @@ class Splatter {
                                 e2Cd.fastCheck.remove(getCdObject3.k);
                             }
                         } else {
-                            e2Cd.fastCheck.set(8388608, true);
+                            e2Cd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
                             if (getCdObject3 != null) {
                                 getCdObject3.frames = frames2;
                             } else {
@@ -340,7 +340,7 @@ class Splatter {
                             sCd.fastCheck.remove(getCdObject.k);
                         }
                     } else {
-                        sCd.fastCheck.set(8388608, true);
+                        sCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
                         if (getCdObject != null) {
                             getCdObject.frames = frames;
                         } else {
@@ -409,7 +409,7 @@ class Splatter {
                             sCd.fastCheck.remove(getCdObject.k);
                         }
                     } else {
-                        sCd.fastCheck.set(8388608, true);
+                        sCd.fastCheck.set(libs.Cooldown.getKey("delay"), true);
                         if (getCdObject != null) {
                             getCdObject.frames = frames;
                         } else {
@@ -533,7 +533,7 @@ class Splatter {
         this.dsX = 0.9985 + Math.random() * 0.0014999999999999458;
         this.dsY = 0.9985 + Math.random() * 0.0014999999999999458;
         var cd2: Cooldown = this.cd;
-        cd2._setF(4194304, (2.0 + Math.random() * 2.0) * cd2.baseFps, true, null);
+        cd2.setF("alive", (2.0 + Math.random() * 2.0) * cd2.baseFps, true, null);
     }
 
     public function dispose(): Void {
@@ -548,7 +548,7 @@ class Splatter {
 
     public function fixedUpdate(): Void {
         this.cd.update(1.0);
-        if (this.cd.fastCheck.exists(8388608)) {
+        if (this.cd.has("delay")) {
             return;
         }
         var spr2: HSpriteBE = this.spr;
@@ -557,7 +557,7 @@ class Splatter {
         spr3.scaleX *= this.dsX;
         var spr4: HSpriteBE = this.spr;
         spr4.scaleY *= this.dsY;
-        if (!this.cd.fastCheck.exists(4194304)) {
+        if (!this.cd.has("alive")) {
             var spr5: HSpriteBE = this.spr;
             spr5.a -= (this.quickKill ? 0.02 : 0.002);
             var flag: Bool;

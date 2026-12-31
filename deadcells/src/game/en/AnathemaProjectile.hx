@@ -1198,10 +1198,10 @@ class AnathemaProjectile extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(377487360)) {
+        if (cd2.has("tail")) {
             flag = true;
         } else {
-            cd2._setF(377487360, value, false);
+            cd2.setF("tail", value, false);
             flag = false;
         }
         if (!flag && this.canTouch) {

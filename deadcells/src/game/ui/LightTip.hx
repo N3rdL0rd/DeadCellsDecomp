@@ -80,7 +80,7 @@ class LightTip extends Process {
 
     public function setDelayS(t: Float): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setF(8388608, t * this.cd.baseFps, true, null);
+        cd2.setF("delay", t * this.cd.baseFps, true, null);
     }
 
     public function hide(): Void {
@@ -198,7 +198,7 @@ class LightTip extends Process {
                 root5.y += 8.0 * s + this.distance;
         }
         if (!this.isPermanent) {
-            if (this.visible && !this.cd.fastCheck.exists(8388608)) {
+            if (this.visible && !this.cd.has("delay")) {
                 var f4: h2d.Flow;
                 f4 = this.f;
                 var alpha2: Float;

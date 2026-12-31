@@ -62,7 +62,7 @@ class BibleBullet extends en.Bullet {
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.distance = cast(this.itemInf.props.distance, Float) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(52428800, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("destroy", cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         var parent: Entity = this.parent;
         this.curAng = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent.cy + parent.yr) * 24.0 - parent.hei * 0.5), (this.cx + this.xr) * 24.0 - (parent.cx + parent.xr) * 24.0);
     }
@@ -131,9 +131,9 @@ class BibleBullet extends en.Bullet {
             this.rotSpeed *= cast(this.itemInf.props.prct, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(52428800);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("destroy"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-            cd2._setF(52428800, (frames / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
+            cd2.setF("destroy", (frames / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
         }
     }
 
@@ -154,7 +154,7 @@ class BibleBullet extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(1352663040, cast(this.itemInf.props.duration3, Float) * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("flyingPageFx", cast(this.itemInf.props.duration3, Float) * this.cd.baseFps, false)) {
             this._level.fx.bibleFlyingPage(this.pageSb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx, this.dy);
         }
     }

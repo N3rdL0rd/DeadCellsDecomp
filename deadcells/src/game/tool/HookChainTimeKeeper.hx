@@ -272,7 +272,7 @@ class HookChainTimeKeeper extends Process {
         this.dx = 20.0 * Math.cos(ang);
         this.dy = 20.0 * Math.sin(ang);
         var cd2: Pkg_libs_Cooldown = this.cd;
-        cd2._setF(633339904, 0.5 * this.cd.baseFps, true, null);
+        cd2.setF("extending", 0.5 * this.cd.baseFps, true, null);
         this.isBack = false;
         this.grappling.set_visible(true);
         for (p in this.parts) {
@@ -298,13 +298,13 @@ class HookChainTimeKeeper extends Process {
 
     public function isExtending(): Bool {
         if (!this.destroyed) {
-            return this.cd.fastCheck.exists(633339904);
+            return this.cd.has("extending");
         }
         return false;
     }
 
     public function isRetracting(): Bool {
-        if (!this.destroyed && !this.cd.fastCheck.exists(633339904) && !this.cd.fastCheck.exists(637534208)) {
+        if (!this.destroyed && !this.cd.has("extending") && !this.cd.has("maintaining")) {
             return !this.isBack;
         }
         return false;
@@ -327,7 +327,7 @@ class HookChainTimeKeeper extends Process {
             if (hooked.life > 0 && !hooked.destroyed) {
                 var hookedCd: tool.Cooldown;
                 hookedCd = this.hooked.cd;
-                hookedCd._unsetK(335544320);
+                hookedCd.unset("inWallTolerance");
                 this.hooked.removeAllAffects(16);
             }
             this.hooked = null;
@@ -382,7 +382,7 @@ class HookChainTimeKeeper extends Process {
             if (hooked2.life > 0 && !hooked2.destroyed) {
                 var hookedCd: tool.Cooldown;
                 hookedCd = this.hooked.cd;
-                hookedCd._unsetK(335544320);
+                hookedCd.unset("inWallTolerance");
                 this.hooked.removeAllAffects(16);
             }
             this.hooked = null;
@@ -397,7 +397,7 @@ class HookChainTimeKeeper extends Process {
             }
             return;
         }
-        if (this.cd.fastCheck.exists(633339904)) {
+        if (this.cd.has("extending")) {
             this.dx *= Math.pow(1.1, this.tmod);
             this.dy *= Math.pow(1.1, this.tmod);
             this.lastWx = this.wx;
@@ -466,7 +466,7 @@ class HookChainTimeKeeper extends Process {
                             }
                             var cd3: Pkg_libs_Cooldown;
                             cd3 = this.cd;
-                            cd3._setF(637534208, 0.06 * this.cd.baseFps, true, null);
+                            cd3.setF("maintaining", 0.06 * this.cd.baseFps, true, null);
                             this.wx = this.lastWx;
                             this.wy = this.lastWy;
                         }
@@ -503,7 +503,7 @@ class HookChainTimeKeeper extends Process {
                     this.wy = (hooked4.cy + hooked4.yr) * 24.0 - hooked4.hei * 0.5;
                     var cd4: Pkg_libs_Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(637534208, 0.4 * this.cd.baseFps, true, null);
+                    cd4.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
                 } else {
                     var map3: LevelMap;
                     map3 = this.owner._level.map;
@@ -520,14 +520,14 @@ class HookChainTimeKeeper extends Process {
                         this.owner._level.fx.hookedMult(this, false);
                         var cd5: Pkg_libs_Cooldown;
                         cd5 = this.cd;
-                        cd5._setF(637534208, 0.2 * this.cd.baseFps, true, null);
+                        cd5.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     } else {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionMult(this);
                         var cd6: Pkg_libs_Cooldown;
                         cd6 = this.cd;
-                        cd6._setF(637534208, 0.2 * this.cd.baseFps, true, null);
+                        cd6.setF("maintaining", 0.2 * this.cd.baseFps, true, null);
                     }
                 }
                 var cd7: Pkg_libs_Cooldown;
@@ -543,16 +543,16 @@ class HookChainTimeKeeper extends Process {
                 }
             }
         } else {
-            if (!this.cd.fastCheck.exists(637534208) && this.canRetract) {
+            if (!this.cd.has("maintaining") && this.canRetract) {
                 var cd8: Pkg_libs_Cooldown;
                 cd8 = this.cd;
                 var value8: Float;
                 value8 = 99999.0 * this.cd.baseFps;
                 var flag5: Bool;
-                if (cd8.fastCheck.exists(666894336)) {
+                if (cd8.has("retract")) {
                     flag5 = true;
                 } else {
-                    cd8._setF(666894336, value8, true, null);
+                    cd8.setF("retract", value8, true, null);
                     flag5 = false;
                 }
                 if (!flag5) {
@@ -598,14 +598,14 @@ class HookChainTimeKeeper extends Process {
                         if (hooked5.life > 0 && !hooked5.destroyed) {
                             var hookedCd2: tool.Cooldown;
                             hookedCd2 = this.hooked.cd;
-                            hookedCd2._unsetK(335544320);
+                            hookedCd2.unset("inWallTolerance");
                             this.hooked.removeAllAffects(16);
                         }
                         this.hooked = null;
                     }
                 }
             } else {
-                if (this.cd.fastCheck.exists(637534208)) {
+                if (this.cd.has("maintaining")) {
                     this.canRetract = true;
                     var flag6: Bool;
                     if (this.hooked != null) {
@@ -630,10 +630,10 @@ class HookChainTimeKeeper extends Process {
         }
         if (flag7) {
             var hookedCd3: tool.Cooldown = this.hooked.cd;
-            hookedCd3._setF(335544320, 0.1 * this.hooked.cd.baseFps, false);
+            hookedCd3.setF("inWallTolerance", 0.1 * this.hooked.cd.baseFps, false);
             this.hooked.setAffectS(16, 0.1);
         }
-        var tensionOverride: Null<Float> = (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null ? cast 1 : null);
+        var tensionOverride: Null<Float> = (this.cd.has("maintaining") && !this.cd.has("extending") || this.hooked != null ? cast 1 : null);
         this.tensionOverride = tensionOverride;
     }
 
@@ -644,7 +644,7 @@ class HookChainTimeKeeper extends Process {
         grappling2.y = this.wy;
         var grappling3: HSprite = this.grappling;
         grappling3.scaleY = (this.dx > 0.0 ? 1.0 : -1.0);
-        if (!this.cd.fastCheck.exists(637534208)) {
+        if (!this.cd.has("maintaining")) {
             var grappling4: HSprite = this.grappling;
             var rotation: Float = Math.atan2(this.wy - this.owner.shootYHook(), this.wx - this.owner.shootXHook());
             grappling4.rotation = rotation;
@@ -750,14 +750,14 @@ class HookChainTimeKeeper extends Process {
             this.lastY = cur.y;
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(633339904)) {
+        if (this.cd.has("extending")) {
             var cd2: Pkg_libs_Cooldown = this.cd;
             var value8: Float = 0.02 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(771751936)) {
+            if (cd2.has("onionTrail")) {
                 flag2 = true;
             } else {
-                cd2._setF(771751936, value8, true, null);
+                cd2.setF("onionTrail", value8, true, null);
                 flag2 = false;
             }
             flag = !flag2;

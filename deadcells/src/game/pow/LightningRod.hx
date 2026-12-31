@@ -45,7 +45,7 @@ class LightningRod extends Power {
             return;
         }
         item.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         return { i: Std.int(frames / this.cd.baseFps), max: null };
     };
@@ -189,7 +189,7 @@ class LightningRod extends Power {
         }
         if (!this.first) {
             var ownerCd: tool.Cooldown = owner.cd;
-            ownerCd._setF(482344960, 0.2 * owner.cd.baseFps, false);
+            ownerCd.setF("activeSkillFailed", 0.2 * owner.cd.baseFps, false);
         }
     }
 
@@ -1022,7 +1022,7 @@ class LightningRod extends Power {
                 }
                 var dotDmg = owner5.getDoTValue(item7, itemData4.props.dps, e, null);
                 e.setAffectS(91, (cast 3 : Float), dotDmg, null);
-                if (Std.is(e, en.Mob) && e.cd.fastCheck.exists(10485760)) {
+                if (Std.is(e, en.Mob) && e.cd.has("inWater")) {
                     Achievements.setAchievement(EAchievement.FEAT_LIGHTNING_WATER_KILL);
                 }
             }
@@ -1839,7 +1839,7 @@ class LightningRod extends Power {
         var item: tool.InventItem;
         if (this.nextPow != null) {
             var nextPow: pow.LightningRod = this.nextPow;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
             var frames: Float;
             if (get2 == null) {
                 frames = 0.0;
@@ -1878,15 +1878,15 @@ class LightningRod extends Power {
         if (!this.first) {
             return;
         }
-        var t: Float = 1.0 - (1.0 - this.cd._getRatio(241172480));
+        var t: Float = 1.0 - (1.0 - this.cd._getRatio(this.cd.key("duration")));
         t = t * t * t;
         var cd2: tool.Cooldown = this.cd;
         var value: Float = (0.15 + 0.2 * t) * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(423624704)) {
+        if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2._setF(423624704, value, false);
+            cd2.setF("fx", value, false);
             flag = false;
         }
         if (!flag) {

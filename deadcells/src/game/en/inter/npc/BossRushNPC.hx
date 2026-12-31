@@ -27,8 +27,8 @@ class BossRushNPC extends en.inter.Npc {
         if (this.progress == 0 && !pr.Game.ME.isBossRush() || this.progress == 1 && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentStage == 0) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 99999.0 * this.cd.baseFps;
-            if (!cd2.fastCheck.exists(520093696)) {
-                cd2._setF(520093696, value, false);
+            if (!cd2.has("greet")) {
+                cd2.setF("greet", value, false);
             }
         }
     }
@@ -40,7 +40,7 @@ class BossRushNPC extends en.inter.Npc {
     public override function init(): Void {
         super.init();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(520093696);
+        cd2.unset("greet");
         this.rseed = new Rand(this._level.game.data.gameSeed);
         this.radius = 24.0;
         this.hei = 84.0;
@@ -107,8 +107,8 @@ class BossRushNPC extends en.inter.Npc {
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 99999.0 * this.cd.baseFps;
-            if (!cd2.fastCheck.exists(520093696)) {
-                cd2._setF(520093696, value, false);
+            if (!cd2.has("greet")) {
+                cd2.setF("greet", value, false);
             }
         }
     }
@@ -116,8 +116,8 @@ class BossRushNPC extends en.inter.Npc {
     public function onEndCine(): Void {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 99999.0 * this.cd.baseFps;
-        if (!cd2.fastCheck.exists(520093696)) {
-            cd2._setF(520093696, value, false);
+        if (!cd2.has("greet")) {
+            cd2.setF("greet", value, false);
         }
         var user: User = (this._level == null ? null : this._level.game.user);
         user.story.incNpcProgress(NpcId.BossRushNPC);
@@ -141,9 +141,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -158,9 +158,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -175,9 +175,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -192,9 +192,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -209,9 +209,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -235,9 +235,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -252,9 +252,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -269,9 +269,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -286,9 +286,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -303,9 +303,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -329,9 +329,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -346,9 +346,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -363,9 +363,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -380,9 +380,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -397,9 +397,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -423,9 +423,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -440,9 +440,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -457,9 +457,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -474,9 +474,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -491,9 +491,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -517,9 +517,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -534,9 +534,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -551,9 +551,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -568,9 +568,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -585,9 +585,9 @@ class BossRushNPC extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -621,7 +621,7 @@ class BossRushNPC extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var flag: Bool;
@@ -1086,7 +1086,7 @@ class BossRushNPC extends en.inter.Npc {
         } else {
             flag17 = false;
         }
-        if (flag17 && !this._level.game.hasCinematic() && !this.cd._hasSetF(1015021568, 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetF("cineStarted", 99999.0 * this.cd.baseFps, false)) {
             this.checkForCine(h);
         }
     }

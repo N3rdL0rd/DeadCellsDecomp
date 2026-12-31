@@ -55,7 +55,7 @@ class MagicBall extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.magicBallElectric(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color, 12847369);
         }
     }

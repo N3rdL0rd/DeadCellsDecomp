@@ -529,7 +529,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                         var permanentId: Int;
                         permanentId = w.item.permanentId;
                         var isHeld: Bool;
-                        isHeld = this.hero.cd.fastCheck.exists(1344274432);
+                        isHeld = this.hero.cd.has("pressToggleShield$permanentId");
                         var heroController4: tool.Controller.ControllerAccess;
                         heroController4 = this.hero.controller;
                         var isPressed2: Bool = heroController4.isPressed(key);
@@ -537,11 +537,11 @@ class HeroWeaponsManager extends tool.HeroManager {
                             if (isHeld) {
                                 var heroCd: tool.Cooldown;
                                 heroCd = this.hero.cd;
-                                heroCd._unsetK(1344274432);
+                                heroCd.unset("pressToggleShield$permanentId");
                             } else {
                                 var heroCd2: tool.Cooldown;
                                 heroCd2 = this.hero.cd;
-                                heroCd2._setF(1344274432, 99999.0 * this.hero.cd.baseFps, false);
+                                heroCd2.setF("pressToggleShield$permanentId", 99999.0 * this.hero.cd.baseFps, false);
                                 isHeld = true;
                             }
                         }
@@ -796,7 +796,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public function canUseWeapon(w: tool.Cooldown.Weapon, hero: en.Hero, posId: Int, ctrlOk: Bool = true, key: Null<Int>): Bool {
         var rapidFireOk: Bool;
-        if (!ctrlOk && (w.item.hasTag("RapidFire") || Main.ME.options.holdToAttack) && !this.hero.cd.fastCheck.exists(1447034880) && !this.hero.cd.fastCheck.exists(1449132032)) {
+        if (!ctrlOk && (w.item.hasTag("RapidFire") || Main.ME.options.holdToAttack) && !this.hero.cd.has("rapidFireDeadZone") && !this.hero.cd.has("lockHoldToAttack")) {
             if (key != null) {
                 var heroController: tool.Controller.ControllerAccess = this.hero.controller;
                 var key2: Int = cast(key, Int);
@@ -845,7 +845,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         } else {
             rapidFireOk = false;
         }
-        return w.isReady() && (!Std.is(w, tool.weap.BaseShield) || !this.hero.cd.fastCheck.exists(1348468736)) && (ctrlOk || rapidFireOk || w.anticipateNext) && ((w.canStartChargeEarly() || !hero.controlsLocked()) && !hero.isChargingSkill() || w.canCancel() && this.tryToCancelCharge(true)) && (this.weaponControlLocks.get(posId)).length == 0;
+        return w.isReady() && (!Std.is(w, tool.weap.BaseShield) || !this.hero.cd.has("shieldLockPenalty")) && (ctrlOk || rapidFireOk || w.anticipateNext) && ((w.canStartChargeEarly() || !hero.controlsLocked()) && !hero.isChargingSkill() || w.canCancel() && this.tryToCancelCharge(true)) && (this.weaponControlLocks.get(posId)).length == 0;
     }
 
     public function onWeaponExecute(weapon: tool.Cooldown.Weapon): Void {
@@ -943,7 +943,7 @@ class HeroWeaponsManager extends tool.HeroManager {
 
     public function getWeaponAttackSpeed(w: tool.Cooldown.Weapon): Float {
         var attackSpeed: Float = 1.0;
-        if (this.hero.inventory.hasItem("P_AttackSpeed_Combo") && this.hero.cd.fastCheck.exists(1342177280) && this.lastWeaponUsed != null && this.lastWeaponUsed != w) {
+        if (this.hero.inventory.hasItem("P_AttackSpeed_Combo") && this.hero.cd.has("attackSpeedCombo") && this.lastWeaponUsed != null && this.lastWeaponUsed != w) {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_AttackSpeed_Combo");
             attackSpeed += cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * (this.hero.getRelevantPerkTier("P_AttackSpeed_Combo") - 1);
         }
@@ -956,7 +956,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         this.lastWeaponUsed = w;
         var heroCd: tool.Cooldown = this.hero.cd;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd._setF(1342177280, cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : Rows.ItemRow2).props.duration, Float) * heroCd2.baseFps, false);
+        heroCd.setF("attackSpeedCombo", cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : Rows.ItemRow2).props.duration, Float) * heroCd2.baseFps, false);
         this.hero.pushScarf(-this.hero.dir);
         var flag: Bool;
         if (!Main.ME.options.assistMode.modeAuto) {
@@ -971,7 +971,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             var n: Int = 1256194048 | (this.hero.dir & 2097151);
             heroCd3._setF(n, 0.1 * this.hero.cd.baseFps, false);
             var heroCd4: tool.Cooldown = this.hero.cd;
-            heroCd4._setF(736100352, this.hero.cd.baseFps, false);
+            heroCd4.setF("climbLock", this.hero.cd.baseFps, false);
         }
     }
 

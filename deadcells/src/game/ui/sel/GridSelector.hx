@@ -586,7 +586,7 @@ class GridSelector extends Process {
     }
 
     public function controlsUpdate(): Bool {
-        if (this.cd.fastCheck.exists(25165824)) {
+        if (this.cd.has("lockControl")) {
             return false;
         }
         this.hasMoved = false;
@@ -640,18 +640,18 @@ class GridSelector extends Process {
         var isPressed: Bool = (!controller3.isInputLocked() && controller3.parent.isPressedDir(act));
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var isDown: Bool = (!controller2.isInputLocked() && controller2.parent.isDownDir(act));
-        if (isPressed || isDown && !this.cd.fastCheck.exists(54525952)) {
+        if (isPressed || isDown && !this.cd.has("moveLock")) {
             var wrapAround: Bool = isPressed || forceWrapAround;
             this.moveSelection(dx, dy, true, wrapAround);
             this.hasMoved = true;
             if (isPressed) {
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setF(159383552, 0.3 * this.cd.baseFps, true, null);
+                cd2.setF("slow", 0.3 * this.cd.baseFps, true, null);
             }
             var cd3: Cooldown = this.cd;
             var rtTimer = this.cd;
-            cd3._setF(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * rtTimer.baseFps, true, null);
+            cd3.setF("moveLock", (this.cd.has("slow") ? 0.2 : 0.06) * rtTimer.baseFps, true, null);
         }
     }
 

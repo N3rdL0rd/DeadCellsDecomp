@@ -43,10 +43,10 @@ class SuspendedWeight extends Entity {
         this.source = _source;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(400556032, Math.random() * 0.3 * cd3.baseFps, false);
+        cd2.setF("delayGrav", Math.random() * 0.3 * cd3.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
         var cd5: tool.Cooldown = this.cd;
-        cd4._setF(132120576, (10.0 + Math.random() * 5.0) * cd5.baseFps, false);
+        cd4.setF("alive", (10.0 + Math.random() * 5.0) * cd5.baseFps, false);
         this.detectsWater = false;
     }
 
@@ -257,7 +257,7 @@ class SuspendedWeight extends Entity {
     public override function onTouchGround(): Void {
         if (this.bounces > 0) {
             this.dy = -this.dy * (0.3 + Math.random() * 0.3);
-            if (!this.cd._hasSetF(404750336, 99999.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("bounceOnce", 99999.0 * this.cd.baseFps, false)) {
                 this.dx += (0.03 + Math.random() * 0.22) * (Std.random(2) * 2 - 1);
             } else {
                 this.dx += (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
@@ -304,7 +304,7 @@ class SuspendedWeight extends Entity {
         } else {
             this.canHit = false;
         }
-        this.hasGravity = !this.cd.fastCheck.exists(400556032) && this.detached;
+        this.hasGravity = !this.cd.has("delayGrav") && this.detached;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

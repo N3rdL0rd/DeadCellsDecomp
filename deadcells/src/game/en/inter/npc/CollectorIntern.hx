@@ -70,9 +70,9 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -82,7 +82,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = dir != this.dir;

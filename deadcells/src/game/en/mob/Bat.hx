@@ -515,7 +515,7 @@ class Bat extends en.Mob {
         this.awake = true;
         this._level.fx.batWakeUp(this);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1711276032, 1.5 * this.cd.baseFps, false);
+        cd2.setF("wokeUp", 1.5 * this.cd.baseFps, false);
     }
 
     public function playTriggerSound(): Void {
@@ -524,7 +524,7 @@ class Bat extends en.Mob {
 
     public override function onStep(): Void {
         super.onStep();
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             return;
         }
         var e: tool.Team.TeamIterator;
@@ -575,9 +575,9 @@ class Bat extends en.Mob {
             }
             if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
                 var cd3: tool.Cooldown = this.cd;
-                cd3._unsetK(134217728);
+                cd3.unset("charging");
                 var cd4: tool.Cooldown = this.cd;
-                cd4._unsetK(1730150400);
+                cd4.unset("turbo");
                 this.dx *= -0.5;
                 this.dy *= -0.5;
             }

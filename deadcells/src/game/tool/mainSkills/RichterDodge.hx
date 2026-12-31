@@ -74,10 +74,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public override function activePostUpdate(): Void {
-        var frames: Float = 1.0 - this.cd._getRatio(721420288);
+        var frames: Float = 1.0 - this.cd._getRatio(this.cd.key("active"));
         var flag: Bool;
         if (frames > 0.2) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(721420288);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -88,7 +88,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         } else {
             flag = false;
         }
-        if (flag && !this.cd._hasSetF(1239416832, 2.0, false)) {
+        if (flag && !this.cd.hasSetF("dodgeOnion", 2.0, false)) {
             this.createOnionSkin(this.skillInfos.props.alpha, this.skillInfos.props.duration3);
         }
     }
@@ -134,7 +134,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 @:bypassAccessor hero6.dir = 1;
             }
         }
-        this.cd._unsetK(1241513984);
+        this.cd.unset("tentacleWhipPulling");
         var hero7: en.Hero = this.hero;
         var flag: Bool;
         if (hero7.collisionMode != CollisionMode.Ladder && hero7.collisionMode != CollisionMode.WallGrab) {
@@ -226,7 +226,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
 
     public override function onEnd(): Void {
         super.onEnd();
-        if (!this.cd.fastCheck.exists(1243611136) && !ui.Console.ME.flags.exists("roll")) {
+        if (!this.cd.has("dodgeInMob") && !ui.Console.ME.flags.exists("roll")) {
             var hero2: en.Hero = this.hero;
             var e: tool.Team.TeamIterator;
             if (hero2._team == null) {
@@ -267,7 +267,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 }
                 if (flag) {
                     this.extendDodgeRoll(0.1);
-                    this.cd._setF(1243611136, this.cd.baseFps * 0.5, false);
+                    this.cd.setF("dodgeInMob", this.cd.baseFps * 0.5, false);
                     return;
                 }
             }
@@ -323,7 +323,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var hero: en.Hero = this.hero;
         hero.dx *= 0.5;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(0);
+        heroCd.unset("BackPack_Shield_Active");
         super.onCancel();
     }
 
@@ -341,7 +341,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var value3: Float = heroDir2 * (value2 + 0.33 * (highestAffectValue + cast(prct, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
         var propsSpeed: Float = cast(this.skillInfos.props.speed, Float);
         var value4: Float = cast(this.skillInfos.props.speed, Float) * cast(this.skillInfos.props.pct, Float);
-        var getRatio: Float = this.cd._getRatio(721420288);
+        var getRatio: Float = this.cd._getRatio(this.cd.key("active"));
         this.hero.dx = value3 * ((value4 - propsSpeed) * ((1.0 - getRatio) * (1.0 - getRatio)) + propsSpeed);
         this.hero.dy = 0.0;
     }
@@ -361,9 +361,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
     public function extendDodgeRoll(sec: Float): Void {
         this.hero.setAffectS(3, sec);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(721420288, sec * this.cd.baseFps, false);
+        cd2.setF("active", sec * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(719323136, sec * this.cd.baseFps, false);
+        cd3.setF("mainSkillLock", sec * this.cd.baseFps, false);
         this.hero.disableRepellingForS(sec, null);
     }
 
@@ -380,7 +380,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
 
     public function onBackpackWeaponHit(weapon: tool.Cooldown.Weapon, target: Entity): Void {
         var targetCd: tool.Cooldown = target.cd;
-        targetCd._setF(1237319680, this.cooldown * target.cd.baseFps, false);
+        targetCd.setF("backpackHitCD", this.cooldown * target.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {

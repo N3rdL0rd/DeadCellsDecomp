@@ -364,11 +364,11 @@ class AmazonManager extends Entity {
             }
         }
         var flag: Bool = (this.fireInitDone ? this.hero.cy > Std.int(this.fireTargetY / 24.0) + this.fireFatalFallOffsetCase : false);
-        if (flag && this.hero.collisionMode != CollisionMode.Pully && this.hero.dy >= 0.0 && this.hero.cd != null && !this.hero.cd.fastCheck.exists(264241152)) {
-            this.hero.cd._setF(836763648,0.5*this.hero.cd.baseFps,false);
+        if (flag && this.hero.collisionMode != CollisionMode.Pully && this.hero.dy >= 0.0 && this.hero.cd != null && !this.hero.cd.has("fatalFalling")) {
+            this.hero.cd.setF("shouldFatalFallTpHigher", 0.5*this.hero.cd.baseFps, false);
             this.hero.cancelSkillControlLock();
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(815792128);
+            cd2.unset("ignoreFatalFalls");
             this.hero.onFatalFallStart(0.15);
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(-1723858944, this.cd.baseFps, false);
@@ -1028,8 +1028,8 @@ class AmazonManager extends Entity {
                             var amazonAmazon: en.mob.AmazonBase = amazon.amazon;
                             amazonAmazon.teleJump.interrupt();
                         }
-                        if(!amazon.amazon.cd.fastCheck.exists(1046478848) && amazon.amazon.tpAwayFromHeroBool == false && !amazon.amazon.cd.fastCheck.exists(1044381696) && !amazon.amazon.cd.fastCheck.exists(-1744830464) && !amazon.amazon.cd.fastCheck.exists(1048576000)) {
-                            amazon.amazon.cd._setF(1048576000,99999.0*amazon.amazon.cd.baseFps,false);
+                        if(!amazon.amazon.cd.has("tpAwayFromHero") && amazon.amazon.tpAwayFromHeroBool == false && !amazon.amazon.cd.has("tpAway") && !amazon.amazon.cd.fastCheck.exists(-1744830464) && !amazon.amazon.cd.has("noChaseTpAway")) {
+                            amazon.amazon.cd.setF("noChaseTpAway", 99999.0*amazon.amazon.cd.baseFps, false);
                             amazon.amazon.tpAwayFromHero(0.1, true, false);
                         }
                     }
@@ -1073,7 +1073,7 @@ class AmazonManager extends Entity {
                             this.activeAmazon[0].amazon.tpInsideBossRoom(0.1);
                         }
                         var cd = this.activeAmazon[0].amazon.cd;
-                        cd._unsetK(1042284544);
+                        cd.unset("deactivated");
                     }
                 }
             }
@@ -1115,7 +1115,7 @@ class AmazonManager extends Entity {
                     this.cd._setF(-1709178880, this.timeBossRest[this.phase] * this.cd.baseFps, false);
                 } else {
                     for (a in this.activeAmazon) {
-                        if (a.amazon.insideRoom() && !a.amazon.cd.fastCheck.exists(1044381696) && !a.amazon.cd.fastCheck.exists(1046478848) && !a.amazon.cd.fastCheck.exists(1061158912)) {
+                        if (a.amazon.insideRoom() && !a.amazon.cd.has("tpAway") && !a.amazon.cd.has("tpAwayFromHero") && !a.amazon.cd.has("teleport")) {
                             a.amazon.nextIsTp();
                             a.amazon.tpAwayFromHeroBool = true;
                         }
@@ -1129,14 +1129,14 @@ class AmazonManager extends Entity {
             if (this.activeAmazon[this.fightAmazonIndex] == null || this.activeAmazon[this.fightAmazonIndex].amazon == null) {
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
             }
-            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.fastCheck.exists(1052770304) && !this.activeAmazon[this.fightAmazonIndex].amazon.cd.fastCheck.exists(-1707081728)) {
+            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.has("waitForNextAmazonAttack") && !this.activeAmazon[this.fightAmazonIndex].amazon.cd.fastCheck.exists(-1707081728)) {
                 if (this.restCycle > 0) {
                     this.restCycle--;
                 } else {
                     this.cd._setF(-1711276032, 99999.0 * this.cd.baseFps, false);
                     for (a in this.activeAmazon) {
                         a.amazon.hasFight = false;
-                        a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
+                        a.amazon.cd.setF("deactivated", 99999.0 * a.amazon.cd.baseFps, false);
                         if (a.amazon.insideRoom()) {
                             a.amazon.nextIsTp();
                             a.amazon.tpAwayFromHeroBool = true;
@@ -1145,7 +1145,7 @@ class AmazonManager extends Entity {
                     this.restCycle = this.bossRestCycleCount[this.phase];
                     return;
                 }
-                this.cd._setF(1052770304, (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
+                this.cd.setF("waitForNextAmazonAttack", (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
                 this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                 this.activeAmazon[this.fightAmazonIndex].amazon.tpAwayFromHeroBool = false;
                 this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
@@ -1157,10 +1157,10 @@ class AmazonManager extends Entity {
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
             }
             for (a in this.activeAmazon) {
-                if (a.amazon.hasFight && !a.amazon.cd.fastCheck.exists(1050673152) && !a.amazon.cd.fastCheck.exists(-1704984576) && !a.amazon.spinning) {
+                if (a.amazon.hasFight && !a.amazon.cd.has("tickAmazonSwitch") && !a.amazon.cd.fastCheck.exists(-1704984576) && !a.amazon.spinning) {
                     a.amazon.hasFight = false;
                     a.amazon.cd._setF(-1707081728, a.amazon.cd.baseFps, false);
-                    a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
+                    a.amazon.cd.setF("deactivated", 99999.0 * a.amazon.cd.baseFps, false);
                     a.amazon.nextIsTp();
                     a.amazon.tpAwayFromHeroBool = true;
                 }
@@ -1187,17 +1187,17 @@ class AmazonManager extends Entity {
             if (this.activeAmazon[this.fightAmazonIndex] == null || this.activeAmazon[this.fightAmazonIndex].amazon == null) {
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length) ? 0 : this.fightAmazonIndex + 1;
             }
-            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.fastCheck.exists(1052770304)) {
-                this.cd._setF(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
+            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.has("waitForNextAmazonAttack")) {
+                this.cd.setF("waitForNextAmazonAttack", (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
                 this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
                 this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                 this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length) ? 0 : this.fightAmazonIndex + 1;
             }
             for (a in this.activeAmazon) {
-                if (a.amazon.hasFight && !a.amazon.cd.fastCheck.exists(1050673152)) {
+                if (a.amazon.hasFight && !a.amazon.cd.has("tickAmazonSwitch")) {
                     a.amazon.hasFight = false;
-                    a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
+                    a.amazon.cd.setF("deactivated", 99999.0 * a.amazon.cd.baseFps, false);
                 }
             }
         } else {
@@ -1224,7 +1224,7 @@ class AmazonManager extends Entity {
             this.phase += 1;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1052770304, (this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps, false);
+        cd2.setF("waitForNextAmazonAttack", (this.timeInBossRoom[this.phase] - this.timeInBossRoom[this.phase] * this.factorBossdeactivated[this.phase]) * this.cd.baseFps, false);
         this.chasePhase++;
         if (this.amazonSurvival != null) {
             this.amazonSurvival.currentBossRoom = this.currentHeroRoom;
@@ -1248,9 +1248,9 @@ class AmazonManager extends Entity {
             return;
         }
         var amazonBrutal2: en.mob.AmazonBrutal = this.amazonBrutal;
-        if (amazonBrutal2.life > 0 && !amazonBrutal2.destroyed && !this.amazonBrutal.cd.fastCheck.exists(1042284544) && this.currentHeroRoom != null) {
+        if (amazonBrutal2.life > 0 && !amazonBrutal2.destroyed && !this.amazonBrutal.cd.has("deactivated") && this.currentHeroRoom != null) {
             var roomForDashAtk: Bool;
-            if (this.currentHeroRoom.getMarker("CustomEntity", "dashMode", false) != null && !this.amazonBrutal.cd.fastCheck.exists(155189248)) {
+            if (this.currentHeroRoom.getMarker("CustomEntity", "dashMode", false) != null && !this.amazonBrutal.cd.has("dashPhaseInterrupt")) {
                 roomForDashAtk = true;
                 var amazonBrutalCd: tool.Cooldown;
                 amazonBrutalCd = this.amazonBrutal.cd;
@@ -1282,7 +1282,7 @@ class AmazonManager extends Entity {
                 flag = false;
             }
             if (flag && !this.amazonBrutal.earlyDashPhase && this.amazonBrutal.didIntroduce && !this.amazonBrutal.cd.fastCheck.exists(-1715470336) && (this.amazonBrutal.onWall || !this.amazonBrutal.insideRoom()) && this.amazonBrutal.inBossRoom()) {
-                if (this.amazonBrutal.skillsPattern[this.amazonBrutal.currentSkill] == "dashAtk" && !this.amazonBrutal.cd.fastCheck.exists(1061158912) && !this.amazonBrutal.cd.fastCheck.exists(153092096) && !this.amazonBrutal.cd.fastCheck.exists(1042284544)) {
+                if (this.amazonBrutal.skillsPattern[this.amazonBrutal.currentSkill] == "dashAtk" && !this.amazonBrutal.cd.has("teleport") && !this.amazonBrutal.cd.has("nextIsDash") && !this.amazonBrutal.cd.has("deactivated")) {
                     this.amazonBrutal.move.stop();
                     this.amazonBrutal.dx = 0.0;
                     this.amazonBrutal.dy = 0.0;

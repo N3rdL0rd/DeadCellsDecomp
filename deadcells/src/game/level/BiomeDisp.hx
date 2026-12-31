@@ -4662,7 +4662,7 @@ class BiomeDisp extends LevelDisp {
                                                 hammerBot.rawTile.dy = origin.y;
                                             }
                                             var junk: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
-                                            if (!this.cd.fastCheck.exists(96468992)) {
+                                            if (!this.cd.has("hammerStop")) {
                                                 if (isAscending) {
                                                     var sfxAscendingDone2: Bool = sfxAscendingDone;
                                                     if (!sfxAscendingDone2) {
@@ -4719,7 +4719,7 @@ class BiomeDisp extends LevelDisp {
                                                         }
                                                         var cd3: Cooldown = this.cd;
                                                         var cd2: Cooldown = this.cd;
-                                                        cd3._setF(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, true, null);
+                                                        cd3.setF("hammerStop", (0.75 + Math.random() * 0.75) * cd2.baseFps, true, null);
                                                     }
                                                     var stopBot2: Bool = stopBot;
                                                     if (!stopBot2) {
@@ -5046,7 +5046,7 @@ class BiomeDisp extends LevelDisp {
                                                     speedUp = 0.03;
                                                     var cd3: Cooldown = this.cd;
                                                     var cd2: Cooldown = this.cd;
-                                                    cd3._setF(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, true, null);
+                                                    cd3.setF("bellowStop", (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, true, null);
                                                 }
                                                 var levelViewport: Viewport = this.level.viewport;
                                                 var value12: Float = px - levelViewport.x;
@@ -5496,10 +5496,10 @@ class BiomeDisp extends LevelDisp {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.06 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(109051904)) {
+            if (cd2.has("biomeFrontFx")) {
                 flag2 = true;
             } else {
-                cd2._setF(109051904, value, true, null);
+                cd2.setF("biomeFrontFx", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

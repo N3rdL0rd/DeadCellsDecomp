@@ -143,27 +143,27 @@ class Bat extends Critter {
         this.delayF = 60.0 * (Math.random() * 0.3);
         var cd2: Cooldown = this.cd;
         var cd3: Cooldown = this.cd;
-        cd2._setF(905969664, (0.3 + Math.random() * 0.2) * cd3.baseFps, true, null);
+        cd2.setF("emitFlee", (0.3 + Math.random() * 0.2) * cd3.baseFps, true, null);
         var levelCd: Cooldown = this.level.cd;
-        if (!levelCd.fastCheck.exists(910163968)) {
+        if (!levelCd.has("fleeSound")) {
             this.sndSpace = new hxd.snd.effect.Spatialization();
             this.sndSpace.referenceDistance = 16.0;
             this.sndSpace.rollOffFactor = 4.0;
             var c: hxd.snd.Channel = Bat.flySounds[Std.random(Bat.flySounds.length)].play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
             (cast c.addEffect(this.sndSpace) : hxd.snd.Effect);
             var levelCd2: Cooldown = this.level.cd;
-            levelCd2._setF(910163968, 0.5 * this.level.cd.baseFps, true, null);
+            levelCd2.setF("fleeSound", 0.5 * this.level.cd.baseFps, true, null);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.fleeing) {
-            if (!this.cd.fastCheck.exists(905969664) && !this.cd.fastCheck.exists(914358272)) {
+            if (!this.cd.has("emitFlee") && !this.cd.has("emitFleeLock")) {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var value: Float;
-                cd2._setF(914358272, 99999.0 * this.cd.baseFps, true, null);
+                cd2.setF("emitFleeLock", 99999.0 * this.cd.baseFps, true, null);
                 for (e in this.level.critters) {
                     var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
@@ -226,14 +226,14 @@ class Bat extends Critter {
                 this.accel = (value7 > 1.0 ? 1.0 : value7);
             }
         } else {
-            if (!this.cd.fastCheck.exists(339738624)) {
+            if (!this.cd.has("proxCheck")) {
                 var d2: Int;
                 d2 = 49;
                 var cd3: Cooldown;
                 cd3 = this.cd;
                 var value8: Float;
                 var owner: Cooldown = this.cd;
-                cd3._setF(339738624, (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
+                cd3.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
                     var value9: Float;
                     value9 = this.cx + this.xr;

@@ -45,9 +45,9 @@ class TwitchDoor extends en.inter.Door {
                 var byCd2: tool.Cooldown;
                 byCd2 = by.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = by.cd.fastCheck.get(226492416);
+                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -64,7 +64,7 @@ class TwitchDoor extends en.inter.Door {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd._hasSetF(1002438656, 0.2 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("check", 0.2 * this.cd.baseFps, false)) {
             var any: Bool = false;
             for (v in this._level.game.twitchVotes) {
                 if (!v.isSuspended() && v.locksTwitchDoor) {

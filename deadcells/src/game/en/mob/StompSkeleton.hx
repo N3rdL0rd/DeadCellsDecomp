@@ -45,7 +45,7 @@ class StompSkeleton extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        if (this.cd.fastCheck.exists(142606336)) {
+        if (this.cd.has("hellStomping")) {
             this.stopHellStomp();
             var map: LevelMap = this._level.map;
             var cx2: Int = this.cx;
@@ -93,7 +93,7 @@ class StompSkeleton extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -122,7 +122,7 @@ class StompSkeleton extends en.Mob {
         this.hellStomp.dynOnExecute = function(_arg: Float) {
         this.stopMove();
         this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
-        this.cd._setF(142606336, 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
         var play: AnimManager = this.spr.get_anim().play("atkLoad", null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.5;
@@ -143,7 +143,7 @@ class StompSkeleton extends en.Mob {
             var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
             var aTarget: Entity = this.aTarget;
             mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf.props.distance, Float), 0.5, 1.2, false);
-            this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
+            this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         };
     }
@@ -159,13 +159,13 @@ class StompSkeleton extends en.Mob {
             dead = true;
         }
         if (dead) {
-            if (this.cd.fastCheck.exists(142606336)) {
+            if (this.cd.has("hellStomping")) {
                 this.stopHellStomp();
             }
             return;
         }
-        if (this.cd.fastCheck.exists(142606336)) {
-            if (this.cd.fastCheck.exists(144703488)) {
+        if (this.cd.has("hellStomping")) {
+            if (this.cd.has("stomping")) {
                 this.dy += cast(this.hellStompInf.props.speed, Float);
                 if ((this.cy + this.yr) * 24.0 >= this.stompGroundY * 24) {
                     var keepLeft: Bool = true;
@@ -221,7 +221,7 @@ class StompSkeleton extends en.Mob {
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
                     this._level.viewport.bumpAng(1.57, 2.0);
                     this.hellStomp.playHitSfx(null, null);
-                    this.cd._unsetK(144703488);
+                    this.cd.unset("stomping");
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
                     var play: AnimManager = this.spr.get_anim().play("atkLand", null, null);
@@ -249,7 +249,7 @@ class StompSkeleton extends en.Mob {
                         var py: Float = (this.cy + this.yr) * 24.0;
                         if (Math.sqrt((px - targetX) * (px - targetX) + (py - chargeY) * (py - chargeY)) < 2.0) {
                             this.stopMove();
-                            this.cd._setF(144703488, 99999.0 * this.cd.baseFps, false);
+                            this.cd.setF("stomping", 99999.0 * this.cd.baseFps, false);
                             super.setAffectS(63, 99999.0);
                         }
                     }
@@ -262,21 +262,21 @@ class StompSkeleton extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(144703488) && !this.cd._hasSetF(597688320, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("stomping") && !this.cd.hasSetF("onion", 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
     }
 
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
-        if (this.cd.fastCheck.exists(142606336)) {
+        if (this.cd.has("hellStomping")) {
             this.stopHellStomp();
         }
     }
 
     public override function onTouchCeil(): Void {
         super.onTouchCeil();
-        if (this.cd.fastCheck.exists(142606336)) {
+        if (this.cd.has("hellStomping")) {
             this.stopHellStomp();
         }
     }
@@ -285,9 +285,9 @@ class StompSkeleton extends en.Mob {
         super.unlockAi();
         super.lockAiS(this.hellStompInf.lockAiAfter);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(142606336);
+        cd2.unset("hellStomping");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(144703488);
+        cd3.unset("stomping");
         this.hasGravity = true;
         this.stopMove();
         this.spr.get_anim().stopWithStateAnims();

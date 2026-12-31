@@ -119,7 +119,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
         if (Std.is(e, en.Mob)) {
             if (e.life > 0 && !e.destroyed) {
                 eCd = e.cd;
-                eCd._setF(1440743424, cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
+                eCd.setF("lanternHitMarked", cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
                 this.markedEnemies.push(e);
             } else {
                 this.markedEnemies.remove(e);
@@ -158,7 +158,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
             var e: Entity;
             e = this.markedEnemies[i];
             if (e.life > 0 && !e.destroyed) {
-                if (!e.cd.fastCheck.exists(1440743424)) {
+                if (!e.cd.has("lanternHitMarked")) {
                     this.markedEnemies.remove(e);
                 } else {
                     i++;

@@ -443,7 +443,7 @@ class RotatingAxes extends en.LevelTrap {
             var value3: Float = (e2.cx + e2.xr) * 24.0;
             var value4: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e2.radius >= value5 && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
+            if (this.bRadius + e2.radius >= value5 && !e2.cd.hasSetF("ballHit", (cast 1) * e2.cd.baseFps, false)) {
                 this.hitHero(e2, 0);
             }
             var value6: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
@@ -452,7 +452,7 @@ class RotatingAxes extends en.LevelTrap {
             var value9: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var value10: Float;
             value10 = Math.sqrt((value8 - value6) * (value8 - value6) + (value9 - value7) * (value9 - value7));
-            if (this.bRadius + e2.radius >= value10 && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
+            if (this.bRadius + e2.radius >= value10 && !e2.cd.hasSetF("ballHit", (cast 1) * e2.cd.baseFps, false)) {
                 this.hitHero(e2, 1);
             }
         }
@@ -508,16 +508,16 @@ class RotatingAxes extends en.LevelTrap {
                 if (axeID == 0) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(991952896, this.cd.baseFps, false);
+                    cd2.setF("bloodTail0", this.cd.baseFps, false);
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var value9: Float;
                     value9 = 99999.0 * this.cd.baseFps;
                     var flag: Bool;
-                    if (cd3.fastCheck.exists(994050048)) {
+                    if (cd3.has("blood0")) {
                         flag = true;
                     } else {
-                        cd3._setF(994050048, value9, false);
+                        cd3.setF("blood0", value9, false);
                         flag = false;
                     }
                     if (!flag && Main.ME != null && Main.ME.options.noBlood == false) {
@@ -582,16 +582,16 @@ class RotatingAxes extends en.LevelTrap {
                 } else {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(996147200, this.cd.baseFps, false);
+                    cd4.setF("bloodTail1", this.cd.baseFps, false);
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var value10: Float;
                     value10 = 99999.0 * this.cd.baseFps;
                     var flag2: Bool;
-                    if (cd5.fastCheck.exists(998244352)) {
+                    if (cd5.has("blood1")) {
                         flag2 = true;
                     } else {
-                        cd5._setF(998244352, value10, false);
+                        cd5.setF("blood1", value10, false);
                         flag2 = false;
                     }
                     if (!flag2 && Main.ME != null && Main.ME.options.noBlood == false) {
@@ -720,8 +720,8 @@ class RotatingAxes extends en.LevelTrap {
         var axe14: HSprite = this.axe1;
         var rotation2: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
         axe14.rotation = rotation2;
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(991952896), 0.4, null);
-        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(996147200), this.secondLastTail);
+        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail0"), 0.4, null);
+        this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius, 16711680, this.cd.has("bloodTail1"), this.secondLastTail);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

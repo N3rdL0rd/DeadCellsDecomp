@@ -78,7 +78,7 @@ class Harpy extends en.Mob {
         var cy2: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var cx = (this._level == null ? null : this._level.map); var cx2 = this.cx; var cy2 = this.cy; cx2 >= 0 && cx2 < cx.wid && cy2 >= 0 && cy2 < cx.hei && cx.collisions[cx2 + cy2 * cx.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -111,7 +111,7 @@ class Harpy extends en.Mob {
         atk.addFrontRect(inf.radius, 1.0, cast 1, null, null);
         atk.canUseOn = function(e: Entity): Bool {
             var levelMap: LevelMap;
-            if (!this.charging && !this.cd.fastCheck.exists(1711276032)) {
+            if (!this.charging && !this.cd.has("wokeUp")) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -160,7 +160,7 @@ class Harpy extends en.Mob {
         };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk2.canUse = () -> !this.cd.fastCheck.exists(559939584);
+        atk2.canUse = () -> !this.cd.has("fleeing");
         atk2.addFrontCircle(inf3.radius, null, null);
         atk2.dynOnChargeStart = () -> {
             this.move.stop();
@@ -292,7 +292,7 @@ class Harpy extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        this.cd._setS(559939584, (1.2 + Math.random() * 1.0000000000000002), false);
+        this.cd.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
         var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
@@ -788,7 +788,7 @@ class Harpy extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Electricity && !this.cd._hasSetF(1715470336, 0.3 * this.cd.baseFps, false)) {
+        if (a.dmgType != DamageType.Fire && a.dmgType != DamageType.Bleed && a.dmgType != DamageType.Poison && a.dmgType != DamageType.Electricity && !this.cd.hasSetF("fxHit", 0.3 * this.cd.baseFps, false)) {
             this._level.fx.harpyHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
         }
         for (e in this._team.asMobs) {
@@ -803,7 +803,7 @@ class Harpy extends en.Mob {
 
     public override function behaviourAi(): Void {
         var self = this;
-        if (super.isUnconscious() || this.cd.fastCheck.exists(1717567488)) {
+        if (super.isUnconscious() || this.cd.has("skillHooked")) {
             return;
         }
         if (super.hasSkillCharging()) {
@@ -821,17 +821,17 @@ class Harpy extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(648019968)) {
+        if (flag && !this.cd.has("friendlyFlee")) {
             var cd2: tool.Cooldown = this.cd;
             var checkedCooldown3 = this.cd;
-            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * checkedCooldown3.baseFps, false);
+            cd2.setF("friendlyFlee", (1.0 + Math.random() * 0.5) * checkedCooldown3.baseFps, false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
         }
         if (this.aTarget != null) {
             if (super.lookAtDelayed(this.aTarget)) {
-                if (this.cd.fastCheck.exists(559939584)) {
+                if (this.cd.has("fleeing")) {
                     var aTarget5: Entity = this.aTarget;
                     var a: Float = 3.14 + ((aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0))) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     var d: Float = (4.0 + Math.random() * 2.0) * 24.0;
@@ -843,10 +843,10 @@ class Harpy extends en.Mob {
                     var aTarget4: Entity = this.aTarget;
                     move.gotoPixel(value, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
                 } else {
-                    if (!this.cd.fastCheck.exists(650117120)) {
+                    if (!this.cd.has("sideSwitch")) {
                         var cd3: tool.Cooldown = this.cd;
                         var checkedCooldown2 = this.cd;
-                        cd3._setF(650117120, (2.0 + Math.random()) * checkedCooldown2.baseFps, false);
+                        cd3.setF("sideSwitch", (2.0 + Math.random()) * checkedCooldown2.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -859,12 +859,12 @@ class Harpy extends en.Mob {
             if (this.attach == null) {
                 this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 var cd4: tool.Cooldown = this.cd;
-                cd4._unsetK(645922816);
+                cd4.unset("wander");
             }
-            if (!this.cd.fastCheck.exists(645922816)) {
+            if (!this.cd.has("wander")) {
                 var cd5: tool.Cooldown = this.cd;
                 var checkedCooldown = this.cd;
-                cd5._setF(645922816, (1.2 + Math.random() * 1.3) * checkedCooldown.baseFps, false);
+                cd5.setF("wander", (1.2 + Math.random() * 1.3) * checkedCooldown.baseFps, false);
                 var n: Int = Std.int(this.attach.x / 24.0);
                 var value2: Float = this.attach.y / 24.0;
                 var cs: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
@@ -976,7 +976,7 @@ class Harpy extends en.Mob {
         this.spr.get_anim().stopWithStateAnims();
         this.charging = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1719664640, 0.3 * this.cd.baseFps, false);
+        cd2.setF("postCharge", 0.3 * this.cd.baseFps, false);
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -1090,7 +1090,7 @@ class Harpy extends en.Mob {
         } else {
             flag = false;
         }
-        if (!flag && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.fastCheck.exists(1717567488)) {
+        if (!flag && super.isUnconscious() && this.collisionMode == CollisionMode.None && !this.cd.has("skillHooked")) {
             super.setAffectS(63, 4.0);
             super.enableAllPhysics();
             if (this._infos == null) {
@@ -1174,7 +1174,7 @@ class Harpy extends en.Mob {
             }
         }
         var flag4: Bool;
-        if (super.isUnconscious() && !this.cd.fastCheck.exists(1717567488)) {
+        if (super.isUnconscious() && !this.cd.has("skillHooked")) {
             var levelMap9: level.LevelMap;
             if (this._level == null) {
                 levelMap9 = null;
@@ -1288,7 +1288,7 @@ class Harpy extends en.Mob {
                 this.dy = Math.sin(this.chargeAng) * s;
             }
         }
-        if (this.cd.fastCheck.exists(1719664640)) {
+        if (this.cd.has("postCharge")) {
             this.dx *= 0.7;
             this.dy *= 0.7;
         }

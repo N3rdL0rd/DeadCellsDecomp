@@ -39,7 +39,7 @@ class Spinner extends en.Mob {
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
-        if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
+        if (this.cd != null && this.cd.has("tempDeath")) {
             return true;
         }
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
@@ -119,7 +119,7 @@ class Spinner extends en.Mob {
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
         var collision: Int;
-        if (this.cd.fastCheck.exists(65011712)) {
+        if (this.cd.has("land")) {
             if (this._level != null) {
                 if (this._level == null) {
                     loader = null;
@@ -279,7 +279,7 @@ class Spinner extends en.Mob {
             var scaleX: Float = Math.sin(this.spin * 0.6) * this.sprScaleX;
             spr.scaleX = scaleX;
             this.spin += super.get_tmod();
-            if (!this.cd._hasSetF(1375731712, 0.06 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("spinFx", 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.spinner(this, super.getOldSkillInfos("spin").radius * 24.0);
             }
         } else {

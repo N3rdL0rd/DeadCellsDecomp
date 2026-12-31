@@ -54,7 +54,7 @@ class Golem extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
-            return this.cd.fastCheck.exists(46137344);
+            return this.cd.has("tempDeath");
         }
         return false;
     });
@@ -126,7 +126,7 @@ class Golem extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -171,7 +171,7 @@ class Golem extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1170210816);
+            cd2.unset("dashing");
             this.tw.create_(function(): Dynamic {
                 return this.fxPunch.alpha;
             }, function(alpha: Dynamic): Void {
@@ -195,14 +195,14 @@ class Golem extends en.Mob {
         atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, (this.cx + this.xr) * 24.0 - this.dir * 50, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, r, 15700282); };
         atk.dynOnExecute = function(r: Float): Void {
                 this.spr.get_anim().play("atk", null, null).loop(null).stopOnLastFrame();
-                this.cd._setF(1170210816, 0.5 * this.cd.baseFps, false);
+                this.cd.setF("dashing", 0.5 * this.cd.baseFps, false);
                 this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float) * 1.5, 0.0, 3.0, false);
                 this.get_mvWalk().onEndJump = function() {
                 var this2: en.mob.Golem = this;
                 this.spr.get_anim().stopWithStateAnims();
                 var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                 this.lockAiS(lockAfter);
-                this.cd._unsetK(1170210816);
+                this.cd.unset("dashing");
                 var cdInst: tool.Cooldown.ToolCdInst;
 
                 this.tw.create_(function(): Dynamic { return this2.fxPunch.alpha; }, function(alpha: Dynamic): Void {
@@ -210,7 +210,7 @@ class Golem extends en.Mob {
                 }, null, 0.0, null, 100.0);
                 this.cancelVelocities();
             };
-                var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1170210816);
+                var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
                 this.lockAiS(((get4 == null ? 0.0 : get4.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
                 var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fxPunch.alpha; },function(atk_in: Dynamic): Void { this.fxPunch.alpha = cast(atk_in, Float); },null,1.0, null,100.0);
@@ -470,7 +470,7 @@ class Golem extends en.Mob {
                             tool.atk.AttackUtils.hit(createFromMob, next);
                             if (!Std.is(next, en.PerfectDodgeCollision)) {
                                 if (next.affects[3].length <= 0) {
-                                    this.cd._setF(591396864, 0.5 * this.cd.baseFps, false);
+                                    this.cd.setF("recentContact", 0.5 * this.cd.baseFps, false);
                                     this.get_mvWalk().cancelJump();
                                     this.cancelVelocities();
                                     next.bump((this.dir * 2) * ((createFromMob.isSuccess() ? 1.0 : 0.3)), -0.1, null);
@@ -479,7 +479,7 @@ class Golem extends en.Mob {
                                     this.spr.get_anim().stopWithStateAnims();
                                     var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                                     this.lockAiS(lockAfter);
-                                    this.cd._unsetK(1170210816);
+                                    this.cd.unset("dashing");
 
                                     this.tw.create_(function(): Dynamic { return this3.fxPunch.alpha; }, function(this2: Dynamic): Void { this3.fxPunch.alpha = cast(this2, Float); }, null, 0.0, null, 100.0);
                                 }
@@ -619,7 +619,7 @@ class Golem extends en.Mob {
     };
         atk2.dynOnChargeComplete = () -> {
         var viewport: Viewport = this._level.viewport;
-        viewport.cd._setF(226492416, 0.5 * viewport.cd.baseFps, true, null);
+        viewport.cd.setF("turbo", 0.5 * viewport.cd.baseFps, true, null);
         this.lockAiS(0.75);
         var nemesisTarget2: Entity = this.nemesisTarget;
         var nemesisTarget3: Entity = this.nemesisTarget;
@@ -693,7 +693,7 @@ class Golem extends en.Mob {
 
     public override function onStep(): Void {
         super.onStep();
-        if (!this.cd.fastCheck.exists(1170210816)) {
+        if (!this.cd.has("dashing")) {
             return;
         }
         var reset: tool.Team.TeamIterator;
@@ -952,7 +952,7 @@ class Golem extends en.Mob {
                         if (next.affects[3].length <= 0) {
                             var cd2: tool.Cooldown;
                             cd2 = this.cd;
-                            cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
+                            cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
                             super.get_mvWalk().cancelJump();
                             super.cancelVelocities();
                             var value20: Float;
@@ -964,7 +964,7 @@ class Golem extends en.Mob {
                             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            cd3._unsetK(1170210816);
+                            cd3.unset("dashing");
                             var tw2: Tweenie;
                             tw2 = this.tw;
 
@@ -1052,10 +1052,10 @@ class Golem extends en.Mob {
                 super.getOldSkill("teleport").prepare(null);
             }
         }
-        if (this.cd.fastCheck.exists(1226833920) && (super.isUnconscious() || super.moveBlocked())) {
+        if (this.cd.has("jumping") && (super.isUnconscious() || super.moveBlocked())) {
             this.spr.get_anim().stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
-            this.cd._unsetK(1170210816);
+            this.cd.unset("dashing");
             this.tw.create_(function(): Dynamic {
                 return this.fxPunch.alpha;
             }, function(alpha: Dynamic): Void {
@@ -1087,7 +1087,7 @@ class Golem extends en.Mob {
         fxPunch2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var fxPunch3: HSprite = this.fxPunch;
         fxPunch3.scaleX = this.spr.scaleX;
-        if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
+        if (this.cd.has("dashing") && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737792);
         }
         for (e in this.orgues) {

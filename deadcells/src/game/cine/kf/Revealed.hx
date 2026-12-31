@@ -46,7 +46,7 @@ class Revealed extends GameCinematic {
             270 >> this.doHeroJump();
             300 >> (this).cd._setF(591396864, 99999.0 * (this).cd.baseFps, true, null);
             end("startFall");
-            this.cd._setF(171966464, 99999.0 * this.cd.baseFps, true, null);
+            this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
             200 >> this.hero.spr.get_anim().stopWithStateAnims();
             end("touchGround");
             300;
@@ -92,7 +92,7 @@ class Revealed extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        if (this.cd.fastCheck.exists(591396864) && this.hero.dy > 0.0) {
+        if (this.cd.has("waitForFall") && this.hero.dy > 0.0) {
             var cd2: Cooldown = this.cd;
             for (item in cd2.cdList) {
                 if (item.k == 591396864) {
@@ -106,7 +106,7 @@ class Revealed extends GameCinematic {
             this.cm.signal("startFall");
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(171966464)) {
+        if (this.cd.has("waitForGround")) {
             var hero: en.Hero = this.hero;
             if (hero._level != null) {
                 var levelMap: LevelMap;

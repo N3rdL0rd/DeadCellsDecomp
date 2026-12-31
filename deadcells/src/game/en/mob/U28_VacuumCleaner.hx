@@ -93,7 +93,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         this.spr.get_anim().registerStateAnim("Stun", 11, null, function(): Bool {
         if (this.cd != null) {
-            return this.cd.fastCheck.exists(46137344);
+            return this.cd.has("tempDeath");
         }
         return false;
     });
@@ -203,7 +203,7 @@ class U28_VacuumCleaner extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -234,10 +234,10 @@ class U28_VacuumCleaner extends en.Mob {
         super.setTacticTier(tier);
         if (disableEliteSkill) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(102760448, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("disableEliteSkill", 99999.0 * this.cd.baseFps, false);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(102760448);
+            cd3.unset("disableEliteSkill");
         }
         this.state = en.mob.VacuumState.OofSize;
         if (this._infos == null) {
@@ -280,7 +280,7 @@ class U28_VacuumCleaner extends en.Mob {
         fxs.set("spike", "FxGoldGorgerBigAtkSpikes/FxGoldGorgerBigAtkSpikes");
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaPunch");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !this.cd.fastCheck.exists(471859200);
+        atk.canUse = () -> !this.cd.has("evolving");
         var enumIndex: Int = Type.enumIndex(this.state);
         switch (enumIndex) {
             case 0:
@@ -451,7 +451,7 @@ class U28_VacuumCleaner extends en.Mob {
             var dir2: LevelMap;
             var n3: Int;
             var n4: Int;
-            if (!this.cd.fastCheck.exists(471859200) && this.state == en.mob.VacuumState.OofSize && this.countForTeleport > 0) {
+            if (!this.cd.has("evolving") && this.state == en.mob.VacuumState.OofSize && this.countForTeleport > 0) {
                 downcast = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 downcast = false;
@@ -526,7 +526,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             var atkPo: tool.CPoint = atkPos[0];
             if (atkPo != null) {
-                if (!this.cd._hasSetF(473956352, 0.04 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("landFx", 0.04 * this.cd.baseFps, false)) {
                     var _radius: Int = Std.int(cast(inf3.props.width, Float) * (this.upgradeMultiplier * 2.5) / 2.0);
                     for (tcx in atkPos[0].cx - _radius...(atkPos[0].cx + _radius + 1)) {
                         levelMap = (this._level == null ? null : this._level.map);
@@ -933,9 +933,9 @@ class U28_VacuumCleaner extends en.Mob {
         this.moneyValue += value;
         this.haveSeenHero = true;
         this.updateVisual(value);
-        if (!this._level.cd.fastCheck.exists(138412032)) {
+        if (!this._level.cd.has("pickSound")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(476053504, 0.05 * this.cd.baseFps, false);
+            cd2.setF("pickSound", 0.05 * this.cd.baseFps, false);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_absorb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
@@ -950,7 +950,7 @@ class U28_VacuumCleaner extends en.Mob {
         super.setAffectResist(15, 1.0);
         if (!instantEvolve) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(471859200, this.cd.baseFps, false);
+            cd2.setF("evolving", this.cd.baseFps, false);
         }
         super.lockAiS(1.6);
         super.setAffectS(16, 1.6);
@@ -1166,11 +1166,11 @@ class U28_VacuumCleaner extends en.Mob {
 
     public override function behaviourAi(): Void {
         super.behaviourAi();
-        if (super.get_pf() == null || this.cd.fastCheck.exists(471859200)) {
+        if (super.get_pf() == null || this.cd.has("evolving")) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {

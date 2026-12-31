@@ -61,7 +61,7 @@ class PopDamage extends Process {
             default: 0.0;
         };
         this.doMovement(e, ad);
-        var tMul:Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.fastCheck.exists(356515840) ? 0.6 : 1.0));
+        var tMul:Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.has("recentDmgPop") ? 0.6 : 1.0));
         var _tween:Tween;
         if (Std.is(e, en.Hero)) {
             var tw2:Tweenie = this.tw;

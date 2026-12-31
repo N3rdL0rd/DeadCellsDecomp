@@ -41,12 +41,12 @@ class Knight extends en.inter.Npc {
         }
         if (!this.gotKilled()) {
             this.spr.get_anim().registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
-        if (this.cd.fastCheck.exists(228589568)) {
+        if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-            this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568));
+            this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
             this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
             this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
         }
@@ -77,7 +77,7 @@ class Knight extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var h2: Entity;
-        if (this.cd.fastCheck.exists(878706688)) {
+        if (this.cd.has("chatted")) {
             if (this.gotKilled()) {
                 h2 = this.h;
                 var text: String = Lang.t.get("Elle est morte.",null);
@@ -86,8 +86,8 @@ class Knight extends en.inter.Npc {
                     if (h2.lastSay != null) {
                         var cd2: tool.Cooldown = h2.cd;
                         var cd3: tool.Cooldown = h2.cd;
-                        var get4: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get4 == null ? 0.0 : get4.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get4: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
@@ -99,8 +99,8 @@ class Knight extends en.inter.Npc {
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown = this.cd;
                         var cd3: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -293,8 +293,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -324,8 +324,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -377,8 +377,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -415,8 +415,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
-                        cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -432,11 +432,11 @@ class Knight extends en.inter.Npc {
             gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
             gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
         }
-        this.cd._setF(878706688, 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }
 
     public function dropLoot(): Void {
-        if (this.cd._hasSetF(889192448, 99999.0 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("dropLoot", 99999.0 * this.cd.baseFps, false)) {
             return;
         }
         var user: User = (this._level == null ? null : this._level.game.user);
@@ -454,7 +454,7 @@ class Knight extends en.inter.Npc {
 
     public function shake(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(884998144, 0.6 * this.cd.baseFps, false);
+        cd2.setF("shaking", 0.6 * this.cd.baseFps, false);
     }
 
     public function setHeadFlip(v: Bool): Void {
@@ -463,12 +463,12 @@ class Knight extends en.inter.Npc {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(884998144)) {
+        if (this.cd.has("shaking")) {
             var spr: HSprite = this.spr;
-            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shaking"));
             spr.x = value;
         }
-        if (this.gotKilled() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+        if (this.gotKilled() && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, 5989945, null);
             this._level.fx.flies((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 20.0, null, null);
         }
@@ -868,10 +868,10 @@ class Knight extends en.inter.Npc {
         } else {
             flag4 = false;
         }
-        if (flag4 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
+        if (flag4 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
-        if (!this.gotKilled() && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this.gotKilled() && !this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
                 dir = this.dir;

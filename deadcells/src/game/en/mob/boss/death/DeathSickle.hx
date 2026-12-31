@@ -35,24 +35,24 @@ class DeathSickle extends Entity {
         this.dy = 0.0;
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd._setF(748683264, (0.8 + Math.random() * 0.8) * arg0Cd2.baseFps, false);
+        arg0Cd.setF("waitMove", (0.8 + Math.random() * 0.8) * arg0Cd2.baseFps, false);
     };
         var cd2: tool.Cooldown = this.cd;
         var cd2b: tool.Cooldown = this.cd;
-        cd2._setF(750780416, cd2b.baseFps, false);
+        cd2.setF("appearing", cd2b.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd3b: tool.Cooldown = this.cd;
-        cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * cd3b.baseFps, false);
+        cd3.setF("waitMove", (1.1 + Math.random() * 0.19999999999999996) * cd3b.baseFps, false);
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.purpleDLC_Death_scytheSmall_spawn, this, null, null, null);
     }
 
     public override function init(): Void {
         super.init();
-        if (this.cd.fastCheck.exists(750780416)) {
+        if (this.cd.has("appearing")) {
             this.spr.alpha = 0.0;
             super.set_sprAlpha(0.0);
             var tw = this.tw;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(750780416);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("appearing"));
             var _tween: Tween = tw.create_(function(): Dynamic {
                 return this.sprAlpha;
             }, function(_setV: Dynamic): Void {
@@ -92,7 +92,7 @@ class DeathSickle extends Entity {
             this.move.update();
             return;
         }
-        if (!this.cd.fastCheck.exists(748683264) && this.target != null && this.target.life > 0) {
+        if (!this.cd.has("waitMove") && this.target != null && this.target.life > 0) {
             var target5: Entity = this.target;
             var target2: Entity = this.target;
             var toTarget: tool.FPoint = new tool.FPoint((target5.cx + target5.xr) * 24.0 - (this.cx + this.xr) * 24.0, (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));

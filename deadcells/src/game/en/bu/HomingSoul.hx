@@ -24,7 +24,7 @@ class HomingSoul extends en.Bullet {
         this.dx = Math.cos(ang) * this.speed;
         this.dy = Math.sin(ang) * this.speed;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(700448768, lifeDuration * this.cd.baseFps, false);
+        cd2.setF("life", lifeDuration * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {

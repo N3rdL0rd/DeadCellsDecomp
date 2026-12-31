@@ -68,7 +68,7 @@ class PiggyBankKid extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(520093696)) {
+        if (!this.cd.has("greet")) {
             return;
         }
         var cx2: Float = this.cx;

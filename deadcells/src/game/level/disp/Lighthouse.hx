@@ -2353,10 +2353,10 @@ class Lighthouse extends DynamicBiomeDisp {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.025 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(117440512)) {
+        if (cd2.has("addFire")) {
             flag = true;
         } else {
-            cd2._setF(117440512, value, true, null);
+            cd2.setF("addFire", value, true, null);
             flag = false;
         }
         if (!flag && this.manager.canPlaceFire) {

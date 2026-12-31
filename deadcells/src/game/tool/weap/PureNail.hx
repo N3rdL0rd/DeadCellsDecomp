@@ -75,7 +75,7 @@ class PureNail extends tool.Cooldown.Weapon {
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1421869056, super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
+        ownerCd.setF("pureNailCooldown", super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
         return anyHit;
     }
 
@@ -1977,7 +1977,7 @@ this.currentNailAttackType = attackType; }
 
     public override function isReady(): Bool {
         if (super.isReady()) {
-            return !this.owner.cd.fastCheck.exists(1421869056);
+            return !this.owner.cd.has("pureNailCooldown");
         }
         return false;
     }

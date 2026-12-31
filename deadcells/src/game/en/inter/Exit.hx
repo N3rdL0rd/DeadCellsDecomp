@@ -530,7 +530,7 @@ class Exit extends en.Interactive {
             twitchIcon2.x = headX;
             twitchIcon2.y = headY;
             var s: Float = 2.0;
-            if (!this.cd._hasSetF(895483904, 0.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("twitchIconBlink", 0.5 * this.cd.baseFps, false)) {
                 var twitchIcon3: HSprite;
                 twitchIcon3 = this.twitchIcon;
                 var scaleX: Float;
@@ -629,7 +629,7 @@ class Exit extends en.Interactive {
             }
             flag = value <= 10.0;
         }
-        if (flag && !this.cd._hasSetF(901775360, 99999.0 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.hasSetF("closeOnce", 99999.0 * this.cd.baseFps, false)) {
             this.close();
         }
         if (!this.locked && this.destLevel != null) {

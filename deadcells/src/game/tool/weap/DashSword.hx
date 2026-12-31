@@ -19,7 +19,7 @@ class DashSword extends tool.Cooldown.Weapon {
             this.owner.disableRepellingForS(1.0, true);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1038090240, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("dashTrail", cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
         } else {
             var owner2: en.Hero = this.owner;
@@ -80,7 +80,7 @@ class DashSword extends tool.Cooldown.Weapon {
         super.hitFromWeapon(e, _cycle);
         var dashing: Bool = cast(super.get_curSkillInf().props.threshold, Float) < 0.0;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, super.get_cycle() != 0 && e.cd.fastCheck.exists(1537212416));
+        atk.setTag(2, super.get_cycle() != 0 && e.cd.has("dashSwordCrit"));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && dashing) {
             var owner: en.Hero = this.owner;
@@ -100,14 +100,14 @@ class DashSword extends tool.Cooldown.Weapon {
                 e.bump(-this.owner.dir * 0.2, -0.1, null);
             }
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(1537212416, cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
+            eCd.setF("dashSwordCrit", cast(this.itemInf.props.duration, Float) * e.cd.baseFps, false);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var flag: Bool;
-        if (this.owner.cd.fastCheck.exists(1038090240)) {
+        if (this.owner.cd.has("dashTrail")) {
             var anim: AnimManager = this.owner.spr.get_anim();
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             flag = group == this.wInfos.strikeChain[0].animId;

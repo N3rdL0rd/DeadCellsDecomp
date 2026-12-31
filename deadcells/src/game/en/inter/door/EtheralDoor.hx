@@ -321,7 +321,7 @@ class EtheralDoor extends en.inter.Door {
                 if (this.item.hasAffix("ArmoredDoor")) {
                     var cd3: tool.Cooldown = this.cd;
                     var cd4: tool.Cooldown = this.cd;
-                    cd3._setF(413138944, (0.06 + Math.random() * 0.06) * cd4.baseFps, false);
+                    cd3.setF("shake", (0.06 + Math.random() * 0.06) * cd4.baseFps, false);
                     this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
                     if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                         a.source.bump(this.lastHitDir * 0.03, 0.0, null);

@@ -53,8 +53,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n));
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
         var frames: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+        if (this.cd.has("teleJumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -87,8 +87,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         var frames2: Float;
         var frames: Bool;
-        if (this.cd.fastCheck.exists(780140544)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(780140544);
+        if (this.cd.has("drifting")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("drifting"));
             if (get2 == null) {
                 frames2 = 0.0;
             } else {
@@ -118,11 +118,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var n3: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.fastCheck.exists(134217728));
+        this.spr.get_anim().registerStateAnim("charge", 5, 1.5, () -> this.cd.has("charging"));
         this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking());
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
@@ -144,7 +144,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var item4: { var x: Int; var y: Int; };
         var room: Room;
         var levelMap2: LevelMap;
-        if (this.cd.fastCheck.exists(1551892480)) {
+        if (this.cd.has("explode")) {
             pts = ([] : Array<{ var x: Int; var y: Int; }>);
             for (e in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                 if (e._team != this.parent._team && e.get_pf() != null) {
@@ -250,7 +250,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public function getDangerousMobs(): Array<en.Mob> {
         var ret: Array<en.Mob> = ([] : Array<en.Mob>);
         var e: en.Mob;
-        if (this.cd.fastCheck.exists(1551892480)) {
+        if (this.cd.has("explode")) {
             var parent2: Entity = this.parent;
             var reset: tool.Team.TeamMobIterator;
             if (parent2._team == null) {
@@ -357,7 +357,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 && !e.cd.fastCheck.exists(1553989632)) {
+                    if (flag2 && !e.cd.has("friendlyHardyBumped")) {
                         ret.push(e);
                     }
                 } else {
@@ -386,7 +386,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var score: Float = all2.score;
                     item2 = dh.all[i].item;
                     var value2: Float;
-                    if (this.cd.fastCheck.exists(1551892480)) {
+                    if (this.cd.has("explode")) {
                         parent2 = this.parent;
                         var value3: Float;
                         if (item2 == null) {
@@ -482,7 +482,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(134217728);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("charging"));
                 if (get2 != null && frames < get2.frames && false) {} else {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -495,7 +495,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             get2.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(134217728, frames);
-                            arg0Cd.fastCheck.set(134217728, cdInst);
+                            arg0Cd.fastCheck.set(arg0Cd.key("charging"), cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
                     }
@@ -507,7 +507,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         };
         this.chargingSkill.dynOnInterrupt = function(_arg: Float) {
-            if (this.cd.fastCheck.exists(1551892480)) {
+            if (this.cd.has("explode")) {
                 this.explosion.prepare(null);
             }
         };
@@ -542,7 +542,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
             this.sacrifice = false;
             var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
-            if (pt != null && (this.parent.get_pf() != this.get_pf() || this.cd.fastCheck.exists(1551892480))) {
+            if (pt != null && (this.parent.get_pf() != this.get_pf() || this.cd.has("explode"))) {
                 this.teleJump.defaultOnExecute(ratio);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -550,7 +550,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var col: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames2: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(377487360);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
                 if (get2 == null || !(frames2 < get2.frames)) {
                     if (frames2 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -563,22 +563,22 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                             get2.frames = frames2;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(377487360, frames2);
-                            arg0Cd.fastCheck.set(377487360, cdInst);
+                            arg0Cd.fastCheck.set(arg0Cd.key("tail"), cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
                     }
                 }
                 var arg0Cd2: tool.Cooldown = this.cd;
-                arg0Cd2._unsetK(494927872);
+                arg0Cd2.unset("tailDelay");
                 var pet:en.pet.PetMob = this;        this.tailUpdate = () -> {
-                    if(!(pet.cd.fastCheck.exists(377487360) && !pet.cd.fastCheck.exists(494927872))) return;
+                    if(!(pet.cd.has("tail") && !pet.cd.has("tailDelay"))) return;
                     var fx2: Fx = pet._level.fx;
-                    var value13: Float = 0.1 + 0.9 * pet.cd._getRatio(377487360);
+                    var value13: Float = 0.1 + 0.9 * pet.cd._getRatio(pet.cd.key("tail"));
                     fx2.tailLine(pet, col, value13, 0.5, null);
                     return;
                 };
                 if (this.sacrifice) {
-                    this.cd._setF(1556086784, 99999.0 * this.cd.baseFps, false);
+                    this.cd.setF("sacrifice", 99999.0 * this.cd.baseFps, false);
                 }
             } else {
                 this.teleJump.interrupt();
@@ -1305,9 +1305,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
             if (flag2) {
                 var cd2: tool.Cooldown = (cast this.parent : en.Hero).cd;
-                cd2._setF(778043392, 99999.0 * (cast this.parent : en.Hero).cd.baseFps, false);
+                cd2.setF("killedMushroomBoi", 99999.0 * (cast this.parent : en.Hero).cd.baseFps, false);
             }
-            if (this.cd.fastCheck.exists(1556086784)) {
+            if (this.cd.has("sacrifice")) {
                 this.triggerSacrifice();
             }
             return;
@@ -1389,10 +1389,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         super.unlockAi();
         this._level.fx.wakeUp(this);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1551892480, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("explode", 99999.0 * this.cd.baseFps, false);
         var length: Int = this.getDangerousMobs().length;
         if (length > 0) {
-            if (!this.cd.fastCheck.exists(134217728) && !(0.0 < this.chargingSkill.chargeF)) {
+            if (!this.cd.has("charging") && !(0.0 < this.chargingSkill.chargeF)) {
                 this.chargingSkill.setTimers(0.1, 0.1, null);
                 this.chargingSkill.resetCoolDown();
                 this.chargingSkill.prepare(null);
@@ -1408,11 +1408,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (this.cd.fastCheck.exists(134217728) && e == this.chargingTarget) {
+        if (this.cd.has("charging") && e == this.chargingTarget) {
             if (Std.is(this.parent, en.Hero)) {
                 (cast this.parent : en.Hero).onInvisibilityBreakingAction();
             }
-            if (this.cd.fastCheck.exists(1551892480)) {
+            if (this.cd.has("explode")) {
                 this.explosion.prepare(null);
             } else {
                 var a: tool.atk.AttackData;
@@ -1479,7 +1479,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     var tierF: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
                     e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower3, Std.int(tierF)) * (1.0 + this.item.getDamageBonus()) * nnFactor, null);
-                    e.cd._setF(1553989632, cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
+                    e.cd.setF("friendlyHardyBumped", cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
                 }
                 this.stopCharging();
             }
@@ -1487,24 +1487,24 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function onTeleJumpEnd(): Void {
-        if (this.cd.fastCheck.exists(1551892480) && this.getDangerousMobs().length == 0) {
+        if (this.cd.has("explode") && this.getDangerousMobs().length == 0) {
             this.explosion.prepare(null);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(230686720) && !this.cd.fastCheck.exists(1551892480)) {
+        if (this.cd.has("buffed") && !this.cd.has("explode")) {
             this.giveExplodeOrder();
         }
     }
 
     public override function behaviourAi(): Void {
-        if (this.parent.life <= 0 || this.cd.fastCheck.exists(73400320) || this.explosion.chargeF > 0.0 || this.chargingSkill.chargeF > 0.0) {
+        if (this.parent.life <= 0 || this.cd.has("teleJumping") || this.explosion.chargeF > 0.0 || this.chargingSkill.chargeF > 0.0) {
             return;
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             var flag2: Bool;
             if (this.parent.affects[48].length <= 0 && this.chargingTarget != null) {
                 var chargingTarget: en.Mob;
@@ -1520,23 +1520,23 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         if (flag) {
             this.stopCharging();
         } else {
-            if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.cd.fastCheck.exists(1551892480)) {
+            if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.cd.has("explode")) {
                 this.teleJump.prepare(null);
             } else {
                 if (super.get_pf() != null) {
-                    if (this.cd != null && this.cd.fastCheck.exists(46137344) || this.life <= 0 || this.destroyed || super.aiLocked()) {
+                    if (this.cd != null && this.cd.has("tempDeath") || this.life <= 0 || this.destroyed || super.aiLocked()) {
                         if (this.shouldFollowParent()) {
                             this.followParent();
                         }
                     } else {
                         if (this.affects[23].length <= 0) {
-                            if (!this.cd.fastCheck.exists(134217728)) {
+                            if (!this.cd.has("charging")) {
                                 var length: Int;
                                 length = this.getDangerousMobs().length;
                                 if (length > 0 && this.chargingSkill.canUse()) {
                                     this.chargingSkill.prepare(null);
                                 } else {
-                                    if (this.cd.fastCheck.exists(1551892480)) {
+                                    if (this.cd.has("explode")) {
                                         this.explosion.prepare(null);
                                     } else {
                                         if (this.shouldFollowParent()) {
@@ -1558,7 +1558,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function shouldFollowParent(): Bool {
         if (super.shouldFollowParent()) {
-            return !this.cd.fastCheck.exists(1551892480);
+            return !this.cd.has("explode");
         }
         return false;
     }
@@ -1576,27 +1576,27 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var speed: Null<Float> = (this.cd.fastCheck.exists(134217728) ? this.chargingSkillInf.props.speed : super.moveSpeedDistMul());
+        var speed: Null<Float> = (this.cd.has("charging") ? this.chargingSkillInf.props.speed : super.moveSpeedDistMul());
         return moveSpeedMul * cast(speed, Float);
     }
 
     public function stopCharging(): Void {
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 0 * 5, (this.cy + this.yr) * 24.0, this.dir);
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir);
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 2 * 5, (this.cy + this.yr) * 24.0, this.dir);
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0 + this.dir * 3 * 5, (this.cy + this.yr) * 24.0, this.dir);
         }
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             super.lockAiS(this.chargingSkillInf.lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(780140544, this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
+            cd2.setF("drifting", this.chargingSkillInf.lockAiAfter * this.cd.baseFps, false);
         }
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(134217728);
+        cd3.unset("charging");
         this.chargingSkill.interrupt();
         this.chargingSkill.startCooldown(null);
-        if (this.cd.fastCheck.exists(1551892480)) {
+        if (this.cd.has("explode")) {
             this.explosion.prepare(null);
         }
     }
@@ -1609,7 +1609,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function canApplyRepelling(): Bool {
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             return super.canApplyRepelling();
         }
         return false;
@@ -1618,7 +1618,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public override function postUpdate(): Void {
         var anim: AnimManager = this.spr.get_anim();
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-        if (group == "charge" && !this.cd._hasSetF(987758592, 0.1 * this.cd.baseFps, false)) {
+        if (group == "charge" && !this.cd.hasSetF("chargeFx", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
         }
         super.postUpdate();
@@ -1634,9 +1634,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -1653,9 +1653,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

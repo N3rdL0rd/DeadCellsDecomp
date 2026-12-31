@@ -65,7 +65,7 @@ class DashShield extends tool.weap.BaseShield {
         if (pr.Game.ME != null && pr.Game.ME.hasCinematic()) {
             this.cancelDash();
         }
-        if (this.owner.cd.fastCheck.exists(1373634560)) {
+        if (this.owner.cd.has("cliffClimbing")) {
             this.cancelDash();
         }
         if (this.dashingF > 0.0) {

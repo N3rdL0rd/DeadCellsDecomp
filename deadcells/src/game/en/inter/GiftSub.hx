@@ -15,9 +15,9 @@ class GiftSub extends en.Interactive {
         super.initLife(Std.int(cast 250), null);
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1180696576, this.cd.baseFps, false);
+        cd2.setF("giftTalk", this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(132120576, 2.5 * this.cd.baseFps, false);
+        cd3.setF("alive", 2.5 * this.cd.baseFps, false);
     }
 
     public override function canBeHit(): Bool {
@@ -46,7 +46,7 @@ class GiftSub extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             var e: en.mob.Zombie = new en.mob.Zombie(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
             e.init();
             e.setElite(false);

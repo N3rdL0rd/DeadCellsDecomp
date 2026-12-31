@@ -986,7 +986,7 @@ class MiniMap extends Process {
             controller.parent.exclusiveList.push(controller);
             controller.parent.exclusiveId = controller.id;
             var cd2: Cooldown = this.cd;
-            cd2._setF(25165824, 0.2 * this.cd.baseFps, true, null);
+            cd2.setF("lockControl", 0.2 * this.cd.baseFps, true, null);
         }
         this.updateTitles();
         this.fControl.reflow();
@@ -1038,7 +1038,7 @@ class MiniMap extends Process {
         this.revealRoom(roomAt);
         this.currentFocusPoint++;
         var cd2: Cooldown = this.cd;
-        cd2._setF(25165824, 0.8 * this.cd.baseFps, true, null);
+        cd2.setF("lockControl", 0.8 * this.cd.baseFps, true, null);
         this.delayer.addS(null, this.scrollThroughFocusPoints, 0.8);
     }
 
@@ -1208,7 +1208,7 @@ class MiniMap extends Process {
 
     public function swapTarget(ta: Float): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setF(884998144, 0.2 * this.cd.baseFps, true, null);
+        cd2.setF("swap", 0.2 * this.cd.baseFps, true, null);
         var ref: Entity = this.target.current;
         if (ref == null) {
             ref = this.target.origin;
@@ -1410,7 +1410,7 @@ class MiniMap extends Process {
             var hasMoved: Bool = false;
             isDownDir = this.controller.isDownDir(11);
             if (isDownDir) {
-                hasSetF = this.cd._hasSetF(889192448, (0.2 * this.cd.baseFps));
+                hasSetF = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
                 flag8 = !hasSetF;
             } else {
                 flag8 = false;
@@ -1421,7 +1421,7 @@ class MiniMap extends Process {
             }
             isDownDir2 = this.controller.isDownDir(13);
             if (isDownDir2) {
-                hasSetF2 = this.cd._hasSetF(889192448, (0.2 * this.cd.baseFps));
+                hasSetF2 = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
                 flag11 = !hasSetF2;
             } else {
                 flag11 = false;
@@ -1432,7 +1432,7 @@ class MiniMap extends Process {
             }
             isDownDir3 = this.controller.isDownDir(10);
             if (isDownDir3) {
-                hasSetF3 = this.cd._hasSetF(889192448, (0.2 * this.cd.baseFps));
+                hasSetF3 = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
                 flag14 = !hasSetF3;
             } else {
                 flag14 = false;
@@ -1443,7 +1443,7 @@ class MiniMap extends Process {
             }
             isDownDir4 = this.controller.isDownDir(12);
             if (isDownDir4) {
-                hasSetF4 = this.cd._hasSetF(889192448, (0.2 * this.cd.baseFps));
+                hasSetF4 = this.cd.hasSetF("worldMapSwap", (0.2 * this.cd.baseFps));
                 flag17 = !hasSetF4;
             } else {
                 flag17 = false;
@@ -1491,9 +1491,9 @@ class MiniMap extends Process {
         if (this.isFullscreen) {
             this.bgPool.update(this.tmod * 0.5, null);
         }
-        if (this.isFullscreen && !this.cd.fastCheck.exists(25165824)) {
+        if (this.isFullscreen && !this.cd.has("lockControl")) {
             if (this.target.origin != null) {
-                if (!this.cd.fastCheck.exists(884998144)) {
+                if (!this.cd.has("swap")) {
                     var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
                     var isPressedDir: Bool = controller2.isPressedDir(11);
@@ -1873,16 +1873,16 @@ class MiniMap extends Process {
                     shaderUv__.z = 0.0;
                     shaderUv__.w = 1.0;
                 }
-                if (e == this.heroTracker && !this.heroTracker.e.cd.fastCheck.exists(264241152)) {
+                if (e == this.heroTracker && !this.heroTracker.e.cd.has("fatalFalling")) {
                     var cd2: Cooldown = this.cd;
                     var cdBaseFps: Float;
                     cdBaseFps = this.cd.baseFps;
-                    if (!cd2.fastCheck.exists(893386752)) {
-                        cd2._setF(893386752, cdBaseFps, true, null);
+                    if (!cd2.has("heroSonar")) {
+                        cd2.setF("heroSonar", cdBaseFps, true, null);
                     }
-                    setScaleX(this.heroSonar, 1.0 - this.cd._getRatio(893386752));
-                    setScaleY(this.heroSonar, 1.0 - this.cd._getRatio(893386752));
-                    this.heroSonar.alpha = this.cd._getRatio(893386752);
+                    setScaleX(this.heroSonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("heroSonar")));
+                    setScaleY(this.heroSonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("heroSonar")));
+                    this.heroSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("heroSonar"));
                     var heroGlow2: HSprite;
                     heroGlow2 = this.heroGlow;
                     heroGlow2.posChanged = true;
@@ -2025,15 +2025,15 @@ class MiniMap extends Process {
             }
             var cd7: Cooldown = this.cd;
             var cdBaseFps2: Float = this.cd.baseFps;
-            if (!cd7.fastCheck.exists(897581056)) {
-                cd7._setF(897581056, cdBaseFps2, true, null);
+            if (!cd7.has("tpSonar")) {
+                cd7.setF("tpSonar", cdBaseFps2, true, null);
             }
             for (tpSonar in this.tpSonars) {
-                setScaleX(tpSonar.sonar, 1.0 - this.cd._getRatio(897581056));
-                setScaleY(tpSonar.sonar, 1.0 - this.cd._getRatio(897581056));
+                setScaleX(tpSonar.sonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("tpSonar")));
+                setScaleY(tpSonar.sonar, 1.0 - this.cd._getRatio(libs.Cooldown.getKey("tpSonar")));
                 var tpSonarSonar: HSprite;
                 tpSonarSonar = tpSonar.sonar;
-                tpSonarSonar.alpha = this.cd._getRatio(897581056);
+                tpSonarSonar.alpha = this.cd._getRatio(libs.Cooldown.getKey("tpSonar"));
                 var tpSonarGlow: HSprite;
                 tpSonarGlow = tpSonar.glow;
                 tpSonarGlow.posChanged = true;
@@ -2181,10 +2181,10 @@ class MiniMap extends Process {
                 var value14: Float;
                 value14 = 0.2 * this.cd.baseFps;
                 var flag: Bool;
-                if (cd11.fastCheck.exists(901775360)) {
+                if (cd11.has("smokeFx")) {
                     flag = true;
                 } else {
-                    cd11._setF(901775360, value14, true, null);
+                    cd11.setF("smokeFx", value14, true, null);
                     flag = false;
                 }
                 flag2 = !flag;

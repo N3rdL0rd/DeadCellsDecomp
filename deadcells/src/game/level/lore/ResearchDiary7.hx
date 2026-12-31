@@ -23,7 +23,7 @@ class ResearchDiary7 extends LoreManager {
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
         var cd2: tool.Cooldown = this.cd;
-        if (!cd2._hasSetF(#if deadcells_windows 843055104 #else 849346560 #end, 0.03 * cd2.baseFps, false)) {
+        if (!cd2.hasSetF("flies", 0.03 * cd2.baseFps, false)) {
             var fx: Fx = this.level.fx;
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("pile") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("pile") : this._pt).cy + 1) * 24 - 72.0, cast 72, 60.0);
         }

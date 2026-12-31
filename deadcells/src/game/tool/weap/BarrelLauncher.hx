@@ -10,7 +10,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
         super(o, i);
         if (this.owner != null && this.owner.cd != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._unsetK(775946240);
+            ownerCd.unset("NoLauncherAchievement");
         }
     }
 

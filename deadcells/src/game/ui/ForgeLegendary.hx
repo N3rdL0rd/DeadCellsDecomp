@@ -67,7 +67,7 @@ class ForgeLegendary extends Process {
         this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
         this.currentIdx = 0;
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
@@ -404,10 +404,10 @@ class ForgeLegendary extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(50331648)) {
+        if (cd2.has("animCells")) {
             flag = true;
         } else {
-            cd2._setF(50331648, value, true, null);
+            cd2.setF("animCells", value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -488,10 +488,10 @@ class ForgeLegendary extends Process {
             var cd3: Cooldown = this.cd;
             var value13: Float = 0.09 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd3.fastCheck.exists(71303168)) {
+            if (cd3.has("invest_sfx")) {
                 flag2 = true;
             } else {
-                cd3._setF(71303168, value13, true, null);
+                cd3.setF("invest_sfx", value13, true, null);
                 flag2 = false;
             }
             if (!flag2) {
@@ -516,21 +516,21 @@ class ForgeLegendary extends Process {
     }
 
     public function investAutoFire(): Bool {
-        if (this.cd.fastCheck.exists(494927872)) {
+        if (this.cd.has("selectLock")) {
             return false;
         }
         var cd3: Cooldown = this.cd;
         var cd2: Cooldown = this.cd;
         var value: Float;
-        if (this.cd.fastCheck.exists(499122176)) {
+        if (this.cd.has("sFast")) {
             var value2: Float = this.invests / 30.0;
             value = 0.06 * (1.0 - 0.95 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)));
         } else {
             value = 0.2;
         }
-        cd3._setF(494927872, value * cd2.baseFps, true, null);
+        cd3.setF("selectLock", value * cd2.baseFps, true, null);
         var cd4: Cooldown = this.cd;
-        cd4._setF(499122176, 0.3 * this.cd.baseFps, true, null);
+        cd4.setF("sFast", 0.3 * this.cd.baseFps, true, null);
         return true;
     }
 
@@ -543,9 +543,9 @@ class ForgeLegendary extends Process {
                 var cb2: Bool;
                 cb2 = this.choices[this.currentIdx].cb();
                 if (!cb2) {
-                    if (!this.cd.fastCheck.exists(75497472)) {
+                    if (!this.cd.has("nopeEffect")) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
-                        this.cd._setF(75497472, 0.4 * this.cd.baseFps, true, function(): Float {
+                        this.cd.setF("nopeEffect", 0.4 * this.cd.baseFps, true, function(): Float {
                             var f2: FlowBox = this.choices[this.currentIdx].f;
                             var x: Float = this.cpBaseX;
                             f2.x = x;
@@ -557,10 +557,10 @@ class ForgeLegendary extends Process {
                     var value: Float;
                     value = 0.1 * this.cd.baseFps;
                     var flag: Bool;
-                    if (cd3.fastCheck.exists(79691776)) {
+                    if (cd3.has("investErrorSfx")) {
                         flag = true;
                     } else {
-                        cd3._setF(79691776, value, true, null);
+                        cd3.setF("investErrorSfx", value, true, null);
                         flag = false;
                     }
                     if (!flag) {
@@ -675,13 +675,13 @@ class ForgeLegendary extends Process {
     public override function update(): Void {
         super.update();
         this.fxPool.update(this.tmod * 0.5, null);
-        if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
+        if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
             if (this.currentIdx < this.choices.length - 1) {
                 var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
                 var isDownDir: Bool = controller5.isDownDir(12);
-                isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
@@ -708,15 +708,15 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.currentIdx > 0) {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
                 var isDownDir2: Bool = controller7.isDownDir(10);
-                isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
@@ -743,8 +743,8 @@ class ForgeLegendary extends Process {
                 this.updateCursor(this.currentIdx - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller9.isDownDir(12);
@@ -835,7 +835,7 @@ class ForgeLegendary extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(75497472)) {
+        if (this.cd.has("nopeEffect")) {
             var f2: FlowBox = this.choices[this.currentIdx].f;
             var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * Std.int(this.get_pixelScale() * 5.0);
             f2.x = x;

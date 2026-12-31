@@ -1352,11 +1352,11 @@ class Dash extends Power {
             var cd3: tool.Cooldown = this.cd;
             var value2: Float = 0.01 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd3.fastCheck.exists(1795162112)) {
+            if (cd3.has("fxberserkDashSpark")) {
                 flag2 = true;
             } else {
                 var value3: Float;
-                cd3._setF(1795162112, value2, false);
+                cd3.setF("fxberserkDashSpark", value2, false);
                 flag2 = false;
             }
             if (!flag2) {

@@ -43,7 +43,7 @@ class DebugPopUp extends Window {
         this.ctrap.backgroundColor = bgCol;
         this.ctrap.propagateEvents = true;
         this.ctrap.onPush = function(_arg: hxd.Event) {
-        if (this.cancelable && !this.cd.fastCheck.exists(746586112)) {
+        if (this.cancelable && !this.cd.has("keyLock")) {
             this.close();
         }
     };
@@ -160,7 +160,7 @@ class DebugPopUp extends Window {
         fc33.scaleY *= -1.0;
         this.uSpacing = 1;
         super.onResize();
-        this.cd._setF(746586112, 0.15 * this.cd.baseFps, true, null);
+        this.cd.setF("keyLock", 0.15 * this.cd.baseFps, true, null);
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hide(null);
         }
@@ -354,21 +354,21 @@ class DebugPopUp extends Window {
         if (this.focus != null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller2.isDownDir(10);
-            if (isDownDir && !this.cd.fastCheck.exists(54525952)) {
+            if (isDownDir && !this.cd.has("moveLock")) {
                 this.setFocus(this.getPreviousInteractive(this.focus));
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller3.isDownDir(12);
-            if (isDownDir2 && !this.cd.fastCheck.exists(54525952)) {
+            if (isDownDir2 && !this.cd.has("moveLock")) {
                 this.setFocus(this.getNextInteractive(this.focus));
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller4.isDownDir(12);
@@ -430,8 +430,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getRightInteractive(this.focus));
                 var cdRecv3 = this.cd;
                 var cdFps3 = this.cd;
-                cdRecv3._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps3.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv3.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps3.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir2: Bool = controller12.isPressedDir(11);
@@ -439,8 +439,8 @@ class DebugPopUp extends Window {
                 this.setFocus(this.getLeftInteractive(this.focus));
                 var cdRecv4 = this.cd;
                 var cdFps4 = this.cd;
-                cdRecv4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps4.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps4.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var isPressed7: Bool = controller13.isPressed(14);

@@ -241,14 +241,14 @@ class AlucardShield extends tool.weap.BaseShield {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var value16: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
-        cd2._setF(1325400064, value16 * cd3.baseFps, false);
+        cd2.setF("specialAtk", value16 * cd3.baseFps, false);
         return anyHit;
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1346371584) || _cycle >= 3);
+        atk.setTag(2, this.owner.cd.has("alucardShieldCrit") || _cycle >= 3);
         atk.addTag(30);
         tool.atk.AttackUtils.hit(atk, e);
         if (this.isLastCycle()) {
@@ -267,7 +267,7 @@ class AlucardShield extends tool.weap.BaseShield {
         super.onShieldBlock(sourceAtk, fullParry);
         var ownerCd: tool.Cooldown = this.owner.cd;
         var frames: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1346371584);
+        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("alucardShieldCrit"));
         if (get2 != null && frames < get2.frames && false) {} else {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -281,7 +281,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(1346371584, frames);
-                    ownerCd.fastCheck.set(1346371584, cdInst);
+                    ownerCd.fastCheck.set(ownerCd.key("alucardShieldCrit"), cdInst);
                     ownerCd.cdList.push(cdInst);
                 }
             }
@@ -302,7 +302,7 @@ class AlucardShield extends tool.weap.BaseShield {
             return;
         }
         var tpSword: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.TPSword);
-        if (tpSword != null && tpSword.cd.fastCheck.exists(1325400064)) {
+        if (tpSword != null && tpSword.cd.has("specialAtk")) {
             super.set_cycle(3);
             super.setCycleLossCD();
         }

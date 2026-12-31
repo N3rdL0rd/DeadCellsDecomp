@@ -23,9 +23,9 @@ class Heart extends en.Loot {
         super(lvl, x, y);
         this.big = big;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(371195904);
+        cd2.unset("pickLock");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(371195904, 0.2 * this.cd.baseFps, false);
+        cd3.setF("pickLock", 0.2 * this.cd.baseFps, false);
         this.pickDist = 1.3;
         this.tailColor = 16749082;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
@@ -510,11 +510,11 @@ class Heart extends en.Loot {
                         var cd2 = HUD.ME.cd;
                         var value3 = 2.0 * HUD.ME.cd.baseFps;
                         var flag3: Bool;
-                        if (cd2.fastCheck.exists(121634816)) {
+                        if (cd2.has("heartHighlight")) {
                             flag3 = true;
                         } else {
                             var trCb: Void -> Void = null;
-                            cd2._setF(121634816, value3, true, trCb);
+                            cd2.setF("heartHighlight", value3, true, trCb);
                             flag3 = false;
                         }
                         flag2 = !flag3;

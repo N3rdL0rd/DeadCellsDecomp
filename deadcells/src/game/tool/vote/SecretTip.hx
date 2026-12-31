@@ -38,7 +38,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
     }
 
     public override function acceptsVote(m: tool.TwitchMessage): Bool {
-        if (super.acceptsVote(m) && pr.Game.ME.hero.cd.fastCheck.exists(427819008)) {
+        if (super.acceptsVote(m) && pr.Game.ME.hero.cd.has("sawSecretRecently")) {
             return Main.ME.options.twitchSecretTip;
         }
         return false;
@@ -46,11 +46,11 @@ class SecretTip extends tool.Cooldown.TwitchVote {
 
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
         super.onVote(m, v, alias);
-        if (!this.cd.fastCheck.exists(436207616)) {
+        if (!this.cd.has("recent")) {
             this.recentCount = 0;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(436207616, 30.0 * this.cd.baseFps, false);
+        cd2.setF("recent", 30.0 * this.cd.baseFps, false);
         this.recentCount++;
         var recentCount: Int = this.recentCount;
         switch (recentCount) {
@@ -73,7 +73,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
                 }
             }
         }
-        if (!this.cd._hasSetF(440401920, tool.vote.SecretTip.GC_S * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("arrayGC", tool.vote.SecretTip.GC_S * this.cd.baseFps, false)) {
             var i: Int = 0;
             while (i < this.userVotesTimer.length) {
                 var t2: Float;

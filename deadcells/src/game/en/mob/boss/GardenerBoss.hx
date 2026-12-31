@@ -573,7 +573,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cd = this.cd;
                     frames = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = arg0Cd.fastCheck.get(1979711488);
+                    get2 = arg0Cd.fastCheck.get(arg0Cd.key("hoeEnd"));
                     if (get2 == null || !(frames < get2.frames) || !false) {
                         if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -586,7 +586,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get2.frames = frames;
                             } else {
                                 cdInst = new tool.Cooldown.ToolCdInst(1979711488, frames);
-                                arg0Cd.fastCheck.set(1979711488, cdInst);
+                                arg0Cd.fastCheck.set(arg0Cd.key("hoeEnd"), cdInst);
                                 arg0Cd.cdList.push(cdInst);
                             }
                         }
@@ -699,7 +699,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var min: Float = Math.min(8.0, distY * 1.35);
         this.bump(0.0, min, null);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1981808640);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("forkStuck"));
         if (get2 != null) {
             cd2.cdList.remove(get2);
             get2.frames = 0.0;
@@ -707,7 +707,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var cd3: tool.Cooldown = this.cd;
         var frames6: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1981808640);
+        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("forkStuck"));
         if (get3 == null || !(frames6 < get3.frames) || !false) {
             if (frames6 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -720,16 +720,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get3.frames = frames6;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1981808640, frames6);
-                    cd3.fastCheck.set(1981808640, cdInst);
+                    cd3.fastCheck.set(cd3.key("forkStuck"), cdInst);
                     cd3.cdList.push(cdInst);
                 }
             }
         }
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(1983905792);
+        cd4.unset("comeBackCeiling");
         var cd5: tool.Cooldown = this.cd;
         var frames7: Float = Math.ffloor(0.8 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.ToolCdInst = cd5.fastCheck.get(1983905792);
+        var get5: tool.Cooldown.ToolCdInst = cd5.fastCheck.get(cd5.key("comeBackCeiling"));
         if (get5 == null || !(frames7 < get5.frames) || !false) {
             if (frames7 <= 0.0 && get5 != null) {
                 if (get5 != null) {
@@ -742,7 +742,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get5.frames = frames7;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1983905792, frames7);
-                    cd5.fastCheck.set(1983905792, cdInst2);
+                    cd5.fastCheck.set(cd5.key("comeBackCeiling"), cdInst2);
                     cd5.cdList.push(cdInst2);
                 }
             }
@@ -1025,7 +1025,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAffectResist(9, 1.0);
         var cd2: tool.Cooldown = this.cd;
         var frames5: Float = Math.ffloor(inf4.charge * 2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1977614336);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("cantInterruptSkill"));
         if (get2 == null || !(frames5 < get2.frames) || !false) {
             if (frames5 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1038,7 +1038,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames5;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1977614336, frames5);
-                    cd2.fastCheck.set(1977614336, cdInst);
+                    cd2.fastCheck.set(cd2.key("cantInterruptSkill"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -1065,7 +1065,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var frames8: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1992294400);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
         if (get2 == null || !(frames8 < get2.frames) || !false) {
             if (frames8 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1078,7 +1078,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames8;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1992294400, frames8);
-                    cd2.fastCheck.set(1992294400, cdInst);
+                    cd2.fastCheck.set(cd2.key("shovelDelay"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -1173,7 +1173,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1992294400);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
         if (get2 == null || !(frames4 < get2.frames) || !false) {
             if (frames4 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1186,7 +1186,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1992294400, frames4);
-                    cd2.fastCheck.set(1992294400, cdInst);
+                    cd2.fastCheck.set(cd2.key("shovelDelay"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -1201,7 +1201,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(inf5.coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1994391552);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelUp"));
         if (get2 == null || !(frames4 < get2.frames) || !false) {
             if (frames4 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1214,7 +1214,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1994391552, frames4);
-                    cd2.fastCheck.set(1994391552, cdInst);
+                    cd2.fastCheck.set(cd2.key("shovelUp"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -1321,7 +1321,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.onCeiling = true;
         var cd2: tool.Cooldown = this.cd;
         var frames9: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1996488704);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("addLigament"));
         if (get2 == null || !(frames9 < get2.frames) || !false) {
             if (frames9 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1334,14 +1334,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames9;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1996488704, frames9);
-                    cd2.fastCheck.set(1996488704, cdInst);
+                    cd2.fastCheck.set(cd2.key("addLigament"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
         }
         var cd3: tool.Cooldown = this.cd;
         var frames3: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1998585856);
+        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("isHittableTimer"));
         if (get3 == null || !(frames3 < get3.frames) || !false) {
             if (frames3 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -1354,7 +1354,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get3.frames = frames3;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1998585856, frames3);
-                    cd3.fastCheck.set(1998585856, cdInst2);
+                    cd3.fastCheck.set(cd3.key("isHittableTimer"), cdInst2);
                     cd3.cdList.push(cdInst2);
                 }
             }
@@ -1449,9 +1449,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
             }
         }
         return;
@@ -1467,7 +1467,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.set_isHittable(false);
         var arg0Cd: tool.Cooldown = this.cd;
         var frames10: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1998585856);
+        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isHittableTimer"));
         if (get2 == null || !(frames10 < get2.frames) || !false) {
             if (frames10 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1480,7 +1480,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames10;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1998585856, frames10);
-                    arg0Cd.fastCheck.set(1998585856, cdInst);
+                    arg0Cd.fastCheck.set(arg0Cd.key("isHittableTimer"), cdInst);
                     arg0Cd.cdList.push(cdInst);
                 }
             }
@@ -1569,7 +1569,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.Spore;
         var cd2: tool.Cooldown = this.cd;
         var frames2: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2000683008);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("throwSpores"));
         if (get2 == null || !(frames2 < get2.frames) || !false) {
             if (frames2 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1582,7 +1582,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     get2.frames = frames2;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(2000683008, frames2);
-                    cd2.fastCheck.set(2000683008, cdInst);
+                    cd2.fastCheck.set(cd2.key("throwSpores"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -1675,9 +1675,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
             }
         }
         return;
@@ -1778,7 +1778,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.addLigament();
                 this.onCeiling = true;
                 var cd2: tool.Cooldown = this.cd;
-                cd2._unsetK(1996488704);
+                cd2.unset("addLigament");
             case "comeBackCeiling":
                 this.spr.get_anim().resumeCurrentAnim();
                 this.onCeiling = true;
@@ -1787,11 +1787,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.bounceBackToCeiling();
                 var cd3: tool.Cooldown = this.cd;
-                cd3._unsetK(1983905792);
+                cd3.unset("comeBackCeiling");
                 this.createMushMob();
             case "endLanding":
                 var cd4: tool.Cooldown = this.cd;
-                cd4._unsetK(2017460224);
+                cd4.unset("endLanding");
                 this.spr.get_anim().play("run", null, null).loop(null);
                 this.action = en.mob.boss.BossAction.Run;
                 this.isDashing = false;
@@ -1802,7 +1802,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, this.roomFloorY * 24, 1.0, 5388842, false, null);
                 this.bdy = 0.0;
                 var cd5: tool.Cooldown = this.cd;
-                cd5._unsetK(1981808640);
+                cd5.unset("forkStuck");
             case "hoeEnd":
                 if (this.currentHoeNbHit > 0) {
                     this.spr.get_anim().stopWithStateAnims();
@@ -1819,7 +1819,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "isAngryLoopEnd":
                 this.spr.get_anim().play("introAngry", null, null);
                 var cd6: tool.Cooldown = this.cd;
-                cd6._setF(2002780160, this.cd.baseFps, false);
+                cd6.setF("isAngryIntroAnimEnd", this.cd.baseFps, false);
                 this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_gardener_shout, 1.0, 1.0, null);
                 var gameHero: en.Hero = this._level.game.hero;
                 var dir: Int;
@@ -1837,15 +1837,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.set_isHittable(true);
                 this.duringVineLaunch = false;
                 var cd7: tool.Cooldown = this.cd;
-                cd7._unsetK(1998585856);
+                cd7.unset("isHittableTimer");
             case "jump":
                 this.onCeiling = true;
                 var cd8: tool.Cooldown = this.cd;
-                cd8._unsetK(140509184);
+                cd8.unset("jump");
             case "shovelAppear":
                 this.shovelAttack();
                 var cd9: tool.Cooldown = this.cd;
-                cd9._unsetK(2011168768);
+                cd9.unset("shovelAppear");
             case "shovelDelay":
                 this.action = en.mob.boss.BossAction.ShovelAtk;
                 this.shovelDisappear();
@@ -1856,7 +1856,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             case "sporeAtk":
                 this.nextStep(null);
                 var cd10: tool.Cooldown = this.cd;
-                cd10._unsetK(2015363072);
+                cd10.unset("sporeAtk");
             case "throwSpores":
                 this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this.createSpores();
@@ -1926,7 +1926,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cancelCeilingWalk();
                 this.toggleVisibility(false);
                 var cd11: tool.Cooldown = this.cd;
-                cd11._unsetK(2009071616);
+                cd11.unset("wateringCan");
                 this.nextStep(null);
         }
     }
@@ -2042,10 +2042,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(2023751680, 1.5 * this.cd.baseFps, false);
+                cd2.setF("turnBackLookAtHero", 1.5 * this.cd.baseFps, false);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(2025848832, 2.75 * this.cd.baseFps, false);
+                cd3.setF("isAngryLoopEnd", 2.75 * this.cd.baseFps, false);
                 for (mush in (cast this._level.entitiesByClass.get(6950) : Array<en.mob.boss.gardener.Mushroom>)) {
                     if (mush.gardenerBoss == null) {
                         mush.gardenerBoss = this;
@@ -2489,7 +2489,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.yr = 0.0;
             this.dy = 0.0;
         }
-        if (this.cd.fastCheck.exists(1990197248) && !this.cd._hasSetS(597688320, 0.03, false)) {
+        if (this.cd.has("endAirSickle") && !this.cd.hasSetS("onion", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
         var flag: Bool;
@@ -2511,7 +2511,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 60 + 2.0, (this.cy + this.yr) * 24.0 - 25.0, 1, this.waterColorLight);
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 60 - 2.0, (this.cy + this.yr) * 24.0 - 25.0, -1, this.waterColorLight);
         }
-        var hasSetS:Bool = this.cd._hasSetS(2057306112, 0.2, false);
+        var hasSetS:Bool = this.cd.hasSetS("step", 0.2, false);
         var flag2: Bool;
         if (!hasSetS) {
             if (this._level != null) {
@@ -2654,7 +2654,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function initMushroom(posX: Int): Void {
         var isLastSeed: Bool = (cast this._level.entitiesByClass.get(14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
         var hasSpiker: Bool = (cast this._level.entitiesByClass.get(43653) : Array<en.mob.Spiker>).length > 0;
-        if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd._hasSetF(1973420032, 15.0 * this.cd.baseFps, false)) {
+        if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd.hasSetF("spawnSpiker", 15.0 * this.cd.baseFps, false)) {
             var level2: pr.Level = this._level;
             var levelMap: LevelMap;
             if (this._level == null) {
@@ -2734,7 +2734,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.rightLigamentAttacked = true;
         this.leftLigamentAttacked = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1996488704);
+        cd2.unset("addLigament");
         var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var n: Int = Std.int(value - 15.0);
         var tEaseOut: TType = TType.TEaseOut;
@@ -2997,7 +2997,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.spawnCarn && this.leftCarn && this.rightCarn) {
             this.spawnCarn = false;
         }
-        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd.fastCheck.exists(2004877312) && this.action != en.mob.boss.BossAction.Dashing && !this.cd.fastCheck.exists(2017460224) && !this.isDashing && this.spawnCarn == false && this.midRangeMax < distC) {
+        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd.has("attackPitchFork") && this.action != en.mob.boss.BossAction.Dashing && !this.cd.has("endLanding") && !this.isDashing && this.spawnCarn == false && this.midRangeMax < distC) {
             this.move.stop();
             if (this.aTarget.cx < this.cx) {
                 if (-0.6 * this.currentSpeed < this.dx) {
@@ -3067,13 +3067,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function fallFloorStun(death: Bool = false): Void {
         this.set_isHittable(false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1998585856, 0.15 * this.cd.baseFps, false);
+        cd2.setF("isHittableTimer", 0.15 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(2027945984, 1.25 * this.cd.baseFps, false);
+        cd3.setF("fallFloorFromLigament", 1.25 * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(1981808640);
+        cd4.unset("forkStuck");
         var cd5: tool.Cooldown = this.cd;
-        cd5._unsetK(1983905792);
+        cd5.unset("comeBackCeiling");
         this.interruptSkills();
         this.cancelCeilingWalk();
         var anim: AnimManager = this.spr.get_anim();
@@ -3107,11 +3107,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("fall", null, null).loop(null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(2004877312);
+        cd2.unset("attackPitchFork");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(2006974464);
+        cd3.unset("loadWateringCan");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(2009071616);
+        cd4.unset("wateringCan");
         this.removeLigaments();
         this.dx = 0.0;
         this.dy = 0.0;
@@ -3139,13 +3139,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("jumpLoad", null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2017460224, 0.3 * this.cd.baseFps, false);
+            cd2.setF("endLanding", 0.3 * this.cd.baseFps, false);
             this.action = en.mob.boss.BossAction.Run;
             this.isDashing = false;
             return;
         }
-        if (!(this.affects[8].length <= 0 && this.action != en.mob.boss.BossAction.Stun) && this.cd.fastCheck.exists(2027945984)) {
-            this.cd._unsetK(2027945984);
+        if (!(this.affects[8].length <= 0 && this.action != en.mob.boss.BossAction.Stun) && this.cd.has("fallFloorFromLigament")) {
+            this.cd.unset("fallFloorFromLigament");
             this.stunForS(1.5);
             var gameHero: en.Hero = this._level.game.hero;
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1000, Std.int((gameHero.brutalityTier + gameHero.survivalTier + gameHero.tacticTier) / 3.0), this);
@@ -3156,14 +3156,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_stomp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
-        if (this.action == en.mob.boss.BossAction.Sickles && this.cd.fastCheck.exists(1990197248)) {
+        if (this.action == en.mob.boss.BossAction.Sickles && this.cd.has("endAirSickle")) {
             oldSkill = super.getOldSkill("stomp");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "stomp";
             }
             Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             this.lockAiS(super.getOldSkillInfos("stomp").coolDown);
-            this.cd._unsetK(1990197248);
+            this.cd.unset("endAirSickle");
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
@@ -3172,9 +3172,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
             return;
         }
-        if (this.action == en.mob.boss.BossAction.Sickles && !this.cd.fastCheck.exists(1988100096) && !this.sicklesFloatingAround) {
+        if (this.action == en.mob.boss.BossAction.Sickles && !this.cd.has("loadSickle") && !this.sicklesFloatingAround) {
             this.set_isHittable(true);
-            this.cd._setF(1988100096, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            this.cd.setF("loadSickle", 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this._level.fx.mushroomAnnounce(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0);
             this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8206400, 5188388, cast 1);
             this.spr.get_anim().stopWithStateAnims();
@@ -3201,11 +3201,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bump(0.0, -0.35, true);
         this.offsetCamY = -72;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(2004877312);
+        cd2.unset("attackPitchFork");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(140509184);
+        cd3.unset("jump");
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(140509184, 0.5 / this.currentSpeed * this.cd.baseFps, false);
+        cd4.setF("jump", 0.5 / this.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().play("atkPitchforkRemoval", null, null).onEnd(this.atkPitchForkLoad);
     }
 
@@ -3265,7 +3265,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (flag2) {
             this.offsetCamY = -72;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2032140288, 0.5 / this.currentSpeed * this.cd.baseFps, false);
+            cd2.setF("jumpLoad", 0.5 / this.currentSpeed * this.cd.baseFps, false);
             this.spr.get_anim().stopWithStateAnims();
             this.dx = 0.0;
             this.action = en.mob.boss.BossAction.JumpLoad;
@@ -3315,18 +3315,18 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.currentSpeed = maxSpeed;
         this.currentNbLoop = nbLoop;
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("wateringCan");
-        if (!this.onCeiling && this.action != en.mob.boss.BossAction.Vine && !this.cd.fastCheck.exists(2006974464) && !this.cd.fastCheck.exists(2027945984)) {
-            if (!this.cd._hasSetF(2051014656, 2.0 * this.cd.baseFps, false)) {
+        if (!this.onCeiling && this.action != en.mob.boss.BossAction.Vine && !this.cd.has("loadWateringCan") && !this.cd.has("fallFloorFromLigament")) {
+            if (!this.cd.hasSetF("dezoom", 2.0 * this.cd.baseFps, false)) {
                 this.toggleVisibility(true);
             }
-            this.cd._setF(2006974464, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            this.cd.setF("loadWateringCan", 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this.jumpToCeiling(speed);
             return;
         }
-        if (this.onCeiling && !this.cd.fastCheck.exists(2027945984) && this.aTarget != null) {
-            if (!this.cd.fastCheck.exists(2009071616)) {
-                this.cd._setF(2009071616, cast(inf.props.duration, Float) / this.currentSpeed * this.cd.baseFps, false);
-                this.cd._setF(2053111808, 0.5 * this.cd.baseFps, false);
+        if (this.onCeiling && !this.cd.has("fallFloorFromLigament") && this.aTarget != null) {
+            if (!this.cd.has("wateringCan")) {
+                this.cd.setF("wateringCan", cast(inf.props.duration, Float) / this.currentSpeed * this.cd.baseFps, false);
+                this.cd.setF("wateringAnticipation", 0.5 * this.cd.baseFps, false);
             }
             var anim: AnimManager = this.spr.get_anim();
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
@@ -3335,11 +3335,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.gravity = 0.0;
             this.dy = 0.0;
-            if (!this.cd.fastCheck.exists(2053111808)) {
+            if (!this.cd.has("wateringAnticipation")) {
                 this._level.fx.waterShower((this.cx + this.xr) * 24.0 + this.dir * 20, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 55.0, 30.0, 10.0, this.waterPoisonColorLight);
                 this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 + 25.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, 1, this.waterPoisonColorLight);
                 this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 - 15.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, -1, this.waterPoisonColorLight);
-                if (this.cd._hasSetF(2055208960, 0.5 * this.cd.baseFps, false)) {
+                if (this.cd.hasSetF("rootSpiked", 0.5 * this.cd.baseFps, false)) {
                     this._level.fx.mushSpores((this.cx + this.xr) * 24.0, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
                     var oldSkill: OldSkill = super.getOldSkill("wateringCan");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -3437,12 +3437,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (flag && this.action != en.mob.boss.BossAction.Vine) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2004877312, 1.5 / this.currentSpeed * this.cd.baseFps, false);
+            cd2.setF("attackPitchFork", 1.5 / this.currentSpeed * this.cd.baseFps, false);
             this.jumpToCeiling(speed);
             this.onCeilingPitchFork = true;
             return;
         }
-        if (this.onCeilingPitchFork && !this.cd.fastCheck.exists(2027945984) && this.aTarget != null) {
+        if (this.onCeilingPitchFork && !this.cd.has("fallFloorFromLigament") && this.aTarget != null) {
             var anim: AnimManager = this.spr.get_anim();
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var flag2: Bool;
@@ -3493,12 +3493,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     @:bypassAccessor this.dir = rtDirection;
                 }
             } else {
-                if (!this.cd.fastCheck.exists(2004877312)) {
+                if (!this.cd.has("attackPitchFork")) {
                     if (this.nbPitchFork >= nbLoop) {
                         this.cancelCeilingWalk();
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        cd3._unsetK(2004877312);
+                        cd3.unset("attackPitchFork");
                         this.nextStep(null);
                         this.nbPitchFork = 0;
                         return;
@@ -3517,7 +3517,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     Std.downcast(oldSkill2, tool.skill.OldMobSkill).speedMod = this.currentSpeed;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(2004877312, 0.8 / this.currentSpeed * this.cd.baseFps, false);
+                    cd4.setF("attackPitchFork", 0.8 / this.currentSpeed * this.cd.baseFps, false);
                     this.action = en.mob.boss.BossAction.PitchFork;
                     this.nbPitchFork++;
                 }
@@ -3572,7 +3572,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var distCx: Float = Math.abs(this.mainRoomCenterX + this.roomOffsetX - this.cx);
-        if (distCx > 2.0 && !this.cd.fastCheck.exists(2040528896) && !this.cd.fastCheck.exists(2040528896) && !this.cd.fastCheck.exists(2042626048)) {
+        if (distCx > 2.0 && !this.cd.has("loadJumpSickle") && !this.cd.has("loadJumpSickle") && !this.cd.has("airSickle")) {
             if (this.mainRoomCenterX + this.roomOffsetX < this.cx) {
                 if (-0.6 * this.currentSpeed < this.dx) {
                     this.dx -= 0.15 * this.currentSpeed;
@@ -3626,11 +3626,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var flag6: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag6) {
                 var ffloor: Float;
-                if (!this.cd.fastCheck.exists(2040528896) && !this.sicklesFloatingAround) {
+                if (!this.cd.has("loadJumpSickle") && !this.sicklesFloatingAround) {
                     var cd2: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2040528896);
+                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("loadJumpSickle"));
                     if (get2 == null || !(ffloor < get2.frames) || !false) {
                         if (ffloor <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -3643,7 +3643,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get2.frames = ffloor;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2040528896, ffloor);
-                                cd2.fastCheck.set(2040528896, cdInst);
+                                cd2.fastCheck.set(cd2.key("loadJumpSickle"), cdInst);
                                 cd2.cdList.push(cdInst);
                             }
                         }
@@ -3652,11 +3652,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var anim3: AnimManager = this.spr.get_anim();
                 var group3: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
-                if (group3 == "jumpLoad" && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
+                if (group3 == "jumpLoad" && !this.cd.has("jumpSickle") && !this.sicklesFloatingAround) {
                     var cd3: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(0.4 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(2044723200);
+                    var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("jumpSickle"));
                     if (get3 == null || !(ffloor < get3.frames) || !false) {
                         if (ffloor <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -3669,7 +3669,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get3.frames = ffloor;
                             } else {
                                 var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2044723200, ffloor);
-                                cd3.fastCheck.set(2044723200, cdInst2);
+                                cd3.fastCheck.set(cd3.key("jumpSickle"), cdInst2);
                                 cd3.cdList.push(cdInst2);
                             }
                         }
@@ -3677,7 +3677,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd4: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(0.7 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(2046820352);
+                    var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("prepareAirSickle"));
                     if (get4 == null || !(ffloor < get4.frames) || !false) {
                         if (ffloor <= 0.0 && get4 != null) {
                             if (get4 != null) {
@@ -3690,7 +3690,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get4.frames = ffloor;
                             } else {
                                 var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2046820352, ffloor);
-                                cd4.fastCheck.set(2046820352, cdInst3);
+                                cd4.fastCheck.set(cd4.key("prepareAirSickle"), cdInst3);
                                 cd4.cdList.push(cdInst3);
                             }
                         }
@@ -3702,10 +3702,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             } else {
                 var flag7: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                if (flag7 == false && !this.cd.fastCheck.exists(2048917504) && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
-                    this.cd._setS(2048917504, 1.0 / this.currentSpeed, false);
+                if (flag7 == false && !this.cd.has("loadAirSickle") && !this.cd.has("jumpSickle") && !this.sicklesFloatingAround) {
+                    this.cd.setS("loadAirSickle", 1.0 / this.currentSpeed, false);
                     var cd6: tool.Cooldown = this.cd;
-                    cd6._unsetK(2046820352);
+                    cd6.unset("prepareAirSickle");
                     this.spr.get_anim().stopWithStateAnims();
                     var oldSkill: OldSkill = super.getOldSkill("sickleAtkB");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -3737,11 +3737,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function sickleThrow(airSickle: Bool = false): Void {
         var infPower2: Float;
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(1986002944)) {
+        if (!this.cd.has("atkSickleA")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1988100096);
+            cd2.unset("loadSickle");
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1986002944, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            cd3.setF("atkSickleA", 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this.action = en.mob.boss.BossAction.Attack;
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("sickle");
             var infPower: Dynamic = inf.power;
@@ -3833,7 +3833,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
         this.spr.get_anim().play("stomp", null, null).loop(null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1990197248, 1.25 * this.cd.baseFps, false);
+        cd2.setF("endAirSickle", 1.25 * this.cd.baseFps, false);
         var ox: Int = 3;
         this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 2;
@@ -3907,7 +3907,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var flag3: Bool;
-        if (!this.isBuried && !this.cd.fastCheck.exists(2015363072)) {
+        if (!this.isBuried && !this.cd.has("sporeAtk")) {
             if (this._level != null) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 if (levelMap4 != null) {
@@ -3954,7 +3954,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2015363072, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            cd2.setF("sporeAtk", 1.0 / this.currentSpeed * this.cd.baseFps, false);
         } else {
             if (this.mushes.length != 0) {
                 this.nextStep(null);
@@ -4001,33 +4001,33 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var maxSpeed: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = maxSpeed;
         this.currentNbLoop = nbLoop;
-        if (!this.isBuried && !this.cd.fastCheck.exists(2034237440) && !this.cd.fastCheck.exists(1994391552) && this.action != en.mob.boss.BossAction.ShovelAtk && this.action != en.mob.boss.BossAction.ShovelUp && this.action != en.mob.boss.BossAction.ShovelAppear) {
+        if (!this.isBuried && !this.cd.has("burrying") && !this.cd.has("shovelUp") && this.action != en.mob.boss.BossAction.ShovelAtk && this.action != en.mob.boss.BossAction.ShovelUp && this.action != en.mob.boss.BossAction.ShovelAppear) {
             this.action = en.mob.boss.BossAction.Shovel;
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelBurry", null, null).stopOnLastFrame();
             this.spr.get_anim().stack[0].speed = cast(super.getOldSkillInfos("shovelBurry").chargeAnimSpd, Float) * this.currentSpeed;
             var rpCd = this.cd;
             var rpBase = this.cd;
-            rpCd._setF(2034237440, cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
+            rpCd.setF("burrying", cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
             return;
         }
-        if (!this.isBuried && this.cd.fastCheck.exists(2034237440) && !this.cd.fastCheck.exists(1992294400)) {
+        if (!this.isBuried && this.cd.has("burrying") && !this.cd.has("shovelDelay")) {
             this.spr.get_anim().resumeCurrentAnim();
-            if (!this.cd._hasSetF(2036334592, 0.75 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("dig", 0.75 * this.cd.baseFps, false)) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
             var frames: Float = (get4 == null ? 0.0 : get4.frames);
             if (frames / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
                 var mushe: en.mob.boss.gardener.Mushroom = this.mushes[0];
                 var distXFirstMush: Float = ((mushe.cx + mushe.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
                 this.dx = distXFirstMush;
-                if (!this.cd._hasSetF(2038431744, 0.25 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("burriedRun", 0.25 * this.cd.baseFps, false)) {
                     this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
-            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
+            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
             var frames2: Float = (get6 == null ? 0.0 : get6.frames);
             if (frames2 / this.cd.baseFps < 0.3 / this.currentSpeed) {
                 this.isBuried = true;
@@ -4037,7 +4037,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.isBuried) {
                 var spr: HSprite;
                 var spr2: HSprite;
-                if (this.mushes.length > 0 && !this.mushes[0].willBeThrown && !this.cd.fastCheck.exists(1994391552)) {
+                if (this.mushes.length > 0 && !this.mushes[0].willBeThrown && !this.cd.has("shovelUp")) {
                         this.action = en.mob.boss.BossAction.ShovelUp;
                         this.spr.get_anim().stopWithStateAnims();
                         this.mushes[0].willBeThrown = true;
@@ -4048,7 +4048,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     } else {
-                        if (!this.cd.fastCheck.exists(2011168768) && !this.cd.fastCheck.exists(2019557376) && !this.cd.fastCheck.exists(2013265920) && !super.isChargingSkill("shovel") && this.action != en.mob.boss.BossAction.ShovelAppear && this.action != en.mob.boss.BossAction.ShovelAtk) {
+                        if (!this.cd.has("shovelAppear") && !this.cd.has("shovelDisappear") && !this.cd.has("shovelAtk") && !super.isChargingSkill("shovel") && this.action != en.mob.boss.BossAction.ShovelAppear && this.action != en.mob.boss.BossAction.ShovelAtk) {
                             if (this.nbShovel >= nbLoop) {
                                 this.nbShovel = 0;
                                 this.nextStep(null);
@@ -4065,7 +4065,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             super.setAffectResist(9, 1.0);
             var rpCd = this.cd;
             var rpBase = this.cd;
-                            rpCd._setF(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * rpBase.baseFps, false);
+                            rpCd.setF("shovelAppear", super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * rpBase.baseFps, false);
                             var value = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                             if (this.mainRoomCenterX < value) {
                                 this.cx = this._level.game.hero.cx - 4;
@@ -4115,22 +4115,22 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         Std.downcast(oldSkill2, tool.skill.OldMobSkill).speedMod = this.currentSpeed;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(2011168768);
+        cd2.unset("shovelAppear");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(2013265920, super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * cd3.baseFps, false);
+        cd3.setF("shovelAtk", super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * cd3.baseFps, false);
         this.action = en.mob.boss.BossAction.ShovelAtk;
     }
 
     public function shovelDisappear(): Void {
-        if (this.isBuried && !this.cd.fastCheck.exists(2019557376) && this.action == en.mob.boss.BossAction.ShovelAtk) {
+        if (this.isBuried && !this.cd.has("shovelDisappear") && this.action == en.mob.boss.BossAction.ShovelAtk) {
             this.action = en.mob.boss.BossAction.ShovelDisappear;
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelDisappear", null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2019557376, super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * cd2.baseFps, false);
+            cd2.setF("shovelDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * cd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(2021654528, super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * cd3.baseFps, false);
+            cd3.setF("shovelMiddleDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * cd3.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hide, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -4146,14 +4146,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function unBuried(): Void {
-        if (this.isBuried && !this.cd.fastCheck.exists(2030043136)) {
+        if (this.isBuried && !this.cd.has("shovelEndAppear")) {
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, null, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelEndAppear", null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             this.set_isHittable(true);
             var cd2: tool.Cooldown = this.cd;
-            this.cd._setF(2030043136, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * cd2.baseFps, false);
+            this.cd.setF("shovelEndAppear", super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * cd2.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelEndAppear_end);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
@@ -4172,7 +4172,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function shovelUpEnd(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1994391552);
+        cd2.unset("shovelUp");
         this.isBuried = true;
     }
 
@@ -4269,7 +4269,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.cd == null) {
             return;
         }
-        if (!this.cd.fastCheck.exists(1977614336)) {
+        if (!this.cd.has("cantInterruptSkill")) {
             ui.Console.ME.flags.exists("aggTel");
             for (s in this.oldSkills) {
                 s.interrupt();
@@ -4278,10 +4278,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function lockAiS(sec: Float): Void {
-        if (!this.cd.fastCheck.exists(1977614336)) {
+        if (!this.cd.has("cantInterruptSkill")) {
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(54525952);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
             if (get2 == null || !(frames < get2.frames)) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -4295,7 +4295,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(54525952, frames);
-                        cd2.fastCheck.set(54525952, cdInst);
+                        cd2.fastCheck.set(cd2.key("ai"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -4304,10 +4304,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function lockAiF(frames: Float): Void {
-        if (!this.cd.fastCheck.exists(1977614336)) {
+        if (!this.cd.has("cantInterruptSkill")) {
             var cd2: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(54525952);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
             if (get2 == null || !(frames2 < get2.frames)) {
                 if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -4321,7 +4321,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(54525952, frames2);
-                        cd2.fastCheck.set(54525952, cdInst);
+                        cd2.fastCheck.set(cd2.key("ai"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -4448,31 +4448,31 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sicklesAr = ([] : Array<en.mob.boss.gardener.Sickle>);
         this.seeds = ([] : Array<en.mob.boss.gardener.GardenerSeed>);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(2009071616);
+        cd2.unset("wateringCan");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1981808640);
+        cd3.unset("forkStuck");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(2011168768);
+        cd4.unset("shovelAppear");
         var cd5: tool.Cooldown = this.cd;
-        cd5._unsetK(2015363072);
+        cd5.unset("sporeAtk");
         var cd6: tool.Cooldown = this.cd;
-        cd6._unsetK(2059403264);
+        cd6.unset("shovelAppear2");
         var cd7: tool.Cooldown = this.cd;
-        cd7._unsetK(1983905792);
+        cd7.unset("comeBackCeiling");
         var cd8: tool.Cooldown = this.cd;
-        cd8._unsetK(2017460224);
+        cd8.unset("endLanding");
         var cd9: tool.Cooldown = this.cd;
-        cd9._unsetK(2030043136);
+        cd9.unset("shovelEndAppear");
         var cd10: tool.Cooldown = this.cd;
-        cd10._unsetK(1979711488);
+        cd10.unset("hoeEnd");
         var cd11: tool.Cooldown = this.cd;
-        cd11._unsetK(1996488704);
+        cd11.unset("addLigament");
         var cd12: tool.Cooldown = this.cd;
-        cd12._unsetK(1992294400);
+        cd12.unset("shovelDelay");
         Boot.ME.slowMo(1.5, 0.35, true, false);
         this._level.game.hero.gravity = 0.065;
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+        heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
             for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();

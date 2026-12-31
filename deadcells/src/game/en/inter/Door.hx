@@ -656,7 +656,7 @@ class Door extends en.Interactive {
         } else {
             this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
         }
-        this.cd._setF(50331648, 2.0 * this.cd.baseFps, false);
+        this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
@@ -694,7 +694,7 @@ class Door extends en.Interactive {
         }
         @:bypassAccessor this.dir = dir;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
+        cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
         var play: AnimManager = by.spr.get_anim().play("rollStart", null, null);
         if (!play.destroyed && play.stack.length > 0) {
@@ -733,7 +733,7 @@ class Door extends en.Interactive {
         }
         @:bypassAccessor this.dir = dir2;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
+        cd2.setF("keepOpen", 2.0 * this.cd.baseFps, false);
         var value: Null<Float> = 0.04;
         var value2: Null<Float> = 0.5;
         if (value2 == null) {
@@ -845,7 +845,7 @@ class Door extends en.Interactive {
         if (this._closed && !this._breakable) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(413138944, (0.06 + Math.random() * 0.06) * cd3.baseFps, false);
+            cd2.setF("shake", (0.06 + Math.random() * 0.06) * cd3.baseFps, false);
             this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 a.source.bump(this.lastHitDir * 0.03, 0.0, null);
@@ -855,7 +855,7 @@ class Door extends en.Interactive {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
-        if (this.maxLife > 3 && prevLife >= this.maxLife * 0.25 && !this.cd._hasSetF(765460480, (cast 20) * this.cd.baseFps, false)) {
+        if (this.maxLife > 3 && prevLife >= this.maxLife * 0.25 && !this.cd.hasSetF("suddenDeath", (cast 20) * this.cd.baseFps, false)) {
             super.heal(5 + Std.random(6));
             return true;
         }
@@ -918,14 +918,14 @@ class Door extends en.Interactive {
             if (flag && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
-                e.cd._setF(574619648,3.0*e.cd.baseFps,false);
+                e.cd.setF("doorStuned", 3.0*e.cd.baseFps, false);
             }
         }
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         if (this._level.game.hasGameplayMod(GameplayMod.ExplodingDoors)) {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
-            g.cd._setF(369098752,(cast 1)*g.cd.baseFps,false);
+            g.cd.setF("gTimer", (cast 1)*g.cd.baseFps, false);
             g.dx = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             var ySpeed = 0.3+Math.random()*0.2;
             g.dy = -ySpeed;
@@ -1500,7 +1500,7 @@ class Door extends en.Interactive {
                 } else {
                     flag = false;
                 }
-                if (flag && !this.cd._hasSetF(1008730112, this.cd.baseFps, false)) {
+                if (flag && !this.cd.hasSetF("homHit", this.cd.baseFps, false)) {
                     tool.atk.AttackUtils.createFromHeroAndHit(e, 1, Std.int((e.brutalityTier + e.survivalTier + e.tacticTier) / 3.0), this);
                 }
             }
@@ -1510,7 +1510,7 @@ class Door extends en.Interactive {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
                             var value2: Float;
                             value2 = h.cx - this.cx;
-                            if ((value2 < 0.0 ? -value2 : value2) <= 1.0 && !this.cd._hasSetF(1010827264, this.cd.baseFps, false)) {
+                            if ((value2 < 0.0 ? -value2 : value2) <= 1.0 && !this.cd.hasSetF("heroHit", this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }
@@ -1539,7 +1539,7 @@ class Door extends en.Interactive {
                 }
             }
         }
-        if (!this._closed && !this.broken && !this.cd.fastCheck.exists(50331648)) {
+        if (!this._closed && !this.broken && !this.cd.has("keepOpen")) {
             var heroIsNear: Bool = false;
             for (h in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy + 2 >= h.cy && Math.abs(h.cx - this.cx) < 4.0) {
@@ -1563,9 +1563,9 @@ class Door extends en.Interactive {
         var spr2: HSprite = this.spr;
         var x: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
         spr2.x = x;
-        if (this.cd.fastCheck.exists(413138944) && !this.broken) {
+        if (this.cd.has("shake") && !this.broken) {
             var spr3: HSprite = this.spr;
-            var x2: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(413138944));
+            var x2: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(this.cd.key("shake")));
             spr3.x = x2;
         }
         var face3: HSprite = this.face;

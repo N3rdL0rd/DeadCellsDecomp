@@ -160,7 +160,7 @@ class EnterLighthouse extends GameCinematic {
         }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
-        this.cd._setF(528482304, 5.0 * this.cd.baseFps, true, null);
+        this.cd.setF("fire", 5.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
@@ -219,15 +219,15 @@ class EnterLighthouse extends GameCinematic {
 
     public override function postUpdate(): Void {
         this.tw.update();
-        if (this.cd.fastCheck.exists(528482304)) {
+        if (this.cd.has("fire")) {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(570425344)) {
+            if (cd2.has("fireFx")) {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setF(570425344, value, true, null);
+                cd2.setF("fireFx", value, true, null);
                 flag = false;
             }
             if (!flag) {

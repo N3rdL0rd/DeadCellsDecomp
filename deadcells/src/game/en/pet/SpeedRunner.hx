@@ -30,7 +30,7 @@ class SpeedRunner extends en.Pet {
         var propsFrict: Null<Float> = itemData.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
+        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -65,9 +65,9 @@ class SpeedRunner extends en.Pet {
         var spr4: HSprite = this.spr;
         var y: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
         spr4.y = y;
-        var c: Int = (this.cd != null && this.cd.fastCheck.exists(230686720) ? 16728064 : this.color);
+        var c: Int = (this.cd != null && this.cd.has("buffed") ? 16728064 : this.color);
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
-        if (this.isBuffingHero() && !this.cd._hasSetF(692060160, 0.03 * this.cd.baseFps, false)) {
+        if (this.isBuffingHero() && !this.cd.hasSetF("linkFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
         }
     }
@@ -99,7 +99,7 @@ class SpeedRunner extends en.Pet {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var buffedInfCache: Rows.ItemRow2;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
             } else {
@@ -146,11 +146,11 @@ class SpeedRunner extends en.Pet {
                 buffedInfCache = this._baseInfCache;
             }
         }
-        cd2._setF(666894336, Const.scaleHeroValueToTier(buffedInfCache.props.duration, (cast this.parent : en.Hero).getRelevantTierFor(this.item)) * cd3.baseFps, false);
+        cd2.setF("recentKill", Const.scaleHeroValueToTier(buffedInfCache.props.duration, (cast this.parent : en.Hero).getRelevantTierFor(this.item)) * cd3.baseFps, false);
     }
 
     public function isBuffingHero(): Bool {
-        return this.cd.fastCheck.exists(666894336);
+        return this.cd.has("recentKill");
     }
 
     public override function fixedUpdate(): Void {
@@ -220,7 +220,7 @@ class SpeedRunner extends en.Pet {
         var itemData17: Rows.ItemRow2;
         super.fixedUpdate();
         if (!super.aiLocked()) {
-            if (!this.cd._hasSetF(694157312, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("trackParent", 0.2 * this.cd.baseFps, false)) {
                 parent2 = this.parent;
                 value = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
                 parent3 = this.parent;
@@ -244,7 +244,7 @@ class SpeedRunner extends en.Pet {
                 var rtBody = this;
                 dx2 = rtBody.dx;
                 value3 = Math.cos(a);
-                if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache = this._buffedInfCache;
                     } else {
@@ -293,7 +293,7 @@ class SpeedRunner extends en.Pet {
                 rtBody.dx = dx2 + value3 * cast(buffedInfCache.props.speed, Float);
                 dy2 = rtBody.dy;
                 value4 = Math.sin(a);
-                if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache2 = this._buffedInfCache;
                     } else {
@@ -354,7 +354,7 @@ class SpeedRunner extends en.Pet {
         }
         if (flag) {
             var parent5: en.Hero = (cast this.parent : en.Hero);
-            if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+            if (this.cd != null && this.cd.has("buffed")) {
                 if (this._buffedInfCache != null) {
                     buffedInfCache3 = this._buffedInfCache;
                 } else {
@@ -401,7 +401,7 @@ class SpeedRunner extends en.Pet {
                 }
             }
             var propsPrct: Float = cast(buffedInfCache3.props.prct2, Float);
-            if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+            if (this.cd != null && this.cd.has("buffed")) {
                 if (this._buffedInfCache != null) {
                     buffedInfCache4 = this._buffedInfCache;
                 } else {

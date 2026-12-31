@@ -30,18 +30,18 @@ class Skull extends en.Mob {
         super.disableRepellingForS(99999.0, true);
         this.frict = 0.87;
         var cd1: tool.Cooldown = this.cd;
-        cd1._setF(127926272, 1.3 * this.cd.baseFps, false);
+        cd1.setF("slow", 1.3 * this.cd.baseFps, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(130023424, this.cd.baseFps, false);
+        cd2.setF("oscillationLock", this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        cd3._setF(132120576, cast(this._infos.props.duration, Float) * cd4.baseFps, false);
+        cd3.setF("alive", cast(this._infos.props.duration, Float) * cd4.baseFps, false);
         var cd5: tool.Cooldown = this.cd;
         var cd6: tool.Cooldown = this.cd;
-        cd5._setF(134217728, cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * cd6.baseFps, false);
+        cd5.setF("charging", cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * cd6.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -70,7 +70,7 @@ class Skull extends en.Mob {
         super.onDamage(a);
         if (a.dmgType == DamageType.Physical) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2143289344, 0.12 * this.cd.baseFps, false);
+            cd2.setF("recentHit", 0.12 * this.cd.baseFps, false);
         }
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             var r: Float = super.getDiminishingFactor(56, 1, 4, null);
@@ -92,10 +92,10 @@ class Skull extends en.Mob {
         var spr3: HSprite = this.spr;
         var y: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.03 + this.__uid) * 3.0;
         spr3.y = y;
-        if (!this.cd.fastCheck.exists(2145386496)) {
+        if (!this.cd.has("bite")) {
             var cd2: tool.Cooldown = this.cd;
             var checkedCooldown = this.cd;
-            cd2._setF(2145386496, (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
+            cd2.setF("bite", (0.4 + Math.random() * 1.1) * checkedCooldown.baseFps, false);
             var play: AnimManager = this.spr.get_anim().play("skullBite", null, null);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 0.4;
@@ -104,18 +104,18 @@ class Skull extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd3.fastCheck.exists(377487360)) {
+        if (cd3.has("tail")) {
             flag = true;
         } else {
-            cd3._setF(377487360, value, false);
+            cd3.setF("tail", value, false);
             flag = false;
         }
         if (!flag && !ui.Console.ME.flags.exists("test")) {
             this._level.fx.skullTail(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
         if (!this.cd._hasSetF(-2147483648, 0.03 * this.cd.baseFps, false)) {
-            var c1: Int = (this.cd.fastCheck.exists(2143289344) ? 782331 : 16757504);
-            var c2: Int = (this.cd.fastCheck.exists(2143289344) ? 1597137 : 14956121);
+            var c1: Int = (this.cd.has("recentHit") ? 782331 : 16757504);
+            var c2: Int = (this.cd.has("recentHit") ? 1597137 : 14956121);
             if (this.groundY >= 0.0) {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.groundY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx2: Fx;
@@ -147,8 +147,8 @@ class Skull extends en.Mob {
                 fx3.lightningWallBase(value3 * 24.0, ceilY2, c1, c2, levelMap2.hasColl(cx3, n2));
             }
         }
-        if (this.cd.fastCheck.exists(134217728)) {
-            this._level.fx.chargeCircleToDot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 36.0, 1.0 - this.cd._getRatio(134217728), 15620369, null);
+        if (this.cd.has("charging")) {
+            this._level.fx.chargeCircleToDot((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 36.0, 1.0 - this.cd._getRatio(this.cd.key("charging")), 15620369, null);
         }
     }
 
@@ -175,7 +175,7 @@ class Skull extends en.Mob {
         @:bypassAccessor this.dir = dir;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
-            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(127926272)) * super.getMoveSpeedMul();
+            this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(this.cd.key("slow"))) * super.getMoveSpeedMul();
             var s: Float = 0.04 * super.getMoveSpeedMul();
             if ((this.cy + this.yr) * 24.0 - this.hei * 0.5 > this.floatLineY + 5.0) {
                 this.dy -= s;
@@ -196,7 +196,7 @@ class Skull extends en.Mob {
             super.destroy();
         }
         this.groundY = this.ceilY = -1.0;
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             var levelMap2: LevelMap;
             if (this._level == null) {
                 levelMap2 = null;
@@ -233,7 +233,7 @@ class Skull extends en.Mob {
             }
         }
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             var levelMap6: LevelMap;
             if (this._level == null) {
                 levelMap6 = null;
@@ -270,7 +270,7 @@ class Skull extends en.Mob {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16757504, 15812366);
             super.destroy();
         }

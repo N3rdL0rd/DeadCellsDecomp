@@ -443,20 +443,20 @@ class TreasureChest extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
+        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);
         this.popIdx = 0;
         if (this.blueprint != null) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(857735168, (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
+            cd3.setF("dropBlueprint", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
         } else {
             var cd4: tool.Cooldown = this.cd;
-            cd4._setF(859832320, (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
+            cd4.setF("dropContent", (this.isTrapped ? 4.0 : 0.4) * this.cd.baseFps, false);
         }
         var cd5: tool.Cooldown = this.cd;
-        cd5._setF(861929472, 0.06 * this.cd.baseFps, false);
+        cd5.setF("dropMob", 0.06 * this.cd.baseFps, false);
         Lib.shuffleArray((cast this.contents : Array<Dynamic>), Std.random);
         Lib.shuffleArray((cast this.mobContent : Array<Dynamic>), Std.random);
         var viewport: Viewport = this._level.viewport;
@@ -484,7 +484,7 @@ class TreasureChest extends en.Interactive {
             var cd3: tool.Cooldown = this.cd;
             var value: Float = 0.04 + Math.random() * 0.04;
             value *= cd3.baseFps;
-            cd2._setF(859832320, value, false);
+            cd2.setF("dropContent", value, false);
             this.popIdx++;
         case "dropContent":
             var hasMultipleItem: Bool = this.hasMultipleInvItem();
@@ -550,7 +550,7 @@ class TreasureChest extends en.Interactive {
                 var cd5: tool.Cooldown = this.cd;
                 var v: Float = 0.04 + Math.random() * 0.04;
                 v *= cd5.baseFps;
-                cd4._setF(859832320, v, false);
+                cd4.setF("dropContent", v, false);
             }
         case "dropMob":
             k = this.mobContent.shift();
@@ -577,7 +577,7 @@ class TreasureChest extends en.Interactive {
                 var cd7: tool.Cooldown = this.cd;
                 var v: Float = 0.1 + Math.random() * 0.1;
                 v *= cd7.baseFps;
-                cd6._setF(861929472, v, false);
+                cd6.setF("dropMob", v, false);
             }
     }
 }
@@ -628,11 +628,11 @@ class TreasureChest extends en.Interactive {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            if (!cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd2.baseFps, false)) {
+            if (!cd.hasSetF("shine", (0.1 + Math.random() * 0.1) * cd2.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("openShining") && !this.cd.hasSetF("openShineFx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, (this.isTrapped ? 16767232 : 391826));
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, (this.isTrapped ? 13970248 : 8936388));
         }
@@ -657,7 +657,7 @@ class TreasureChest extends en.Interactive {
         @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(914358272)) {
+        if (!this.cd.has("announce")) {
             var gameHero: en.Hero = this._level.game.hero;
             var value: Float;
             if (gameHero == null) {
@@ -1094,7 +1094,7 @@ class TreasureChest extends en.Interactive {
         }
         if (flag2) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("announce", 99999.0 * this.cd.baseFps, false);
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom2, cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;

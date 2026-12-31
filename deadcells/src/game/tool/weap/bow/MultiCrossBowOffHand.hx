@@ -50,7 +50,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 rootDuration *= e.getDiminishingFactor(32, 2, 5, null);
                 e.setAffectS(15, cast(rootDuration, Float));
                 var trueRootDuration: Float = e.getHighestAffectDurationS(15);
-                if (!e.cd._hasSetF(1524629504, e.cd.baseFps, false)) {
+                if (!e.cd.hasSetF("repeaterRootFx", e.cd.baseFps, false)) {
                     this.owner._level.fx.groundRoot((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 5211568, trueRootDuration);
                 }
                 var dpsValue: Float = Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());

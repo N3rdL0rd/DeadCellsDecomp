@@ -91,9 +91,9 @@ class Maria extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -108,9 +108,9 @@ class Maria extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -125,9 +125,9 @@ class Maria extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get8 == null ? 0.0 : get8.frames);
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -142,9 +142,9 @@ class Maria extends en.inter.Npc {
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
                         var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(226492416);
+                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float = (get10 == null ? 0.0 : get10.frames);
-                        cd10._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
+                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -159,9 +159,9 @@ class Maria extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames5: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -203,9 +203,9 @@ class Maria extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

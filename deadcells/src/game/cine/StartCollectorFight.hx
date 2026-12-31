@@ -48,7 +48,7 @@ class StartCollectorFight extends GameCinematic {
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             if (!pr.Game.ME.isTraining()) {
                 this.cm.create({
-                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
                     1000;
                     this.boss.spr.get_anim().play("laugh", null, null);
                     this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
@@ -77,7 +77,7 @@ class StartCollectorFight extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(167772160, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -113,7 +113,7 @@ class StartCollectorFight extends GameCinematic {
         this.cm.__addParallel(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+        bossCd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -135,7 +135,7 @@ class StartCollectorFight extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(526385152);
+        bossCd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function() {
         var fn3: Room;
@@ -282,7 +282,7 @@ class StartCollectorFight extends GameCinematic {
     }, 0, null);
             } else {
                 this.cm.create({
-                    this.cd._setF(163577856, 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                 });
@@ -303,7 +303,7 @@ class StartCollectorFight extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(167772160, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -339,7 +339,7 @@ class StartCollectorFight extends GameCinematic {
         this.cm.__addParallel(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
+        bossCd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -361,7 +361,7 @@ class StartCollectorFight extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(526385152);
+        bossCd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function() {
         var fn3: Room;
@@ -504,20 +504,20 @@ class StartCollectorFight extends GameCinematic {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(167772160)) {
+        if (this.cd.has("fxSwitchPhase")) {
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.boss);
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.hero);
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(163577856)) {
+        if (this.cd.has("collectorElectric")) {
             var cd2: Cooldown = this.cd;
             var cd3: Cooldown = this.cd;
             var value: Float = (0.1 + Math.random() * 0.19999999999999998) * cd3.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(180355072)) {
+            if (cd2.has("electricFx")) {
                 flag2 = true;
             } else {
-                cd2._setF(180355072, value, true, null);
+                cd2.setF("electricFx", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

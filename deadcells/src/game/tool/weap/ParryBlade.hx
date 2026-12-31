@@ -770,7 +770,7 @@ class ParryBlade extends tool.Cooldown.Weapon {
                         case BossRushStatueUnlock(enumParam1998):
                             enumParam = enumParam1998;
                     }
-                    flag8 = enumParam == "Shovel" || !this.owner.cd.fastCheck.exists(362807296);
+                    flag8 = enumParam == "Shovel" || !this.owner.cd.has("gRepel");
                 } else {
                     flag8 = false;
                 }
@@ -2143,7 +2143,7 @@ class ParryBlade extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1453326336 | (this.item.permanentId & 2097151)));
+        atk.setTag(2, this.owner.cd.has("parryBladeCrit" + this.item.permanentId));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             e.bump(this.owner.dir * cast(super.get_curSkillInf().props.duration, Float), 0.0, null);

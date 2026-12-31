@@ -54,7 +54,7 @@ class FireBall extends en.Bullet {
 
     public override function onStep(): Void {
         super.onStep();
-        if (this.useAreaFire && !this.cd._hasSetF(1468006400, 0.1 * this.cd.baseFps, false) && !this.destroyed) {
+        if (this.useAreaFire && !this.cd.hasSetF("FireVacuumTick", 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
         var get2: tool.Cooldown.ToolCdInst;
         var get2: Bool;
@@ -305,7 +305,7 @@ var n3: Bool;
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.fireBall(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
     }

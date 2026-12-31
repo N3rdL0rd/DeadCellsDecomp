@@ -138,7 +138,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var dashDir: Int;
                 dashDir = (this.hero.cd.fastCheck.exists(-1975517184 | (item.permanentId & 2097151)) ? -1 : 1);
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.hero.cd.fastCheck.get(251658240 | (item.permanentId & 2097151));
+                get2 = this.hero.cd.fastCheck.get(this.hero.cd.key("autoTransformItem" + item.permanentId));
                 var frames: Float;
                 if (get2 == null) {
                     frames = 0.0;
@@ -319,7 +319,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     activeSkill.killEntities(entityCount);
                 }
                 if (grenadeCount >= maxUses) {
-                    this.hero.cd._setF(482344960, 0.2 * this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("activeSkillFailed", 0.2 * this.hero.cd.baseFps, false);
                     return;
                 }
             }
@@ -390,8 +390,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var value7: Float;
             var value8: Float;
             var value9: Float;
-            if (g.canTrigger() && g.canTrigger() && !g.destroyed && !g.cd.fastCheck.exists(973078528)) {
-                g.cd._setF(973078528, 99999.0 * g.cd.baseFps, false);
+            if (g.canTrigger() && g.canTrigger() && !g.destroyed && !g.cd.has("triggerOnce")) {
+                g.cd.setF("triggerOnce", 99999.0 * g.cd.baseFps, false);
                 g.onTrigger();
                 if (g.hasReceivedAffix("OilDeploy")) {
                     var grenade:en.Grenade = g;
@@ -635,7 +635,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             g.destroy();
         };
         if (infos.commonProps.deployTimer != null) {
-            g.cd._setF(369098752, cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps, false);
+            g.cd.setF("gTimer", cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps, false);
         }
         this.hero._level.lAudio.playEventOn(hxd.Res.sfx.active.active_grenade_throw, g, null, null, null);
     }
@@ -1121,7 +1121,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         }
         if (a.source != null && (Std.is(a.source, en.ltrap.Spikes) || Std.is(a.source, en.ltrap.AutoRetractableSpikes) || Std.is(a.source, en.ltrap.RetractableSpikes) || Std.is(a.source, en.ltrap.TriggeredSpikes))) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._setF(1826619392, (cast 2) * this.hero.cd.baseFps, false);
+            heroCd.setF("spikeHit", (cast 2) * this.hero.cd.baseFps, false);
             this.hero.bumpAwayFrom(a.source, 1.5, null);
         }
         return true;

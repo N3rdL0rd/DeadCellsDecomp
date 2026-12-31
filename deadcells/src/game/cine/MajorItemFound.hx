@@ -73,7 +73,7 @@ class MajorItemFound extends GameCinematic {
                     arg0Cd.fastCheck.remove(getCdObject2.k);
                 }
             } else {
-                arg0Cd.fastCheck.set(192937984, true);
+                arg0Cd.fastCheck.set(libs.Cooldown.getKey("shake"), true);
                 if (getCdObject2 != null) {
                     getCdObject2.frames = frames;
                 } else {
@@ -158,7 +158,7 @@ class MajorItemFound extends GameCinematic {
         this.cm.__add(function() {
         var getCdObject: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(192937984, 99999.0 * this.cd.baseFps, true, null);
+        arg0Cd.setF("shake", 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 750, null);
@@ -222,7 +222,7 @@ class MajorItemFound extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        if (this.cd.fastCheck.exists(192937984)) {
+        if (this.cd.has("shake")) {
             this.icon.setCenterRatio(0.5 + Math.random() * 0.1 * (Std.random(2) * 2 - 1), this.iconYr + Math.random() * 0.1 * (Std.random(2) * 2 - 1));
         } else {
             this.icon.setCenterRatio(0.5, this.iconYr);

@@ -142,7 +142,7 @@ class Stuff extends en.Bullet {
         var spr: HSprite = this.spr;
         var rotation: Float = spr.rotation + this.rotationSpeed * super.get_tmod();
         spr.rotation = rotation;
-        if (!this.cd._hasSetF(1369440256, 0.015 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("onionS", 0.015 * this.cd.baseFps, false)) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16777215, 0.6, 0.15);
             o.rotation = this.spr.rotation;
             o.onKill = function() {

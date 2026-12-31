@@ -111,9 +111,9 @@ class Homunculus extends Entity {
             super.setTacticTier(heroBrutalityTier2);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(801112064, 0.28 * this.cd.baseFps, false);
+        cd2.setF("firstLock", 0.28 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(803209216, 99999.0 * this.cd.baseFps, false);
+        cd3.setF("reincarnate", 99999.0 * this.cd.baseFps, false);
         this.isAlwaysUpdated = true;
     }
 
@@ -461,11 +461,11 @@ class Homunculus extends Entity {
         }
         @:bypassAccessor this.dir = dir2;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1170210816, 0.2 * this.cd.baseFps, false);
+        cd2.setF("dashing", 0.2 * this.cd.baseFps, false);
     }
 
     public function comeBack(): Void {
-        if (this.life <= 0 || this.destroyed || this.cd.fastCheck.exists(1166016512) || !this.attachedToHero) {
+        if (this.life <= 0 || this.destroyed || this.cd.has("comingBack") || !this.attachedToHero) {
             return;
         }
         var flag: Bool;
@@ -502,14 +502,14 @@ class Homunculus extends Entity {
         super.cancelVelocities();
         this.victim = null;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1166016512, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("comingBack", 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1170210816);
+        cd3.unset("dashing");
         var gameHero: en.Hero = this._level.game.hero;
         var a: Float = (gameHero == null ? 0.0 : Math.atan2(gameHero.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), gameHero.get_headX() - (this.cx + this.xr) * 24.0));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
+        cd4.setF("reincarnateComeBack", 0.3 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.hero.homunculus_comeback, 0.6, null, null);
     }
 
@@ -517,13 +517,13 @@ class Homunculus extends Entity {
         this.controller.manualLock = true;
         this._level.game.hero.controller.manualLock = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1168113664);
+        cd2.unset("isInControl");
         this._level.viewport.track(this._level.game.hero, null);
     }
 
     public function controlsToMe(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1168113664, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("isInControl", 99999.0 * this.cd.baseFps, false);
         this.controller.manualLock = false;
         this._level.game.hero.controller.manualLock = true;
         this._level.viewport.track(this, null);
@@ -532,9 +532,9 @@ class Homunculus extends Entity {
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
         this.updateFocus();
-        if (this.cd.fastCheck.exists(801112064)) {
+        if (this.cd.has("firstLock")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(801112064);
+            cd2.unset("firstLock");
         }
         if (this.hasMoveSounds) {
             if (this.forCinematic) {
@@ -547,7 +547,7 @@ class Homunculus extends Entity {
         }
         if (floors >= 1.0) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(255852544, 0.15 * this.cd.baseFps, false);
+            cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
             this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
             this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
@@ -566,7 +566,7 @@ class Homunculus extends Entity {
         }
         this.wallClimbing = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1170210816);
+        cd2.unset("dashing");
         this.xr = 0.5;
         this.bdx = this.bdy = 0.0;
         this.dx = 0.0;
@@ -580,7 +580,7 @@ class Homunculus extends Entity {
         }
         this.wallClimbing = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(736100352, 0.25 * this.cd.baseFps, false);
+        cd2.setF("climbLock", 0.25 * this.cd.baseFps, false);
     }
 
     public function releaseItem(autoPick: Bool): Void {
@@ -706,13 +706,13 @@ class Homunculus extends Entity {
         this.frameWalkSpd = 0.0;
         this.frameClimbSpeed = 0.0;
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(1166016512)) {
+        if (!this.cd.has("comingBack")) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             flag = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
         } else {
             flag = true;
         }
-        if (!flag && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(255852544) && !this.cd.fastCheck.exists(801112064)) {
+        if (!flag && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.has("ctrlLock") && !this.cd.has("firstLock")) {
             if (!this.wallClimbing) {
                 var controller5: tool.Controller.ControllerAccess = this.controller;
                 var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -809,23 +809,23 @@ class Homunculus extends Entity {
                     this.dy = 0.2;
                 }
                 this.ignoreGround = { cx: this.cx, untilY: this.cy + 1 };
-                this.cd._setF(538968064,0.1*this.cd.baseFps,false);
+                this.cd.setF("jumpLock", 0.1*this.cd.baseFps, false);
                 if (Main.ME.options.holdToJump) {
                     this.isHoldJumpLock = true;
-                    this.cd._setF(1174405120,this.holdNormalJumpLock*this.cd.baseFps,false);
+                    this.cd.setF("holdJumpLock", this.holdNormalJumpLock*this.cd.baseFps, false);
                 }
             }
             var flag5: Bool;
             flag5 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag5 || this.wallClimbing) {
-                {var cooldown=this.cd;var fpsSource=this.cd;cooldown._setF(734003200,this._level.game.hero.get_infos().props.coyoteTime*fpsSource.baseFps,false);}
+                {var cooldown=this.cd;var fpsSource=this.cd;cooldown.setF("wasOnGround", this._level.game.hero.get_infos().props.coyoteTime*fpsSource.baseFps, false);}
             }
-            if (!this.cd.fastCheck.exists(538968064) && this.ignoreGround == null) {
+            if (!this.cd.has("jumpLock") && this.ignoreGround == null) {
                 var flag6: Bool;
                 if (this.isUsingJumpInputs()) {
                     var flag7: Bool;
                     flag7 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                    flag6 = flag7 || this.cd.fastCheck.exists(734003200);
+                    flag6 = flag7 || this.cd.has("wasOnGround");
                 } else {
                     flag6 = false;
                 }
@@ -839,7 +839,7 @@ class Homunculus extends Entity {
                             super.bump(0.0, 0.5, null);
                             var viewport2: Viewport = this._level.viewport;
                             var cd2: Cooldown = viewport2.cd;
-                            cd2._setF(226492416, 0.4 * viewport2.cd.baseFps, true, null);
+                            cd2.setF("turbo", 0.4 * viewport2.cd.baseFps, true, null);
                         } else {
                             super.bump(-this.dir * 0.25, 0.0, null);
                             var host=this;                        var dir: Int = (host.dir * -1 >= 0 ? 1 : -1);
@@ -853,14 +853,14 @@ class Homunculus extends Entity {
                     this.stopClimbing();
                     this._level.fx.homunculusJump(this, this.color);
                     var cd6: tool.Cooldown = this.cd;
-                    cd6._unsetK(734003200);
+                    cd6.unset("wasOnGround");
                     this.cd._setF(-1499463680,0.06*this.cd.baseFps,false);
                     this.dy= -(0.4:Float);
                     this.jumpExtra = Std.int(cast 3);
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     if (Main.ME.options.holdToJump) {
                         this.isHoldJumpLock = true;
-                        this.cd._setF(1174405120,this.holdNormalJumpLock*this.cd.baseFps,false);
+                        this.cd.setF("holdJumpLock", this.holdNormalJumpLock*this.cd.baseFps, false);
                     }
                 }
                 var flag8: Bool;
@@ -898,7 +898,7 @@ class Homunculus extends Entity {
             var flag12: Bool;
             flag12 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag13: Bool;
-            if (!flag12 && !this.cd.fastCheck.exists(538968064) && !this.cd.fastCheck.exists(-1497366528)) {
+            if (!flag12 && !this.cd.has("jumpLock") && !this.cd.fastCheck.exists(-1497366528)) {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
                 var n10: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks8: Array<Int> = controller11.getMovementSticks(true);
@@ -919,7 +919,7 @@ class Homunculus extends Entity {
                 super.bump(0.0, 0.8, null);
                 var viewport3: Viewport = this._level.viewport;
                 var cd12: Cooldown = viewport3.cd;
-                cd12._setF(226492416,0.5*viewport3.cd.baseFps, true,null);
+                cd12.setF("turbo", 0.5*viewport3.cd.baseFps, true, null);
             }
             var flag14: Bool;
             flag14 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -928,7 +928,7 @@ class Homunculus extends Entity {
                 cd13._unsetK(-1497366528);
             }
             var flag15: Bool;
-            if (!this.cd.fastCheck.exists(1166016512)) {
+            if (!this.cd.has("comingBack")) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx11: Int = this.cx;
                 var cy2: Int = this.cy;
@@ -953,7 +953,7 @@ class Homunculus extends Entity {
                 this.releaseItem(false);
             }
             var flag16: Bool;
-            if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
+            if (!this.cd.has("climbLock") && !this.wallClimbing) {
                 var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                 var cx12: Int = this.cx;
                 var cy3: Int = this.cy;
@@ -1041,7 +1041,7 @@ class Homunculus extends Entity {
                 }
             }
             var flag23: Bool;
-            if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
+            if (!this.cd.has("climbLock") && !this.wallClimbing) {
                 var controller18: tool.Controller.ControllerAccess = this.controller;
                 var n18: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks12: Array<Int> = controller18.getMovementSticks(true);
@@ -1092,7 +1092,7 @@ class Homunculus extends Entity {
                 }
             }
             var flag27: Bool;
-            if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
+            if (!this.cd.has("climbLock") && !this.wallClimbing) {
                 var controller19: tool.Controller.ControllerAccess = this.controller;
                 var n22: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks13: Array<Int> = controller19.getMovementSticks(true);
@@ -1117,7 +1117,7 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
+                    this.cd.setF("ctrlLock", 0.15*this.cd.baseFps, false);
                     this.startClimbing();
                 }
                 var levelMap13: LevelMap = (this._level == null ? null : this._level.map);                var spotK5: Int = 1;
@@ -1135,7 +1135,7 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
+                    this.cd.setF("ctrlLock", 0.15*this.cd.baseFps, false);
                     this.startClimbing();
                 }
                 var levelMap14: LevelMap = (this._level == null ? null : this._level.map);                var spotK6: Int = 1;
@@ -1153,7 +1153,7 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
+                    this.cd.setF("ctrlLock", 0.15*this.cd.baseFps, false);
                     this.startClimbing();
                 }
             }
@@ -1311,7 +1311,7 @@ class Homunculus extends Entity {
                 flag38 = false;
             }
             var isPressed5: Bool;
-            if (flag38 && !this.cd.fastCheck.exists(1166016512) && this.focused != null) {
+            if (flag38 && !this.cd.has("comingBack") && this.focused != null) {
                 var controller28: tool.Controller.ControllerAccess = this.controller;
                 isPressed5 = controller28.isPressed(6);
             } else {
@@ -1452,7 +1452,7 @@ class Homunculus extends Entity {
         var value5: Float;
         var flag3: Bool;
         if (flag2 && this.dx + this.bdx != 0.0) {
-            flag3=!this.cd._hasSetF(1904214016,0.05*this.cd.baseFps,false);
+            flag3=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
         } else {
             flag3 = false;
         }
@@ -1551,7 +1551,7 @@ class Homunculus extends Entity {
         }
         var flag7: Bool;
         if (flag5) {
-            flag7=!this.cd._hasSetF(1906311168,0.5*this.cd.baseFps,false);
+            flag7=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
         } else {
             flag7 = false;
         }
@@ -1633,7 +1633,7 @@ class Homunculus extends Entity {
             var moveSoundToggle: Bool = this.moveSoundToggle;
             this.moveSoundToggle = !moveSoundToggle;
         }
-        if (this.visible && !this.forCinematic && !this.cd._hasSetF(377487360, 0.03*this.cd.baseFps, false)) {
+        if (this.visible && !this.forCinematic && !this.cd.hasSetF("tail", 0.03*this.cd.baseFps, false)) {
             this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
             var value24: Float = this.dx + this.bdx;
             var flag8:Bool; if(!((value24<0.?-value24:value24)>=0.07)){var v=this.dy+this.bdy;flag8=(v<0.?-v:v)>=0.07;}else flag8=true;if(flag8){this._level.fx.tailHomunculus(this,this.color,this.wallClimbing?(this.dir*5:Float):cast 0,cast 0);
@@ -1652,8 +1652,8 @@ class Homunculus extends Entity {
         } else {
             flag10 = false;
         }
-        if (flag10 && !this.cd.fastCheck.exists(1908408320)) {
-            this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
+        if (flag10 && !this.cd.has("loop")) {
+            this.cd.setF("loop", 99999.0*this.cd.baseFps, false);
             var e: Event = this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move_loop, 0.7, null, null);
             e.holdWhile(function(): Bool {
                 var headY: LevelMap;
@@ -1673,7 +1673,7 @@ class Homunculus extends Entity {
             }, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
         var flag11: Bool;
-        if (this.cd.fastCheck.exists(1908408320)) {
+        if (this.cd.has("loop")) {
             var value27: Float = this.dx + this.bdx;
             flag11 = (value27 < 0.0 ? -value27 : value27) < 0.05;
         } else {
@@ -1681,7 +1681,7 @@ class Homunculus extends Entity {
         }
         if (flag11) {
             var cd6: tool.Cooldown = this.cd;
-            cd6._unsetK(1908408320);
+            cd6.unset("loop");
         }
         if (this.wallClimbing) {
             @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
@@ -1803,7 +1803,7 @@ class Homunculus extends Entity {
             e2.posChanged = true;
             @:bypassAccessor e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
-        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02*this.cd.baseFps, false)) {
+        if (this.eye.visible && !this.cd.hasSetF("eyeFx", 0.02*this.cd.baseFps, false)) {
             var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var rtChannelWeight1374: Float = 1.0;
             var value41: Float = (((16777215 : UInt) >>> 16) : UInt);
@@ -1863,7 +1863,7 @@ class Homunculus extends Entity {
                 var hero3: en.Hero = game3.hero;
                 var headY2: Float = hero3.get_headY();
                 var cd8: tool.Cooldown = this.cd;
-                var exists: Bool = cd8.fastCheck.exists(1166016512);
+                var exists: Bool = cd8.has("comingBack");
                 var value56: Float;
                 if (exists) {
                     value56 = 1.0;
@@ -2370,13 +2370,13 @@ class Homunculus extends Entity {
 
     public override function fixedUpdate(): Void {
         var self=this;
-        if (this.cd.fastCheck.exists(1170210816)) {
+        if (this.cd.has("dashing")) {
             this.bdx = this.dir * 0.95;
         }
         if (!this._level.game.hasCinematic()) {
-            this.hasGravity = this.victim == null && !this.cd.fastCheck.exists(1170210816) && !this.wallClimbing && !this.cd.fastCheck.exists(1166016512);
+            this.hasGravity = this.victim == null && !this.cd.has("dashing") && !this.wallClimbing && !this.cd.has("comingBack");
         }
-        if (this.cd.fastCheck.exists(1166016512)) {
+        if (this.cd.has("comingBack")) {
             var gameHero: Entity = this._level.game.hero;
             var a:Float=(gameHero==null?0.:Math.atan2(gameHero.get_headY()-4.-((this.cy+this.yr)*24.-this.hei*0.5),gameHero.get_headX()-(this.cx+this.xr)*24.));
             this.dx += Math.cos(a) * 0.45;
@@ -2410,7 +2410,7 @@ class Homunculus extends Entity {
             return;
         }
         if (this.oldPos == null || this.cx != this.oldPos.cx || this.cy != this.oldPos.cy) {
-            if (!this.cd.fastCheck.exists(1166016512)) {
+            if (!this.cd.has("comingBack")) {
                 this.updateFocus();
             }
             if (this.oldPos == null) {
@@ -2449,16 +2449,16 @@ class Homunculus extends Entity {
         var flag3: Bool;
         var levelMap: LevelMap;
         var value5: Bool;
-        if (!this.cd.fastCheck.exists(1166016512)) {
+        if (!this.cd.has("comingBack")) {
             var flag4: Bool;
-            if (!this.cd.fastCheck.exists(1166016512)) {
+            if (!this.cd.has("comingBack")) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 flag4 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
             } else {
                 flag4 = true;
             }
             var jumpKeyDown: Bool;
-            if (!flag4 && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(255852544) && !this.cd.fastCheck.exists(801112064)) {
+            if (!flag4 && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.has("ctrlLock") && !this.cd.has("firstLock")) {
                 var controller4: tool.Controller.ControllerAccess = this.controller;
                 jumpKeyDown = controller4.isDown(0);
             } else {
@@ -2587,7 +2587,7 @@ class Homunculus extends Entity {
                 this.yr = 0.3;
                 super.bump(0.0, -0.52, null);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(538968064, 0.2 * this.cd.baseFps, false);
+                cd2.setF("jumpLock", 0.2 * this.cd.baseFps, false);
             }
             var flag14: Bool;
             if (this.wallClimbing) {
@@ -2714,7 +2714,7 @@ class Homunculus extends Entity {
                 this.yr = 1.0;
                 super.bump(0.05 * this.dir, -0.2, null);
                 var cd3: tool.Cooldown = this.cd;
-                cd3._setF(538968064, 0.1 * this.cd.baseFps, false);
+                cd3.setF("jumpLock", 0.1 * this.cd.baseFps, false);
             }
             if (!this.cd.fastCheck.exists(-1495269376) && this.dy > 0.0) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
@@ -2815,11 +2815,11 @@ class Homunculus extends Entity {
                 }
             }
         }
-        if (this.attachedToHero && !this.cd.fastCheck.exists(1166016512) && this._level.game.hasCinematic()) {
+        if (this.attachedToHero && !this.cd.has("comingBack") && this._level.game.hasCinematic()) {
             this.comeBack();
         }
         var flag24: Bool;
-        if (this.cd.fastCheck.exists(1166016512)) {
+        if (this.cd.has("comingBack")) {
             var value17: Float = (this.cx + this.xr) * 24.0;
             var value18: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var headX: Float = this._level.game.hero.get_headX();
@@ -2828,11 +2828,11 @@ class Homunculus extends Entity {
         } else {
             flag24 = false;
         }
-        if (flag24 && !this.cd.fastCheck.exists(1172307968)) {
+        if (flag24 && !this.cd.has("reincarnateComeBack")) {
             this.releaseItem(true);
             super.kill();
         }
-        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.fastCheck.exists(1166016512) && !this.cd._hasSetF(-1501560832, 0.1 * this.cd.baseFps, false)) {
+        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd._hasSetF(-1501560832, 0.1 * this.cd.baseFps, false)) {
             for (e in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
                 if (this.tryToGrabItem(e)) {
                     break;
@@ -2866,7 +2866,7 @@ class Homunculus extends Entity {
             this.comeBack();
         }
         var value19: Int;
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
             var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper((cast this._level.entitiesByClass.get(32068) : Array<en.Mob>));
             for (i in 0...dh.elementsCount) {
                 var flag27: Bool;
@@ -3177,14 +3177,14 @@ class Homunculus extends Entity {
             var e: en.Mob = dh.getBest();
             if (e != null) {
                 var cd8: tool.Cooldown = this.cd;
-                cd8._setF(1916796928, (cast 8) * this.cd.baseFps, false);
+                cd8.setF("grabLimit", (cast 8) * this.cd.baseFps, false);
                 this.releaseItem(false);
                 this.controlsToHero();
                 this.victim = e;
                 this.stopClimbing();
                 this.collisionMode = CollisionMode.None;
                 var cd9: tool.Cooldown = this.cd;
-                cd9._unsetK(1170210816);
+                cd9.unset("dashing");
                 var stunDuration=0.15;            if (stunDuration > 0.) {
                     var cd10: tool.Cooldown = this.cd;
                     cd10._setF(-1491075072, 0.15 * this.cd.baseFps, false);
@@ -3440,18 +3440,18 @@ class Homunculus extends Entity {
                 return false;
             }
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(1916796928, (cast 8) * this.cd.baseFps, false);
+            arg0Cd.setF("grabLimit", (cast 8) * this.cd.baseFps, false);
             this.releaseItem(false);
             this.grabbed = e;
             var arg0Cd2: tool.Cooldown = this.cd;
-            arg0Cd2._unsetK(1170210816);
+            arg0Cd2.unset("dashing");
             var arg0Cd3=this.cd;
             arg0Cd3._setF(-1488977920, 99999.0 * this.cd.baseFps, false);
             var arg0Cd4: tool.Cooldown = this.cd;
             arg0Cd4._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
             return true;
         };
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1488977920, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1488977920, 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
             for (e in (cast this._level.entitiesByClass.get(41031) : Array<en.active.Turret>)) {
                 if(!e.canBeGrabbedByHomunculus()||super.isOpponent(e))continue;if(tryGrabStuff(e)){
                     break;
@@ -3475,11 +3475,11 @@ class Homunculus extends Entity {
                 this.comeBack();
             }
         }
-        if ((this.victim != null || this.grabbed != null) && !this.cd.fastCheck.exists(1166016512) && !this.cd.fastCheck.exists(1916796928)) {
+        if ((this.victim != null || this.grabbed != null) && !this.cd.has("comingBack") && !this.cd.has("grabLimit")) {
             this.comeBack();
         }
         var flag40: Bool;
-        if (this.attachedToHero && !this.cd.fastCheck.exists(1166016512)) {
+        if (this.attachedToHero && !this.cd.has("comingBack")) {
             var gameHero6: en.Hero = this._level.game.hero;
             var value33: Float;
             if (gameHero6 == null) {
@@ -3513,7 +3513,7 @@ class Homunculus extends Entity {
                 var stunDuration=0.15;            if (stunDuration > 0. && (cast 0) != 0.0) {
                     this.victim.setAffectS(15, 0.15);
                 }
-                if (!this.cd._hasSetF(1918894080, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("atk", 0.2 * this.cd.baseFps, false)) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, (cast 60) * 0.2, null);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, this.victim);

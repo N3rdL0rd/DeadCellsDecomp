@@ -399,7 +399,7 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function applyTo(e: Entity): Void {
-        if (!(0.0 < this.frames) || this.aDurationS <= 0.0 || e.cd.fastCheck.exists(348127232 | (this.a & 2097151))) {
+        if (!(0.0 < this.frames) || this.aDurationS <= 0.0 || e.cd.has("aoeApply" + this.a)) {
             return;
         }
         if (e.affects[28].length <= 0 && e.canBeHit()) {
@@ -434,7 +434,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 if (flag) {
                     var tick: Float;
                     tick = 0.15;
-                    if (!e.cd._hasSetF(350224384, tick * e.cd.baseFps, false)) {
+                    if (!e.cd.hasSetF("fireInWater", tick * e.cd.baseFps, false)) {
                         var atk: tool.atk.AttackData = (e._team == this.level.teamMob ? tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null) : tool.atk.AttackUtils.createFromMob(null, this.aValue * tick * 2.0, null));
                         atk.addTag(7);
                         atk.addTag(8);

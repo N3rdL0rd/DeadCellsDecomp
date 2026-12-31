@@ -219,7 +219,7 @@ class TwitchChest extends en.Interactive {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return this.cd.fastCheck.exists(905969664);
+            return this.cd.has("triggered");
         }
         return false;
     }
@@ -325,7 +325,7 @@ class TwitchChest extends en.Interactive {
             tool.atk.AttackUtils.hit(a, this);
         }
         this.hitNearbyMobs(25.0);
-        if (!this.cd._hasSetF(908066816, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("spamLimit", 0.06 * this.cd.baseFps, false)) {
             super.popText(Std.string(m.displayName), 10333390);
         }
         return this.items.length == 0;
@@ -799,7 +799,7 @@ class TwitchChest extends en.Interactive {
 
     public override function canBeActivated(by: en.Hero): Bool {
         if (super.canBeActivated(by) && this.items.length != 0) {
-            return !this.cd.fastCheck.exists(905969664);
+            return !this.cd.has("triggered");
         }
         return false;
     }
@@ -812,7 +812,7 @@ class TwitchChest extends en.Interactive {
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
         super.onActivate(by, longPress);
-        if (!this.cd._hasSetF(905969664, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("triggered", 99999.0 * this.cd.baseFps, false)) {
             var u: Int = this._level.game.twitch.countRecentActiveUsers();
             if (u <= 5) {
                 super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 10, null);
@@ -885,11 +885,11 @@ class TwitchChest extends en.Interactive {
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;
-            if (!cd1._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
+            if (!cd1.hasSetF("shine", (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.fastCheck.exists(855638016) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("openShining") && !this.cd.hasSetF("openShineFx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 391826);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
         }

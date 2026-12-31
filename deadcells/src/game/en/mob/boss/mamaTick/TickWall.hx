@@ -59,7 +59,7 @@ class TickWall extends en.inter.ForceField {
                 playing = true;
             }
         }
-        if (playing && !this.cd._hasSetF(1801453568, 0.2 * this.cd.baseFps, false)) {
+        if (playing && !this.cd.hasSetF("waterFx", 0.2 * this.cd.baseFps, false)) {
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0 + (Math.random() * 0.8 - 0.4) * 24.0, (this.cy + this.yr) * 24.0 - 12.0, false);
         }
     }

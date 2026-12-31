@@ -23,8 +23,8 @@ class HoldShield extends tool.weap.BaseShield {
         this.parriedOnce = false;
         var item: tool.InventItem = this.item;
         var inf = item.getItemData();
-        this.owner.cd._unsetK(1480589312);
-        this.owner.cd._setF(1482686464, cast(inf.props.castTime, Float) * this.owner.cd.baseFps, false);
+        this.owner.cd.unset("holdShieldOnce");
+        this.owner.cd.setF("holdShieldCharging", cast(inf.props.castTime, Float) * this.owner.cd.baseFps, false);
     }
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
@@ -36,7 +36,7 @@ class HoldShield extends tool.weap.BaseShield {
         } else {
             flag = false;
         }
-        if (flag && !this.owner.cd._hasSetF(1484783616, 0.1 * this.owner.cd.baseFps, false)) {
+        if (flag && !this.owner.cd.hasSetF("holdShieldHitSfx", 0.1 * this.owner.cd.baseFps, false)) {
             super.playHitSfx(null, null);
             if (!this.parriedOnce) {
                 this.owner._level.fx.shieldWarning(this.owner, 26367, 1.0);
@@ -75,26 +75,26 @@ class HoldShield extends tool.weap.BaseShield {
         if (flag) {
             return;
         }
-        if (ratio >= 0.4 && this.owner.cd.fastCheck.exists(1482686464) && !this.owner.cd._hasSetF(1486880768, 0.03 * this.owner.cd.baseFps, false)) {
-            this.owner._level.fx.chargeCaster(this.owner, 1.0 - this.owner.cd._getRatio(1482686464), 2137311);
+        if (ratio >= 0.4 && this.owner.cd.has("holdShieldCharging") && !this.owner.cd.hasSetF("holdShieldFx", 0.03 * this.owner.cd.baseFps, false)) {
+            this.owner._level.fx.chargeCaster(this.owner, 1.0 - this.owner.cd._getRatio(this.owner.cd.key("holdShieldCharging")), 2137311);
         }
-        if (!this.owner.cd.fastCheck.exists(1482686464)) {
+        if (!this.owner.cd.has("holdShieldCharging")) {
             if (this.shieldFrames > 0.0) {
                 var item: tool.InventItem;
                 item = this.item;
                 var inf = item.getItemData();
-                if (!this.owner.cd._hasSetF(1480589312, 99999.0 * this.owner.cd.baseFps, false)) {
+                if (!this.owner.cd.hasSetF("holdShieldOnce", 99999.0 * this.owner.cd.baseFps, false)) {
                     super.playReleaseSfx(null, null);
                 }
                 this.owner.setAffectS(28, 0.1);
                 this.addFrames(-1.0 * ((pr.Game.ME == null ? 1.0 : pr.Game.ME.tmod)) * this.getRatioLoss());
-                this.owner.cd._setF(1488977920, cast(inf.props.lock, Float) * this.owner.cd.baseFps, false);
+                this.owner.cd.setF("refillLock", cast(inf.props.lock, Float) * this.owner.cd.baseFps, false);
                 this.owner.onInvisibilityBreakingAction();
                 var value: Float;
                 value = this.shieldFrames / 30.0;
                 var int: Float;
                 int = 1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
-                if (int > 0.0 && !this.owner.cd._hasSetF(1491075072, (0.15 - int * 0.09) * this.owner.cd.baseFps, false)) {
+                if (int > 0.0 && !this.owner.cd.hasSetF("holdShieldWarn", (0.15 - int * 0.09) * this.owner.cd.baseFps, false)) {
                     var value2: Float;
                     value2 = (((2080480 : UInt) >>> 16) : UInt);
                     var value3: Float;
@@ -110,7 +110,7 @@ class HoldShield extends tool.weap.BaseShield {
                     this.owner._level.fx.shieldWarning(this.owner, Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), int);
                 }
             } else {
-                this.owner.cd._setF(1488977920, 0.2 * this.owner.cd.baseFps, true);
+                this.owner.cd.setF("refillLock", 0.2 * this.owner.cd.baseFps, true);
             }
         }
     }
@@ -165,7 +165,7 @@ class HoldShield extends tool.weap.BaseShield {
         var shieldFrames: Float = this.shieldFrames;
         var item3: tool.InventItem = this.item;
         var value: Float = cast(item3.getItemData().props.duration, Float) * 30.0;
-        if (shieldFrames < value && !this.owner.cd.fastCheck.exists(1488977920)) {
+        if (shieldFrames < value && !this.owner.cd.has("refillLock")) {
             var item4: tool.InventItem = this.item;
             var inf: Rows.ItemRow2 = item4.getItemData();
             this.addFrames(cast(inf.props.duration, Float) / cast(inf.props.effectCharge, Float));

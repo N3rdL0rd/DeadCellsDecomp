@@ -59,8 +59,8 @@ class MariaCat extends en.Mob {
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
         var frames: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+        if (this.cd.has("teleJumping")) {
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -102,14 +102,14 @@ class MariaCat extends en.Mob {
 
     public override function canBeActivated(by: en.Hero): Bool {
         if (by.inventory.countItemKind("MariaCatKey") <= 0) {
-            return !this.cd.fastCheck.exists(1606418432);
+            return !this.cd.has("keyDropped");
         }
         return false;
     }
 
     public override function onBeginLongPress(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1608515584, 3.0 * this.cd.baseFps, false);
+        cd2.setF("wtfACat", 3.0 * this.cd.baseFps, false);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
@@ -128,14 +128,14 @@ class MariaCat extends en.Mob {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        this.cd._setS(1606418432, 99999.0, false);
+        this.cd.setS("keyDropped", 99999.0, false);
     }
 
     public override function initSkills(): Void {
@@ -268,13 +268,13 @@ class MariaCat extends en.Mob {
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
-        if (this.cd.fastCheck.exists(1606418432) && !this.destroyed) {
+        if (this.cd.has("keyDropped") && !this.destroyed) {
             super.destroy();
         }
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320) || this.teleJump.chargeF > 0.0 || this.cd.fastCheck.exists(1608515584)) {
+        if (this.cd.has("teleJumping") || this.teleJump.chargeF > 0.0 || this.cd.has("wtfACat")) {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
@@ -295,11 +295,11 @@ class MariaCat extends en.Mob {
             }
             value = Math.sqrt(value2);
         }
-        if (value < 2.0 && !this.cd.fastCheck.exists(1610612736)) {
+        if (value < 2.0 && !this.cd.has("noWtf")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1608515584, 2.0 * this.cd.baseFps, false);
+            cd2.setF("wtfACat", 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1610612736, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("noWtf", 99999.0 * this.cd.baseFps, false);
             this.spr.get_anim().play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
@@ -352,7 +352,7 @@ class MariaCat extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             this.teleJump.prepare(null);
             return;
         }
@@ -370,7 +370,7 @@ class MariaCat extends en.Mob {
     }
 
     public override function behaviour_platformPatrol(): Void {
-        if (!(super.get_pf() != null && !this.cd.fastCheck.exists(73400320) && !(0.0 < this.teleJump.chargeF)) || this.cd.fastCheck.exists(1608515584)) {
+        if (!(super.get_pf() != null && !this.cd.has("teleJumping") && !(0.0 < this.teleJump.chargeF)) || this.cd.has("wtfACat")) {
             return;
         }
         if (this.delayedVolte == null) {
@@ -413,8 +413,8 @@ class MariaCat extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
-        if (!this.cd.fastCheck.exists(1608515584)) {
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
+        if (!this.cd.has("wtfACat")) {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
@@ -435,7 +435,7 @@ class MariaCat extends en.Mob {
         var prevY: Float = (this.cy + this.yr) * 24.0;
         super.postUpdate();
         this.teleJump.updateJump();
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             var diffY: Float = (this.cy + this.yr) * 24.0 - prevY;
             var diffX: Float = (this.cx + this.xr) * 24.0 - prevX;
             var angle: Float = Math.atan2(diffY, diffX);

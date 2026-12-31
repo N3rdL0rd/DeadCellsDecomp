@@ -45,10 +45,10 @@ class KillQueenCinem extends KeyframesCinematic {
         var cd2: Cooldown = this.cd;
         var value: Float = frequency * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(868220928)) {
+        if (cd2.has("particles")) {
             flag = true;
         } else {
-            cd2._setF(868220928, value, true, null);
+            cd2.setF("particles", value, true, null);
             flag = false;
         }
         if (!flag) {

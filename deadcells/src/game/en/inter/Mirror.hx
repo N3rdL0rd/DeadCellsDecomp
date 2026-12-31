@@ -142,13 +142,13 @@ class Mirror extends en.Interactive {
             if (gameHero.lastSay != null) {
                 cd2 = gameHero.cd;
                 cd3 = gameHero.cd;
-                get2 = gameHero.cd.fastCheck.get(226492416);
+                get2 = gameHero.cd.fastCheck.get(gameHero.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                cd2._setF(226492416, frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
                 gameHero.lastSay.tf.set_textColor(16777215);
             }
@@ -250,9 +250,9 @@ class Mirror extends en.Interactive {
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown = by.cd;
                     var byCd2: tool.Cooldown = by.cd;
-                    var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(226492416);
+                    var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

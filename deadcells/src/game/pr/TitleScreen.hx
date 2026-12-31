@@ -1389,7 +1389,7 @@ class TitleScreen extends Pkg_ui_Process {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
                 var isDownDir: Bool = controller2.isDownDir(12);
-                isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
@@ -1402,8 +1402,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu + 1, false);
             var owner = this.cd;
             var cdFps = this.cd;
-            owner._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            owner.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (!this.newsSelected) {
@@ -1411,7 +1411,7 @@ class TitleScreen extends Pkg_ui_Process {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
                 var isDownDir2: Bool = controller7.isDownDir(10);
-                isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
@@ -1424,8 +1424,8 @@ class TitleScreen extends Pkg_ui_Process {
             this.select(this.curMenu - 1, false);
             var cdA = this.cd;
             var cdB = this.cd;
-            cdA._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdB.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            cdA.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdB.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir3: Bool = controller9.isPressedDir(11);

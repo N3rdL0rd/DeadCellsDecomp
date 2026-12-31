@@ -191,7 +191,7 @@ class Tornado extends Power {
                     var i: Int;
                     i = 0;
                     var n3: Int;
-                    n3 = Std.int((1.0 - (1.0 - this.cd._getRatio(241172480))) * cast((cast Data.truelle.byId.get("SharkTornado") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0[1], Float)) + 1;
+                    n3 = Std.int((1.0 - (1.0 - this.cd._getRatio(this.cd.key("duration")))) * cast((cast Data.truelle.byId.get("SharkTornado") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0[1], Float)) + 1;
                     while (i < n3) {
                         i++;
                         this.spawnShark(sharkW);
@@ -676,10 +676,10 @@ class Tornado extends Power {
         var cd4: tool.Cooldown = this.cd;
         var value7: Float = this.tickRate * this.cd.baseFps;
         var flag4: Bool;
-        if (cd4.fastCheck.exists(1463812096)) {
+        if (cd4.has("tick")) {
             flag4 = true;
         } else {
-            cd4._setF(1463812096, value7, false);
+            cd4.setF("tick", value7, false);
             flag4 = false;
         }
         if (!flag4) {

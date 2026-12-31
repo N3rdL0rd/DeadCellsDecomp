@@ -302,7 +302,7 @@ class Flail extends Entity {
         var glow2: HSprite = this.glow;
         glow2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glow2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        if (this.isLaunched && !this.cd._hasSetF(1769996288, 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps, false)) {
+        if (this.isLaunched && !this.cd.hasSetF("ot", 0.1 * (this._team == this._level.teamHero ? 2 : 1) * this.cd.baseFps, false)) {
             var color:Int = (this._team == this._level.teamHero ? 1145548 : 15481361);
             tool.OnionSkin.fromEntity(this, null, color, 0.2, 0.5);
         }

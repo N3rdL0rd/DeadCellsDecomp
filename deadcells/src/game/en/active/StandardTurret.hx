@@ -194,7 +194,7 @@ class StandardTurret extends en.active.Turret {
         var bow3: HSprite = this.bow;
         bow3.scaleY += 0.5;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.2 * this.cd.baseFps, false);
         var itemData7: Rows.ItemRow2;
         if (this.item == null) {
             itemData7 = null;
@@ -324,10 +324,10 @@ class StandardTurret extends en.active.Turret {
                 var item9: tool.InventItem = this.item;
                 itemData6 = (cast item9.getItemData());
             }
-            cd4._setF(966787072, cast(itemData6.props.effectCharge, Float) * cd5.baseFps, false);
+            cd4.setF("shoot", cast(itemData6.props.effectCharge, Float) * cd5.baseFps, false);
             var cd6: tool.Cooldown = this.cd;
             var cd7: tool.Cooldown = this.cd;
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(966787072);
+            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("shoot"));
             frames = (get5 == null ? 0.0 : get5.frames);
             cd6._setF(-1876951040, frames / this.cd.baseFps * 0.7 * cd7.baseFps, false);
         }
@@ -335,7 +335,7 @@ class StandardTurret extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
+        var d: Float = (this.cd.has("shake") ? -(Math.random() * 2.0) : 0.0);
         var spr: HSprite = this.spr;
         spr.y += d;
         var sawsLength: Int = this.saws.length;

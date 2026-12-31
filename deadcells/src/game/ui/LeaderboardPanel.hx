@@ -366,12 +366,12 @@ class LeaderboardPanel extends Process {
             } else {
                 flag = true;
             }
-            if (flag && !this.cd.fastCheck.exists(54525952)) {
+            if (flag && !this.cd.has("moveLock")) {
                 this.scrollTgt -= Std.int(this.get_pixelScale() * 16.0);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDown2: Bool = controller9.isDown(27);
@@ -390,12 +390,12 @@ class LeaderboardPanel extends Process {
             } else {
                 flag2 = true;
             }
-            if (flag2 && !this.cd.fastCheck.exists(54525952)) {
+            if (flag2 && !this.cd.has("moveLock")) {
                 this.scrollTgt += Std.int(this.get_pixelScale() * 16.0);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction18149: Int = 27;

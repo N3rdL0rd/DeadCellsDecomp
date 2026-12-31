@@ -202,8 +202,8 @@ class GenericCell extends en.Loot {
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
         this._level.fx.pickUpUpgrade(h, this.cell.outColor, (cast this._level.entitiesByClass.get(58390) : Array<Entity>).length >= 4 ? 7 : 50);
         super.destroy();
-        if (!this._level.cd.fastCheck.exists(130023424)) {
-            this._level.cd._setF(130023424, 0.1 * this._level.cd.baseFps, true, null);
+        if (!this._level.cd.has("pickCellSound")) {
+            this._level.cd.setF("pickCellSound", 0.1 * this._level.cd.baseFps, true, null);
             Audio.ME.playUIEvent(hxd.Res.sfx.inter.absorb, null);
         }
     }
@@ -261,7 +261,7 @@ class GenericCell extends en.Loot {
         cell2.x = this.spr.x;
         var cell3: UpgradeCell = this.cell;
         cell3.y = this.spr.y - this.hei * 0.5;
-        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("smoke", 0.06 * this.cd.baseFps, false)) {
             var value: Float = this.dx + this.bdx;
             var value2: Float = this.dy + this.bdy;
             this._level.fx.cell(this.cell.x, this.cell.y, (value < 0.0 ? -value : value) + (value2 < 0.0 ? -value2 : value2), this.smokeColor, (cast this._level.entitiesByClass.get(58390) : Array<Entity>).length >= 4);

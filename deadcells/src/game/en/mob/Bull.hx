@@ -141,7 +141,7 @@ class Bull extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -231,7 +231,7 @@ class Bull extends en.Mob {
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(this.infCharge.props.distance, Float) + 50.0), 0.0, 2.5, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(134217728, 2.0 * this.cd.baseFps, false);
+        cd2.setF("charging", 2.0 * this.cd.baseFps, false);
         return;
     };
         atk.dynOnChargeStart = function(): Void {
@@ -241,14 +241,14 @@ class Bull extends en.Mob {
 
     public function interruptCharge(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(134217728);
+        cd2.unset("charging");
         this.currentTarget = null;
         super.get_mvWalk().cancelJump();
     }
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (!this.cd.fastCheck.exists(134217728) || this.currentTarget != null || !e._targetable || !e.isOpponent(this)) {
+        if (!this.cd.has("charging") || this.currentTarget != null || !e._targetable || !e.isOpponent(this)) {
             return;
         }
         var h: en.Hero = cast e;
@@ -267,11 +267,11 @@ class Bull extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             if (this.dx >= -0.1 && this.dx <= 0.1) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(134217728);
+                cd2.unset("charging");
                 if (this.currentTarget != null) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var colData: Int;

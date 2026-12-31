@@ -22,7 +22,7 @@ class BatDasher extends en.mob.Bat {
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, this.getKind(), dmgTier, lifeTier);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(136314880, (2.0 + Math.random()) * cd2.baseFps, false);
+        cd2.setF("switchDecide", (2.0 + Math.random()) * cd2.baseFps, false);
     }
 
     @:generated public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];
@@ -52,7 +52,7 @@ class BatDasher extends en.mob.Bat {
         atk.addFrontRect(inf.radius, 1.0, cast 1, null, null);
         atk.canUseOn = function(e: Entity): Bool {
         var levelMap: LevelMap;
-        if (!this.charging && !this.cd.fastCheck.exists(1711276032)) {
+        if (!this.charging && !this.cd.has("wokeUp")) {
             if (this._level == null) {
                 levelMap = null;
             } else {
@@ -92,14 +92,14 @@ class BatDasher extends en.mob.Bat {
         this.remainingDist = 24.0 * cast(inf.props.distance, Float);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(136314880, (2.0 + Math.random()) * cd3.baseFps, false);
+        cd2.setF("switchDecide", (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget: Entity = this.aTarget;
         this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk.playReleaseSfx(null, null);
         if (this.diffLayer >= 1) {
-            this.cd._setF(2128609280, 1.5 * this.cd.baseFps, false);
+            this.cd.setF("allowCharge2", 1.5 * this.cd.baseFps, false);
         }
         return;
     };
@@ -110,8 +110,8 @@ class BatDasher extends en.mob.Bat {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk2.addFrontRect(inf4.radius, 1.0, cast 1, null, null);
         atk2.canUseOn = function(e: Entity): Bool {
-        if ((!this.charging && !this.cd.fastCheck.exists(1711276032) ? !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy)) : false) && !this.cd.fastCheck.exists(2128609280)) {
-            return !this.cd.fastCheck.exists(2130706432);
+        if ((!this.charging && !this.cd.has("wokeUp") ? !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy)) : false) && !this.cd.has("allowCharge2")) {
+            return !this.cd.has("allowCharge3");
         }
         return false;
     };
@@ -133,13 +133,13 @@ class BatDasher extends en.mob.Bat {
         this.remainingDist = 24.0 * cast(inf4.props.distance, Float);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(136314880, (2.0 + Math.random()) * cd3.baseFps, false);
+        cd2.setF("switchDecide", (2.0 + Math.random()) * cd3.baseFps, false);
         var aTarget: Entity = this.aTarget;
         this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
         atk2.playReleaseSfx(null, null);
-        this.cd._setF(2128609280, 1.5 * this.cd.baseFps, false);
+        this.cd.setF("allowCharge2", 1.5 * this.cd.baseFps, false);
         return;
     };
         if (this.diffLayer == 0) {
@@ -163,7 +163,7 @@ class BatDasher extends en.mob.Bat {
         var aTarget: Entity = this.aTarget;
         this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
         s.playReleaseSfx(null, null);
-        this.cd._setF(2130706432, 1.5 * this.cd.baseFps, false);
+        this.cd.setF("allowCharge3", 1.5 * this.cd.baseFps, false);
         return;
     };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge3");
@@ -296,7 +296,7 @@ class BatDasher extends en.mob.Bat {
     public override function wakeUp(): Void {
         super.wakeUp();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1730150400, 1.6 * this.cd.baseFps, false);
+        cd2.setF("turbo", 1.6 * this.cd.baseFps, false);
         var aTarget: Entity = this.aTarget;
         var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.side = -dir;
@@ -330,12 +330,12 @@ class BatDasher extends en.mob.Bat {
             if (value >= 12.0) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(1730150400, this.cd.baseFps, false);
+                cd2.setF("turbo", this.cd.baseFps, false);
             }
-            var fast: Float = (this.cd.fastCheck.exists(1730150400) ? this.fast : this.slow);
+            var fast: Float = (this.cd.has("turbo") ? this.fast : this.slow);
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = fast * moveSpeedMul;
-            if (this.cd.fastCheck.exists(2132803584)) {
+            if (this.cd.has("switching")) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 var side: Int;
@@ -356,7 +356,7 @@ class BatDasher extends en.mob.Bat {
                 } else {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._unsetK(2132803584);
+                    cd3.unset("switching");
                 }
             } else {
                 if (!this.charging) {
@@ -384,17 +384,17 @@ class BatDasher extends en.mob.Bat {
                         super.get_mvFly().speed = slow * moveSpeedMul2;
                     }
                     this.move.gotoPixel(tx, ty);
-                    if (!this.cd.fastCheck.exists(136314880)) {
+                    if (!this.cd.has("switchDecide")) {
                         var cd4: tool.Cooldown;
                         cd4 = this.cd;
                         var checkedCooldown = this.cd;
-                        cd4._setF(136314880, (2.0 + Math.random()) * checkedCooldown.baseFps, false);
+                        cd4.setF("switchDecide", (2.0 + Math.random()) * checkedCooldown.baseFps, false);
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        cd5._setF(2132803584, 10.0 * this.cd.baseFps, false);
+                        cd5.setF("switching", 10.0 * this.cd.baseFps, false);
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
-                        cd6._setF(1730150400, 3.0 * this.cd.baseFps, false);
+                        cd6.setF("turbo", 3.0 * this.cd.baseFps, false);
                         this.side *= -1;
                     }
                 }
@@ -408,9 +408,9 @@ class BatDasher extends en.mob.Bat {
         }
         this.charging = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1719664640, 0.3 * this.cd.baseFps, false);
+        cd2.setF("postCharge", 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1730150400);
+        cd3.unset("turbo");
         this.dx *= 0.7;
         this.dy *= 0.7;
     }
@@ -487,21 +487,21 @@ class BatDasher extends en.mob.Bat {
         var oldX: Float = (this.cx + this.xr) * 24.0;
         var oldY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1719664640)) {
+        if (!this.cd.has("postCharge")) {
             if (!this.charging && !super.isUnconscious()) {
-                if (this.affects[23].length <= 0 && this.cd.fastCheck.exists(2128609280) && super.getOldSkill("multiCharge2").isReady()) {
+                if (this.affects[23].length <= 0 && this.cd.has("allowCharge2") && super.getOldSkill("multiCharge2").isReady()) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._unsetK(2128609280);
+                    cd2.unset("allowCharge2");
                     this.stopCharge();
                     super.getOldSkill("multiCharge2").prepare(null);
                 }
             }
             if (!this.charging && !super.isUnconscious()) {
-                if (this.affects[23].length <= 0 && this.cd.fastCheck.exists(2130706432) && super.getOldSkill("multiCharge3").isReady()) {
+                if (this.affects[23].length <= 0 && this.cd.has("allowCharge3") && super.getOldSkill("multiCharge3").isReady()) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._unsetK(2130706432);
+                    cd3.unset("allowCharge3");
                     this.stopCharge();
                     super.getOldSkill("multiCharge3").prepare(null);
                 }
@@ -529,7 +529,7 @@ class BatDasher extends en.mob.Bat {
                 this.dy = Math.sin(this.chargeAng) * s;
             }
         }
-        if (this.cd.fastCheck.exists(1719664640)) {
+        if (this.cd.has("postCharge")) {
             this.dx *= 0.7;
             this.dy *= 0.7;
         }

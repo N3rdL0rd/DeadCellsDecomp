@@ -51,7 +51,7 @@ class Shooter extends en.LevelTrap {
     }
 
     public function trigger(): Void {
-        if (this.cd._hasSetF(662700032, 1.0, false)) {
+        if (this.cd.hasSetF("triggerLock", 1.0, false)) {
             return;
         }
         this.sk.startCooldown(null);

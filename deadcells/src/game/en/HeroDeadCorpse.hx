@@ -92,9 +92,9 @@ class HeroDeadCorpse extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1585446912)) {
-            var r: Float = this.cd._getRatio(1585446912);
-            if (r > 0.1 && !this.cd._hasSetF(1591738368, 1.0, false)) {
+        if (this.cd.has("consummation")) {
+            var r: Float = this.cd._getRatio(this.cd.key("consummation"));
+            if (r > 0.1 && !this.cd.hasSetF("fxConsume", 1.0, false)) {
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
                 this._level.fx.heroCorpseConsume(this.spr.x, this.spr.y, r, this.dir);
@@ -135,12 +135,12 @@ class HeroDeadCorpse extends Entity {
             var cd3: tool.Cooldown = this.cd;
             var frames: Float = (0.03 + Math.random() * 0.03) * cd3.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(1593835520)) {
+            if (cd2.has("dropCell")) {
                 flag2 = true;
             } else {
                 var ffloor: Float = Math.ffloor(frames * 1000.0);
                 ffloor /= 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1593835520);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("dropCell"));
                 if (!(get2 != null && ffloor < get2.frames && false)) {
                     if (ffloor <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -153,7 +153,7 @@ class HeroDeadCorpse extends Entity {
                             get2.frames = ffloor;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1593835520, ffloor);
-                            cd2.fastCheck.set(1593835520, cdInst);
+                            cd2.fastCheck.set(cd2.key("dropCell"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
@@ -209,7 +209,7 @@ class HeroDeadCorpse extends Entity {
             }
             this._level.fx.tailLine(this, 12976128, 1.0, 1.0, null);
         }
-        var flag4: Bool = !this.cd.fastCheck.exists(264241152) && (this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
+        var flag4: Bool = !this.cd.has("fatalFalling") && (this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || (!this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }))));
         var flag5: Bool;
         if (flag4) {
             var value: Float = this.dx + this.bdx;
@@ -230,7 +230,7 @@ class HeroDeadCorpse extends Entity {
         this.consumeFx = new Consume(this.spr, true);
         this.consumeFx.consume(tool.ConsumeDir.Left, 12, 0.8, 1.5);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1585446912, 0.8 * this.cd.baseFps, false);
+        cd2.setF("consummation", 0.8 * this.cd.baseFps, false);
         super.disableAllPhysics();
         super.cancelVelocities();
     }

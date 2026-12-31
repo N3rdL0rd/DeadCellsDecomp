@@ -59,7 +59,7 @@ class Architect extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var value: Float;
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int;
             if (gameHero == null) {
@@ -482,7 +482,7 @@ class Architect extends en.inter.Npc {
         } else {
             flag17 = false;
         }
-        if (flag17 && !this._level.game.hasCinematic() && !this.cd._hasSetF(1015021568, 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetF("cineStarted", 99999.0 * this.cd.baseFps, false)) {
             this.checkForCine(this._level.game.hero);
         }
     }

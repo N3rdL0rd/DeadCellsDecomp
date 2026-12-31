@@ -72,7 +72,7 @@ class AggressiveZombie extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -97,7 +97,7 @@ class AggressiveZombie extends en.Mob {
         super.initSkills();
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !(this.cd.fastCheck.exists(1226833920) || this.cd.fastCheck.exists(-2021654528));
+        atk.canUse = () -> !(this.cd.has("jumping") || this.cd.fastCheck.exists(-2021654528));
         atk.addFrontRect(inf.radius, 2.0, inf.props.x, null, null);
         atk.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -1760,7 +1760,7 @@ class AggressiveZombie extends en.Mob {
         this._level.viewport.shakeS(0.0, 0.6, 0.5);
         this._level.fx.landHeavy((this.cx + this.xr) * 24.0 + this.dir * 85, (this.cy + this.yr) * 24.0, null, null);
         atk3.playHitSfx(null, null);
-        this.cd._setF(1939865600, inf3.lockAiAfter * this.cd.baseFps, false);
+        this.cd.setF("swapLock", inf3.lockAiAfter * this.cd.baseFps, false);
         return;
     };
         atk3.dynOnTouchEntity = (inf) -> {
@@ -2267,7 +2267,7 @@ class AggressiveZombie extends en.Mob {
         if (!this.moveBlocked()) {
             this.get_mvWalk().hJump(this.dir * (cast(inf4.props.distance, Float) + 3.0), 1.2, cast(inf4.props.speed, Float), false);
         }
-        this.cd._setF(1226833920, this.cd.baseFps, false);
+        this.cd.setF("jumping", this.cd.baseFps, false);
         atk4.playReleaseSfx(null, null);
         return;
     };
@@ -2301,7 +2301,7 @@ class AggressiveZombie extends en.Mob {
             }
             @:bypassAccessor this.dir = dir;
             this.cd._setF(-2021654528, cast(inf5.props.duration, Float) * this.cd.baseFps, false);
-            this.aTarget.cd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
+            this.aTarget.cd.setF("suspendAutoAim", 1.5 * this.aTarget.cd.baseFps, false);
             atk5.playReleaseSfx(null, null);
             this.resetQueuedOldSkill();
         }
@@ -2318,7 +2318,7 @@ class AggressiveZombie extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this.stopJumping();
         }
     }
@@ -2346,14 +2346,14 @@ class AggressiveZombie extends en.Mob {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var cd3: tool.Cooldown = this.cd;
             var value: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd3.fastCheck.exists(2111832064)) {
+            if (cd3.has("jumpFx")) {
                 flag2 = true;
             } else {
-                cd3._setF(2111832064, value, false);
+                cd3.setF("jumpFx", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -2459,7 +2459,7 @@ class AggressiveZombie extends en.Mob {
 
     public override function aiLocked(): Bool {
         if (!super.aiLocked()) {
-            if (!this.cd.fastCheck.exists(1226833920)) {
+            if (!this.cd.has("jumping")) {
                 return this.cd.fastCheck.exists(-2021654528);
             }
             return true;
@@ -2486,12 +2486,12 @@ class AggressiveZombie extends en.Mob {
     }
 
     public function stopJumping(): Void {
-        if (!this.cd.fastCheck.exists(1226833920)) {
+        if (!this.cd.has("jumping")) {
             return;
         }
-        this.cd._unsetK(1226833920);
+        this.cd.unset("jumping");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(65011712, (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * cd3.baseFps, false);
+        cd3.setF("land", (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * cd3.baseFps, false);
         super.lockAiS(super.getOldSkillInfos("jump").lockAiAfter);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
@@ -2507,7 +2507,7 @@ class AggressiveZombie extends en.Mob {
                 trap.onTouch(this);
             }
         }
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -2516,7 +2516,7 @@ class AggressiveZombie extends en.Mob {
             lastStablePt.cy = groundY;
             if (super.isUnconscious() || super.moveBlocked()) {
                 var cd3: tool.Cooldown = this.cd;
-                cd3._unsetK(1226833920);
+                cd3.unset("jumping");
             }
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -2760,7 +2760,7 @@ class AggressiveZombie extends en.Mob {
                 var flag2: Bool;
                 if (flag) {
                     var cd4: tool.Cooldown = this.cd;
-                    flag2 = !cd4._hasSetF(1728053248 | (e.__uid & 2097151), 2.0 * this.cd.baseFps, false);
+                    flag2 = !cd4.hasSetF("jumpAtk" + e.__uid, 2.0 * this.cd.baseFps, false);
                 } else {
                     flag2 = false;
                 }
@@ -2806,7 +2806,7 @@ class AggressiveZombie extends en.Mob {
             flag5 = false;
         }
         var flag6: Bool;
-        if (flag5 && this.swapSkill.isReady() && !this.cd.fastCheck.exists(1226833920) && !this.cd.fastCheck.exists(-2021654528) && !this.cd.fastCheck.exists(1939865600)) {
+        if (flag5 && this.swapSkill.isReady() && !this.cd.has("jumping") && !this.cd.fastCheck.exists(-2021654528) && !this.cd.has("swapLock")) {
             var aTarget4: Entity = this.aTarget;
             var value2: Float;
             if (aTarget4 == null) {
@@ -2863,7 +2863,7 @@ class AggressiveZombie extends en.Mob {
                 if (aTarget7 == null) { dir8 = this.dir; } else if ((this.cx + this.xr) * 24.0 > (aTarget7.cx + aTarget7.xr) * 24.0) { dir8 = -1; } else { dir8 = 1; }
                 this.swapSkill.prepare(Std.int(aTargetCx + dir8 * cast(inf.props.distance, Float)));
                 var cd5: tool.Cooldown = this.cd;
-                cd5._setF(1939865600, 1.2 * this.cd.baseFps, false);
+                cd5.setF("swapLock", 1.2 * this.cd.baseFps, false);
             }
         }
     }

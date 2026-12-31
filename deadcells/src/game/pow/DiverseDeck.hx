@@ -47,10 +47,10 @@ class DiverseDeckBase extends PassivePower {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.1 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(146800640)) {
+        if (cd2.has("shine")) {
             flag = true;
         } else {
-            cd2._setF(146800640, value, false);
+            cd2.setF("shine", value, false);
             flag = false;
         }
         if (!flag) {

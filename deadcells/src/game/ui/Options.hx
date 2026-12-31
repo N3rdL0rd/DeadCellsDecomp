@@ -1453,12 +1453,12 @@ class Options extends OptionsBase {
     };
             var tw: OptionWidget;
             tw = super.addToggleWidget(untranslated, text, fn, enable, this.scrollerFlow);
-            if (!this.cd.fastCheck.exists(306184192) && modState.activated) {
+            if (!this.cd.has("firstTimeMod") && modState.activated) {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
             }
         }
         var cd2: Cooldown = this.cd;
-        cd2._setF(306184192, 99999.0 * this.cd.baseFps, true, null);
+        cd2.setF("firstTimeMod", 99999.0 * this.cd.baseFps, true, null);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }
@@ -1686,7 +1686,7 @@ class Options extends OptionsBase {
                 ow.getProperties(text).minWidth = minWidth;
                 ow.interactive.onClick = function(e:hxd.Event):Void { this.onValidate(); };
                 ow.interactive.onOver = function(e:hxd.Event):Void {
-                    if (!this.cd.fastCheck.exists(285212672)) {
+                    if (!this.cd.has("waitingForMapping")) {
                         var indexOf = this.widgets.indexOf(ow, null);
                         this.select(indexOf, false);
                     }
@@ -1836,7 +1836,7 @@ class Options extends OptionsBase {
             this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
             Assets.makeText(Lang.t.get("Chargement...",null), null, true, this.mainFlow);
-            if (!this.cd.fastCheck.exists(310378496)) {
+            if (!this.cd.has("streamRefresh")) {
                 tool.ServerApi.getStreamStatus(this.onStreamStatus);
             }
         } else {
@@ -1983,7 +1983,7 @@ class Options extends OptionsBase {
 
     public function refreshStreamStatus(): Void {
         this.autoRefreshStreamStatus = true;
-        this.cd._setF(310378496, 5.0 * this.cd.baseFps, false, function() {
+        this.cd.setF("streamRefresh", 5.0 * this.cd.baseFps, false, function() {
             if (this.curSection != OptionsSection.S_Stream) {
                 return;
             }
@@ -2036,7 +2036,7 @@ class Options extends OptionsBase {
             o.y = v;
         }
         super.update();
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             if (this.curSection == OptionsSection.S_Credits && this.creditsFlow != null && this.cbmpScroller != null) {
                 if (this.creditsFlow.get_outerHeight() > this.cbmpScroller.height) {
                     var controller2: tool.Controller.ControllerAccess;
@@ -2176,7 +2176,7 @@ class Options extends OptionsBase {
         var selection: HSprite = this.selection;
         var alpha: Float = selection.alpha;
         var value: Float;
-        if (this.cd.fastCheck.exists(285212672)) {
+        if (this.cd.has("waitingForMapping")) {
             value = (0.5 + 0.25 * Math.cos(this.ftime * 0.5) - this.selection.alpha) * 0.2;
         } else {
             var value2: Float = this.ftime * 0.1;

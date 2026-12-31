@@ -15,7 +15,7 @@ class GrenadeSkill extends en.Grenade {
         super.setTacticTier(relevantTierFor);
         this.triggerOnGround = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(369098752, 2.0 * this.cd.baseFps, false);
+        cd2.setF("gTimer", 2.0 * this.cd.baseFps, false);
         this.dmgMul = 1.0 + this.item.getDamageBonus();
     }
 

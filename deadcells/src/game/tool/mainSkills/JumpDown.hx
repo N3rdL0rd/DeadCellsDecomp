@@ -219,7 +219,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     return true;
                 }
             case 1:
-                if (!this.hero.cd.fastCheck.exists(729808896)) {
+                if (!this.hero.cd.has("diveAttackOrJumpDownHeldLock")) {
                     var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     heroController3.getMovementSticks(true);
@@ -237,10 +237,10 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         value2 = 0.0;
                     }
                     if (value2 < 0.0) {
-                        if (!this.hero.cd.fastCheck.exists(731906048)) {
-                            this.hero.cd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
+                        if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
+                            this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(731906048);
+                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
                             var frames: Float;
                             if (get3 == null) {
                                 frames = 0.0;
@@ -252,9 +252,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             }
                         }
                     } else {
-                        if (this.hero.cd.fastCheck.exists(731906048)) {
+                        if (this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             var heroCd: tool.Cooldown = this.hero.cd;
-                            heroCd._unsetK(731906048);
+                            heroCd.unset("diveAttackOrJumpDownHeld");
                         }
                     }
                 }
@@ -262,10 +262,10 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                 var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
                 var isPressed2: Bool = heroController4.isPressed(12);
                 if (isPressed2) {
-                    if (this.hero.cd.fastCheck.exists(725614592)) {
+                    if (this.hero.cd.has("diveAttackOrJumpDownDoubleTap")) {
                         return true;
                     }
-                    this.hero.cd._setF(725614592, 0.25 * this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("diveAttackOrJumpDownDoubleTap", 0.25 * this.hero.cd.baseFps, false);
                 }
             case 3:
                 var heroController5: tool.Controller.ControllerAccess = this.hero.controller;
@@ -281,7 +281,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
 
     public override function canUse(): Bool {
         var flag:Bool;
-        if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.fastCheck.exists(538968064) && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
+        if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.has("jumpLock") && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero:en.Hero = this.hero;
             var flag2:Bool;
             if (hero._level != null) {
@@ -315,7 +315,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             } else {
                 flag2 = false;
             }
-            flag = flag2 || this.hero.cd.fastCheck.exists(734003200);
+            flag = flag2 || this.hero.cd.has("wasOnGround");
         } else {
             flag = false;
         }
@@ -349,9 +349,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
     public override function onStart(): Void {
         super.onStart();
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(729808896, 0.2 * this.hero.cd.baseFps, false);
+        heroCd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._unsetK(734003200);
+        heroCd2.unset("wasOnGround");
         this.jumpDown();
     }
 
@@ -369,7 +369,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1174405120, this.holdNormalJumpLock * this.cd.baseFps, false);
+            cd2.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
         }
         this.hero.dy = -0.1;
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump_down, 0.5, null, null);

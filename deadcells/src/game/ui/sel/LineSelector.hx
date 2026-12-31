@@ -114,7 +114,7 @@ class LineSelector extends Process {
         this.root.addChild(this.descText);
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: Cooldown = this.cd;
-        cd2._setF(25165824, this.cd.baseFps, true, null);
+        cd2.setF("lockControl", this.cd.baseFps, true, null);
         this.onResize();
         var tw3: Tweenie = this.tw;
         tw3.terminate_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, false);
@@ -314,7 +314,7 @@ class LineSelector extends Process {
         if (this.curId < this.getItemNumber() - 1) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller2.isDownDir(13);
-            isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+            isPressedDir = isDownDir && !this.cd.has("moveLock");
         } else {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             isPressedDir = controller5.isPressedDir(13);
@@ -322,17 +322,17 @@ class LineSelector extends Process {
         if (isPressedDir) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId + 1);
-            this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
+            this.cd.setF("lockControl", 0.2 * this.cd.baseFps, true, null);
             var cdRecv1 = this.cd;
             var cdFps1 = this.cd;
-            cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var isPressedDir2: Bool;
         if (this.curId > 0) {
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller6.isDownDir(11);
-            isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+            isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
         } else {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             isPressedDir2 = controller7.isPressedDir(11);
@@ -340,11 +340,11 @@ class LineSelector extends Process {
         if (isPressedDir2) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId - 1);
-            this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
+            this.cd.setF("lockControl", 0.2 * this.cd.baseFps, true, null);
             var cdRecv2 = this.cd;
             var cdFps2 = this.cd;
-            cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-            this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+            cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
         var isDownDir3: Bool = controller8.isDownDir(11);
@@ -383,7 +383,7 @@ class LineSelector extends Process {
 
     public override function update(): Void {
         super.update();
-        if (!this.cd.fastCheck.exists(25165824)) {
+        if (!this.cd.has("lockControl")) {
             this.controlsUpdate();
         }
         var leftArrow: HSprite = this.leftArrow;

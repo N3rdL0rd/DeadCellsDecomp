@@ -237,7 +237,7 @@ class HiddenGroundBlock extends en.Interactive {
         e.dx = value * dirSourceToTarget;
         e.dy = -(0.6 + Math.random() * 0.09999999999999998);
         var eCd: tool.Cooldown = e.cd;
-        eCd._setF(234881024, 99999.0 * e.cd.baseFps, false);
+        eCd.setF("disableHidden", 99999.0 * e.cd.baseFps, false);
         e.minimapTracking();
         var spr: HSprite = this.spr;
         var rtVisualLibrary: SpriteLib = null;
@@ -310,7 +310,7 @@ class HiddenGroundBlock extends en.Interactive {
         }
         if (flag2) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._unsetK(427819008);
+            heroCd.unset("sawSecretRecently");
         }
         if (this.outlineShader != null) {
             this.outlineShader.color.w = 0.0;
@@ -375,7 +375,7 @@ class HiddenGroundBlock extends en.Interactive {
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var back3: HSprite = this.back;
         back3.scaleX = this.spr.scaleX;
-        if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
+        if (this.item != null && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
             var e: tool.Team.TeamIterator;
@@ -433,7 +433,7 @@ class HiddenGroundBlock extends en.Interactive {
             if (flag) {
                 var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
-                heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
+                heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             var value10: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
             this.rune.alpha = 0.4 * int + value10 * int * 0.1;
@@ -476,7 +476,7 @@ class HiddenGroundBlock extends en.Interactive {
                     }
                     value18 = Math.sqrt(value19);
                 }
-                if (value18 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+                if (value18 <= 6.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
                     this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                 }
             }
@@ -497,7 +497,7 @@ class HiddenGroundBlock extends en.Interactive {
             cachedLight.invalidateDebug = true;
             cachedLight.l.shader.decayStart = decayStart;
         }
-        if (!this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("patch", this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
     }

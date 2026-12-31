@@ -3824,7 +3824,7 @@ class OldMobSkill extends OldSkill {
         this.executeOnArea(a);
         if (!this.ignoreGlobalCD) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(329252864, (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            ownerCd.setF("globalSkillCD", (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 
@@ -3891,14 +3891,14 @@ class OldMobSkill extends OldSkill {
         if (this.chargeF > 0.0 && this.interruptOnNoTarget && (cast this.owner : en.Mob).aTarget == null) {
             super.interrupt();
         }
-        if (this.chargeF > 0.0 && !this.allowInAir && !this.owner.cd.fastCheck.exists(39845888)) {
+        if (this.chargeF > 0.0 && !this.allowInAir && !this.owner.cd.has("onGroundRecent")) {
             super.interrupt();
         }
         if (this.chargeF > 0.0 && !this.owner.canUpdate()) {
             super.interrupt();
         }
         super.update();
-        if (super.isReady() && !this.manual && this.owner.canUpdate() && (this.allowInAir || this.owner.cd.fastCheck.exists(39845888)) && !this.owner.cd.fastCheck.exists(715128832) && (cast this.owner : en.Mob).aTarget != null && !(cast this.owner : en.Mob).aTarget.destroyed && (cast this.owner : en.Mob).queuedOldSkill == null && this._canUse() && (!(cast this.owner : en.Mob).hasSkillCharging() || this.canCancelOtherSkills) && (!(cast this.owner : en.Mob).aiLocked() || (cast this.owner : en.Mob).hasSkillCharging() && this.canCancelOtherSkills) && (!this.owner.cd.fastCheck.exists(329252864) || this.ignoreGlobalCD) && !this.owner.isUnconscious()) {
+        if (super.isReady() && !this.manual && this.owner.canUpdate() && (this.allowInAir || this.owner.cd.has("onGroundRecent")) && !this.owner.cd.has("walkBounceJumping") && (cast this.owner : en.Mob).aTarget != null && !(cast this.owner : en.Mob).aTarget.destroyed && (cast this.owner : en.Mob).queuedOldSkill == null && this._canUse() && (!(cast this.owner : en.Mob).hasSkillCharging() || this.canCancelOtherSkills) && (!(cast this.owner : en.Mob).aiLocked() || (cast this.owner : en.Mob).hasSkillCharging() && this.canCancelOtherSkills) && (!this.owner.cd.has("globalSkillCD") || this.ignoreGlobalCD) && !this.owner.isUnconscious()) {
             if (this.owner.affects[23].length <= 0) {
                 if (this.owner.affects[9].length <= 0 && this.getTouchingAreaFor((cast this.owner : en.Mob).aTarget) != null && this._canUseOn((cast this.owner : en.Mob).aTarget) && !this.hasSanctuaryProtection((cast this.owner : en.Mob).aTarget)) {
                     var flag: Bool;
@@ -3936,7 +3936,7 @@ class OldMobSkill extends OldSkill {
                 var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
                 var framesToSec3: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
-                ownerCd2._setF(580911104, (framesToSec3 + 0.2) * ownerCd.baseFps, false);
+                ownerCd2.setF("imminentAtk", (framesToSec3 + 0.2) * ownerCd.baseFps, false);
             }
             var value: Float;
             if (this.chargeF <= 0.01) {

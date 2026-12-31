@@ -22,7 +22,7 @@ class DookuGroundPillar extends Entity {
         super.disableAllPhysics();
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1633681408, delay * this.cd.baseFps, false);
+        cd2.setF("init", delay * this.cd.baseFps, false);
         this.previewFx = this._level.fx.playDookuAnim(dooku.sbDookuFxAdd, "verticaleflameLoad/verticalflameLoad", cx * 24, cy * 24 + 288, 1, true, 16, null, null);
     }
 

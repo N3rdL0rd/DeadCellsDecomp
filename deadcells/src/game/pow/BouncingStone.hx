@@ -87,6 +87,6 @@ class BouncingStone extends Power {
             var item7: tool.InventItem = this.item;
             itemData3 = (cast item7.getItemData());
         }
-        bCd2._setF(1035993088, super.getModifiedDuration(cast(itemData3.props.duration, Float)) * bCd3.baseFps, false);
+        bCd2.setF("kill", super.getModifiedDuration(cast(itemData3.props.duration, Float)) * bCd3.baseFps, false);
     }
 }

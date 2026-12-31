@@ -181,11 +181,11 @@ class EndCollectorPostSmashKS extends GameCinematic {
             var cd2: Cooldown = this.cd;
             var value: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(851443712)) {
+            if (cd2.has("smash")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setF(851443712, value, true, null);
+                cd2.setF("smash", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

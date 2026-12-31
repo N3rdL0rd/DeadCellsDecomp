@@ -33,7 +33,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         var animData: spine.SkeletonData = json.readSkeletonData(handle);
         this.anim = new spine.SpineAnimation(animData, null, dooku.spr);
         this.anim.state.listeners.push(this);
-        if (this.dooku.cd == null || !this.dooku.cd.fastCheck.exists(1629487104)) {
+        if (this.dooku.cd == null || !this.dooku.cd.has("dead")) {
             this.anim.state.setAnimationByName(0, "idle", true);
         }
         this.anim.set_visible(true);
@@ -51,7 +51,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
 
     public function update(): Void {
         this.anim.advanceTime(this.dooku._level.tmod / 60.0);
-        if (this.dooku.cd.fastCheck.exists(1631584256)) {
+        if (this.dooku.cd.has("lerpingGlowColor")) {
             var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glowShader.getGlowData(0);
             var glowDataInner: Int = glowData.inner;
             var targetInnerColor: Int = this.targetInnerColor;
@@ -84,7 +84,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.colorLerpSpeed = 3.0;
         this.glowPower = 1.0;
         var dookuCd: tool.Cooldown = this.dooku.cd;
-        dookuCd._setF(1631584256, 3.0 * this.dooku.cd.baseFps, false);
+        dookuCd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function lerpGlowColorTo(innerColor: Int, outerColor: Int, lerpSpeed: Float = 3.0, power: Float = 2.0): Void {
@@ -93,7 +93,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.colorLerpSpeed = lerpSpeed;
         this.glowPower = power;
         var dookuCd: tool.Cooldown = this.dooku.cd;
-        dookuCd._setF(1631584256, 3.0 * this.dooku.cd.baseFps, false);
+        dookuCd.setF("lerpingGlowColor", 3.0 * this.dooku.cd.baseFps, false);
     }
 
     public function getSpecificBone(name: String): spine.Bone {

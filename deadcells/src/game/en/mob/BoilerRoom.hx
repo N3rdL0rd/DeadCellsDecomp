@@ -4683,7 +4683,7 @@ class BoilerRoom extends en.Mob {
             for (i in 0...(this.tentacleCount)) {
                 tentacle = this.tentacles[i];
                 pt = tentacle.anchoredPoint;
-                if (!tentacle.cd.fastCheck.exists(945815552) && !tentacle.cd.fastCheck.exists(148897792) || (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) > 28224.0) {
+                if (!tentacle.cd.has("movingCD") && !tentacle.cd.has("fixedCD") || (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) > 28224.0) {
                     tentacle.moveTo = super.chooseAnchoredPoint(5, null, offset);
                     if (tentacle.moveTo.y < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
                         tentacle.setMode(en.mob.PawMode.Ceiling);
@@ -4693,7 +4693,7 @@ class BoilerRoom extends en.Mob {
                     tentacle.moveFrom = tentacle.anchoredPoint;
                     tentacle.state = en.mob.PawState.Moving;
                     tentacleCd = tentacle.cd;
-                    tentacleCd._setF(945815552, tentacle.moveCD / cast(runFactor, Float) * tentacle.cd.baseFps, false);
+                    tentacleCd.setF("movingCD", tentacle.moveCD / cast(runFactor, Float) * tentacle.cd.baseFps, false);
                     this._level.lAudio.playEventAt(this.moveSounds[Std.random(this.moveSounds.length)], pt.x, pt.y, 0.33, null, null);
                 }
             }

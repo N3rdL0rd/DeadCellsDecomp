@@ -55,7 +55,7 @@ class BossCell extends en.Loot {
         var dy2: Float = this.dy;
         this.dy = -(dy2 < 0.0 ? -dy2 : dy2) * 0.7;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(631242752, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("startAutopick", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -463,7 +463,7 @@ class BossCell extends en.Loot {
         var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         cRoot3.scaleX = scaleX;
         cRoot3.scaleY = scaleX;
-        if (this.cd.fastCheck.exists(413138944)) {
+        if (this.cd.has("shake")) {
             var cRoot4: h2d.Layers = this.c.root;
             var x: Float = cRoot4.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             cRoot4.x = x;
@@ -475,7 +475,7 @@ class BossCell extends en.Loot {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(631242752) && !pr.Game.ME.hasCinematic() && !this.cd._hasSetF(633339904, 99999.0 * this.cd.baseFps, false)) {
+        if (this.cd.has("startAutopick") && !pr.Game.ME.hasCinematic() && !this.cd.hasSetF("autopickStarted", 99999.0 * this.cd.baseFps, false)) {
             var gc: GameCinematic = new GameCinematic();
             var hero: en.Hero = pr.Game.ME.hero;
             var gcCd: Cooldown = gc.cd;
@@ -492,7 +492,7 @@ class BossCell extends en.Loot {
                         gcCd.fastCheck.remove(getCdObject.k);
                     }
                 } else {
-                    gcCd.fastCheck.set(213909504, true);
+                    gcCd.fastCheck.set(libs.Cooldown.getKey("noFailSafe"), true);
                     if (getCdObject != null) {
                         getCdObject.frames = frames2;
                     } else {
@@ -518,7 +518,7 @@ class BossCell extends en.Loot {
             });
         }
         var flag: Bool;
-        if (this.dx + this.bdx == 0.0 && this.dy + this.bdy == 0.0 && !this.cd.fastCheck.exists(465567744)) {
+        if (this.dx + this.bdx == 0.0 && this.dy + this.bdy == 0.0 && !this.cd.has("unstuck")) {
             if (!(((this._level == null ? null : this._level.map)).hasColl(this.cx, this.cy))) {
                 var flag2: Bool;
                 if (this._level != null && (this._level == null ? null : this._level.map) != null) {
@@ -548,7 +548,7 @@ class BossCell extends en.Loot {
             flag = false;
         }
         if (flag) {
-            this.cd._setF(465567744, 3.0 * this.cd.baseFps, false);
+            this.cd.setF("unstuck", 3.0 * this.cd.baseFps, false);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
                 var hasColl: Bool;

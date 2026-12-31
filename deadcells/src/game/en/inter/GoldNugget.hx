@@ -315,7 +315,7 @@ class GoldNugget extends en.Interactive {
             value4 = Math.cos(off + me2.ftime * 0.061);
             s.y = value3 + value4 * 3.0;
             var exists: Bool;
-            exists = this.cd.fastCheck.exists(868220928 | (i & 2097151));
+            exists = this.cd.has("oreShine" + i);
             if (!exists) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

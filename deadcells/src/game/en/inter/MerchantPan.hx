@@ -38,7 +38,7 @@ class MerchantPan extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this._level.game.hero.hasBlueprint(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasUnlockedItem(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasRevealedItem(en.inter.MerchantPan.k)) {
-            if (!this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("shine", 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.blueprintShine((this.cx + this.xr) * 24.0 - Math.round(3.5999999999999996), (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16740352);
             }
         } else {

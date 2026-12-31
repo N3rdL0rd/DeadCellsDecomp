@@ -90,7 +90,7 @@ class SmallSoul extends Entity {
         if (this.targetX == null || this.targetY == null) {
             return;
         }
-        if (!this.cd.fastCheck.exists(1438646272)) {
+        if (!this.cd.has("naturalEase")) {
             var value: Float = (this.cx + this.xr) * 24.0;
             var x: Float = value + (cast(this.targetX, Float) - value) * 0.3;
             var value2: Float = (this.cy + this.yr) * 24.0;
@@ -119,7 +119,7 @@ class SmallSoul extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.visible && this.spr != null && this.spr.visible && !this.cd._hasSetF(1902116864, 0.15 * this.cd.baseFps, false)) {
+        if (this.visible && this.spr != null && this.spr.visible && !this.cd.hasSetF("fxTorchSoulTick", 0.15 * this.cd.baseFps, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

@@ -473,8 +473,8 @@ class ScoringDoor extends en.Interactive {
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;
-                    get2 = by.cd.fastCheck.get(226492416);
-                    byCd._setF(226492416, (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    byCd.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }

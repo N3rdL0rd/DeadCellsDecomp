@@ -1086,11 +1086,11 @@ class BeholderTtcl extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !e.cd.fastCheck.exists(591396864)) {
+        if (flag && !e.cd.has("recentContact")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(591396864, 0.3 * e.cd.baseFps, false);
+            eCd.setF("recentContact", 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
             var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
             var value17: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
@@ -1099,14 +1099,14 @@ class BeholderTtcl extends en.Mob {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(2078277632, 0.2 * this.cd.baseFps, false);
+                cd2.setF("endSweeping", 0.2 * this.cd.baseFps, false);
             }
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
+        if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296) && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
             var bldr3: en.mob.boss.Beholder = this.bldr;
             var bldr2: en.mob.boss.Beholder = this.bldr;
             this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);

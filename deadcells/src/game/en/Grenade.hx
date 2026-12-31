@@ -53,14 +53,14 @@ class Grenade extends Entity {
         super.set_targetable(false);
         super.set_team(this.parent._team);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(364904448, 0.06 * this.cd.baseFps, false);
+        cd2.setF("tailLock", 0.06 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(367001600, 1.8 * this.cd.baseFps, false);
+        cd3.setF("recentlyThrown", 1.8 * this.cd.baseFps, false);
         if (this.parent.affects[24].length > 0) {
             super.setAffectS(24, this.parent.getHighestAffectDurationS(24));
         }
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(369098752, cast(timerS, Float) * this.cd.baseFps, false);
+        cd4.setF("gTimer", cast(timerS, Float) * this.cd.baseFps, false);
         this.ignoreSlopes = true;
     }
 
@@ -444,9 +444,9 @@ if (t <= 0.0) {
         }
         this.dx *= this.bounceX * this.bounceX * this.bounceX;
         this.onGroundBounce();
-        if (this.triggerOnGround && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (this.triggerOnGround && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Rows.AffixRow;
@@ -564,9 +564,9 @@ if (t <= 0.0) {
         var rtCaptured:en.Grenade = this;
         this.dx = -this.dx * this.bounceX;
         this.onWallBounce();
-        if (this.triggerOnWall && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (this.triggerOnWall && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Rows.AffixRow;
@@ -683,9 +683,9 @@ if (t <= 0.0) {
     public override function onTouch(e: Entity): Void {
         var rtCaptured:en.Grenade = this;
         super.onTouch(e);
-        if (this.canTrigger() && this.collisionMode != CollisionMode.None && this.triggerOnTouchOpponent && this.canTouch(e) && Std.is(e, en.Mob) && e._targetable && (super.isOpponent(e) || this.parent != null && this.parent.isOpponent(e)) && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (this.canTrigger() && this.collisionMode != CollisionMode.None && this.triggerOnTouchOpponent && this.canTouch(e) && Std.is(e, en.Mob) && e._targetable && (super.isOpponent(e) || this.parent != null && this.parent.isOpponent(e)) && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Rows.AffixRow;
@@ -805,7 +805,7 @@ if (t <= 0.0) {
     }
 
     public function isAboutToExplode(): Bool {
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(369098752);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("gTimer"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         return frames / this.cd.baseFps <= 0.7;
     }
@@ -997,7 +997,7 @@ if (t <= 0.0) {
             }
         }
         var hasColl: Bool;
-        if (!this.cd.fastCheck.exists(367001600) && !this.useFakePhysics) {
+        if (!this.cd.has("recentlyThrown") && !this.useFakePhysics) {
             var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
@@ -1011,7 +1011,7 @@ if (t <= 0.0) {
         this.onFixedUpdate();
         var flag2: Bool;
         if (this.isAboutToExplode()) {
-            flag2 = !this.cd._hasSetF(975175680, 0.1 * this.cd.baseFps, false);
+            flag2 = !this.cd.hasSetF("warn", 0.1 * this.cd.baseFps, false);
         } else {
             flag2 = false;
         }
@@ -1020,15 +1020,15 @@ if (t <= 0.0) {
         }
         var flag3: Bool;
         if (this.isAboutToExplode()) {
-            flag3 = !this.cd._hasSetF(977272832, 99999.0 * this.cd.baseFps, false);
+            flag3 = !this.cd.hasSetF("aboutOnce", 99999.0 * this.cd.baseFps, false);
         } else {
             flag3 = false;
         }
         if (flag3) {
             this.onAboutToExplode();
         }
-        if (this.canTrigger() && !this.cd.fastCheck.exists(369098752) && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
-            this.cd._setF(973078528, 99999.0 * this.cd.baseFps, false);
+        if (this.canTrigger() && !this.cd.has("gTimer") && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
+            this.cd.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             var self = this;
             if (super.hasReceivedAffix("OilDeploy")) {
@@ -1125,7 +1125,7 @@ if (t <= 0.0) {
             }
             super.destroy();
         }
-        if ((this.color != null : Bool) && !this.cd.fastCheck.exists(364904448)) {
+        if ((this.color != null : Bool) && !this.cd.has("tailLock")) {
             this._level.fx.tailLine(this, cast(this.color, Int), 0.8, 1.0, cast 1, this.offTailX, this.offTailY);
         }
     }

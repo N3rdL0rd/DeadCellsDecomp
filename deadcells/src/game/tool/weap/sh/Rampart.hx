@@ -18,11 +18,11 @@ class Rampart extends tool.weap.BaseShield {
             var d: Null<Float> = item2.getItemData().props.duration;
             this.owner.setAffectS(28, cast(d, Float));
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1497366528, cast(d, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("rampartBubble", cast(d, Float) * this.owner.cd.baseFps, false);
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var item3: tool.InventItem = this.item;
-            ownerCd2._setF(1499463680, (cast(d, Float) - cast(item3.getItemData().props.duration2, Float)) * ownerCd3.baseFps, false);
+            ownerCd2.setF("beforeWarnEndRampartBubble", (cast(d, Float) - cast(item3.getItemData().props.duration2, Float)) * ownerCd3.baseFps, false);
             this.owner.bdx = 0.0;
             this.owner.dx = 0.0;
         }
@@ -34,7 +34,7 @@ class Rampart extends tool.weap.BaseShield {
             return;
         }
         if (a.isBlocked()) {
-            if (this.owner.affects[28].length > 0 && this.owner.cd.fastCheck.exists(1497366528)) {
+            if (this.owner.affects[28].length > 0 && this.owner.cd.has("rampartBubble")) {
                 var flag: Bool;
                 if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
                     flag = false;
@@ -64,23 +64,23 @@ class Rampart extends tool.weap.BaseShield {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var item: tool.InventItem = this.item;
-            ownerCd._setF(1501560832, cast(item.getItemData().props.duration2, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("warnEndRampartBubble", cast(item.getItemData().props.duration2, Float) * ownerCd2.baseFps, false);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var flag: Bool;
-        if (this.owner.cd.fastCheck.exists(1501560832)) {
+        if (this.owner.cd.has("warnEndRampartBubble")) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var ownerCd: tool.Cooldown = this.owner.cd;
             var item2: tool.InventItem = this.item;
             var value: Float = cast(item2.getItemData().props.tick, Float) * ownerCd.baseFps;
             var flag2: Bool;
-            if (ownerCd2.fastCheck.exists(1503657984)) {
+            if (ownerCd2.has("warnEndRampartBubbleTick")) {
                 flag2 = true;
             } else {
-                ownerCd2._setF(1503657984, value, false);
+                ownerCd2.setF("warnEndRampartBubbleTick", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -88,7 +88,7 @@ class Rampart extends tool.weap.BaseShield {
             flag = false;
         }
         if (flag) {
-            var get3: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1501560832);
+            var get3: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("warnEndRampartBubble"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             var value2: Float = frames / this.owner.cd.baseFps;
             var item3: tool.InventItem = this.item;

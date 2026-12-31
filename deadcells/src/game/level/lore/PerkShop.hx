@@ -82,7 +82,7 @@ class PerkShop extends LoreManager {
 
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
-        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("smoke", 0.06 * this.cd.baseFps, false)) {
             switch (this.size) {
                 case 0:
                     this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random() * 1.5), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
@@ -92,7 +92,7 @@ class PerkShop extends LoreManager {
                     this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 65.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
             }
         }
-        if (!this.cd._hasSetF(#if deadcells_windows 843055104 #else 849346560 #end, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("flies", 0.03 * this.cd.baseFps, false)) {
             switch (this.size) {
                 case 0:
                     this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random()), null, null);

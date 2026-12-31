@@ -160,7 +160,7 @@ class DoomBringer extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     }, false, null);
@@ -259,7 +259,7 @@ class DoomBringer extends en.Mob {
         var stunSkill: tool.skill.Skill = super.getSkill("stun");
         stunSkill.executeSignal.add(function(r: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(708837376, 0.25 * this.cd.baseFps, false);
+        arg0Cd.setF("soundWaveFx", 0.25 * this.cd.baseFps, false);
         this.stunAtkSpeech();
     }, null, null, null);
     }
@@ -374,7 +374,7 @@ class DoomBringer extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!super.hasSkillCharging() && !this.cd._hasSetS(706740224, (4.0 + Math.random() * 2.0), false)) {
+        if (!super.hasSkillCharging() && !this.cd.hasSetS("speak", (4.0 + Math.random() * 2.0), false)) {
             var rndSaying: Int = Std.random(3);
             var saying: String;
             switch (rndSaying) {
@@ -385,9 +385,9 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd2: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;
-                            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                            cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                            cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -399,9 +399,9 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd5: tool.Cooldown = this.cd;
-                            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                             var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                            cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                            cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -413,9 +413,9 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd6: tool.Cooldown = this.cd;
                             var cd7: tool.Cooldown = this.cd;
-                            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                             var frames3: Float = (get6 == null ? 0.0 : get6.frames);
-                            cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                            cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -429,7 +429,7 @@ class DoomBringer extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(708837376) && !this.cd._hasSetF(710934528, 0.08 * this.cd.baseFps, false)) {
+        if (this.cd.has("soundWaveFx") && !this.cd.hasSetF("soundWaveFxUpdate", 0.08 * this.cd.baseFps, false)) {
             this._level.fx.doomBringerSoundWave((this.cx + this.xr) * 24.0 + 19 * this.dir, (this.cy + this.yr) * 24.0 - 11.0);
         }
     }
@@ -447,9 +447,9 @@ class DoomBringer extends en.Mob {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -464,9 +464,9 @@ class DoomBringer extends en.Mob {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -481,15 +481,15 @@ class DoomBringer extends en.Mob {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
         }
-        this.cd._setS(706740224, (4.0 + Math.random() * 2.0), false);
+        this.cd.setS("speak", (4.0 + Math.random() * 2.0), false);
     }
 
     public function stunAtkSpeech(): Void {
@@ -505,9 +505,9 @@ class DoomBringer extends en.Mob {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -522,9 +522,9 @@ class DoomBringer extends en.Mob {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -539,15 +539,15 @@ class DoomBringer extends en.Mob {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
         }
-        this.cd._setS(706740224, (4.0 + Math.random() * 2.0), false);
+        this.cd.setS("speak", (4.0 + Math.random() * 2.0), false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

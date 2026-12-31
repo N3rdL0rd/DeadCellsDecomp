@@ -43,7 +43,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
             this.servanteSurvival.setAffectS(25, 99999.0);
             this.servanteSurvival.setAffectS(5, 99999.0);
             this.servanteSurvival.didIntroduce = true;
-            this.servanteSurvival.cd._setF(1042284544, 99999.0 * this.servanteSurvival.cd.baseFps, false);
+            this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
             this.servanteSurvival.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
             this.servanteSurvival.lookAt(hero);
             var servanteSurvival5: en.mob.AmazonSurvival = this.servanteSurvival;
@@ -51,9 +51,9 @@ class StartAmazonTacticBossFight extends GameCinematic {
             pr.Game.ME.curLevel.fx.smokeBomb((servanteSurvival5.cx + servanteSurvival5.xr) * 24.0, (servanteSurvival2.cy + servanteSurvival2.yr) * 24.0 - servanteSurvival2.hei * 0.5, 72.0, 16777215, null, null);
             this.servanteSurvival.interruptSkills();
             this.servanteSurvival.cleanDOT();
-            this.servanteSurvival.cd._unsetK(1048576000);
-            this.servanteSurvival.cd._unsetK(1044381696);
-            this.servanteSurvival.cd._unsetK(1046478848);
+            this.servanteSurvival.cd.unset("noChaseTpAway");
+            this.servanteSurvival.cd.unset("tpAway");
+            this.servanteSurvival.cd.unset("tpAwayFromHero");
             this.manager.inFightAmazon = 0;
         }
         servante.setAffectS(27, 99999.0);
@@ -64,9 +64,9 @@ class StartAmazonTacticBossFight extends GameCinematic {
         pr.Game.ME.curLevel.fx.smokeBomb((servante.cx + servante.xr) * 24.0, (servante.cy + servante.yr) * 24.0 - servante.hei * 0.5, 72.0, 16777215, null, null);
         servante.interruptSkills();
         servante.cleanDOT();
-        servante.cd._unsetK(1048576000);
-        servante.cd._unsetK(1044381696);
-        servante.cd._unsetK(1046478848);
+        servante.cd.unset("noChaseTpAway");
+        servante.cd.unset("tpAway");
+        servante.cd.unset("tpAwayFromHero");
         servante.didIntroduce = true;
         var dir: Int = ((hero == null ? servante.dir : ((servante.cx + servante.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
         if (servante.onDirChange != null && servante.dir != dir) {
@@ -173,8 +173,8 @@ class StartAmazonTacticBossFight extends GameCinematic {
         var cdInst: tool.Cooldown.ToolCdInst;
         var servanteCd: tool.Cooldown = servante.cd;
         var frames: Float = 99999.0 * servante.cd.baseFps;
-        if (!servanteCd.fastCheck.exists(511705088)) {
-            servanteCd._setF(511705088, frames, false);
+        if (!servanteCd.has("forceTelejump")) {
+            servanteCd.setF("forceTelejump", frames, false);
         }
     }, 0, null);
         } else {
@@ -262,10 +262,10 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.removeAllAffects(5);
     }, 0, null);
             this.cm.__add(function() {
-        servante.cd._unsetK(511705088);
+        servante.cd.unset("forceTelejump");
     }, 0, null);
             this.cm.__add(function() {
-        servante.cd._unsetK(1054867456);
+        servante.cd.unset("tickAmazonSwitchdeactivated");
     }, 0, null);
             this.cm.__add(function(): Void {
         servante.setDotsResistance(false);
@@ -274,13 +274,13 @@ class StartAmazonTacticBossFight extends GameCinematic {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cdRecv: tool.Cooldown = servante.cd;
         var cdFps: tool.Cooldown = servante.cd;
-        cdRecv._setF(1050673152, (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
+        cdRecv.setF("tickAmazonSwitch", (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
         }, 0, null);
             this.cm.__add(function(): Void {
         servante.tpAwayFromHeroBool = false;
     }, 0, null);
             this.cm.__add(function() {
-        servante.cd._unsetK(1042284544);
+        servante.cd.unset("deactivated");
     }, 0, null);
             this.cm.__add(function(): Void {
         servante.hasFight = true;
@@ -317,10 +317,10 @@ class StartAmazonTacticBossFight extends GameCinematic {
             if (servante != null && servante.life > 0 && !servante.destroyed) {
                 this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.servanteSurvival.cd._setF(1042284544, 99999.0 * this.servanteSurvival.cd.baseFps, false);
+        this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
     }, 0, null);
                 this.cm.__add(function() {
-        this.servanteSurvival.cd._unsetK(1050673152);
+        this.servanteSurvival.cd.unset("tickAmazonSwitch");
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.servanteSurvival.tpAwayFromHero(0.3, true, false);

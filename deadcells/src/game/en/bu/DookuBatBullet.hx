@@ -157,7 +157,7 @@ class DookuBatBullet extends en.Bullet {
         if (!this.activated) {
             return;
         }
-        if (e.cd._hasSetF(1663041536, 0.05 * e.cd.baseFps, false)) {
+        if (e.cd.hasSetF("dBatVolleyTouched", 0.05 * e.cd.baseFps, false)) {
             return;
         }
         super.onTouchValidTarget(e);

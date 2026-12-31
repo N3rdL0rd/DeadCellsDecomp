@@ -66,7 +66,7 @@ class Zombie extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -124,7 +124,7 @@ class Zombie extends en.Mob {
             this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 3.0), 1.2, 2.5, false);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, this.cd.baseFps, false);
+        cd2.setF("jumping", this.cd.baseFps, false);
         atk2.playReleaseSfx(null, null);
         return;
     };
@@ -139,18 +139,18 @@ class Zombie extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(65011712);
+            cd2.unset("jumping");
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
         if (this.cd.fastCheck.exists(-2015363072)) {
             var cd3: tool.Cooldown = this.cd;
             cd3._unsetK(-2015363072);
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(65011712);
+            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
             var frames2: Float = (get5 == null ? 0.0 : get5.frames);
             super.lockAiS(frames2 / this.cd.baseFps + 0.5);
         }
@@ -158,7 +158,7 @@ class Zombie extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var lastStablePt: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -169,7 +169,7 @@ class Zombie extends en.Mob {
             if (super.isUnconscious() || super.moveBlocked()) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1226833920);
+                cd2.unset("jumping");
             }
             this.applyJumpHit();
         }
@@ -443,14 +443,14 @@ class Zombie extends en.Mob {
                         if (Std.is(e, en.Hero)) {
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
-                            cd3._unsetK(1226833920);
+                            cd3.unset("jumping");
                         }
                         e.bump(this.dir * 0.6, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
-                            cd4._unsetK(1226833920);
+                            cd4.unset("jumping");
                             super.get_mvWalk().cancelJump();
                             e.bump(this.dir * 0.03, 0.0, null);
                         }

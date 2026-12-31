@@ -55,7 +55,7 @@ class MariaRoom extends LoreManager {
             for (catEntity in (cast this.level.entitiesByClass.get(39194) : Array<en.mob.S_Cat>)) {
                 var catEntityCd: tool.Cooldown;
                 catEntityCd = catEntity.cd;
-                catEntityCd._setF(490733568, 0.5 * catEntity.cd.baseFps, false);
+                catEntityCd.setF("tpToHero", 0.5 * catEntity.cd.baseFps, false);
                 catEntity.mariaCineEnd();
             }
         }

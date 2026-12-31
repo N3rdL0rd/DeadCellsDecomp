@@ -40,9 +40,9 @@ class Gem extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd1: tool.Cooldown = this.cd;
-        cd1._setF(371195904, Math.random() * 0.25 * cd1.baseFps, false);
+        cd1.setF("pickLock", Math.random() * 0.25 * cd1.baseFps, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(455081984, (1.0 + Math.random()) * cd2.baseFps, false);
+        cd2.setF("moneyShine", (1.0 + Math.random()) * cd2.baseFps, false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.canBePickedByEntity = true;
@@ -61,9 +61,9 @@ class Gem extends en.Loot {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd.fastCheck.exists(455081984) && !this._level.game.hasCinematic()) {
+        if (!this.cd.has("moneyShine") && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setF("moneyShine", (0.7 + Math.random() * 0.5) * cd2.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }
@@ -89,9 +89,9 @@ class Gem extends en.Loot {
     public override function pickUpFeedBack(isHero: Bool = true): Void {
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        if (isHero && !this._level.cd.fastCheck.exists(134217728)) {
+        if (isHero && !this._level.cd.has("pickMonySound")) {
             var cd2: Cooldown = this._level.cd;
-            cd2._setF(134217728, 0.05 * this._level.cd.baseFps, true, null);
+            cd2.setF("pickMonySound", 0.05 * this._level.cd.baseFps, true, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.gold_1, null, null, null);
         }
     }

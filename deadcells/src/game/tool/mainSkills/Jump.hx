@@ -28,7 +28,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
 
     public override function canUse(): Bool {
         var flag:Bool;
-        if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.fastCheck.exists(538968064) && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
+        if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.has("jumpLock") && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero2:en.Hero = this.hero;
             if (hero2._level != null) {
                 var levelMap:LevelMap = (hero2._level == null ? null : hero2._level.map);
@@ -64,7 +64,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         } else {
             return false;
         }
-        if (!flag && !this.hero.cd.fastCheck.exists(734003200)) {
+        if (!flag && !this.hero.cd.has("wasOnGround")) {
             var hero3:en.Hero = this.hero;
             return hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab;
         }
@@ -163,7 +163,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         } else {
             if (this.hero.affects[14].length <= 0) {
                 heroCd = this.hero.cd;
-                heroCd._unsetK(734003200);
+                heroCd.unset("wasOnGround");
                 this.normalJump();
             } else {
                 super.cancel();
@@ -181,7 +181,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1174405120, this.holdNormalJumpLock * this.cd.baseFps, false);
+            cd2.setF("holdJumpLock", this.holdNormalJumpLock * this.cd.baseFps, false);
         }
     }
 

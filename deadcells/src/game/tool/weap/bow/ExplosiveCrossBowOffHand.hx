@@ -57,7 +57,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
                 if (atk.isSuccess()) {
                     var e1Cd: tool.Cooldown;
                     e1Cd = e2.cd;
-                    e1Cd._setF(1528823808, 0.1 * e2.cd.baseFps, false);
+                    e1Cd.setF("explosiveXboxMeleeHit", 0.1 * e2.cd.baseFps, false);
                     var value6: Float;
                     value6 = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
                     e2.bump(value6, -0.15, null);
@@ -90,7 +90,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
             var e2: Entity;
             e2 = e.next();
             var flag: Bool = e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && Math.sqrt(((e2.cx + e2.xr) - (cx + 0.5)) * ((e2.cx + e2.xr) - (cx + 0.5)) + ((e2.cy + e2.yr - 0.020833333333333332 * e2.hei) - (cy + 0.5)) * ((e2.cy + e2.yr - 0.020833333333333332 * e2.hei) - (cy + 0.5))) <= cast(super.get_curSkillInf().props.range, Float);
-            if (flag && e2.sightCheckCase(cx, cy, false, null) && !e2.cd.fastCheck.exists(1528823808)) {
+            if (flag && e2.sightCheckCase(cx, cy, false, null) && !e2.cd.has("explosiveXboxMeleeHit")) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 a.addTag(14);
                 tool.atk.AttackUtils.hit(a, e2);

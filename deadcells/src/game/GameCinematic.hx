@@ -82,7 +82,7 @@ class GameCinematic extends Process {
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
         this.onResize();
         var cd2: Cooldown = this.cd;
-        cd2._setF(37748736, 0.4 * this.cd.baseFps, true, null);
+        cd2.setF("skipBlock", 0.4 * this.cd.baseFps, true, null);
     }
 
     public function closeAllSays(): Void {
@@ -340,7 +340,7 @@ class GameCinematic extends Process {
                 return;
             }
             if (walking) {
-                e.cd._setF(222298112, 3.0, false);
+                e.cd.setF("walking", 3.0, false);
             }
             e.dx = e.dir * spd * (0.85 + 0.15 * Math.sin(pr.Game.ME.ftime * 0.25));
         }, function(p: Process): Void {
@@ -464,7 +464,7 @@ class GameCinematic extends Process {
                 }
             } else {
                 var isPressed4: Bool;
-                if (!this.cd.fastCheck.exists(37748736)) {
+                if (!this.cd.has("skipBlock")) {
                     var controller6: tool.Controller.ControllerAccess = pr.Game.ME.controller;
                     var isPressed5: Bool = controller6.isPressed(14);
                     if (!isPressed5) {
@@ -499,7 +499,7 @@ class GameCinematic extends Process {
                                     cd2.fastCheck.remove(getCdObject.k);
                                 }
                             } else {
-                                cd2.fastCheck.set(37748736, true);
+                                cd2.fastCheck.set(libs.Cooldown.getKey("skipBlock"), true);
                                 if (getCdObject != null) {
                                     getCdObject.frames = frames;
                                 } else {
@@ -529,7 +529,7 @@ class GameCinematic extends Process {
                         }
                         if (flag) {
                             var value: Float;
-                            pr.Game.ME.hero.cd._setF(538968064, 0.1 * pr.Game.ME.hero.cd.baseFps, false);
+                            pr.Game.ME.hero.cd.setF("jumpLock", 0.1 * pr.Game.ME.hero.cd.baseFps, false);
                         }
                         this.cm.signal("next");
                     }

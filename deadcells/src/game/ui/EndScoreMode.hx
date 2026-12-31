@@ -375,7 +375,7 @@ class EndScoreMode extends Process {
             return;
         } else {
             this.cm.update(this.tmod);
-            if (!this.controller.isInputLocked() && !this.cd.fastCheck.exists(645922816)) {
+            if (!this.controller.isInputLocked() && !this.cd.has("lockCtrl")) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
                 var isPressed: Bool;
@@ -424,7 +424,7 @@ class EndScoreMode extends Process {
                     } else {
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(645922816, 0.5 * this.cd.baseFps, true, null);
+                        cd2.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                         this.cm.skip();
                     }
                 } else {
@@ -475,7 +475,7 @@ class EndScoreMode extends Process {
                         } else {
                             var cd3: Cooldown;
                             cd3 = this.cd;
-                            cd3._setF(645922816, 0.5 * this.cd.baseFps, true, null);
+                            cd3.setF("lockCtrl", 0.5 * this.cd.baseFps, true, null);
                             this.cm.skip();
                         }
                     }

@@ -174,7 +174,7 @@ class PirateChief extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -264,25 +264,25 @@ class PirateChief extends en.Mob {
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
         super.onAffectChange(x, isActive);
-        if (x == 133 && this.cd.fastCheck.exists(1923088384)) {
+        if (x == 133 && this.cd.has("slashHit")) {
             if (isActive) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(1923088384);
+                get2 = this.cd.fastCheck.get(this.cd.key("slashHit"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd3._setF(1923088384, frames / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
+                cd3.setF("slashHit", frames / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
                 var get4: tool.Cooldown.ToolCdInst;
-                get4 = this.cd.fastCheck.get(1923088384);
+                get4 = this.cd.fastCheck.get(this.cd.key("slashHit"));
                 var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                cd4._setF(1923088384, frames2 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
+                cd4.setF("slashHit", frames2 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
         }
     }
@@ -355,7 +355,7 @@ class PirateChief extends en.Mob {
             this.bombAtk.dynOnChargeStart = function() {
             var arg0Cd: tool.Cooldown = this.cd;
             var timer = this.cd;
-            arg0Cd._setF(2118123520, (5.0 + Math.random() * 5.0) * timer.baseFps, false);
+            arg0Cd.setF("freeBomb", (5.0 + Math.random() * 5.0) * timer.baseFps, false);
             this.spr.get_anim().play("atkLoad", null, null).loop(null);
             this.bombAtk.playChargeSfx(null, null);
         };

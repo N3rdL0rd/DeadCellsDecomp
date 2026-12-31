@@ -77,11 +77,11 @@ class PolloPower extends Entity {
         this.pHero.setAffectS(13, cast(this.baseInf.props.duration, Float));
         this.pHero.disableRepellingForS(cast(this.baseInf.props.duration, Float), null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(354418688, cast(this.baseInf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.cd.baseFps, false);
         var pHeroCd: tool.Cooldown = this.pHero.cd;
-        pHeroCd._setF(354418688, cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps, false);
+        pHeroCd.setF("imAChickenNow", cast(this.baseInf.props.duration, Float) * this.pHero.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(970981376, this.delayBetweenBombs * this.cd.baseFps, false);
+        cd3.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -95,7 +95,7 @@ class PolloPower extends Entity {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var value: Float;
-                cd2._setF(970981376, this.delayBetweenBombs * this.cd.baseFps, false);
+                cd2.setF("newBomb", this.delayBetweenBombs * this.cd.baseFps, false);
             }
         }
     }
@@ -235,7 +235,7 @@ class PolloPower extends Entity {
         g.bump(-this.dir * 0.65, -0.25);
         var gCd: tool.Cooldown = g.cd;
         var frames: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(369098752);
+        var get2: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(gCd.key("gTimer"));
         if (get2 == null || !(frames < get2.frames) || !false) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -249,7 +249,7 @@ class PolloPower extends Entity {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(369098752, frames);
-                    gCd.fastCheck.set(369098752, cdInst);
+                    gCd.fastCheck.set(gCd.key("gTimer"), cdInst);
                     gCd.cdList.push(cdInst);
                 }
             }
@@ -391,7 +391,7 @@ class PolloPower extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(266338304) && !this.pHero.cd.fastCheck.exists(266338304)) {
+        if (this.cd.has("fatalFallDmg") && !this.pHero.cd.has("fatalFallDmg")) {
             this.pHero.onFatalFallStart();
         }
         if (this._level.game.hasCinematic()) {
@@ -483,7 +483,7 @@ class PolloPower extends Entity {
         this.pHero.removeAllAffects(5);
         tool.atk.AttackUtils.hit(heroAtk, this.pHero);
         var pHero: en.Hero = this.pHero;
-        var get2: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(354418688);
+        var get2: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(this.pHero.cd.key("imAChickenNow"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         pHero.setAffectS(5, frames / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {

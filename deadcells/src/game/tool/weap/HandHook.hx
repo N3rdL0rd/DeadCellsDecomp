@@ -72,7 +72,7 @@ class HandHook extends tool.Cooldown.Weapon {
             this.owner.lockControlsS(cast(super.get_curSkillInf().props.duration, Float));
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1398800384, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
+            ownerCd.setF("handHookDragDelay", cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
             this.shouldDrag = true;
         }
         return anyHit;
@@ -104,7 +104,7 @@ class HandHook extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.shouldDrag && !this.owner.cd.fastCheck.exists(1398800384)) {
+        if (this.shouldDrag && !this.owner.cd.has("handHookDragDelay")) {
             this.shouldDrag = false;
             this.owner.spr.get_anim().play("AtkHookDPull", null, null);
             for (e in this.enemiesToDrag) {
@@ -122,7 +122,7 @@ item.getItemData().props.power2; }, this.owner.getRelevantTierFor(this.item)) * 
                     var frames: Float;
                     frames = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = eCd.fastCheck.get(593494016);
+                    get2 = eCd.fastCheck.get(eCd.key("handHooked"));
                     if (get2 != null && frames < get2.frames && false) {
                         continue;
                     }
@@ -138,7 +138,7 @@ item.getItemData().props.power2; }, this.owner.getRelevantTierFor(this.item)) * 
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(593494016, frames);
-                            eCd.fastCheck.set(593494016, cdInst);
+                            eCd.fastCheck.set(eCd.key("handHooked"), cdInst);
                             eCd.cdList.push(cdInst);
                         }
                     }

@@ -31,10 +31,10 @@ class ThunderShield extends tool.weap.BaseShield {
         } else {
             flag = false;
         }
-        if (flag && this.owner.cd.fastCheck.exists(1470103552)) {
+        if (flag && this.owner.cd.has("recentThunderParry")) {
             this.damageNearby(true);
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._unsetK(1470103552);
+            ownerCd.unset("recentThunderParry");
             super.stopCritFeedback();
         }
     }
@@ -43,7 +43,7 @@ class ThunderShield extends tool.weap.BaseShield {
         super.onShieldBlock(sourceAtk, fullParry);
         if (fullParry) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1470103552, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("recentThunderParry", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_electricshield_loop, 0.75, null, null).holdWhile(this.isBuffed, true, 0.15, null);
             if (sourceAtk != null && sourceAtk.source != null) {
@@ -475,7 +475,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var flag3: Bool;
             if (flag2) {
                 if (!discharge) {
-                    flag3 = !e.cd._hasSetF(1472200704, cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false);
+                    flag3 = !e.cd.hasSetF("thunderShieldZap", cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false);
                 } else {
                     flag3 = true;
                 }
@@ -591,7 +591,7 @@ class ThunderShield extends tool.weap.BaseShield {
         } else {
             flag = false;
         }
-        if (flag && this.owner.cd.fastCheck.exists(1470103552)) {
+        if (flag && this.owner.cd.has("recentThunderParry")) {
             this.damageNearby();
         }
     }
@@ -605,8 +605,8 @@ class ThunderShield extends tool.weap.BaseShield {
         } else {
             flag = false;
         }
-        if (flag && this.owner.cd.fastCheck.exists(1470103552)) {
-            if (!this.owner.cd._hasSetF(1474297856, 0.02 * this.owner.cd.baseFps, false)) {
+        if (flag && this.owner.cd.has("recentThunderParry")) {
+            if (!this.owner.cd.hasSetF("thunderShieldZapZone", 0.02 * this.owner.cd.baseFps, false)) {
                 var p: Float;
                 p = Math.random() * 2.0 * Math.PI;
                 var x: Float;
@@ -643,7 +643,7 @@ class ThunderShield extends tool.weap.BaseShield {
             flag = false;
         }
         if (flag) {
-            return this.owner.cd.fastCheck.exists(1470103552);
+            return this.owner.cd.has("recentThunderParry");
         }
         return false;
     }
@@ -662,7 +662,7 @@ class ThunderShield extends tool.weap.BaseShield {
         }
         var item: tool.InventItem = this.item;
         var inf: Rows.ItemRow2 = item.getItemData();
-        if (!this.owner.cd._hasSetF(1476395008, cast(inf.props.tick, Float) * this.owner.cd.baseFps, false)) {
+        if (!this.owner.cd.hasSetF("holdShieldTick", cast(inf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             var lastHit: Entity = null;
             var owner4: en.Hero = this.owner;
             var e: tool.Team.TeamIterator;
@@ -1353,7 +1353,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     flag = false;
                 }
                 var flag8: Bool;
-                if (flag && !e2.cd.fastCheck.exists(1478492160)) {
+                if (flag && !e2.cd.has("holdShieldHit")) {
                     var owner5: en.Hero;
                     owner5 = this.owner;
                     var is2: Bool;
@@ -2129,7 +2129,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck2 = lastHitCd2.fastCheck;
                     var get3: Dynamic;
-                    get3 = lastHitCd2.fastCheck.get(1478492160);
+                    get3 = lastHitCd2.fastCheck.get(lastHitCd2.key("holdShieldHit"));
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = get3;
                     if (get2 != null && frames < get2.frames && false) {
@@ -2151,7 +2151,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             cdInst = new tool.Cooldown.ToolCdInst(1478492160, frames);
                             var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                             fastCheck3 = lastHitCd2.fastCheck;
-                            lastHitCd2.fastCheck.set(1478492160, cdInst);
+                            lastHitCd2.fastCheck.set(lastHitCd2.key("holdShieldHit"), cdInst);
                             lastHitCd2.cdList.push(cdInst);
                         }
                     }
@@ -2252,7 +2252,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     flag31 = false;
                 }
                 var n58: Int;
-                n58 = (flag31 && this.owner.cd.fastCheck.exists(1470103552) ? 15613457 : 7569860);
+                n58 = (flag31 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
                 var flag32: Bool;
                 if (this.owner != null) {
                     var owner17: en.Hero;
@@ -2261,7 +2261,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 } else {
                     flag32 = false;
                 }
-                fx2.shieldLightningBolt(value81 * 24.0 + ownerDir2 * value82, value85, value86 * 24.0 + ownerDir3 * (24.0 * dist - value87), value88, 0.0, n58, (flag32 && this.owner.cd.fastCheck.exists(1470103552) ? 16760576 : 4478114), false);
+                fx2.shieldLightningBolt(value81 * 24.0 + ownerDir2 * value82, value85, value86 * 24.0 + ownerDir3 * (24.0 * dist - value87), value88, 0.0, n58, (flag32 && this.owner.cd.has("recentThunderParry") ? 16760576 : 4478114), false);
             } else {
                 var fx3: Fx;
                 fx3 = this.owner._level.fx;
@@ -2295,7 +2295,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     flag33 = false;
                 }
                 var n59: Int;
-                n59 = (flag33 && this.owner.cd.fastCheck.exists(1470103552) ? 15613457 : 7569860);
+                n59 = (flag33 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
                 var flag34: Bool;
                 if (this.owner != null) {
                     var owner21: en.Hero;
@@ -2304,7 +2304,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 } else {
                     flag34 = false;
                 }
-                fx3.shieldLightningBolt(value89 * 24.0 + ownerDir4 * value90, value93, value94, value95, 0.0, n59, (flag34 && this.owner.cd.fastCheck.exists(1470103552) ? 16760576 : 4478114), true);
+                fx3.shieldLightningBolt(value89 * 24.0 + ownerDir4 * value90, value93, value94, value95, 0.0, n59, (flag34 && this.owner.cd.has("recentThunderParry") ? 16760576 : 4478114), true);
             }
             var fx4: Fx = this.owner._level.fx;
             var owner22: en.Hero = this.owner;
@@ -2330,7 +2330,7 @@ class ThunderShield extends tool.weap.BaseShield {
             } else {
                 flag35 = false;
             }
-            var n60: Int = (flag35 && this.owner.cd.fastCheck.exists(1470103552) ? 15613457 : 7569860);
+            var n60: Int = (flag35 && this.owner.cd.has("recentThunderParry") ? 15613457 : 7569860);
             var flag36: Bool;
             if (this.owner != null) {
                 var owner27: en.Hero;
@@ -2339,7 +2339,7 @@ class ThunderShield extends tool.weap.BaseShield {
             } else {
                 flag36 = false;
             }
-            fx4.shieldLightningBolt(value96 * 24.0 + ownerDir5 * value97, value100, value101 * 24.0 + ownerDir6 * (24.0 * dist - value102), value103, 0.0, n60, (flag36 && this.owner.cd.fastCheck.exists(1470103552) ? 16760576 : 4478114), lastHit != null);
+            fx4.shieldLightningBolt(value96 * 24.0 + ownerDir5 * value97, value100, value101 * 24.0 + ownerDir6 * (24.0 * dist - value102), value103, 0.0, n60, (flag36 && this.owner.cd.has("recentThunderParry") ? 16760576 : 4478114), lastHit != null);
             this.hitIdx++;
         }
     }

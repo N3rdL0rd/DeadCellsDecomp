@@ -52,7 +52,7 @@ class BossCellFound extends GameCinematic {
         c.c.hasShineFx = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-        c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
+        c.cd.setF("shake", 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -73,7 +73,7 @@ class BossCellFound extends GameCinematic {
         hero.spr.get_anim().unsuspend();
     }, 0, null);
         this.cm.__add(function(): Void {
-        c.cd._unsetK(413138944);
+        c.cd.unset("shake");
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 13708850, 0.9);
@@ -106,7 +106,7 @@ class BossCellFound extends GameCinematic {
         hero.spr.get_anim().play("secretPortal", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
+        c.cd.setF("shake", 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 750, null);

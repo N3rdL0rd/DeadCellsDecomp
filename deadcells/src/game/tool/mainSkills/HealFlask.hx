@@ -49,10 +49,10 @@ class HealFlask extends tool.mainSkills.Heal {
     }
 
     public override function onEnd(): Void {
-        this.hero.cd._unsetK(819986432);
+        this.hero.cd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("reduceInfection", 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -125,7 +125,7 @@ class HealFlask extends tool.mainSkills.Heal {
             playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
         }
         playCustomSequence.playCustomSequence("drink", 14, 0, true);
-        if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("healTip", 3.0 * this.cd.baseFps, false)) {
             this.hero.popText(Lang.t.get("Maintenir pour se soigner",null), 16757504);
         }
     }
@@ -134,11 +134,11 @@ class HealFlask extends tool.mainSkills.Heal {
         if (super.isActive()) {
             return false;
         }
-        if (this.cd.fastCheck.exists(723517440)) {
+        if (this.cd.has("cooldown")) {
             return false;
         }
         if (super.get_healings() <= 0) {
-            if (!this.cd._hasSetF(1249902592, 0.65 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("flaskError", 0.65 * this.cd.baseFps, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;
@@ -153,7 +153,7 @@ class HealFlask extends tool.mainSkills.Heal {
             this.hero.heroSignals.healFailedSignal.dispatch();
             return false;
         }
-        if (this.hero.cd.fastCheck.exists(719323136) && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
+        if (this.hero.cd.has("mainSkillLock") && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
             return false;
         }
         super.start();
@@ -161,7 +161,7 @@ class HealFlask extends tool.mainSkills.Heal {
     }
 
     public override function canUse(): Bool {
-        if (super.canUse() && !this.hero.cd.fastCheck.exists(671088640) && !this.hero.inventory.hasItem("P_Health")) {
+        if (super.canUse() && !this.hero.cd.has("damnedVigor") && !this.hero.inventory.hasItem("P_Health")) {
             var hero: en.Hero = this.hero;
             if (hero.life >= hero.maxLife && !this.hero.inventory.hasItem("P_CorruptedHealing") && (!(0.0 < this.hero._level.game.data.heroInfection) || this.hero._level.game.data.cgData != null && this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
                 return this.hero.inventory.hasEquipedTag("RefillOnFlaskUse");

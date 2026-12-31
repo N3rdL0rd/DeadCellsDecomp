@@ -24,7 +24,7 @@ class SeismicStomp extends Power {
         super(o, i);
         super.setDurationS(4.0);
         var flag: Bool;
-        if (!o.cd.fastCheck.exists(39845888)) {
+        if (!o.cd.has("onGroundRecent")) {
             if (o._level != null && (o._level == null ? null : o._level.map) != null) {
                 var levelMap: LevelMap = (o._level == null ? null : o._level.map);
                 var oCx: Int = o.cx;
@@ -119,7 +119,7 @@ class SeismicStomp extends Power {
                 item5 = this.item;
                 itemData3 = (cast item5.getItemData());
             }
-            cd3._setF(1382023168, cast(itemData3.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps, false);
+            cd3.setF("PreparingSeismicStomp", cast(itemData3.props.duration, Float) / (isDown && inAir ? 2.0 : 1.0) * cd2.baseFps, false);
             var itemData4: Rows.ItemRow2;
             if (this.item == null) {
                 itemData4 = null;
@@ -181,9 +181,9 @@ class SeismicStomp extends Power {
             this.stompRight = -1.0;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1377828864);
+        cd2.unset("SeismicDiveAttack");
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1379926016, 2.0 * this.cd.baseFps, false);
+        cd3.setF("StompInProgress", 2.0 * this.cd.baseFps, false);
         (cast this.owner : en.Hero).removeAllAffects(22);
         var owner: en.Hero = (cast this.owner : en.Hero);
         var itemData: Rows.ItemRow2;
@@ -198,10 +198,10 @@ class SeismicStomp extends Power {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1382023168) && this.owner.dy >= 0.0) {
+        if (this.cd.has("PreparingSeismicStomp") && this.owner.dy >= 0.0) {
             this.owner.dy = 0.0;
         }
-        if (!this.cd.fastCheck.exists(1382023168) && !this.cd.fastCheck.exists(1377828864) && !this.cd.fastCheck.exists(1379926016)) {
+        if (!this.cd.has("PreparingSeismicStomp") && !this.cd.has("SeismicDiveAttack") && !this.cd.has("StompInProgress")) {
             var prevDx: Float = this.owner.dx;
             var prevBdx: Float = this.owner.bdx;
             var owner5: Entity = this.owner;
@@ -260,12 +260,12 @@ class SeismicStomp extends Power {
             }
             owner6.bump(prevBdx, cast(itemData5.props.power2, Float), null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1382023168);
+            cd2.unset("PreparingSeismicStomp");
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1377828864, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("SeismicDiveAttack", 99999.0 * this.cd.baseFps, false);
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1379926016) && (this.stompLeft != -1.0 || this.stompRight != -1.0)) {
+        if (this.cd.has("StompInProgress") && (this.stompLeft != -1.0 || this.stompRight != -1.0)) {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var itemData6: Rows.ItemRow2;
@@ -278,10 +278,10 @@ class SeismicStomp extends Power {
             }
             var value2: Float = cast(itemData6.props.tick, Float) * cd5.baseFps;
             var flag2: Bool;
-            if (cd4.fastCheck.exists(1384120320)) {
+            if (cd4.has("stompProgress")) {
                 flag2 = true;
             } else {
-                cd4._setF(1384120320, value2, false);
+                cd4.setF("stompProgress", value2, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -414,7 +414,7 @@ class SeismicStomp extends Power {
                 }
             }
         }
-        if (this.stompLeft == -1.0 && this.stompRight == -1.0 && !this.cd.fastCheck.exists(1382023168) && !this.cd.fastCheck.exists(1377828864) && !this.destroyed) {
+        if (this.stompLeft == -1.0 && this.stompRight == -1.0 && !this.cd.has("PreparingSeismicStomp") && !this.cd.has("SeismicDiveAttack") && !this.destroyed) {
             this.destroyed = true;
             if (!this.owner.destroyed && this.owner._level != null) {
                 this.onEnd();
@@ -604,13 +604,13 @@ class SeismicStomp extends Power {
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1377828864)) {
+        if (this.cd.has("SeismicDiveAttack")) {
             var cd2: tool.Cooldown = this.cd;
             var value2: Float = 0.001 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1388314624)) {
+            if (cd2.has("fxOnionSkinFalling")) {
                 flag = true;
             } else {
-                cd2._setF(1388314624, value2, false);
+                cd2.setF("fxOnionSkinFalling", value2, false);
                 flag = false;
             }
             flag2 = !flag;

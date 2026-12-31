@@ -251,7 +251,7 @@ class LavaGiant extends en.LevelTrap {
         surface4.rawTile.dx = iPoint.x;
         surface4.rawTile.dy = iPoint.y;
         surface3.scaleX = n2 / surface4.rawTile.width;
-        if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("lavaFx", 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             fx2.lavaGiant((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.cwid * 24, this.chei * 24);
         }

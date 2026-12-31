@@ -299,7 +299,7 @@ class CeilTurret extends en.active.Turret {
         var frame: FrameData;
         super.shoot(e);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.3 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.3 * this.cd.baseFps, false);
         if (this.item == null) {
             itemData = null;
         } else {
@@ -433,12 +433,12 @@ class CeilTurret extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(413138944)) {
+        if (this.cd.has("shake")) {
             var spr2: HSprite = this.spr;
-            var value: Float = spr2.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(413138944);
+            var value: Float = spr2.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shake"));
             spr2.x = value;
             var spr3: HSprite = this.spr;
-            var value2: Float = spr3.y + Math.random() * (Std.random(2) * 2 - 1) * this.cd._getRatio(413138944);
+            var value2: Float = spr3.y + Math.random() * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shake"));
             spr3.y = value2;
         }
         if (!this.snapped && !this.floating) {
@@ -505,7 +505,7 @@ class CeilTurret extends en.active.Turret {
         var itemData: Rows.ItemRow2;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.7 * this.cd.baseFps, false);
         @:bypassAccessor this.floating = true;
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
@@ -677,7 +677,7 @@ class CeilTurret extends en.active.Turret {
         this._level.fx.ceilTurretSnap((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.7 * this.cd.baseFps, false);
         this.snapped = true;
         @:bypassAccessor this.floating = false;
         this.snapTimer = 0.0;
@@ -882,7 +882,7 @@ class CeilTurret extends en.active.Turret {
                 this.snap();
             }
             if (this.target != null) {
-                if (!this.cd._hasSetF(914358272, 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("announce", 99999.0 * this.cd.baseFps, false)) {
                     this._level.fx.trapShine((this.target.cx + 0.5) * 24.0, (this.target.cy + 0.5) * 24.0, 8635452);
                 }
                 var a: Float;

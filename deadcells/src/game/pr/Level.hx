@@ -1985,10 +1985,10 @@ import ui.hud.MiniMap;
                 var cd3: tool.Cooldown;
                 cd3 = gameHero.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = gameHero.cd.fastCheck.get(226492416);
+                get2 = gameHero.cd.fastCheck.get(gameHero.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 var value: Float;
-                cd2._setF(226492416, frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
                 gameHero.lastSay.tf.set_textColor(16777215);
             }
@@ -2187,7 +2187,7 @@ import ui.hud.MiniMap;
             }
         }
         var eCd: tool.Cooldown = e.cd;
-        eCd._setF(190840832, 99999.0 * e.cd.baseFps, false);
+        eCd.setF("accountedInMobCount", 99999.0 * e.cd.baseFps, false);
         return e;
     }
 
@@ -5599,7 +5599,7 @@ import ui.hud.MiniMap;
                                                 for (dookuManager in (cast this.entitiesByClass.get(23126) : Array<en.DookuManager>)) {
                                                     var dookuManagerCd: tool.Cooldown = dookuManager.cd;
                                                     var cdTime:Float=0.0;        var frames: Float = Math.ffloor(cdTime * 1000.0) / 1000.0;
-                                                    var get2: tool.Cooldown.ToolCdInst = dookuManagerCd.fastCheck.get(799014912);
+                                                    var get2: tool.Cooldown.ToolCdInst = dookuManagerCd.fastCheck.get(dookuManagerCd.key("dookuNextPhaseInstant"));
                                                     if (!(get2 != null && frames < get2.frames && false)) {
                                                         if (frames <= 0.0 && get2 != null) {
                                                             if (get2 != null) {
@@ -5612,7 +5612,7 @@ import ui.hud.MiniMap;
                                                                 get2.frames = frames;
                                                             } else {
                                                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(799014912, frames);
-                                                                dookuManagerCd.fastCheck.set(799014912, cdInst);
+                                                                dookuManagerCd.fastCheck.set(dookuManagerCd.key("dookuNextPhaseInstant"), cdInst);
                                                                 dookuManagerCd.cdList.push(cdInst);
                                                             }
                                                         }

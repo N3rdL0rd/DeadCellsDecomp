@@ -23,7 +23,7 @@ class Cannon extends en.active.Turret {
         this.hei = 48.0;
         this.radius = 21.6;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(966787072, 0.3 * this.cd.baseFps, false);
+        cd2.setF("shoot", 0.3 * this.cd.baseFps, false);
     }
 
     @:generated public static var __eclids: Array<Int> = [49183, 41031, 30318, 38538];
@@ -181,9 +181,9 @@ class Cannon extends en.active.Turret {
         var dir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
         this.sdir = dir;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.2 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(2120220672, 0.4 * this.cd.baseFps, false);
+        cd3.setF("noSparks", 0.4 * this.cd.baseFps, false);
         var itemData3: Rows.ItemRow2;
         if (this.item == null) {
             itemData3 = null;
@@ -271,7 +271,7 @@ class Cannon extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
+        var d: Float = (this.cd.has("shake") ? -(Math.random() * 2.0) : 0.0);
         var spr: HSprite = this.spr;
         spr.y += d;
         if (this.sdir > 0 && !this.rightCannon.visible) {
@@ -289,10 +289,10 @@ class Cannon extends en.active.Turret {
         rightCannon2.x = x;
         rightCannon2.y = y;
         var rightCannon3: HSprite = this.rightCannon;
-        var value: Float = (this.cd.fastCheck.exists(413138944) ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        var value: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
         rightCannon3.scaleX = 1.0 + value;
         var rightCannon4: HSprite = this.rightCannon;
-        var value2: Float = (this.cd.fastCheck.exists(413138944) ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        var value2: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
         rightCannon4.scaleY = 1.0 + value2;
         var leftCannon2: HSprite = this.leftCannon;
         var x2: Float = this.get_shootX() + 16.0;
@@ -300,12 +300,12 @@ class Cannon extends en.active.Turret {
         leftCannon2.x = x2;
         leftCannon2.y = y2;
         var leftCannon3: HSprite = this.leftCannon;
-        var value3: Float = (this.cd.fastCheck.exists(413138944) ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        var value3: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
         leftCannon3.scaleX = -1.0 + value3;
         var leftCannon4: HSprite = this.leftCannon;
-        var value4: Float = (this.cd.fastCheck.exists(413138944) ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        var value4: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
         leftCannon4.scaleY = 1.0 + value4;
-        if (!this.cd.fastCheck.exists(2120220672)) {
+        if (!this.cd.has("noSparks")) {
             if (this.affects[37].length <= 0) {
                 this._level.fx.cannonSpark((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.sdir);
             }

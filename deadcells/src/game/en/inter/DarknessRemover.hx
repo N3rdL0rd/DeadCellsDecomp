@@ -242,11 +242,11 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return this.maxRadius;
         }
-        var getRatio: Float = this.cd._getRatio(132120576);
+        var getRatio: Float = this.cd._getRatio(this.cd.key("alive"));
         if (en.inter.DarknessRemover.LOW_LIFE >= getRatio) {
             return en.inter.DarknessRemover.LOW_LIFE * this.maxRadius;
         }
-        return this.maxRadius * this.cd._getRatio(132120576);
+        return this.maxRadius * this.cd._getRatio(this.cd.key("alive"));
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
@@ -259,7 +259,7 @@ class DarknessRemover extends en.Interactive {
         }
         this.active = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(132120576, (cast 35) * this.cd.baseFps, false);
+        cd2.setF("alive", (cast 35) * this.cd.baseFps, false);
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crypt_light, super.get_headX(), super.get_headY(), null, null, null);
@@ -269,7 +269,7 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return 16351007;
         }
-        var value: Float = 1.0 - this.cd._getRatio(132120576);
+        var value: Float = 1.0 - this.cd._getRatio(this.cd.key("alive"));
         var value2: Float = 5950668 >>> 16;
         var value3: Float = value2 + ((16733782 >>> 16) - value2) * value;
         var value4: Float = 5950668 >>> 8 & 255;
@@ -283,7 +283,7 @@ class DarknessRemover extends en.Interactive {
         if (this.permanent) {
             return 15524451;
         }
-        var value: Float = 1.0 - this.cd._getRatio(132120576);
+        var value: Float = 1.0 - this.cd._getRatio(this.cd.key("alive"));
         var value2: Float = 6716912 >>> 16;
         var value3: Float = value2 + ((16733782 >>> 16) - value2) * value;
         var value4: Float = 6716912 >>> 8 & 255;
@@ -339,7 +339,7 @@ class DarknessRemover extends en.Interactive {
             deferred3.posChanged = true;
             @:bypassAccessor deferred3.y = moved1062;
             var flag: Bool = ({ var vp: Viewport = this._level.viewport; var sx: Float = this.deferred.x; var sy: Float = this.deferred.y; var rad: Int = Std.int(this.getLightRadius()); var dx: Float = sx - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + rad : Float) >= adx && ({ var dy: Float = sy - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + rad : Float); }); });
-            if (flag && !this.cd._hasSetF(442499072, 0.1 * this.cd.baseFps, false)) {
+            if (flag && !this.cd.hasSetF("radiusFx", 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverRadius(this.deferred.x, this.deferred.y, this.getLightRadius(), this.getParticuleColor());
             }
             var i: Int = 0;
@@ -416,7 +416,7 @@ class DarknessRemover extends en.Interactive {
                 @:bypassAccessor cS5.scaleY = scaleX;
                 i++;
             }
-            var flag2: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
+            var flag2: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
             if (flag2) {
                 if (this.permanent) {
                     this._level.fx.darknessRemoverCore(this.deferred.x, this.deferred.y, r, this.getParticuleColor(), 1.0);
@@ -433,11 +433,11 @@ class DarknessRemover extends en.Interactive {
         }
         if (!this.depleted && !this.active) {
             var flag3: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
-            if (flag3 && !this.cd._hasSetF(444596224, 0.06 * this.cd.baseFps, false)) {
+            if (flag3 && !this.cd.hasSetF("offFx", 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOff((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 9.0, this.getParticuleColor());
             }
             var flag4: Bool = ({ var vp: Viewport = this._level.viewport; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + 250 : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + 250 : Float); }); });
-            if (flag4 && !this.cd._hasSetF(446693376, 0.06 * this.cd.baseFps, false)) {
+            if (flag4 && !this.cd.hasSetF("helperFx", 0.06 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverOffHelper((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 45.0, 240.0, 11611730);
             }
         }
@@ -451,7 +451,7 @@ class DarknessRemover extends en.Interactive {
                 l.l.shader.intensity = intensity * l.globalAlpha;
                 l.intensity = intensity;
             } else {
-                if (!this.permanent && this.cd._getRatio(132120576) <= en.inter.DarknessRemover.LOW_LIFE) {
+                if (!this.permanent && this.cd._getRatio(this.cd.key("alive")) <= en.inter.DarknessRemover.LOW_LIFE) {
                     var intensity2: Float = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                         l.invalidateDebug = true;
                         l.l.shader.intensity = intensity2 * l.globalAlpha;
@@ -477,7 +477,7 @@ class DarknessRemover extends en.Interactive {
             this.onDirChange(1);
         }
         @:bypassAccessor this.dir = 1;
-        if (!this.active && !this.depleted && !this.cd.fastCheck.exists(448790528)) {
+        if (!this.active && !this.depleted && !this.cd.has("autoTurn")) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (e == null) {
@@ -1023,7 +1023,7 @@ class DarknessRemover extends en.Interactive {
                     }
                 }
             }
-            if (!flag3 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == 3 || levelMap.infos.group == 1) || !this.permanent && this.active && !this.cd.fastCheck.exists(132120576)) {
+            if (!flag3 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || levelMap.infos.group == 3 || levelMap.infos.group == 1) || !this.permanent && this.active && !this.cd.has("alive")) {
                 this.depleted = true;
                 this.active = false;
                 this.isAlwaysUpdated = false;

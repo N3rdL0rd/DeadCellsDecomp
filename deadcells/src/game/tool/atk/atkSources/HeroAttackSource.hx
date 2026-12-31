@@ -603,7 +603,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         }
         if (atk.isSuccess() && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29))) {
             var cd8: tool.Cooldown = this.parent.cd;
-            cd8._setF(1090519040, this.parent.cd.baseFps, false);
+            cd8.setF("airControlAvail", this.parent.cd.baseFps, false);
         }
         if (atk.isSuccess() && atk.hitResult == HitResult.Critical && atk.hasAffix("RunSpeedOnCrit")) {
             this.parent.setAffectS(71, cast((cast Data.affix.byId.get("RunSpeedOnCrit") : Rows.AffixRow).props.duration, Float));

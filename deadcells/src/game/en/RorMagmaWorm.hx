@@ -171,14 +171,14 @@ class RorMagmaWorm extends Entity {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         var value: Float = gameHero.cy + gameHero.yr - (this.cy + this.yr);
-        if ((value < 0.0 ? -value : value) < 23.0 && !this.cd._hasSetF(851443712, 4.0 * this.cd.baseFps, false)) {
+        if ((value < 0.0 ? -value : value) < 23.0 && !this.cd.hasSetF("wormShake", 4.0 * this.cd.baseFps, false)) {
             this._level.viewport.shakeS(1.5, 2.4, 5.5);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(283115520, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fireFx", 0.1 * this.cd.baseFps, false)) {
             var bodyHeight:Int = 0;
             var iPoint:h2d.col.IPoint;
             for (bodySpr in this.bodySprites) {

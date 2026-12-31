@@ -43,7 +43,7 @@ class Scribe extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.progress == 0 && !this.cd._hasSetF(887095296, 99999.0 * this.cd.baseFps, false)) {
+        if (this.progress == 0 && !this.cd.hasSetF("metOnce", 99999.0 * this.cd.baseFps, false)) {
             new MeetScribe(this);
         } else {
             new StatsPanel();
@@ -63,13 +63,13 @@ class Scribe extends en.inter.Npc {
                     cd3 = this.cd;
                     var frames: Float;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     if (get2 == null) {
                         frames = 0.0;
                     } else {
                         frames = get2.frames;
                     }
-                    cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -90,14 +90,14 @@ class Scribe extends en.inter.Npc {
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(226492416);
+                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float;
                     if (get4 == null) {
                         frames2 = 0.0;
                     } else {
                         frames2 = get4.frames;
                     }
-                    cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

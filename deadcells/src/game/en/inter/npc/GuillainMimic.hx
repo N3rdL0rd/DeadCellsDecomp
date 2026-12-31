@@ -75,13 +75,13 @@ class GuillainMimic extends en.inter.Npc {
                         if (this.lastSay != null) {
                             cd2 = this.cd;
                             cd3 = this.cd;
-                            get2 = this.cd.fastCheck.get(226492416);
+                            get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                             if (get2 == null) {
                                 frames = 0.0;
                             } else {
                                 frames = get2.frames;
                             }
-                            cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                            cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
@@ -116,9 +116,9 @@ class GuillainMimic extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

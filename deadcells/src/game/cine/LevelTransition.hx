@@ -143,7 +143,7 @@ class LevelTransition extends GameCinematic {
                 var oldFrict: Float = 0.0;
                 var hero1Cd: tool.Cooldown = hero2.cd;
                 var value2: Float;
-                hero1Cd._setF(815792128, 99999.0 * hero2.cd.baseFps, false);
+                hero1Cd.setF("ignoreFatalFalls", 99999.0 * hero2.cd.baseFps, false);
                 var moonwalkEasterEgg: Bool = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {
                     moonwalkEasterEgg = Std.random(1001) <= 0;
@@ -298,7 +298,7 @@ class LevelTransition extends GameCinematic {
                 this.cm.__add(function(): Void {
                     this.hideBars(function() {
                         var cd2: tool.Cooldown = hero2.cd;
-                        cd2._unsetK(815792128);
+                        cd2.unset("ignoreFatalFalls");
                         pr.Game.ME.hud.show(null);
                         pr.Game.ME.curLevel.viewport.track(hero2, null);
                         if (this.onEnteredLevel != null) {

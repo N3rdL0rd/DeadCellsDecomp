@@ -114,7 +114,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("rise", 8, null, function(): Bool {
         var flag: Bool;
         var get2m: LevelMap;
@@ -152,7 +152,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -184,7 +184,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             speedBump = cast(inf.props.bump, Float) + 0.4;
             var arg0Cd: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1688207360);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("onionSkin"));
             if (!(get2 != null && frames < get2.frames && false)) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -197,7 +197,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(1688207360, frames);
-                        arg0Cd.fastCheck.set(1688207360, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("onionSkin"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
@@ -245,7 +245,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 } else {
                     stunTime = cast(inf.props.stunTime, Float);
             }
-            cd2._setF(618659840, stunTime * this.cd.baseFps, false);
+            cd2.setF("wait", stunTime * this.cd.baseFps, false);
             var activeAmazonLength: Int = this.manager.activeAmazon.length;
             if (activeAmazonLength == 1) {
                 var cd3: tool.Cooldown = this.cd;
@@ -436,7 +436,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.tpResistance(true);
-        this.cd._setF(1061158912, (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
+        this.cd.setF("teleport", (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(-1719664640);
@@ -471,7 +471,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (this.inBossRoom() && this.skillsPattern[this.currentSkill] != "dashAtk") {
                         this.teleportCloseToHero(true);
                     } else {
-                        if (this.cd.fastCheck.exists(1056964608)) {
+                        if (this.cd.has("tpInsideRoom")) {
                             skillsPattern = this.skillsPattern[this.currentSkill];
                             if (skillsPattern == "dashAtk") {
                                 this.findSpotInBossRoom();
@@ -511,18 +511,18 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.onWall = false;
             var skillsPattern2: String;
             var cd: tool.Cooldown;
-            if (this.cd.fastCheck.exists(1056964608) || this.cd.fastCheck.exists(153092096)) {
+            if (this.cd.has("tpInsideRoom") || this.cd.has("nextIsDash")) {
                     skillsPattern2 = this.skillsPattern[this.currentSkill];
                     if (skillsPattern2 == "dashAtk") {
                         this.startClimbing();
                         cd = this.cd;
-                        cd._unsetK(1056964608);
+                        cd.unset("tpInsideRoom");
                     }
                 }
             this.tpResistance(false);
             if (!this.onWall) {
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(618659840, cast(this.infTeleport.props.stunTime, Float) * this.cd.baseFps, false);
+                cd2.setF("wait", cast(this.infTeleport.props.stunTime, Float) * this.cd.baseFps, false);
             }
             this.unlockAi();
         };
@@ -695,7 +695,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 super.tpAwayFromHero(0.1, true);
                 return;
             }
-            if (!this.cd.fastCheck.exists(153092096)) {
+            if (!this.cd.has("nextIsDash")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(-1715470336, 0.2 * this.cd.baseFps, false);
@@ -725,7 +725,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 cd2._unsetK(-1719664640);
             case "nextSkill":
                 var cd4: tool.Cooldown = this.cd;
-                cd4._unsetK(618659840);
+                cd4.unset("wait");
                 this.nextSkill();
             case "tpAway":
                 if (this._level.game.hasCinematic()) {
@@ -740,7 +740,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     this.nextSkill();
                 }
             case "tpInsideBossRoom":
-                if (!super.insideRoom() && !this.cd.fastCheck.exists(1048576000)) {
+                if (!super.insideRoom() && !this.cd.has("noChaseTpAway")) {
                     super.unlockAi();
                     this.tpAwayFromHeroBool = false;
                     super.getOldSkill("teleport").prepare(null);
@@ -762,7 +762,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    cd6._setF(618659840, cast(this._infos.props.duration, Float) * cd7.baseFps, false);
+                    cd6.setF("wait", cast(this._infos.props.duration, Float) * cd7.baseFps, false);
                 }
             case "wantCcAttack":
                 this.currentSkill = 0;
@@ -781,14 +781,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.onWall = false;
             }
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(153092096);
+            cd2.unset("nextIsDash");
             this.allowHitOverlapAnims = true;
             this.spinning = false;
             this.earlyDashPhase = false;
             this.dashPhase = false;
             this.collisionMode = CollisionMode.Normal;
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(155189248, 3.0 * this.cd.baseFps, false);
+            cd3.setF("dashPhaseInterrupt", 3.0 * this.cd.baseFps, false);
             if (!this.stoppedDashFromFrost) {
                 this.spr.get_anim().stopWithStateAnims();
             } else {
@@ -812,7 +812,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (!this.dashPhase && this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss") {
             this.dashPhase = true;
             this.onWall = true;
-            if (this.manager.activeAmazon.length != 1 && !forceTP && (!this.cd.fastCheck.exists(155189248) || this.manager.activeAmazon.length == 1)) {
+            if (this.manager.activeAmazon.length != 1 && !forceTP && (!this.cd.has("dashPhaseInterrupt") || this.manager.activeAmazon.length == 1)) {
                 if (this.manager.activeAmazon.length != 1) {
                     cd4 = this.cd;
                     cd5 = this.cd;
@@ -820,7 +820,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    cd4._setF(153092096, (infTeleportCharge2 + cast(this._infos.props.duration, Float)) * cd5.baseFps, false);
+                    cd4.setF("nextIsDash", (infTeleportCharge2 + cast(this._infos.props.duration, Float)) * cd5.baseFps, false);
                     return;
                 }
             } else {
@@ -835,8 +835,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                cd3._setF(153092096, (infTeleportCharge + cast(this._infos.props.duration, Float)) * cd2.baseFps, false);
-                if (this.cd.fastCheck.exists(155189248)) {
+                cd3.setF("nextIsDash", (infTeleportCharge + cast(this._infos.props.duration, Float)) * cd2.baseFps, false);
+                if (this.cd.has("dashPhaseInterrupt")) {
                     this.startClimbing();
                 }
                 super.getOldSkill("teleport").prepare(null);
@@ -918,7 +918,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (super.isOpponent(e) && e._targetable && this.spinning && !e.cd._hasSetF(1650458624, e.cd.baseFps, false)) {
+        if (super.isOpponent(e) && e._targetable && this.spinning && !e.cd.hasSetF("touchDamage", e.cd.baseFps, false)) {
             tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dashAtk").power, null, e);
         }
     }
@@ -938,8 +938,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function behaviourAloneBossFight(): Void {
-        if (!this.cd.fastCheck.exists(1042284544) && !this.cd.fastCheck.exists(618659840) && !this._level.game.hasCinematic()) {
-            if (!super.insideRoom() && !this.cd.fastCheck.exists(1056964608)) {
+        if (!this.cd.has("deactivated") && !this.cd.has("wait") && !this._level.game.hasCinematic()) {
+            if (!super.insideRoom() && !this.cd.has("tpInsideRoom")) {
                 super.tpInsideBossRoom(0.1);
                 return;
             }
@@ -1008,12 +1008,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
                 return;
             }
-            if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.fastCheck.exists(153092096) && !this.cd.fastCheck.exists(-1715470336)) {
+            if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 });
                 return;
             }
-            if (this.dashPhase && !this.earlyDashPhase && !this.cd.fastCheck.exists(1061158912) && super.insideRoom() && this.spinning) {
+            if (this.dashPhase && !this.earlyDashPhase && !this.cd.has("teleport") && super.insideRoom() && this.spinning) {
                 this.dashPhaseSpinning();
                 return;
             }
@@ -1025,7 +1025,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.forceMeleePhase();
                 return;
             }
-            if (!this.walking && !this.forcedTp && this.onWall && this.dashPhase && !this.cd.fastCheck.exists(153092096) && !this.cd.fastCheck.exists(-1715470336)) {
+            if (!this.walking && !this.forcedTp && this.onWall && this.dashPhase && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
                 this.stopDashPhase();
                 this.forceMeleePhase();
                 return;
@@ -1037,20 +1037,20 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function duringChaseOrBossFightWithSisters(): Void {
-        if (this.cd.fastCheck.exists(618659840)) {
+        if (this.cd.has("wait")) {
             return;
         }
-        if (this.cd.fastCheck.exists(1048576000)) {
+        if (this.cd.has("noChaseTpAway")) {
             return;
         }
-        if (this.dashPhase && !this.earlyDashPhase && !this.cd.fastCheck.exists(1061158912) && super.insideRoom()) {
+        if (this.dashPhase && !this.earlyDashPhase && !this.cd.has("teleport") && super.insideRoom()) {
             this.dashPhaseSpinning();
         }
-        if (this.nextIsTPBool && !this.dashPhase && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(1061158912)) {
+        if (this.nextIsTPBool && !this.dashPhase && !this._level.game.hasCinematic() && !this.cd.has("teleport")) {
             super.tpAwayFromHero(0.1, true);
             return;
         }
-        if (super.insideRoom() && this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && this.tpAwayFromHeroBool && !this.cd.fastCheck.exists(1044381696) && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(1061158912)) {
+        if (super.insideRoom() && this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && this.tpAwayFromHeroBool && !this.cd.has("tpAway") && !this._level.game.hasCinematic() && !this.cd.has("teleport")) {
             this.nextIsTPBool = true;
             return;
         }
@@ -1061,14 +1061,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (this.targetWallPos == null && (this.dashPhase || this.onWall)) {
             this.stopDashPhase();
         }
-        if (!(this.didIntroduce != false && !this.cd.fastCheck.exists(1042284544) && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(1048576000) && this.aTarget != null)) {
+        if (!(this.didIntroduce != false && !this.cd.has("deactivated") && !this._level.game.hasCinematic() && !this.cd.has("noChaseTpAway") && this.aTarget != null)) {
             return;
         } else {
             if (this.nemesisTarget == null) {
                 super.setNemesisTarget(pr.Game.ME.hero);
             }
         }
-        if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.fastCheck.exists(153092096) && !this.cd.fastCheck.exists(-1715470336) && super.insideRoom()) {
+        if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336) && super.insideRoom()) {
             this.findSpotInBossRoom();
             this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 });
             return;
@@ -1164,7 +1164,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
             }
         }
-        if (this.dashPhase && !this.onWall && !super.insideRoom() && !this.cd.fastCheck.exists(153092096) && !this.cd.fastCheck.exists(-1715470336)) {
+        if (this.dashPhase && !this.onWall && !super.insideRoom() && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
             this.stopDashPhase();
         }
     }
@@ -1198,7 +1198,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
             } else {
                 var flag: Bool;
-                if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !this.cd.fastCheck.exists(1042284544) && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(1048576000) && this.aTarget != null) {
+                if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !this.cd.has("deactivated") && !this._level.game.hasCinematic() && !this.cd.has("noChaseTpAway") && this.aTarget != null) {
                     var gameHero: en.Hero;
                     gameHero = this._level.game.hero;
                     flag = gameHero._level != null && (gameHero._level == null ? null : gameHero._level.map) != null && ((gameHero._level == null ? null : gameHero._level.map).hasColl(gameHero.cx, gameHero.cy + 1) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0 || !gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map); var slopeX: Int = gameHero.cx; var slopeY: Int = gameHero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -1208,7 +1208,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (flag) {
                     this.nextSkill();
                     this.walking = false;
-                    if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.fastCheck.exists(153092096) && !this.cd.fastCheck.exists(-1715470336)) {
+                    if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
                         this.findSpotInBossRoom();
                         this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                     }
@@ -1324,7 +1324,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function cineDashPhaseSpinning(): Void {
-        if (!this.cd.fastCheck.exists(511705088)) {
+        if (!this.cd.has("forceTelejump")) {
             return;
         }
         var value: Float = this.cineTargetWallPos.x * 24;
@@ -1332,10 +1332,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var value3: Float = (this.cx + this.xr) * 24.0;
         var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= 48.0) {
-            if (this.cd.fastCheck.exists(511705088)) {
+            if (this.cd.has("forceTelejump")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(511705088);
+                cd2.unset("forceTelejump");
             }
             super.cancelVelocities();
             this.hasGravity = true;
@@ -1446,7 +1446,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(511705088)) {
+        if (this.cd.has("forceTelejump")) {
             this.cineDashPhaseSpinning();
         }
     }
@@ -1463,13 +1463,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(597688320)) {
+        if (cd2.has("onion")) {
             flag = true;
         } else {
-            cd2._setF(597688320, value, false);
+            cd2.setF("onion", value, false);
             flag = false;
         }
-        if (flag && this.cd.fastCheck.exists(1688207360)) {
+        if (flag && this.cd.has("onionSkin")) {
             tool.OnionSkin.fromEntity(this, null, 16711680, 0.15);
         }
     }
@@ -1535,7 +1535,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         }
     }
 

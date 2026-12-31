@@ -75,7 +75,7 @@ class CrowManager extends Entity {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var value: Float = cast 5;
-            cd2._setF(1153433600, (value + Math.random() * ((cast 9) - value)) * cd3.baseFps, false);
+            cd2.setF("CrowSpawningCD", (value + Math.random() * ((cast 9) - value)) * cd3.baseFps, false);
             (new en.mob.FlyingCrow(this._level, Std.int(xCrow / 24.0), cyCrow, this._level.map.mobDmgTier, 1, dxCrow, this.hero, this)).init();
             this.currentCrowNb++;
         }
@@ -89,7 +89,7 @@ class CrowManager extends Entity {
         var result: Bool = this.lastKnownHeroRoom != null;
         result = result && (this.lastKnownHeroRoom.rGroup == 92 || this.lastKnownHeroRoom.rGroup == 93 || this.lastKnownHeroRoom.rGroup == 95);
         result = result && this.currentCrowNb < Std.int(cast 3);
-        result = result && !this.cd.fastCheck.exists(1153433600);
+        result = result && !this.cd.has("CrowSpawningCD");
         return result;
     }
 

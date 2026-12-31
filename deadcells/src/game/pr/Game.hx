@@ -538,11 +538,11 @@ class Game extends Process implements hxbit.Serializable {
             var heroCd: tool.Cooldown = this.hero.cd;
             var value: Float = 30.0 * this.hero.cd.baseFps;
             var flag2: Bool;
-            if (heroCd.fastCheck.exists(817889280)) {
+            if (heroCd.has("refuseChatMessage")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                heroCd._setF(817889280, value, false);
+                heroCd.setF("refuseChatMessage", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -602,7 +602,7 @@ class Game extends Process implements hxbit.Serializable {
                     var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
                     var value: Float;
-                    heroCd._setF(819986432, 10.0 * this.hero.cd.baseFps, false);
+                    heroCd.setF("chickenHealReq", 10.0 * this.hero.cd.baseFps, false);
                 }
                 var mainSkill3: tool.mainSkills.HealCaptainChicken;
                 mainSkill3 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
@@ -653,7 +653,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function triggerBossAction(keyword: String): Void {
         var flag2: Bool;
-        if (this.cd.fastCheck.exists(251658240)) {
+        if (this.cd.has("twitchBossAction")) {
             var langT: GetText = Lang.t;
             var dataTwitchBossDisplayName: String = this.data.twitchBossDisplayName;
             var getCdObject: CdInst = this.cd._getCdObject(251658240);
@@ -677,11 +677,11 @@ class Game extends Process implements hxbit.Serializable {
                 cd2 = this.cd;
                 var value3: Float;
                 value3 = 5.0 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(255852544)) {
+                if (cd2.has("bossLockError")) {
                     flag2 = true;
                 } else {
                     var value4: Float;
-                    cd2._setF(255852544, value3, true, null);
+                    cd2.setF("bossLockError", value3, true, null);
                     flag2 = false;
                 }
                 if (!flag2) {
@@ -740,7 +740,7 @@ class Game extends Process implements hxbit.Serializable {
                                         value6.frames = frames;
                                     } else {
                                         cdInst = new tool.Cooldown.ToolCdInst(369098752, frames);
-                                        gCd.fastCheck.set(369098752, cdInst);
+                                        gCd.fastCheck.set(gCd.key("gTimer"), cdInst);
                                         gCd.cdList.push(cdInst);
                                     }
                                 }
@@ -1272,9 +1272,9 @@ class Game extends Process implements hxbit.Serializable {
                     var cd3: Cooldown;
                     cd3 = this.cd;
                     var value8: Float;
-                    cd3._setF(251658240, (cast 20) * this.cd.baseFps, true, null);
+                    cd3.setF("twitchBossAction", (cast 20) * this.cd.baseFps, true, null);
                 }
-                if (this.cd.fastCheck.exists(251658240)) {
+                if (this.cd.has("twitchBossAction")) {
                     var getCdObject2: CdInst;
                     getCdObject2 = this.cd._getCdObject(251658240);
                     if (getCdObject2 == null) {
@@ -1305,7 +1305,7 @@ class Game extends Process implements hxbit.Serializable {
         var text: String = Lang.t.get("Nouvel abonné : ::user::",{ _user: "@" + subscriber });
         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("NewSubscriber");
         log.twitch(text, null, 9203936, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
-        if (this.hero.cd.fastCheck.exists(824180736)) {
+        if (this.hero.cd.has("parallelNewSubscriber")) {
             this.twitchParallelSubscribers++;
         } else {
             this.twitchParallelSubscribers--;
@@ -1326,12 +1326,12 @@ class Game extends Process implements hxbit.Serializable {
         var min: Float = cast 5;
         var max: Float = cast 30;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(826277888, (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps, false);
+        heroCd.setF("newSubscriber", (max - (max - min) * this.twitchParallelSubscribers / Std.int(cast 6)) * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
-        var get4: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(826277888);
+        var get4: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("newSubscriber"));
         var frames: Float = (get4 == null ? 0.0 : get4.frames);
-        heroCd2._setF(824180736, (frames / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps, false);
+        heroCd2.setF("parallelNewSubscriber", (frames / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps, false);
     }
 
     public function launchChickenVote(): Void {
@@ -1592,7 +1592,7 @@ class Game extends Process implements hxbit.Serializable {
             this.hero.cleanDOT();
             if(levelInfos.group==1||levelInfos.id=="BossRushHUB"||this.isBossRush()){            this.user.deathCells = 0;
                 this.hero.restoreDepletedItems();
-                if (this.curLevel != null && this.curLevel.map.id == "Distillery" && this.hero.cd.fastCheck.exists(775946240)) {
+                if (this.curLevel != null && this.curLevel.map.id == "Distillery" && this.hero.cd.has("NoLauncherAchievement")) {
                     Achievements.setAchievement(EAchievement.FEAT_FINISHLEVEL_NOLAUNCHER);
                 }
                 if (!this.get_isInSubMode() && this.curLevel != null && this.curLevel.map.id != "PrisonStart") {
@@ -1607,7 +1607,7 @@ class Game extends Process implements hxbit.Serializable {
                         this.unlockVortexBadSeedHead();
                     }
                 }
-                if (this.curLevel != null && this.curLevel.map.id == "Greenhouse" && (this.hero.inventory.hasItem("SpawnFriendlyHardy") || this.hero.inventory.hasItem("ExplodeFriendlyHardy")) && !this.hero.cd.fastCheck.exists(778043392) && tool.HeadCheckHelper.unlockHead("MushroomBoi")) {
+                if (this.curLevel != null && this.curLevel.map.id == "Greenhouse" && (this.hero.inventory.hasItem("SpawnFriendlyHardy") || this.hero.inventory.hasItem("ExplodeFriendlyHardy")) && !this.hero.cd.has("killedMushroomBoi") && tool.HeadCheckHelper.unlockHead("MushroomBoi")) {
                     this.delayer.addS(null, () -> self.log.head("MushroomBoi"), 2.0);
                 }}else{            this.data.killCount = 0;
                 this.data.maxKillCount = 0;
@@ -1937,7 +1937,7 @@ class Game extends Process implements hxbit.Serializable {
         if(this.data._twitchMode){
             this.data.twitchBossUser = null;
             this.data.twitchBossDisplayName = null;
-            if (Main.ME.cd.fastCheck.exists(243269632)) {
+            if (Main.ME.cd.has("justDied")) {
                 var cd2: Cooldown = Main.ME.cd;
                 for (item6 in cd2.cdList) {
                     if (item6.k == 243269632) {
@@ -2000,7 +2000,7 @@ class Game extends Process implements hxbit.Serializable {
                 var e1Cd2: tool.Cooldown = e.cd;
                 var e1Cd: tool.Cooldown = e1Cd2;
                 var frames: Float = ((Math.ffloor(10.0 * e.cd.baseFps * 1000.0)) : Float) / 1000.0;
-                var fastCheck2:tool.Cooldown.ToolCdInst=e1Cd2.fastCheck.get(673185792);if(!(fastCheck2!=null && frames<fastCheck2.frames)){
+                var fastCheck2:tool.Cooldown.ToolCdInst=e1Cd2.fastCheck.get(e1Cd2.key("bloodThirstLock"));if(!(fastCheck2!=null && frames<fastCheck2.frames)){
                     if (frames <= 0.0 && fastCheck2 != null) {
                         if (fastCheck2 != null) {
                             e1Cd2.cdList.remove(fastCheck2);
@@ -2148,7 +2148,7 @@ class Game extends Process implements hxbit.Serializable {
         if (this.hero != null) {
             if (this.hero.hasSkin(null, "KatanaZero")) {
                 var cd3: Cooldown = this.cd;
-                cd3._setF(247463936, 0.65 * this.cd.baseFps, true, null);
+                cd3.setF("vhs", 0.65 * this.cd.baseFps, true, null);
                 var getCdObject: CdInst = this.cd._getCdObject(247463936);
                 if (getCdObject == null) {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
@@ -2502,7 +2502,7 @@ class Game extends Process implements hxbit.Serializable {
                 continue;
             }
             var get2: tool.Cooldown.ToolCdInst;
-            get2 = pet.cd.fastCheck.get(230686720);
+            get2 = pet.cd.fastCheck.get(pet.cd.key("buffed"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             buffed = frames / pet.cd.baseFps;
             oldCd = skill.framesToSec(skill.coolDownF);
@@ -2531,13 +2531,13 @@ class Game extends Process implements hxbit.Serializable {
                     var petMobCd: tool.Cooldown;
                     petMobCd = petMob.cd;
                     var value: Float;
-                    petMobCd._setF(230686720, savedState.buffed * petMob.cd.baseFps, false);
+                    petMobCd.setF("buffed", savedState.buffed * petMob.cd.baseFps, false);
                 } else {
                     pet.buff(null);
                     var petCd: tool.Cooldown;
                     petCd = pet.cd;
                     var value2: Float;
-                    petCd._setF(230686720, savedState.buffed * pet.cd.baseFps, false);
+                    petCd.setF("buffed", savedState.buffed * pet.cd.baseFps, false);
                 }
             }
             this.hero.startCooldownForItem(savedState.item, savedState.oldCd);
@@ -3172,7 +3172,7 @@ class Game extends Process implements hxbit.Serializable {
         var value: Float = 1.0 - this.recentSlowMos / 4.0;
         Boot.ME.slowMo(durationS * (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)), spd, false, false);
         var cd2: Cooldown = this.cd;
-        cd2._setF(88080384, 3.0 * this.cd.baseFps, true, null);
+        cd2.setF("recentSlowMo", 3.0 * this.cd.baseFps, true, null);
         if (this.recentSlowMos < 4) {
             this.recentSlowMos++;
         }
@@ -3275,9 +3275,9 @@ class Game extends Process implements hxbit.Serializable {
         if (this.isScoring()) {
             this.scoring.update();
         }
-        if (this.recentSlowMos > 0 && !this.cd.fastCheck.exists(88080384)) {
+        if (this.recentSlowMos > 0 && !this.cd.has("recentSlowMo")) {
             this.recentSlowMos--;
-            this.cd._setF(88080384, 0.7 * this.cd.baseFps, true, null);
+            this.cd.setF("recentSlowMo", 0.7 * this.cd.baseFps, true, null);
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
         if (!(!controller2.isInputLocked() && controller2.parent.keyIsDown(17)) && ({ var access: tool.Controller.ControllerAccess = this.controller; !access.isInputLocked() && access.parent.keyIsPressed(112); })) {
@@ -3324,14 +3324,14 @@ class Game extends Process implements hxbit.Serializable {
                     var homunculusEnt: en.Homunculus;
                     homunculusEnt = homunculusEnts[0];
                     var flag2: Bool;
-                    if (!homunculusEnt.cd.fastCheck.exists(1166016512)) {
+                    if (!homunculusEnt.cd.has("comingBack")) {
                         var controller3: tool.Controller.ControllerAccess;
                         controller3 = homunculusEnt.controller;
                         flag2 = controller3.manualLock || controller3.parent.isLocked || controller3.parent.exclusiveId != null && controller3.parent.exclusiveId != controller3.id || Sys.time() < controller3.parent.suspendTimer;
                     } else {
                         flag2 = true;
                     }
-                    flag = !(flag2 || homunculusEnt.forCinematic || homunculusEnt._level.game.hasCinematic() || homunculusEnt.cd.fastCheck.exists(255852544) || homunculusEnt.cd.fastCheck.exists(801112064));
+                    flag = !(flag2 || homunculusEnt.forCinematic || homunculusEnt._level.game.hasCinematic() || homunculusEnt.cd.has("ctrlLock") || homunculusEnt.cd.has("firstLock"));
                 } else {
                     flag = false;
                 }
@@ -3355,14 +3355,14 @@ class Game extends Process implements hxbit.Serializable {
                     var homunculusEnt2: en.Homunculus;
                     homunculusEnt2 = homunculusEnts[0];
                     var flag4: Bool;
-                    if (!homunculusEnt2.cd.fastCheck.exists(1166016512)) {
+                    if (!homunculusEnt2.cd.has("comingBack")) {
                         var controller6: tool.Controller.ControllerAccess;
                         controller6 = homunculusEnt2.controller;
                         flag4 = controller6.manualLock || controller6.parent.isLocked || controller6.parent.exclusiveId != null && controller6.parent.exclusiveId != controller6.id || Sys.time() < controller6.parent.suspendTimer;
                     } else {
                         flag4 = true;
                     }
-                    flag3 = !(flag4 || homunculusEnt2.forCinematic || homunculusEnt2._level.game.hasCinematic() || homunculusEnt2.cd.fastCheck.exists(255852544) || homunculusEnt2.cd.fastCheck.exists(801112064));
+                    flag3 = !(flag4 || homunculusEnt2.forCinematic || homunculusEnt2._level.game.hasCinematic() || homunculusEnt2.cd.has("ctrlLock") || homunculusEnt2.cd.has("firstLock"));
                 } else {
                     flag3 = false;
                 }

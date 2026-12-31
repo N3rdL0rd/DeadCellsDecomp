@@ -52,13 +52,13 @@ class SmallBlacksmith extends en.inter.Npc {
         var user: User = (this._level == null ? null : this._level.game.user);
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 2, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
-        if (this.cd.fastCheck.exists(1019215872)) {
+        if (this.cd.has("talked")) {
             this.openUI(hasJustUnlockedGuillainHead);
             return;
         }
         if (this.progress == 0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1019215872, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("talked", 99999.0 * this.cd.baseFps, false);
             var roomAt: Room;
             if (this._level == null) {
                 roomAt = null;
@@ -109,7 +109,7 @@ class SmallBlacksmith extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(1019215872) && this.progress == 0) {
+        if (!this.cd.has("talked") && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
             var hasColl: Bool;
             var rtFlag0:Bool = false;

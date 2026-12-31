@@ -41,11 +41,11 @@ class KingsHandBomb extends en.Interactive {
         super.setAffectResist(91, 1.0);
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(618659840, cast(inf.props.delay, Float) * this.cd.baseFps, false);
+        cd2.setF("wait", cast(inf.props.delay, Float) * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(914358272, (cast(inf.props.delay, Float) + 0.35) * this.cd.baseFps, false);
+        cd3.setF("announce", (cast(inf.props.delay, Float) + 0.35) * this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(132120576, (cast(inf.props.delay, Float) + cast(inf.props.triggerDelay, Float)) * this.cd.baseFps, false);
+        cd4.setF("alive", (cast(inf.props.delay, Float) + cast(inf.props.triggerDelay, Float)) * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -98,7 +98,7 @@ class KingsHandBomb extends en.Interactive {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (!this.cd._hasSetF(1864368128, 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("bombLand", 99999.0 * this.cd.baseFps, false)) {
             this.onBombLand();
         }
         if (floors >= 1.0) {
@@ -122,8 +122,8 @@ class KingsHandBomb extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
+        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
             this.lastTimer = Std.int(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
@@ -144,37 +144,37 @@ class KingsHandBomb extends en.Interactive {
         } else {
             flag = false;
         }
-        if (flag && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.hasSetF("rotate", 0.03 * this.cd.baseFps, false)) {
             var spr2: HSprite = this.spr;
             var moved: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
             spr2.rotation = moved;
         }
-        if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("announce") && !this.cd.hasSetF("waitFx", 0.03 * this.cd.baseFps, false)) {
             var cy2: Int = this.cy;
-            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(618659840));
+            this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(this.cd.key("wait")));
         }
-        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
+        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
         if (((get6 == null ? 0.0 : get6.frames)) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
             var y3: Float = spr3.y;
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.y = y3 - (bob < 0.0 ? -bob : bob);
-            if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("warn", 0.5 * this.cd.baseFps, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
-            var hasSetF: Bool = this.cd._hasSetF(1870659584, 0.03 * this.cd.baseFps, false);
+            var hasSetF: Bool = this.cd.hasSetF("warnCircle", 0.03 * this.cd.baseFps, false);
             if (!hasSetF && this._level.fx != null && this.inf != null) {
-                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
+                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(618659840)) {
+        if (!this.cd.has("wait")) {
             this.hasGravity = true;
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             this.onTrigger();
             super.kill();
         }

@@ -874,14 +874,14 @@ class TimedItem extends en.Interactive {
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown = by.cd;
                 var byCd2: tool.Cooldown = by.cd;
-                var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(226492416);
+                var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                 var frames: Float;
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);
             }
@@ -1448,7 +1448,7 @@ class TimedItem extends en.Interactive {
             }
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                if (!this.cd._hasSetF(606076928, 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("lost", 99999.0 * this.cd.baseFps, false)) {
                     this._level.fx.timedItemMissed(this.icon.x, this.icon.y, 12657182);
                     this.item = null;
                     var icon4: Icon;

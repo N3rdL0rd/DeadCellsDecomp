@@ -28,7 +28,7 @@ class DamageBuff extends Power {
         super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         (cast this.owner : en.Hero).lockControlsS(d + 0.03);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(257949696, d * this.cd.baseFps, false);
+        cd2.setF("casting", d * this.cd.baseFps, false);
         var lAudio = this.owner._level.lAudio;
         lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
     }
@@ -99,15 +99,15 @@ class DamageBuff extends Power {
         if (this.destroyed) {
             return;
         }
-        if (!this.cd.fastCheck.exists(257949696)) {
+        if (!this.cd.has("casting")) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(423624704)) {
+            if (cd2.has("fx")) {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setF(423624704, value, false);
+                cd2.setF("fx", value, false);
                 flag = false;
             }
             if (!flag) {

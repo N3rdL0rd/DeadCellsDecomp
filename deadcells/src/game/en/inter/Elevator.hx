@@ -710,7 +710,7 @@ class Elevator extends en.Interactive {
 		this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
 		this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
 	}
-	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
 		this._level.fx.elevator(this);
 	}
 }
@@ -748,7 +748,7 @@ class Elevator extends en.Interactive {
                     if (Std.is(e, en.Hero)) {
                         var viewport: Viewport;
                         viewport = this._level.viewport;
-                        viewport.cd._setF(226492416, 0.06 * viewport.cd.baseFps, true, null);
+                        viewport.cd.setF("turbo", 0.06 * viewport.cd.baseFps, true, null);
                     }
                     this.snappeds[i] = e;
                     i++;
@@ -828,7 +828,7 @@ class Elevator extends en.Interactive {
                     var frames: Float;
                     frames = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = e2Cd.fastCheck.get(939524096);
+                    get2 = e2Cd.fastCheck.get(e2Cd.key("overlapElevator"));
                     if (get2 != null && frames < get2.frames && false) {
                         continue;
                     }
@@ -844,7 +844,7 @@ class Elevator extends en.Interactive {
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(939524096, frames);
-                            e2Cd.fastCheck.set(939524096, cdInst);
+                            e2Cd.fastCheck.set(e2Cd.key("overlapElevator"), cdInst);
                             e2Cd.cdList.push(cdInst);
                         }
                     }
@@ -883,7 +883,7 @@ class Elevator extends en.Interactive {
             var frames2: Float;
             frames2 = Math.ffloor(0.06 * e.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.ToolCdInst;
-            get3 = eCd.fastCheck.get(941621248);
+            get3 = eCd.fastCheck.get(eCd.key("onElevator"));
             if (get3 != null && frames2 < get3.frames && false) {
                 continue;
             }
@@ -899,7 +899,7 @@ class Elevator extends en.Interactive {
                 } else {
                     var cdInst2: tool.Cooldown.ToolCdInst;
                     cdInst2 = new tool.Cooldown.ToolCdInst(941621248, frames2);
-                    eCd.fastCheck.set(941621248, cdInst2);
+                    eCd.fastCheck.set(eCd.key("onElevator"), cdInst2);
                     eCd.cdList.push(cdInst2);
                 }
             }

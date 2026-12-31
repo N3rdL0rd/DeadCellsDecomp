@@ -72,7 +72,7 @@ class Orb extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             var startColor: Int = (this.cd.fastCheck.exists(-1927282688) ? 16745984 : this.startColor);
             var endColor: Int = this.endColor;
             var value: Float = 1.0 - this.cd._getRatio(-1979711488);
@@ -176,7 +176,7 @@ class Orb extends en.Bullet {
         } else {
             this.dx = this.dir * this.speed;
         }
-        if (!this.cd._hasSetF(1463812096, this.tickrate * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tick", this.tickrate * this.cd.baseFps, false)) {
             var parent2: Entity = this.parent;
             var e: tool.Team.TeamIterator;
             if (parent2._team == null) {

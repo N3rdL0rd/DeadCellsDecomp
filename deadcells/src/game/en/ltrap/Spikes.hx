@@ -267,7 +267,7 @@ class Spikes extends en.LevelTrap {
         if (e.affects[1].length > 0) {
             return;
         }
-        if (e.cd.fastCheck.exists(1826619392)) {
+        if (e.cd.has("spikeHit")) {
             return;
         }
         if (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) && !Std.is(e, en.inter.ExplosiveBarrel) && !Std.is(e, pow.PolloPower)) {
@@ -329,7 +329,7 @@ class Spikes extends en.LevelTrap {
                 e.setAffectS(8, 0.5);
             }
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(1826619392, (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
+            eCd.setF("spikeHit", (cd + (Main.ME.options.assistMode.easyTrap ? cd : 0.0)) * e.cd.baseFps, false);
             this.blood = true;
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 var spr: HSprite = this.spr;
@@ -339,7 +339,7 @@ class Spikes extends en.LevelTrap {
         }
         angB = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         e.bump(Math.cos(angB) * 0.1, Math.sin(angB) * 0.1, null);
-        if (e.cd.fastCheck.exists(593494016)) {
+        if (e.cd.has("handHooked")) {
             Achievements.setAchievement(EAchievement.FEAT_HANDHOOK_SPIKES);
         }
     }

@@ -61,7 +61,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         }
         super.lockAiS(this.revealDurationS);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(260046848, this.revealDurationS * 0.75 * this.cd.baseFps, false);
+        cd2.setF("risingImmunity", this.revealDurationS * 0.75 * this.cd.baseFps, false);
         var play: AnimManager = this.spr.get_anim().play("rise", null, null);
         var speed: Float = 0.6 + Math.random() * 0.09999999999999998;
         if (!play.destroyed && play.stack.length > 0) {

@@ -785,7 +785,7 @@ class BackBlink extends Power {
                 this.owner._level.fx.smokeBomb((owner14.cx + owner14.xr) * 24.0, (owner15.cy + owner15.yr) * 24.0 - owner15.hei * 0.5, 48.0, 13319224, null, null);
             }
             var oCd2: tool.Cooldown = o.cd;
-            oCd2._setF(482344960, 0.2 * o.cd.baseFps, false);
+            oCd2.setF("activeSkillFailed", 0.2 * o.cd.baseFps, false);
         }
         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_phaser, (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
     }

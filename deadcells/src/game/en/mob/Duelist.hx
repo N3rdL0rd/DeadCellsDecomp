@@ -95,7 +95,7 @@ class Duelist extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -157,10 +157,10 @@ class Duelist extends en.Mob {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = cast(this.backDashInf.execAnimSpd, Float);
             }
-            this.cd._setF(1170210816, cast(this.backDashInf.props.duration, Float) * this.cd.baseFps, false);
-            this.aTarget.cd._setF(1105199104, 1.5 * this.aTarget.cd.baseFps, false);
+            this.cd.setF("dashing", cast(this.backDashInf.props.duration, Float) * this.cd.baseFps, false);
+            this.aTarget.cd.setF("suspendAutoAim", 1.5 * this.aTarget.cd.baseFps, false);
             this.resetQueuedOldSkill();
-            this.cd._setF(1939865600, 1.2 * this.cd.baseFps, false);
+            this.cd.setF("swapLock", 1.2 * this.cd.baseFps, false);
         }
     };
         this.dashBehindInf = super.getOldSkillInfos("dashBehind");
@@ -366,14 +366,14 @@ class Duelist extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(1170210816);
+            return !this.cd.has("dashing");
         }
         return false;
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(1941962752, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("dashing") && !this.cd.hasSetF("dashFx", 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         var spr: HSprite = this.spr;
@@ -407,7 +407,7 @@ class Duelist extends en.Mob {
 
     public override function aiLocked(): Bool {
         if (!super.aiLocked()) {
-            return this.cd.fastCheck.exists(1170210816);
+            return this.cd.has("dashing");
         }
         return true;
     }
@@ -432,7 +432,7 @@ class Duelist extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1170210816)) {
+        if (this.cd.has("dashing")) {
             super.setPosPixel(this.backDashX, (this.cy + this.yr) * 24.0 - 1e-06);
         } else {
             var flag: Bool;
@@ -474,7 +474,7 @@ class Duelist extends en.Mob {
                 flag3 = false;
             }
             var flag4: Bool;
-            if (flag3 && this.backDash.isReady() && !this.cd.fastCheck.exists(1170210816) && !this.cd.fastCheck.exists(1939865600)) {
+            if (flag3 && this.backDash.isReady() && !this.cd.has("dashing") && !this.cd.has("swapLock")) {
                 var aTarget4: Entity;
                 aTarget4 = this.aTarget;
                 var value: Float;

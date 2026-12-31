@@ -137,7 +137,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var owner2: en.Hero = this.owner;
-        if (owner2.life > 0 && !owner2.destroyed && this.remain > 0 && !this.owner.cd._hasSetF(1463812096, cast(this.itemInf.props.tick, Float) * this.owner.cd.baseFps, false)) {
+        if (owner2.life > 0 && !owner2.destroyed && this.remain > 0 && !this.owner.cd.hasSetF("tick", cast(this.itemInf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.stomp_char1, (this.pt.cx + 0.5) * 24.0, (this.pt.cy + 1) * 24, 0.5, null, null);
             var i: Int = 0;
             var countPerTick: Int = this.countPerTick;

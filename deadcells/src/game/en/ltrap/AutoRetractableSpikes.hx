@@ -25,7 +25,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         var tIn: Float = this.tIn;
         var value: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
         var value2: Float = (tIn + value) * this.cd.baseFps;
-        cd2._setF(167772160, value2, false);
+        cd2.setF("goOut", value2, false);
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
@@ -37,7 +37,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         }
         this.inGround = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(165675008, (this.tOut + (Main.ME.options.assistMode.easyTrap ? this.tOut / 2.0 : 0.0)) * this.cd.baseFps, false);
+        cd2.setF("goIn", (this.tOut + (Main.ME.options.assistMode.easyTrap ? this.tOut / 2.0 : 0.0)) * this.cd.baseFps, false);
         var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
         e.holdWhile(function(): Bool {
         if (this.life > 0) {

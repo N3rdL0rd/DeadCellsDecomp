@@ -91,7 +91,7 @@ class ScoringMode {
         this.isSuccess = true;
         ScoringInfo.ME.onResize();
         var gameCd: Cooldown = this.game.cd;
-        gameCd._setF(125829120, 3.0 * this.game.cd.baseFps, true, null);
+        gameCd.setF("showEndScoreMode", 3.0 * this.game.cd.baseFps, true, null);
     }
 
     public function getTimeLeftS(): Float {
@@ -111,10 +111,10 @@ class ScoringMode {
             var gameCd: Cooldown = this.game.cd;
             var value: Float = 3.0 * this.game.cd.baseFps;
             var flag: Bool;
-            if (gameCd.fastCheck.exists(125829120)) {
+            if (gameCd.has("showEndScoreMode")) {
                 flag = true;
             } else {
-                gameCd._setF(125829120, value, true, null);
+                gameCd.setF("showEndScoreMode", value, true, null);
                 flag = false;
             }
             if (!flag && (cast this.game.curLevel.entitiesByClass.get(60887) : Array<en.loot.Blueprint>).length == 0) {

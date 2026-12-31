@@ -916,7 +916,7 @@ class LightedLayers extends h2d.Layers {
         s2.enableChromaticAberration = this.chromaticAberration > 1e-05;
         s2.enableDesaturation = this.desatAmount > 1e-05;
         s2.enableGlitch = this.glitchAmount > 1e-05;
-        {var enableVhs:Bool = this.level.game.cd.fastCheck.exists(247463936) || this.vhsHShift > 1e-05;
+        {var enableVhs:Bool = this.level.game.cd.has("vhs") || this.vhsHShift > 1e-05;
             s2.enableVhs = enableVhs;}
         s2.enableDecal = this.decalAlpha > 0.0;
         s2.enableCropping = this.croppingRatio > 0.0;
@@ -982,8 +982,8 @@ class LightedLayers extends h2d.Layers {
                 s2GlitchScale__.w = 1.0;
             }
             if (s2.enableVhs) {
-                s2.vShiftScale = (this.level.game.cd.fastCheck.exists(247463936) ? 5.0 : 0.0);
-                s2.hShiftScale = (((this.level.game.cd.fastCheck.exists(247463936) ? 0.8 : this.vhsHShift)) : Float);
+                s2.vShiftScale = (this.level.game.cd.has("vhs") ? 5.0 : 0.0);
+                s2.hShiftScale = (((this.level.game.cd.has("vhs") ? 0.8 : this.vhsHShift)) : Float);
                 if (this.noiseTex == null) {
                     this.noiseTex = hxd.Res.rgbNoise.toTexture();
                     this.noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);

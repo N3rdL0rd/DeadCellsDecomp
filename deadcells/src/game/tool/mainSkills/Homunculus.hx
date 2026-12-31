@@ -21,7 +21,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (!this.hero.cd.fastCheck.exists(809500672) && !this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && !this.hero._level.game.isScoring() && this.hero._level.game.user.tutorial.tryToStart("homunculus")) {
+        if (!this.hero.cd.has("recentStart") && !this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && !this.hero._level.game.isScoring() && this.hero._level.game.user.tutorial.tryToStart("homunculus")) {
             this.hero.createTutoControlTip(28, Lang.t.get("Quitter le corps",null));
         }
     }
@@ -55,7 +55,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
                                 this.hero.popError(Lang.t.get("Pas prêt",null), null);
                 return false;
             }
-            if (this.hero.cd.fastCheck.exists(719323136) && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
+            if (this.hero.cd.has("mainSkillLock") && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
                 return false;
             }
             super.start();
@@ -220,13 +220,13 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         } else {
             flag = false;
         }
-        if (flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.fastCheck.exists(767557632) && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
+        if (flag && (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0 && !this.hero.cd.has("isFakingDeath") && (attack.source != null && Std.is(attack.source, en.Mob) || attack.dmgType == DamageType.Physical)) {
             (cast this.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0].comeBack();
         }
     }
 
     public function startCooldown(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(723517440, cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps, false);
+        cd2.setF("cooldown", cast(this.skillInfos.props.duration2, Float) * this.cd.baseFps, false);
     }
 }

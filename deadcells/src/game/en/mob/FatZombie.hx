@@ -168,7 +168,7 @@ class FatZombie extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -333,7 +333,7 @@ class FatZombie extends en.Mob {
             this.setDepth(Const.DP_FOREGROUND);
             var duration: Null<Float> = inf3.props.duration;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1226833920, cast(duration, Float) * this.cd.baseFps, false);
+            cd2.setF("jumping", cast(duration, Float) * this.cd.baseFps, false);
             this.jumping = true;
             this.lockAiS(cast(duration, Float));
             this.disableRepellingForS(cast(duration, Float), true);
@@ -868,7 +868,7 @@ class FatZombie extends en.Mob {
             this.dx = 0.0;
         }
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             this.cx = Std.int(this.jumpX / 24.0);
             this.cy = Std.int(this.jumpY / 24.0);
             this.xr = (this.jumpX - this.cx * 24) / 24.0;
@@ -897,7 +897,7 @@ class FatZombie extends en.Mob {
         super.onReload();
         if (this.jumping) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
+            cd2.unset("jumping");
             var cx2: Int = this.cx;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             super.setPosCase(cx2, levelMap.getGroundY(this.cx, this.cy), null, null);

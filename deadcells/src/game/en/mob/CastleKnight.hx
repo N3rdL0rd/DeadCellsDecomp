@@ -162,7 +162,7 @@ class CastleKnight extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -180,7 +180,7 @@ class CastleKnight extends en.Mob {
 
     public function isSpinning(): Bool {
         if (this.life > 0 && !this.destroyed) {
-            return this.cd.fastCheck.exists(25165824);
+            return this.cd.has("spinning");
         }
         return false;
     }
@@ -195,7 +195,7 @@ class CastleKnight extends en.Mob {
     public function stopSpin(): Void {
         this.spinning = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(25165824);
+        cd2.unset("spinning");
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
@@ -262,10 +262,10 @@ class CastleKnight extends en.Mob {
             atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 200.0, r, 16777215); };
             atk.dynOnExecute = function(r: Float): Void {
                 this.spr.get_anim().stopWithStateAnims();
-                this.cd._setF(25165824, (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-                var spin = this.cd.fastCheck.get(25165824);
+                this.cd.setF("spinning", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
+                var spin = this.cd.fastCheck.get(this.cd.key("spinning"));
                 this.setAffectS(6, (spin == null ? 0.0 : spin.frames) / this.cd.baseFps);
-                var lock = this.cd.fastCheck.get(25165824);
+                var lock = this.cd.fastCheck.get(this.cd.key("spinning"));
                 this.lockAiS((lock == null ? 0.0 : lock.frames) / this.cd.baseFps + 0.2);
                 this.spinning = true;
                 atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
@@ -2576,7 +2576,7 @@ class CastleKnight extends en.Mob {
                 }
             }
         }
-        if (this.cd.fastCheck.exists(25165824)) {
+        if (this.cd.has("spinning")) {
             if (!super.isUnconscious()) {
                 if (this.affects[23].length > 0) {
                     this.stopSpin();

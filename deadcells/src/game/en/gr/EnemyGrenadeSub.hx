@@ -71,7 +71,7 @@ class EnemyGrenadeSub extends en.Grenade {
         var scaleX: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         glow3.scaleX = scaleX;
         glow3.scaleY = scaleX;
-        if (super.isAboutToExplode() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+        if (super.isAboutToExplode() && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.enemyGrenade(this, false);
         }
     }

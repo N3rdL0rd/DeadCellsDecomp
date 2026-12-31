@@ -37,7 +37,7 @@ class Interactive extends Entity {
 
     public override function canBeActivated(by: en.Hero): Bool {
         if (by.collisionMode != CollisionMode.Ladder && by.collisionMode != CollisionMode.WallGrab) {
-            return !by.cd.fastCheck.exists(354418688);
+            return !by.cd.has("imAChickenNow");
         }
         return false;
     }

@@ -162,11 +162,11 @@ class AdeleScytheGhost extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        cd2._setF(1314914304, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("lifeSpan", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
         var length: Int = (cast this._level.entitiesByClass.get(62401) : Array<en.pet.AdeleScytheGhost>).length;
         if (length > 6) {
             for (g in (cast this._level.entitiesByClass.get(62401) : Array<en.pet.AdeleScytheGhost>)) {
-                if (g != this && !g.destroyed && !this.cd.fastCheck.exists(134217728)) {
+                if (g != this && !g.destroyed && !this.cd.has("charging")) {
                     g.explode();
                     break;
                 }
@@ -229,7 +229,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
         if (this.chargeAnim != null) {
-            this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.fastCheck.exists(134217728));
+            this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.has("charging"));
         }
         if (this.walkAnim != null && !this.isFlying) {
             var anim: AnimManager = this.spr.get_anim();
@@ -349,9 +349,9 @@ class AdeleScytheGhost extends en.Mob {
         super.initSkills();
         this.chargeInf = super.getOldSkillInfos("charge");
         this.charge = super.createOldMobSkill(this.chargeInf);
-        this.cd._setF(1333788672, cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
+        this.cd.setF("noCharge", cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
         this.charge.interruptOnNoTarget = false;
-        this.charge.canUse = () -> !this.cd.fastCheck.exists(1333788672);
+        this.charge.canUse = () -> !this.cd.has("noCharge");
         this.charge.dynOnChargeStart = function() {
         var value: Float;
         var value2: Float;
@@ -390,9 +390,9 @@ class AdeleScytheGhost extends en.Mob {
         this.charge.playChargeSfx(null, null);
         this._level.fx.wakeUp(this);
         this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
-        this.cd._setF(134217728, 99999.0 * this.cd.baseFps, false);
-        this.cd._setF(1337982976, cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps, false);
-        this.chargeTarget.cd._setF(1335885824, cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps, false);
+        this.cd.setF("charging", 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("noContactExplosion", cast(this.chargeInf.props.triggerDelay2, Float) * this.cd.baseFps, false);
+        this.chargeTarget.cd.setF("chargedByAdeleScytheGhost", cast(this.chargeInf.props.delay, Float) * this.chargeTarget.cd.baseFps, false);
         this.disableAllPhysics(true);
         this.frict = 1.0;
         var arg0ChargeTarget: en.Mob = this.chargeTarget;
@@ -449,8 +449,8 @@ class AdeleScytheGhost extends en.Mob {
             this.charge.prepare(null);
         }
         this.hasChargedOnce = false;
-        this.cd._unsetK(134217728);
-        this.cd._unsetK(1337982976);
+        this.cd.unset("charging");
+        this.cd.unset("noContactExplosion");
         this.enableAllPhysics();
         this.baseWeight = 0.0;
         this.frict = 0.3;
@@ -507,15 +507,15 @@ class AdeleScytheGhost extends en.Mob {
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
             var _tween: Tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 1.0, null, this.teleportInf.charge * 1000.0);
         }
-        this.cd._unsetK(1333788672);
-        this.cd._unsetK(1333788672);
-        this.cd._setF(1333788672, cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
+        this.cd.unset("noCharge");
+        this.cd.unset("noCharge");
+        this.cd.setF("noCharge", cast(this.chargeInf.props.triggerDelay, Float) * this.cd.baseFps, false);
     };
     }
 
     public override function fixedUpdate(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
+        cd2.setF("leavePf", 10.0 * this.cd.baseFps, false);
         super.fixedUpdate();
     }
 
@@ -524,7 +524,7 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.parent == null || this.parent.life <= 0 || this.cd.fastCheck.exists(1323302912) || this.cd.fastCheck.exists(134217728)) {
+        if (this.parent == null || this.parent.life <= 0 || this.cd.has("teleporting") || this.cd.has("charging")) {
             return;
         }
         if (this.canMove()) {
@@ -535,7 +535,7 @@ class AdeleScytheGhost extends en.Mob {
         if (this.parent.get_pf() != null && (!this.isFlying && this.parent.get_pf() != super.get_pf() && this.parent.get_pf().wid > 3 || !this.isOnScreen)) {
             this.teleport.prepare(null);
         } else {
-            if (!this._level.game.hasCinematic() && (this.cd == null || !this.cd.fastCheck.exists(46137344)) && this.life > 0 && !this.destroyed && !super.aiLocked() && this.getDangerousMobs().length > 0) {
+            if (!this._level.game.hasCinematic() && (this.cd == null || !this.cd.has("tempDeath")) && this.life > 0 && !this.destroyed && !super.aiLocked() && this.getDangerousMobs().length > 0) {
                 if (this.affects[23].length <= 0 && this.charge.canUse()) {
                     this.charge.prepare(null);
                 }
@@ -545,7 +545,7 @@ class AdeleScytheGhost extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (this.cd.fastCheck.exists(134217728) && e == this.chargeTarget && !this.cd.fastCheck.exists(1337982976)) {
+        if (this.cd.has("charging") && e == this.chargeTarget && !this.cd.has("noContactExplosion")) {
             this.explosion.prepare(null);
         }
     }
@@ -2489,7 +2489,7 @@ class AdeleScytheGhost extends en.Mob {
                 } else {
                     flag17 = false;
                 }
-                if (flag17 && (this.hasChargedOnce || !e.cd.fastCheck.exists(1335885824))) {
+                if (flag17 && (this.hasChargedOnce || !e.cd.has("chargedByAdeleScytheGhost"))) {
                     mobs.push(e);
                 }
             } else {

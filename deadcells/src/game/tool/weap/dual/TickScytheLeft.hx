@@ -109,11 +109,11 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             anyHit = true;
             if (Std.is(e, en.Mob)) {
                 var ownerCd: tool.Cooldown = this.owner.cd;
-                ownerCd._setF(1300234240, cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps, false);
+                ownerCd.setF("tickScytheHitLeft", cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps, false);
             }
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-            atk.setTag(2, this.owner.cd.fastCheck.exists(1298137088));
+            atk.setTag(2, this.owner.cd.has("tickScytheHitRight"));
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
                 if (super.get_cycle() == 0) {
@@ -159,13 +159,13 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             }
         }
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._unsetK(1298137088);
+        ownerCd2.unset("tickScytheHitRight");
         return anyHit;
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.owner.cd.fastCheck.exists(1298137088)) {
+        if (this.owner.cd.has("tickScytheHitRight")) {
             if (!this.critFeedback) {
                 super.setCritFeedback(cast 99999);
             }

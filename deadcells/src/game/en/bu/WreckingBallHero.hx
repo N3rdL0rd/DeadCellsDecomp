@@ -83,7 +83,7 @@ class WreckingBallHero extends en.Bullet {
             ammo.init();
             this.ammoDropped = true;
             var ammoCd: tool.Cooldown = ammo.cd;
-            ammoCd._setF(371195904, 99999.0 * ammo.cd.baseFps, false);
+            ammoCd.setF("pickLock", 99999.0 * ammo.cd.baseFps, false);
         } else {
             return null;
         }

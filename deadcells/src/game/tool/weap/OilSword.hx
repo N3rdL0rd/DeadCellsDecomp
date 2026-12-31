@@ -15,7 +15,7 @@ class OilSword extends tool.Cooldown.Weapon {
             super.playReleaseSfx(null, null);
         }
         if (cinf.fxId != null) {
-            this.owner._level.fx.playWeaponAnim(this.owner, super.get_curSkillInf(), super.get_curSkill().getCastSpeed(), null, (this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151)) ? super.get_curSkillInf().props.color : null), null);
+            this.owner._level.fx.playWeaponAnim(this.owner, super.get_curSkillInf(), super.get_curSkill().getCastSpeed(), null, (this.owner.cd.has("hotOilSword" + this.item.permanentId) ? super.get_curSkillInf().props.color : null), null);
         }
     }
 
@@ -74,13 +74,13 @@ class OilSword extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151)));
+        atk.setTag(2, this.owner.cd.has("hotOilSword" + this.item.permanentId));
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             e.setAffectS(94, cast(super.get_curSkillInf().props.duration, Float), cast 0, null);
         }
         if (atk.isSuccess()) {
-            if (this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151))) {
+            if (this.owner.cd.has("hotOilSword" + this.item.permanentId)) {
                 this.owner._level.lAudio.playEventAt(hxd.Res.sfx.weapon.hit_fire, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
             }
             if (e.affects[88].length > 0) {
@@ -96,14 +96,14 @@ class OilSword extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.wasHot && !this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151))) {
+        if (this.wasHot && !this.owner.cd.has("hotOilSword" + this.item.permanentId)) {
             this.owner.onBuffEnds();
         }
-        this.wasHot = this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151));
+        this.wasHot = this.owner.cd.has("hotOilSword" + this.item.permanentId);
     }
 
     public override function setWeaponGlow(): Void {
-        if (this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151))) {
+        if (this.owner.cd.has("hotOilSword" + this.item.permanentId)) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
             colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: cast(this.itemInf.props.color, Int) });
             this.owner.setGlowDatas(colorsData, null);

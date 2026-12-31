@@ -101,7 +101,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.init();
         this.curFrontAttk = 0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(171966464, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("hitOverlap", 99999.0 * this.cd.baseFps, false);
         this.needLevelUp = false;
         this.isDashing = false;
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.timeKeeper_tracks);
@@ -227,7 +227,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             flag = false;
         }
-        if (flag && this.cd.fastCheck.exists(1761607680)) {
+        if (flag && this.cd.has("levelUpRadius")) {
             var arg0Dx: Float = this.dx;
             flag2 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
         } else {
@@ -389,7 +389,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var duration: Float = this.adaptLockDuration(inf.lockAiAfter);
                 this.lockAiS(duration);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(1757413376, duration * this.cd.baseFps, false);
+                cd2.setF("endShuriken", duration * this.cd.baseFps, false);
             }
         };
         this.frontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
@@ -410,7 +410,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.levelUpRadiusAttk.playChargeSfx(null, null);
             var arg0Cd: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1759510528);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("circleShuriken"));
             if (get2 != null) {
                 arg0Cd.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -437,7 +437,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var arg0Cd: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1761607680);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("levelUpRadius"));
             if (get2 != null && frames < get2.frames && false) {} else {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -450,7 +450,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(1761607680, frames);
-                        arg0Cd.fastCheck.set(1761607680, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("levelUpRadius"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
@@ -458,7 +458,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.bossLevel == 2) {
                 var arg0Cd2: tool.Cooldown = this.cd;
                 var framesToSec: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(1763704832);
+                var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("stopLU"));
                 if (get3 != null && framesToSec < get3.frames && false) {} else {
                     if (framesToSec <= 0.0 && get3 != null) {
                         if (get3 != null) {
@@ -471,7 +471,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             get3.frames = framesToSec;
                         } else {
                             var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1763704832, framesToSec);
-                            arg0Cd2.fastCheck.set(1763704832, cdInst2);
+                            arg0Cd2.fastCheck.set(arg0Cd2.key("stopLU"), cdInst2);
                             arg0Cd2.cdList.push(cdInst2);
                         }
                     }
@@ -483,7 +483,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiS(99999.0);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_lvluploop, null, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
-                    return this.cd.fastCheck.exists(1761607680);
+                    return this.cd.has("levelUpRadius");
                 }
                 return false;
             }, true, (null : (hxd.snd.Channel -> Void)));
@@ -1013,7 +1013,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.lastSay != null) {
                     cd2 = this.cd;
                     cd3 = this.cd;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float;
                     if (get2 == null) {
                         frames2 = 0.0;
@@ -1021,7 +1021,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         frames2 = get2.frames;
                     }
                     var frames3: Float = Math.ffloor(frames2 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                    get3 = cd2.fastCheck.get(226492416);
+                    get3 = cd2.fastCheck.get(cd2.key("keepSaying"));
                     if (get3 != null && frames3 < get3.frames && false) {} else {
                         if (frames3 <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -1034,7 +1034,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get3.frames = frames3;
                             } else {
                                 cdInst = new tool.Cooldown.ToolCdInst(226492416, frames3);
-                                cd2.fastCheck.set(226492416, cdInst);
+                                cd2.fastCheck.set(cd2.key("keepSaying"), cdInst);
                                 cd2.cdList.push(cdInst);
                             }
                         }
@@ -1390,7 +1390,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     cd2 = this.cd;
                     cd3 = this.cd;
-                    cd2._setF(1759510528, cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps, false);
+                    cd2.setF("circleShuriken", cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps, false);
                 }
                 this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
                 this.spr.get_anim().stopWithStateAnims();
@@ -1515,7 +1515,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1759510528);
+        cd2.unset("circleShuriken");
         var i: Int = 0;
         for (sp in this.radiusSwords) {
             var ang: Float;
@@ -1567,7 +1567,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.curFrontAttk = null;
         var duration: Float = this.adaptLockDuration(super.getOldSkillInfos("front").lockAiAfter);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1765801984, duration * this.cd.baseFps, false);
+        cd2.setF("frontEnd", duration * this.cd.baseFps, false);
         super.lockAiS(duration);
     }
 
@@ -1610,7 +1610,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(8);
         super.setAffectResist(8, 1.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1759510528);
+        cd2.unset("circleShuriken");
         if (this.levelUpRadiusAttk != null) {
             this.levelUpRadiusAttk.prepare(null);
         }
@@ -1619,7 +1619,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function endLevelUp(): Void {
         this.shootCircleShuriken();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1761607680);
+        cd2.unset("levelUpRadius");
         super.unlockAi();
         this.initSkills();
         this.levelUpRadiusAttk.playReleaseSfx(null, null);
@@ -1915,7 +1915,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     flag = false;
                 }
                 if (flag) {
-                    if (e2.affects[3].length <= 0 && !e2.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
+                    if (e2.affects[3].length <= 0 && !e2.cd.has("recentContactBy" + this.__uid)) {
                         var cd: tool.Cooldown;
                         var n: Int;
                         var atk: tool.atk.AttackData;
@@ -1998,7 +1998,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        if (this.aTarget != null && !super.hasSkillCharging() && !this.isDashing && !this.cd.fastCheck.exists(1774190592)) {
+        if (this.aTarget != null && !super.hasSkillCharging() && !this.isDashing && !this.cd.has("shuriken")) {
             if (this.isInDanger) {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
@@ -2066,7 +2066,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag: Bool;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag && !super.aiLocked() && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.circleShurikenAreVisible() && !this.isDashing && !this.cd.fastCheck.exists(1761607680) && !this.cd.fastCheck.exists(1774190592)) {
+        if (flag && !super.aiLocked() && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.circleShurikenAreVisible() && !this.isDashing && !this.cd.has("levelUpRadius") && !this.cd.has("shuriken")) {
             var flag2: Bool;
             if (!(this.smokeBombAttk != null && this.smokeBombAttk.isReady())) {
                 flag2 = false;
@@ -2571,7 +2571,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function canLevelUp(): Bool {
-        return super.canLevelUp() && !this.cd.fastCheck.exists(1761607680) && !this.isDashing && this.curFrontAttk == null;
+        return super.canLevelUp() && !this.cd.has("levelUpRadius") && !this.isDashing && this.curFrontAttk == null;
     }
 
     public override function onBossLevelUp(): Void {
@@ -2612,7 +2612,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
                                 tct.speedMult = -20.0;
                                 this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558);
-                                this.cd._setF(423624704, 5.0 * this.cd.baseFps, false);
+                                this.cd.setF("fx", 5.0 * this.cd.baseFps, false);
                             }
                             2000;
                             this.closeSay();
@@ -2637,7 +2637,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1763704832, this.cd.baseFps, false);
+        arg0Cd.setF("stopLU", this.cd.baseFps, false);
     }, 0, null);
                         gc.cm.__add(function() {
         gc.destroyed = true;
@@ -2649,7 +2649,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var duration: Int = 3;
         new pow.Heal(this, Std.int((this.maxLife - this.life) * this.bossRushModifiers.heal), (duration : Float), null);
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1767899136, duration * this.cd.baseFps, false);
+        arg0Cd.setF("healing", duration * this.cd.baseFps, false);
     }, 5.0);
                     }
                     this.offsetCamY = -100;
@@ -2812,7 +2812,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void { portal[0].lightVisible = true; }, 0, null);
         gc.cm.__add(function(): Void { this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame().onEnd(function(): Void {
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(1776287744, 99999.0 * this.cd.baseFps, false);
+            arg0Cd.setF("beatenLightning", 99999.0 * this.cd.baseFps, false);
         }); }, 0, null);
         gc.cm.__add(function(): Void {
         }, 1100, null);
@@ -2835,7 +2835,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }, 600, null);
         gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(1776287744);
+        arg0Cd.unset("beatenLightning");
     }, 0, null);
         gc.cm.__add(function(): Void { this.cameraTrackingDisabled = true; }, 0, null);
         gc.cm.__add(() -> portal[0].close(), 0, null);
@@ -2881,7 +2881,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             sp.hide();
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1759510528);
+        cd2.unset("circleShuriken");
     }
 
     public override function dispose(): Void {
@@ -2987,7 +2987,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.startDanger();
                 }
             }
-            if (this.cd.fastCheck.exists(1761607680)) {
+            if (this.cd.has("levelUpRadius")) {
                 var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("levelUpRadius");
                 if (ui.Console.ME.flags.exists("area")) {
@@ -3290,10 +3290,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var value33: Float;
                         value33 = (1.0 + Math.random() * (cool - 1.0)) * cd5.baseFps;
                         var flag11: Bool;
-                        if (cd4.fastCheck.exists(1788870656)) {
+                        if (cd4.has("popBSOnPlayer")) {
                             flag11 = true;
                         } else {
-                            cd4._setF(1788870656, value33, false);
+                            cd4.setF("popBSOnPlayer", value33, false);
                             flag11 = false;
                         }
                         flag10 = !flag11;
@@ -3310,7 +3310,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (super.get_pf() != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        flag12 = !cd6._hasSetF(1790967808, (3.0 + Math.random() * 2.0) * cd7.baseFps, false);
+                        flag12 = !cd6.hasSetF("popBSRandom", (3.0 + Math.random() * 2.0) * cd7.baseFps, false);
                     } else {
                         flag12 = false;
                     }
@@ -3423,16 +3423,16 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
         }
-        if (this.isDashing && this.dx != 0.0 && !this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
+        if (this.isDashing && this.dx != 0.0 && !this.cd.hasSetF("fxberserkDashSpark", 0.01 * this.cd.baseFps, false)) {
             this._level.fx.timeKeeperDashSpark(this);
             var prevSprX: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             this.prevSprX = prevSprX;
         }
-        if (this.cd.fastCheck.exists(1776287744) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
+        if (this.cd.has("beatenLightning") && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
             var destY: Int = this._level.map.getCeilY(this.cx, this.cy, null, null) * 24;
             this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 82.0, (this.cx + this.xr) * 24.0, destY, 5.0 + Math.random() * 5.0, 14477078, 15209749, null, true, null);
         }
-        if (this.cd.fastCheck.exists(1767899136) && !this.cd._hasSetF(1799356416, 0.5 * this.cd.baseFps, false)) {
+        if (this.cd.has("healing") && !this.cd.hasSetF("healingFx", 0.5 * this.cd.baseFps, false)) {
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);

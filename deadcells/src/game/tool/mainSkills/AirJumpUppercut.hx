@@ -32,7 +32,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
 
     public override function passivePostUpdate(): Void {
         super.passivePostUpdate();
-        if (this.cd.fastCheck.exists(1226833920) && super.get_airJumps() > 0) {
+        if (this.cd.has("jumping") && super.get_airJumps() > 0) {
             var anim: AnimManager = this.hero.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "richterMode_upercut_loop") {
@@ -46,11 +46,11 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                             var cd2: tool.Cooldown;
                             cd2 = this.cd;
                             var flag2: Bool;
-                            if (cd2.fastCheck.exists(1228931072)) {
+                            if (cd2.has("jumpOnion")) {
                                 flag2 = true;
                             } else {
                                 var value: Float;
-                                cd2._setF(1228931072, 3.0, false);
+                                cd2.setF("jumpOnion", 3.0, false);
                                 flag2 = false;
                             }
                             flag = !flag2;
@@ -113,12 +113,12 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, 0.6 * this.cd.baseFps, false);
+        cd2.setF("jumping", 0.6 * this.cd.baseFps, false);
         this.hero.tempFrict = 1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(1231028224, 0.6 * this.hero.cd.baseFps, false);
+        heroCd.setF("dirLocked", 0.6 * this.hero.cd.baseFps, false);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._setF(1233125376, 0.6 * this.hero.cd.baseFps, false);
+        heroCd2.setF("moveLock", 0.6 * this.hero.cd.baseFps, false);
         this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
@@ -131,7 +131,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         if (Main.ME.options.holdToJump && super.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1174405120, this.holdDoubleJumpLock * this.cd.baseFps, false);
+            cd3.setF("holdJumpLock", this.holdDoubleJumpLock * this.cd.baseFps, false);
         }
         this.hero.ignoreGround = null;
         var hero7: en.Hero = this.hero;
@@ -159,7 +159,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         var plants: Array<en.ltrap.CarnivorousPlant> = cast this.hero._level.entitiesByClass.get(4550);
         for (plant in plants) {
             var flag: Bool;
-            if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
+            if (plant.cd.has("open") && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
                 var hero9: en.Hero = this.hero;
                 flag = (plant.cy + plant.yr) * 24.0 <= (hero9.cy + hero9.yr) * 24.0 + 48.0;
             } else {
@@ -185,12 +185,12 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
 
     public function onEndJump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1226833920);
+        cd2.unset("jumping");
         this.hero.tempFrict = -1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(1231028224);
+        heroCd.unset("dirLocked");
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._unsetK(1233125376);
+        heroCd2.unset("moveLock");
         if (this.hero.spr != null) {
             var anim: AnimManager = this.hero.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {

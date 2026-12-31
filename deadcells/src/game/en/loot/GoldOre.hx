@@ -31,7 +31,7 @@ class GoldOre extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd2: tool.Cooldown = this.cd;
-        this.cd._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
+        this.cd.setF("moneyShine", (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
         this.canBePickedByEntity = true;
     }
 
@@ -58,9 +58,9 @@ class GoldOre extends en.Loot {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd.fastCheck.exists(455081984)) {
+        if (!this.cd.has("moneyShine")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
+            cd2.setF("moneyShine", (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }
@@ -93,10 +93,10 @@ class GoldOre extends en.Loot {
     public override function pickUpFeedBack(isHero: Bool = true): Void {
         super.pickUpFeedBack();
         this._level.fx.pickUpMoney((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        if (isHero && !this._level.cd.fastCheck.exists(134217728)) {
+        if (isHero && !this._level.cd.has("pickMonySound")) {
             var cd2: Cooldown = this._level.cd;
             var value: Float = 0.05 * this._level.cd.baseFps;
-            cd2._setF(134217728, value, true, null);
+            cd2.setF("pickMonySound", value, true, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.inter.gold_1, null, null, null);
         }
     }

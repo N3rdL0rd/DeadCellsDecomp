@@ -2219,10 +2219,10 @@ class HUD extends Process {
             var cd2: Cooldown = this.cd;
             var value2: Float = 0.33 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(725614592)) {
+            if (cd2.has("timeUpdate")) {
                 flag = true;
             } else {
-                cd2._setF(725614592, value2, true, null);
+                cd2.setF("timeUpdate", value2, true, null);
                 flag = false;
             }
             if (!flag) {
@@ -2259,10 +2259,10 @@ class HUD extends Process {
             var cd3: Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
             var flag3: Bool;
-            if (cd3.fastCheck.exists(729808896)) {
+            if (cd3.has("seedUpdate")) {
                 flag3 = true;
             } else {
-                cd3._setF(729808896, cdBaseFps, true, null);
+                cd3.setF("seedUpdate", cdBaseFps, true, null);
                 flag3 = false;
             }
             if (!flag3 && this.game.curLevel != null) {

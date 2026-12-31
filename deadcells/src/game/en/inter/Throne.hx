@@ -302,10 +302,10 @@ class Throne extends en.Interactive {
                 y = (this.cy + this.yr) * 24.0;
             }
             @:bypassAccessor glow.y = y;
-            if (this.kingIsDead() && !this.cd._hasSetF(417333248, ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
+            if (this.kingIsDead() && !this.cd.hasSetF("smoke", ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
                                 this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
             }
-            if (this.affects[28].length > 0 && !this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
+            if (this.affects[28].length > 0 && !this.cd.hasSetF("shieldFx", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.throneShield((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 15.0, 50.0, 70.0, 9263335);
             }
             if (this.fireSpots == null && this.kingIsDead()) {
@@ -343,7 +343,7 @@ class Throne extends en.Interactive {
                 x = (cast xs.splice(Std.random(xs.length), 1) : Array<Int>)[0];
                 this.fireSpots.push(new tool.CPoint(x, this.cy));
             }
-            if (this.fireSpots != null && !this.cd._hasSetF(1178599424, ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 0.5 : 0.1) * rate.baseFps; }), false)) {
+            if (this.fireSpots != null && !this.cd.hasSetF("fire", ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 0.5 : 0.1) * rate.baseFps; }), false)) {
                 for (pt in this.fireSpots) {
                     this._level.fx.throneMinorSmoke((pt.cx + 0.5) * 24.0, (pt.cy + 0.5) * 24.0, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
                     this._level.fx.aoeFire((pt.cx + 0.5) * 24.0, (pt.cy + 1) * 24, false);

@@ -641,7 +641,7 @@ class CannonBullet extends en.Bullet {
         var gSpr: HSprite = g.spr;
         gSpr.rotation = this.spr.rotation;
         var gCd: tool.Cooldown = g.cd;
-        gCd._unsetK(364904448);
+        gCd.unset("tailLock");
         g.onTrigger = () -> this.explode(g, this.atk);
         g.color = 11567312;
         g.updatePositionXY();

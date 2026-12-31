@@ -64,7 +64,7 @@ class RevealedCinem extends KeyframesCinematic {
             this.delayer.addS(null, function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(587202560, 0.2 * this.cd.baseFps, true, null);
+        arg0Cd.setF("stopRocks", 0.2 * this.cd.baseFps, true, null);
         this.shake = 0.0;
     }, 3.55);
         }
@@ -73,7 +73,7 @@ class RevealedCinem extends KeyframesCinematic {
     public function _rock(p: HParticle): Void {
         p.dr *= 1.0 + Math.random() * 0.010000000000000009;
         var isNaN: Bool = Math.isNaN(p.data7);
-        if (isNaN && this.cd.fastCheck.exists(587202560)) {
+        if (isNaN && this.cd.has("stopRocks")) {
             p.data7 = 1.0;
             var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value: Float = customStageWidth / this.fxSbAdd.scaleX;

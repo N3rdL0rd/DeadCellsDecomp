@@ -97,7 +97,7 @@ class Blobby extends en.Mob {
             onSlope = false;
         }
         if (onSlope) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -1215,11 +1215,11 @@ class Blobby extends en.Mob {
                 var cd2: tool.Cooldown = this.cd;
                 var value25: Float = 0.5 * this.cd.baseFps;
                 var flag31: Bool;
-                if (cd2.fastCheck.exists(1950351360)) {
+                if (cd2.has("oneBodySlamSFX")) {
                     flag31 = true;
                 } else {
                     var frames: Float = Math.ffloor(value25 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(1950351360);
+                    get2 = cd2.fastCheck.get(cd2.key("oneBodySlamSFX"));
                     if (get2 != null && frames < get2.frames && false) {} else {
                         if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -1232,7 +1232,7 @@ class Blobby extends en.Mob {
                                 get2.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1950351360, frames);
-                                cd2.fastCheck.set(1950351360, cdInst);
+                                cd2.fastCheck.set(cd2.key("oneBodySlamSFX"), cdInst);
                                 cd2.cdList.push(cdInst);
                             }
                         }
@@ -1348,7 +1348,7 @@ class Blobby extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var cdFps: tool.Cooldown = this.cd;
             var frames: Float = (0.1 + Math.random() * 0.19999999999999998) * cdFps.baseFps;
-            chirp = !cd2._hasSetF(1952448512, frames, false);
+            chirp = !cd2.hasSetF("dripFx", frames, false);
         } else {
             chirp = false;
         }

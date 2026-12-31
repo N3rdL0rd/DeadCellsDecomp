@@ -23,7 +23,7 @@ class Chicken extends en.Pet {
         this.tx = (this.cx + this.xr) * 24.0;
         this.ty = (this.cy + this.yr) * 24.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
+        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
         this.stopFlight();
     }
 
@@ -226,7 +226,7 @@ class Chicken extends en.Pet {
         var item27: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind: tool.InventItemKind;
         var chicken: en.pet.Chicken;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
             } else {
@@ -402,7 +402,7 @@ class Chicken extends en.Pet {
         var item29: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind14: tool.InventItemKind;
         var chicken2: en.pet.Chicken;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache2 = this._buffedInfCache;
             } else {
@@ -580,7 +580,7 @@ class Chicken extends en.Pet {
         var item31: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind15: tool.InventItemKind;
         var chicken3: en.pet.Chicken;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache3 = this._buffedInfCache;
             } else {
@@ -872,7 +872,7 @@ class Chicken extends en.Pet {
         }
         b.maxDist = cast(baseInfCache7.props.distance, Float) * 2.0 * 24.0;
         b.onScreenPadding = 150;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             b.tail = en.BulletTail.Line(16728064, 1.0, cast 2);
         }
         return;
@@ -882,7 +882,7 @@ class Chicken extends en.Pet {
     public function startFlight(): Void {
         var itemData: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("flying", 99999.0 * this.cd.baseFps, false);
         this.hasGravity = false;
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
@@ -901,7 +901,7 @@ class Chicken extends en.Pet {
 
     public function stopFlight(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(838860800);
+        cd2.unset("flying");
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
         this.frict = 0.3;
@@ -950,7 +950,7 @@ class Chicken extends en.Pet {
         }
         this.delayedDirVal = d;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1218445312, 0.1 * this.cd.baseFps, false);
+        cd2.setF("delayedDir", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -979,7 +979,7 @@ class Chicken extends en.Pet {
         var itemData: Rows.ItemRow2;
         var itemData2: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(134217728, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("charging", 99999.0 * this.cd.baseFps, false);
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var item3: tool.InventItem = this.item;
         if (this._baseInfCache == null) {
@@ -1739,7 +1739,7 @@ class Chicken extends en.Pet {
         super.fixedUpdate();
         var enumParam: String;
         var a1: Float;
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             var tx2: Float = this.tx;
             var ty: Float = this.ty;
             var value2: Float = (this.cx + this.xr) * 24.0;
@@ -2441,7 +2441,7 @@ class Chicken extends en.Pet {
             this.target = null;
         }
         if (!super.aiLocked()) {
-            if (this.cd.fastCheck.exists(838860800)) {
+            if (this.cd.has("flying")) {
                 if (this.target != null) {
                     var parent6: Entity = this.parent;
                     var target4: Entity = this.target;
@@ -2482,10 +2482,10 @@ class Chicken extends en.Pet {
                         var cd2: tool.Cooldown = this.cd;
                         var ty: Float = 0.3 * this.cd.baseFps;
                         var flag40: Bool;
-                        if (cd2.fastCheck.exists(694157312)) {
+                        if (cd2.has("trackParent")) {
                             flag40 = true;
                         } else {
-                            cd2._setF(694157312, ty, false);
+                            cd2.setF("trackParent", ty, false);
                             flag40 = false;
                         }
                         if (!flag40) {
@@ -2512,7 +2512,7 @@ class Chicken extends en.Pet {
                     a1 = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                     var dx3: Float = (this : Chicken).dx;
                     var value23: Float = Math.cos(a1);
-                    if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                    if (this.cd != null && this.cd.has("buffed")) {
                         if (this._buffedInfCache != null) {
                             buffedInfCache = this._buffedInfCache;
                         } else {
@@ -2693,7 +2693,7 @@ class Chicken extends en.Pet {
                     (this : Chicken).dx = dx3 + value23 * cast(buffedInfCache.props.speed, Float);
                     var dy3: Float = (this : Chicken).dy;
                     var value24: Float = Math.sin(a1);
-                    if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                    if (this.cd != null && this.cd.has("buffed")) {
                         if (this._buffedInfCache != null) {
                             buffedInfCache2 = this._buffedInfCache;
                         } else {
@@ -2916,7 +2916,7 @@ class Chicken extends en.Pet {
                 if (flag41) {
                     var value28: Float = this.tx - (this.cx + this.xr) * 24.0;
                     if ((value28 < 0.0 ? -value28 : value28) > 66.0) {
-                        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                        if (this.cd != null && this.cd.has("buffed")) {
                             if (this._buffedInfCache != null) {
                                 buffedInfCache3 = this._buffedInfCache;
                             } else {
@@ -3113,7 +3113,7 @@ class Chicken extends en.Pet {
             }
             this.delayedDir(dir);
             var tr1_var361_2: Bool;
-            if (!this.cd.fastCheck.exists(689963008) && this.target != null && this.shoot.isReady()) {
+            if (!this.cd.has("atkLock") && this.target != null && this.shoot.isReady()) {
                 var target9: Entity = this.target;
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;

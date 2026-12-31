@@ -331,7 +331,7 @@ class Credits extends GameCinematic {
             this.roleDeck.push(r);
         }
         this.roleDeck.shuffle();
-        pr.Game.ME.cd._setF(583008256, 99999.0 * pr.Game.ME.cd.baseFps, true, null);
+        pr.Game.ME.cd.setF("creditsAlreadySeen", 99999.0 * pr.Game.ME.cd.baseFps, true, null);
         this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
         pr.Game.ME.user.endMainGame();
         Main.ME.writeSave();

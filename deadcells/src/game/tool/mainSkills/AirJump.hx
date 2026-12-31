@@ -82,7 +82,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         var flag2: Bool;
         var flag3: Bool;
         var flag4: Bool;
-        if (super.canUse() && !this.hero.moveBlocked() && (Main.ME.options.holdToJump ? !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder : !this.hero.cd.fastCheck.exists(538968064))) {
+        if (super.canUse() && !this.hero.moveBlocked() && (Main.ME.options.holdToJump ? !this.blackboard.isHoldJumpLock && this.hero.collisionMode != CollisionMode.Ladder : !this.hero.cd.has("jumpLock"))) {
             airJumps = this.get_airJumps();
             blackboard = this.blackboard;
             flag = airJumps < (blackboard.get_game().hasGameplayMod(GameplayMod.SuperJumps) ? 4 : (blackboard.get_game().hero.inventory.hasEquipedAffix("QuadrupleJump") ? 3 : (blackboard.get_game().hero.inventory.hasEquipedAffix("TripleJump") ? 2 : 1)));
@@ -159,7 +159,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         if (Main.ME.options.holdToJump && this.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1174405120, this.holdDoubleJumpLock * this.cd.baseFps, false);
+            cd2.setF("holdJumpLock", this.holdDoubleJumpLock * this.cd.baseFps, false);
         }
     }
 

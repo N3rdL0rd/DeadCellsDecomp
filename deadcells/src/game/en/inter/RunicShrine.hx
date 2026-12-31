@@ -452,7 +452,7 @@ class RunicShrine extends en.Interactive {
             }
             icon5.rotation = rotation;
         }
-        if (this.item != null && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && !this.isSealed) {
+        if (this.item != null && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false) && !this.isSealed) {
             this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0 + 2.0, (this.cy + this.yr) * 24.0 - 26.400000000000002 + 2.0, this.getColor());
         }
         var glowingCells: HSprite = this.glowingCells;

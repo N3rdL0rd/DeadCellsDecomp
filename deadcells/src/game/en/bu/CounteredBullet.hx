@@ -51,7 +51,7 @@ class CounteredBullet extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.counteredBullet((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), this.color);
         }
     }

@@ -74,7 +74,7 @@ class HauntedArmorAxe extends Entity {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable && !this.cd._hasSetF(1698693120, this.tick * this.cd.baseFps, false)) {
+        if (e != null && e.isOpponent(this.parent) && e.life > 0 && !e.destroyed && e._targetable && !this.cd.hasSetF("ignore${e.id}", this.tick * this.cd.baseFps, false)) {
             tool.atk.AttackUtils.hit(this.attackData, e);
         }
     }

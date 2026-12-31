@@ -280,7 +280,7 @@ class Fountain extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        if (super.canBeActivated(by) && !this.cd.fastCheck.exists(903872512) && !this.used) {
+        if (super.canBeActivated(by) && !this.cd.has("using") && !this.used) {
             return !this.broken;
         }
         return false;
@@ -313,9 +313,9 @@ class Fountain extends en.Interactive {
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = by.cd.fastCheck.get(226492416);
+                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -325,7 +325,7 @@ class Fountain extends en.Interactive {
         if (!this.used) {
             this.used = true;
             new HealFountain(by, this);
-            this.cd._setS(903872512, 4.0, false);
+            this.cd.setS("using", 4.0, false);
             var l: tool.EntityLight = super.createConfLight("FountainEmpty");
             l.offX = -96.0;
         } else {

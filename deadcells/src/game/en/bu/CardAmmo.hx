@@ -21,7 +21,7 @@ class CardAmmo extends en.loot.Ammo {
         if (this.fromWeapon != null) {
             this.fromWeapon.registerCardAmmo(this);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1400897536, cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps, false);
+            cd2.setF("lifeLimit", cast(this.fromWeapon.itemInf.props.duration, Float) * this.cd.baseFps, false);
         }
     }
 
@@ -30,7 +30,7 @@ class CardAmmo extends en.loot.Ammo {
     }
 
     public override dynamic function doCustomUpdate(): Void {
-        if (this.fromWeapon != null && !this.cd.fastCheck.exists(1400897536)) {
+        if (this.fromWeapon != null && !this.cd.has("lifeLimit")) {
             this.fromWeapon.unregisterCardAmmo(this);
             super.destroy();
         }

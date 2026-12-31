@@ -632,12 +632,12 @@ class GardenerStage extends Cliff {
         if (hero.cd == null) {
             return;
         }
-        if (hero.cd.fastCheck.exists(264241152)) {
+        if (hero.cd.has("fatalFalling")) {
             return;
         }
         var cx: Int;
         var cy: Int;
-        if (hero.cy > 58 && !hero.cd.fastCheck.exists(264241152)) {
+        if (hero.cy > 58 && !hero.cd.has("fatalFalling")) {
             hero.onFatalFallStart();
             this.level.fx.waterHeavyHit((hero.cx + hero.xr) * 24.0, (this.water.yMin + 1.0) * 24.0);
             return;

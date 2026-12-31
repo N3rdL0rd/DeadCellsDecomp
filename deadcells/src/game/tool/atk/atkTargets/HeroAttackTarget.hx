@@ -21,7 +21,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
     public override function updateHitResult(hitResult: HitResult, atk: tool.atk.AttackData): HitResult {
         if (this.parent.affects[3].length > 0) {
             var backpackShield: tool.Cooldown.Weapon = this.parent.weaponsManager.findInBackpack(tool.weap.BaseShield);
-            if (backpackShield != null && !atk.hasTag(7) && this.parent.inventory.hasItem("P_Backpack_Shield") && this.parent.cd.fastCheck.exists(0)) {
+            if (backpackShield != null && !atk.hasTag(7) && this.parent.inventory.hasItem("P_Backpack_Shield") && this.parent.cd.has("BackPack_Shield_Active")) {
                 hitResult = HitResult.Block;
                 this.parent.setAffectS(96, 0.016666666666666666, backpackShield.owner.getRelevantTierFor(backpackShield.item), null);
             } else {

@@ -157,7 +157,7 @@ class ClusterGrenader extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -397,7 +397,7 @@ class ClusterGrenader extends en.Mob {
         g.init();
         var gSpr: HSprite = g.spr;
                 gSpr.set(null, "cannonball");
-        g.cd._setF(369098752, 99999.0 * g.cd.baseFps, false);
+        g.cd.setF("gTimer", 99999.0 * g.cd.baseFps, false);
         g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.onFixedUpdate = () -> {
         var levelMap5: LevelMap;
@@ -476,7 +476,7 @@ class ClusterGrenader extends en.Mob {
             flag3 = false;
         }
         if (flag3) {
-            g.cd._setF(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps, false);
+            g.cd.setF("gTimer", cast(inf.props.triggerDelay, Float) * (this.elite ? 0.8 : 1.0) * g.cd.baseFps, false);
         }
         return;
         };
@@ -505,7 +505,7 @@ class ClusterGrenader extends en.Mob {
             rtCellY3 = 0.15 + Math.random() * 0.1;
             gCd = g.cd;
             value7 = cast(propsTriggerDelay, Float) + i * rtCellY3;
-            gCd._setF(369098752, value7 * g.cd.baseFps, false);
+            gCd.setF("gTimer", value7 * g.cd.baseFps, false);
             value9 = 0.1 + Math.random() * 0.04999999999999999;
             value10 = 0.3 + Math.random() * 0.10000000000000003;
             g.throwFree((i % 2 == 0 ? -1 : 1) * (i + 1) * value9, -value10);
@@ -537,7 +537,7 @@ class ClusterGrenader extends en.Mob {
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(cast(inf2.props.distance, Float) * -(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)), 0.75, 1.5, false);
-        this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
     };
@@ -590,7 +590,7 @@ class ClusterGrenader extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(562036736)) {
+        if (this.cd.has("smokeLand")) {
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         }
     }

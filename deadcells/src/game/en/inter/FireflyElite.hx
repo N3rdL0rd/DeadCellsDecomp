@@ -99,7 +99,7 @@ class FireflyElite extends en.Interactive {
         var spr4: HSprite = this.spr;
         var y: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
         spr4.y = y;
-        if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("shieldFx", 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             fx2.subTeleporter(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.color);
         }

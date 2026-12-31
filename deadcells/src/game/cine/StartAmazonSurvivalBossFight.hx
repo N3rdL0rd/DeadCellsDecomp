@@ -42,7 +42,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
         var servanteCd: tool.Cooldown = this.servante.cd;
         var frames: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(1042284544);
+        var get3: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(servanteCd.key("deactivated"));
         var cdInst2: tool.Cooldown.ToolCdInst;
         if (get3 != null && frames < get3.frames && false) {
         } else {
@@ -57,7 +57,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                     get3.frames = frames;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, frames);
-                    servanteCd.fastCheck.set(1042284544, cdInst2);
+                    servanteCd.fastCheck.set(servanteCd.key("deactivated"), cdInst2);
                     servanteCd.cdList.push(cdInst2);
                 }
             }
@@ -67,9 +67,9 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var servante9: en.mob.AmazonSurvival = this.servante;
         var servante4: en.mob.AmazonSurvival = this.servante;
         pr.Game.ME.curLevel.fx.smokeBomb((servante9.cx + servante9.xr) * 24.0, (servante4.cy + servante4.yr) * 24.0 - servante4.hei * 0.5, 72.0, 16777215, null, null);
-        this.servante.cd._unsetK(1044381696);
-        this.servante.cd._unsetK(1046478848);
-        this.servante.cd._unsetK(1048576000);
+        this.servante.cd.unset("tpAway");
+        this.servante.cd.unset("tpAwayFromHero");
+        this.servante.cd.unset("noChaseTpAway");
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
@@ -255,7 +255,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (this.servante != null) {
             this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.servante.cd._setF(1050673152, 2.5 * this.servante.cd.baseFps, false);
+        this.servante.cd.setF("tickAmazonSwitch", 2.5 * this.servante.cd.baseFps, false);
     }, 0, null);
         }
         this.cm.__add(function(): Void {
@@ -292,7 +292,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         HUD.ME.showBossBar();
     }, 0, null);
         this.cm.__add(function() {
-        this.servante.cd._unsetK(1042284544);
+        this.servante.cd.unset("deactivated");
     }, 0, null);
         this.cm.__add(function() {
         var viewport: Viewport = hero._level.viewport;

@@ -663,10 +663,10 @@ class TopClockTower extends BiomeDisp {
             var cd2: Cooldown = this.cd;
             var value: Float = 1.0 / absSpeedMult * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(452984832)) {
+            if (cd2.has("minute")) {
                 flag2 = true;
             } else {
-                cd2._setF(452984832, value, true, null);
+                cd2.setF("minute", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

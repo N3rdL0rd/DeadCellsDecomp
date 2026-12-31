@@ -66,7 +66,7 @@ class S_ZombieFly extends en.Mob {
         super.initSkills();
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !this.cd.fastCheck.exists(559939584);
+        atk.canUse = () -> !this.cd.has("fleeing");
         var r: Float = inf.radius * 24.0;
         var a: tool.Area = new tool.Area(r, null);
         a.setRelativePos(this, r, -r * 0.3);
@@ -127,7 +127,7 @@ class S_ZombieFly extends en.Mob {
     public function onFlee(r: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * cd3.baseFps, false);
+        cd2.setF("fleeing", (1.2 + Math.random() * 1.0000000000000002) * cd3.baseFps, false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
         var value: Float = if (aTarget == null) 0.0 else Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
@@ -174,11 +174,11 @@ class S_ZombieFly extends en.Mob {
                 return;
             }
             if (this.aTarget != null) {
-                if (!this.cd.fastCheck.exists(559939584) && super.lookAtDelayed(this.aTarget)) {
-                    if (!this.cd.fastCheck.exists(650117120)) {
+                if (!this.cd.has("fleeing") && super.lookAtDelayed(this.aTarget)) {
+                    if (!this.cd.has("sideSwitch")) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(650117120, (2.0 + Math.random()) * cd2.baseFps, false);
+                        cd2.setF("sideSwitch", (2.0 + Math.random()) * cd2.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -188,7 +188,7 @@ class S_ZombieFly extends en.Mob {
                     aTarget2 = this.aTarget;
                     this.move.gotoPixel((aTarget4.cx + aTarget4.xr) * 24.0 + this.side * 25, (aTarget2.cy + aTarget2.yr) * 24.0 - (20.0 + Math.random() * 10.0));
                 }
-                if (this.cd.fastCheck.exists(559939584)) {
+                if (this.cd.has("fleeing")) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
                     var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -209,12 +209,12 @@ class S_ZombieFly extends en.Mob {
                     this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._unsetK(645922816);
+                    cd3.unset("wander");
                 }
-                if (!this.cd.fastCheck.exists(645922816)) {
+                if (!this.cd.has("wander")) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(645922816, (1.5 + Math.random() * 1.5) * cd4.baseFps, false);
+                    cd4.setF("wander", (1.5 + Math.random() * 1.5) * cd4.baseFps, false);
                     var a: Float = Math.random() * 6.28;
                     var d: Float = 2.0 + Math.random() * 18.0;
                     var wander: tool.FPoint;
@@ -357,7 +357,7 @@ class S_ZombieFly extends en.Mob {
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e).isSuccess()) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._unsetK(480247808);
+                    cd2.unset("lightning");
                     e.cancelVelocities();
                     var parent3: Entity;
                     parent3 = this.parent;
@@ -816,11 +816,11 @@ class S_ZombieFly extends en.Mob {
         var y2: Float = spr.y;
         var random: Float = Math.random();
         spr.y = y2 - random;
-        if (this.cd.fastCheck.exists(377487360)) {
+        if (this.cd.has("tail")) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
         }
         if (this.aTarget != null && !super.hasSkillCharging()) {
-            if (this.cd.fastCheck.exists(559939584)) {
+            if (this.cd.has("fleeing")) {
                 this._level.fx.tailLine(this, 5075891, 0.5, 1.0, null);
             } else {
                 this._level.fx.tailLine(this, 16711680, 0.5, 1.0, null);

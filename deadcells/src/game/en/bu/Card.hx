@@ -44,7 +44,7 @@ class Card extends en.Bullet {
             ammo.init();
             this.ammoDropped = true;
             var ammoCd: tool.Cooldown = ammo.cd;
-            ammoCd._setF(371195904, 99999.0 * ammo.cd.baseFps, false);
+            ammoCd.setF("pickLock", 99999.0 * ammo.cd.baseFps, false);
         } else {
             return null;
         }
@@ -85,7 +85,7 @@ class Card extends en.Bullet {
         var oy2: Float = this.oy;
         var value: Float = (this.cx + this.xr) * 24.0;
         var value2: Float = (this.cy + this.yr) * 24.0;
-        if ((ox2 - value) * (ox2 - value) + (oy2 - value2) * (oy2 - value2) < this.maxDist * this.maxDist && !this.cd.fastCheck.exists(1402994688)) {
+        if ((ox2 - value) * (ox2 - value) + (oy2 - value2) * (oy2 - value2) < this.maxDist * this.maxDist && !this.cd.has("capturedByQueen")) {
             this.t += super.get_tmod();
             this.dx = Math.cos(this.shootAng) * 0.9 * this.spd;
             this.dy = Math.sin(this.shootAng) * 0.9 * this.spd + this.sinSign * 0.15 * Math.cos(this.t / 2.5);
@@ -109,9 +109,9 @@ class Card extends en.Bullet {
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        if (Std.is(e, en.mob.boss.Queen) && e.cd.fastCheck.exists(1405091840)) {
+        if (Std.is(e, en.mob.boss.Queen) && e.cd.has("queenDying")) {
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(1407188992, 99999.0 * e.cd.baseFps, false);
+            eCd.setF("throwingCardsDeath", 99999.0 * e.cd.baseFps, false);
         }
     }
 }

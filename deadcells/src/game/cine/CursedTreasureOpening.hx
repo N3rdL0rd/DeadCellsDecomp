@@ -39,7 +39,7 @@ class CursedTreasureOpening extends GameCinematic {
         this.cm.__addParallel(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = chest.cd;
-        cd2._setF(140509184, 99999.0 * chest.cd.baseFps, false);
+        cd2.setF("jump", 99999.0 * chest.cd.baseFps, false);
     }, 300, null);
         }, 0, null);
         this.cm.__add(function(): Void {

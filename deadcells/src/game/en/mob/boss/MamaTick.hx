@@ -140,7 +140,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 2, lifeStep: emergeRatio, cond: function(): Bool {
         var flag: Bool;
         var flag2: Bool;
-        if (!this.cd.fastCheck.exists(169869312)) {
+        if (!this.cd.has("fury")) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
                 en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
@@ -176,7 +176,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 4, lifeStep: 0.5, cond: function(): Bool {
         var flag: Bool;
         var flag2: Bool;
-        if (!this.cd.fastCheck.exists(169869312)) {
+        if (!this.cd.has("fury")) {
             var arg0LeftArm: en.mob.boss.mamaTick.TickArm = this.leftArm;
             if (en.mob.boss.mamaTick.TickArm._atks == null) {
                 en.mob.boss.mamaTick.TickArm._atks = ["idleAtkLoad1", "atkLoad1", "atk1", "idleAtkLoad2", "atkLoad2", "atk2", "moulinex"];
@@ -632,7 +632,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.lastWaterY = levelMap.getWaterSurfaceY(this.cx, this.cy);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1803550720, 2.0 * this.cd.baseFps, false);
+        cd2.setF("craycrayEyes", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
         this.delayer.addS(null, function(): Tween {
             return this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 410.0, TType.TElasticEnd, 400.0);
@@ -719,9 +719,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var out: Bool = this.isOnSide;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1805647872);
+        cd2.unset("hitSocket");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1807745024);
+        cd3.unset("blinkSocket");
         this._level.fx.heavyMobDeath(this, 6785688);
         var list: Array<Int> = [5063016];
         var value: Null<Float> = (out ? cast 2 : cast 1);
@@ -739,7 +739,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         Boot.ME.slowMo(1.5, 0.35, true, null);
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+        heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (!this._level.game.isTraining()) {
             for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
@@ -791,7 +791,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var curDir: Int = this.dir;
-        if (this.cd.fastCheck.exists(1814036480)) {
+        if (this.cd.has("harvest")) {
             var frames: Float;
             if (!super.moveBlocked()) {
                 var prevX: Float = (this.cx + this.xr) * 24.0;
@@ -1048,7 +1048,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var value5: Float = cast(tick, Float) * e.cd.baseFps;
                         var frames: Float;
                     var flag3: Bool;
-                    if (e1Cd2.fastCheck.exists(1816133632)) {
+                    if (e1Cd2.has("MamaTickHarvest")) {
                         flag3 = true;
                     } else {
                         frames = Math.ffloor(value5 * 1000.0) / 1000.0;
@@ -1252,7 +1252,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeSB2.x = baseX;
         eyeSB2.y = baseY;
         for (eye in this.eyes) {
-            eye.target = ((this.cd.fastCheck.exists(1803550720) ? null : this.aTarget));
+            eye.target = ((this.cd.has("craycrayEyes") ? null : this.aTarget));
             eye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
         }
         this.leftArm.update();
@@ -1260,16 +1260,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (arm in this.furyArms) {
             arm.update();
         }
-        this.socketEye.target = (((!super.isReady() && !this.cd.fastCheck.exists(1803550720)) ? pr.Game.ME.hero : this.aTarget));
+        this.socketEye.target = (((!super.isReady() && !this.cd.has("craycrayEyes")) ? pr.Game.ME.hero : this.aTarget));
         this.socketEye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
-        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.fastCheck.exists(1805647872) && !this.cd.fastCheck.exists(1818230784) && !this.cd._hasSetF(1807745024, 0.1 * this.cd.baseFps, false)) {
+        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.has("hitSocket") && !this.cd.has("dontBlink") && !this.cd.hasSetF("blinkSocket", 0.1 * this.cd.baseFps, false)) {
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);
             this.blinkSocketSpr.set_visible(true);
             var cdA: tool.Cooldown = this.cd;
             var cdB: tool.Cooldown = this.cd;
-            cdA._setF(1818230784, (3.0 + Math.random() * 3.0) * cdB.baseFps, false);
+            cdA.setF("dontBlink", (3.0 + Math.random() * 3.0) * cdB.baseFps, false);
         }
     }
 
@@ -1282,7 +1282,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
                 this.submerge(this.changePosInf.charge);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(169869312, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 3:
                 var dir: Int = (-this.dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir) {
@@ -1295,7 +1295,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.lAudio.playEvent(this.changeSideSfx, null, null, null);
                 this.submerge(this.changeSideInf.charge);
                 var cd3: tool.Cooldown = this.cd;
-                cd3._setF(169869312, 99999.0 * this.cd.baseFps, false);
+                cd3.setF("fury", 99999.0 * this.cd.baseFps, false);
             case 5:
                 var dir2: Int = (-this.dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != dir2) {
@@ -1316,9 +1316,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.isEmerged = false;
         }
         super.onDamage(a);
-        if (a.dmgType == DamageType.Physical && super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd._hasSetF(1805647872, 0.5 * this.cd.baseFps, false)) {
+        if (a.dmgType == DamageType.Physical && super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.hasSetF("hitSocket", 0.5 * this.cd.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(1807745024);
+            cd3.unset("blinkSocket");
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);
@@ -1326,7 +1326,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.hitSocketSpr.set_visible(true);
         } else {
             if (a.dmgType == DamageType.Physical && this.isOnSide) {
-                if (!this.cd._hasSetF(1803550720, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("craycrayEyes", 0.2 * this.cd.baseFps, false)) {
                     for (eye in this.eyes) {
                         eye.target = null;
                     }
@@ -1349,10 +1349,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.rightArm.stopAnnounce();
             this.onInterrupt();
             this.mouthSpr.set_visible(false);
-            if (this.cd.fastCheck.exists(1814036480)) {
+            if (this.cd.has("harvest")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1814036480);
+                cd2.unset("harvest");
                 this.cancelDelayers();
             }
         }
@@ -1360,7 +1360,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function cancelDelayers(): Void {
         this.delayer.cancelEverything();
-        if (this.cd.fastCheck.exists(169869312) || this.cd.fastCheck.exists(1065353216)) {
+        if (this.cd.has("fury") || this.cd.has("furyCooldown")) {
             for (atk in this.furiesAtk) {
                 if (atk.chargeF > 0.0) {
                     atk.interrupt();
@@ -1559,7 +1559,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.ignoreInterrupt = true;
         atk.canUse = function(): Bool {
         if (!this.moveBlocked()) {
-            return !this.cd.fastCheck.exists(58720256);
+            return !this.cd.has("taunted");
         }
         return false;
     };
@@ -1579,7 +1579,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             socketEye.sprBack.visible = socketEye.sprIris.visible = true;
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(1818230784, (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
+            cd2.setF("dontBlink", (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
             var eyeSocketSpr: HSprite = this.eyeSocketSpr;
             eyeSocketSpr.y = -345.0;
             this.socketEye.y = -92.0;
@@ -1662,9 +1662,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
         socketEye.sprBack.visible = socketEye.sprIris.visible = false;
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1807745024);
+        cd3.unset("blinkSocket");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(1805647872);
+        cd4.unset("hitSocket");
         var dir: Int = (-side >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir) {
             this.onDirChange(dir);
@@ -1703,7 +1703,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var _tween: Tween = tw2.create_(function(): Dynamic { return offset; }, function(_setV: Dynamic): Void { offset = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
         _tween.update(() -> {
         var cd3: Bool;
-        if (this.cd._hasSetF(1820327936, 0.2 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("changeSideFx", 0.2 * this.cd.baseFps, false)) {
             return;
         }
         var curOff: Float = offset * width;
@@ -1812,13 +1812,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.playChargeSfx(null, null);
     };
         atk.dynOnCharging = function(value: Float): Void {
-                if (!this.cd._hasSetF(1822425088, 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("impaleCharge", 0.2 * this.cd.baseFps, false)) {
                     this._level.fx.waterHeavyHit(x[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), this.lastWaterY);
                     this._level.fx.landDirt(x[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), this.lastWaterY);
                 }
                 if (this.bossLevel >= 5) {
                     this.delayer.addS(null, function() {
-                if (!this.cd._hasSetF(1824522240, 0.1 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("impaleCharge2", 0.1 * this.cd.baseFps, false)) {
                     var heroDx: Float = this._level.game.hero.dx;
                     this._level.fx.waterSmallHit(x[0] + (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) * Std.int(cast(this.impaleInf.props.x, Float)) * 24 + Math.random() * 24.0 * (Std.random(2) * 2 - 1), this.lastWaterY);
                 }
@@ -1860,7 +1860,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.areas.push(area);
         atk.canUse = function(): Bool {
         if (!this.furryDone) {
-            return !this.cd.fastCheck.exists(1065353216);
+            return !this.cd.has("furyCooldown");
         }
         return false;
     };
@@ -1871,7 +1871,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     };
         atk.dynOnCharging = (this_) -> {
-        if (!this.cd._hasSetF(1822425088, 0.2 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("impaleCharge", 0.2 * this.cd.baseFps, false)) {
             for (i in 0...this.furyArms.length) {
                 this.delayer.addS("furyFx", () -> this._level.fx.waterHeavyHit(this.furyArms[i].rx, this.lastWaterY), delays[i]);
             }
@@ -1887,8 +1887,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.dynOnChargeComplete = function(): Void {
         this.furryDone = true;
         this.delayer.addS(null, function() {
-        this.cd._unsetK(169869312);
-        this.cd._setF(1065353216, cast(this.impaleInf.props.effectCD, Float) * this.cd.baseFps, false);
+        this.cd.unset("fury");
+        this.cd.setF("furyCooldown", cast(this.impaleInf.props.effectCD, Float) * this.cd.baseFps, false);
         if (this.bossRushModifiers.furiesOnEveryPhase && this.bossLevel % 2 == 1) {
             this.furryDone = false;
         }
@@ -2419,7 +2419,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.addFrontRect(this.harvestInf.radius, 20.0, cast -2, null, null);
         atk.dynOnChargeStart = function(): Void {
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(1803550720, (this.harvestInf.charge + cast(this.harvestInf.props.duration, Float)) * this.cd.baseFps, false);
+                cd2.setF("craycrayEyes", (this.harvestInf.charge + cast(this.harvestInf.props.duration, Float)) * this.cd.baseFps, false);
                 this.leftArm.anim.state.setAnimationByName(0, "idleLoadAtk4", false);
                 this.delayer.addS(null, function() {
                 this.rightArm.anim.state.setAnimationByName(0, "loadAtk4", false);
@@ -2432,7 +2432,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atk.dynOnChargeComplete = function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1814036480, cast(this.harvestInf.props.duration, Float) * this.cd.baseFps, false);
+        arg0Cd.setF("harvest", cast(this.harvestInf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(this.harvestInf.props.duration, Float));
         this.leftArm.anim.state.setAnimationByName(0, "atk4", true);
         this.delayer.addS(null, function() {

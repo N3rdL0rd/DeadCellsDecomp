@@ -24,13 +24,13 @@ class HeroDeathRespawn extends GameCinematic {
 
     public function new(e: en.Hero) {
         this.hero = e;
-        if (this.hero.cd.fastCheck.exists(769654784)) {
+        if (this.hero.cd.has("isTrainingRespawning")) {
             return;
         }
         super();
         HUD.ME.hideBossBar(true);
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(769654784, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd.setF("isTrainingRespawning", 99999.0 * this.hero.cd.baseFps, false);
         var mob: en.Mob;
         for (e in this.hero._level.entities) {
             e.setAffectS(22, 99999.0);
@@ -53,7 +53,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.containerBack.addChild(this.corpse.spr);
         pr.Game.ME.curLevel.viewport.track(this.corpse, null);
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._setF(771751936, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd2.setF("noUpdate", 99999.0 * this.hero.cd.baseFps, false);
         this.respawnCx = this.hero.cx;
         this.respawnCy = this.hero.cy;
         this.hero.setPosCase(0, 0, null, null);
@@ -215,13 +215,13 @@ class HeroDeathRespawn extends GameCinematic {
         var tpHero: (Void -> Void) = function() {
         this.hero.setPosCase(this.respawnCx, this.respawnCy, null, null);
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(771751936);
+        heroCd.unset("noUpdate");
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._unsetK(264241152);
+        heroCd2.unset("fatalFalling");
         var heroCd3: tool.Cooldown = this.hero.cd;
-        heroCd3._unsetK(255852544);
+        heroCd3.unset("ctrlLock");
         var heroCd4: tool.Cooldown = this.hero.cd;
-        heroCd4._unsetK(769654784);
+        heroCd4.unset("isTrainingRespawning");
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
     };
         if (transitionId == null) {

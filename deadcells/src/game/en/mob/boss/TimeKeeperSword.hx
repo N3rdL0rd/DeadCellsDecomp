@@ -30,7 +30,7 @@ class TimeKeeperSword extends Entity {
         this.heiC = 2;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(1778384896, cast(be.getOldSkillInfos("swordRain").props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("suspension", cast(be.getOldSkillInfos("swordRain").props.duration, Float) * cd3.baseFps, false);
         this.hei = this.heiC * 24;
     }
 
@@ -83,7 +83,7 @@ class TimeKeeperSword extends Entity {
     public function disappear(): Void {
         var t: Float = 0.1;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1780482048, t * this.cd.baseFps, false);
+        cd2.setF("disappear", t * this.cd.baseFps, false);
         var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.sprAlpha;
         },function(_setV: Dynamic): Void {
@@ -337,17 +337,17 @@ class TimeKeeperSword extends Entity {
                 flag = false;
             }
             var flag8: Bool;
-            if (flag && !this.cd.fastCheck.exists(1780482048)) {
+            if (flag && !this.cd.has("disappear")) {
                 var o1Cd: tool.Cooldown = o.cd;
                 var value17: Float = 0.5 * o.cd.baseFps;
                 var flag9: Bool;
-                if (o1Cd.fastCheck.exists(1782579200)) {
+                if (o1Cd.has("recentContactByBS")) {
                     flag9 = true;
                 } else {
                     var frames: Float;
                     frames = Math.ffloor(value17 * 1000.0) / 1000.0;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = o1Cd.fastCheck.get(1782579200);
+                    get2 = o1Cd.fastCheck.get(o1Cd.key("recentContactByBS"));
                     if (get2 == null || !(frames < get2.frames) || !false) {
                         if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -361,7 +361,7 @@ class TimeKeeperSword extends Entity {
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(1782579200, frames);
-                                o1Cd.fastCheck.set(1782579200, cdInst);
+                                o1Cd.fastCheck.set(o1Cd.key("recentContactByBS"), cdInst);
                                 o1Cd.cdList.push(cdInst);
                             }
                         }
@@ -441,11 +441,11 @@ class TimeKeeperSword extends Entity {
                 this.disappear();
             }
         }
-        if (this.be.cy < this.cy && !this.cd.fastCheck.exists(1784676352)) {
+        if (this.be.cy < this.cy && !this.cd.has("willDisappear")) {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
             var cd2: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1784676352);
+            var get3: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("willDisappear"));
             if (get3 == null || !(frames2 < get3.frames) || !false) {
                 if (frames2 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -459,7 +459,7 @@ class TimeKeeperSword extends Entity {
                     } else {
                         var cdInst2: tool.Cooldown.ToolCdInst;
                         cdInst2 = new tool.Cooldown.ToolCdInst(1784676352, frames2);
-                        cd2.fastCheck.set(1784676352, cdInst2);
+                        cd2.fastCheck.set(cd2.key("willDisappear"), cdInst2);
                         cd2.cdList.push(cdInst2);
                     }
                 }
@@ -473,13 +473,13 @@ class TimeKeeperSword extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1769996288)) {
+        if (cd2.has("ot")) {
             flag = true;
         } else {
-            cd2._setF(1769996288, value, false);
+            cd2.setF("ot", value, false);
             flag = false;
         }
-        if (!flag && !this.cd.fastCheck.exists(1778384896)) {
+        if (!flag && !this.cd.has("suspension")) {
             var sp: HSprite = null;
             for (o in this.ots) {
                 if (o.alpha <= 0.0) {
@@ -524,8 +524,8 @@ class TimeKeeperSword extends Entity {
                 o.alpha = 0.0;
             }
         }
-        if (this.cd.fastCheck.exists(1778384896)) {
-            this._level.fx.warnTimeKeeperSword(this.cd._getRatio(1778384896), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
+        if (this.cd.has("suspension")) {
+            this._level.fx.warnTimeKeeperSword(this.cd._getRatio(this.cd.key("suspension")), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
         }
     }
 

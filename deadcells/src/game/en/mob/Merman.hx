@@ -48,7 +48,7 @@ class Merman extends en.mob.Archer {
                 shootSkill.playReleaseSfx(null, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, shootInf.power, null);
                 a.onHit = function(f: Entity, t: Entity): Void {
-                    t.cd._setF(1690304512 | (this.__uid & 2097151), t.cd.baseFps, false);
+                    t.cd.setF("arrowHit" + this.__uid, t.cd.baseFps, false);
                 };
                 var ang: Float = this.dir == 1 ? 0.0 : 3.14;
                 for (i in 0...(this.elite ? 2 : 1)) {
@@ -61,7 +61,7 @@ class Merman extends en.mob.Archer {
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 0.5;
                     b.canHit = function(f: Entity): Bool {
-                        return !f.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+                        return !f.cd.has("arrowHit" + this.__uid);
                     };
                     this._level.fx.shoot(this.get_shootX(), this.get_shootY() + 9.0, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
                     this._level.fx.playEnmAnim("fxMermanAtkA", this.get_shootX(), this.get_shootY(), this.dir, null, null, null);

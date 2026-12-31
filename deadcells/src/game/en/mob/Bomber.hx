@@ -106,7 +106,7 @@ class Bomber extends en.Mob {
             onSlope = false;
         }
         if (onSlope) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -624,7 +624,7 @@ class Bomber extends en.Mob {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
             var gCd: tool.Cooldown = g.cd;
-            gCd._setF(369098752, cast(inf3.props.triggerDelay, Float) * g.cd.baseFps, false);
+            gCd.setF("gTimer", cast(inf3.props.triggerDelay, Float) * g.cd.baseFps, false);
             g.cancelVelocities();
             g.throwUsingFakePhysics(pt_cx[0], pt_cy[0]);
             g.onTrigger = () -> {
@@ -2592,7 +2592,7 @@ class Bomber extends en.Mob {
                 this.stopFlight(false);
             }
         }
-        this.cd._setS(316669952, 10.0, false);
+        this.cd.setS("leavePf", 10.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

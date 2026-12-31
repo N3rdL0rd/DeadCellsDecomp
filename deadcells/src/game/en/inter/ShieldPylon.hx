@@ -87,7 +87,7 @@ class ShieldPylon extends en.Interactive {
             var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
             spr5.y = y2;
         }
-        if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("shieldFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
             this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
         }
@@ -504,10 +504,10 @@ class ShieldPylon extends en.Interactive {
             var value: Float;
             value = 0.1 * this.cd.baseFps;
             var flag18: Bool;
-            if (cd2.fastCheck.exists(603979776)) {
+            if (cd2.has("shieldTick")) {
                 flag18 = true;
             } else {
-                cd2._setF(603979776, value, false);
+                cd2.setF("shieldTick", value, false);
                 flag18 = false;
             }
             flag17 = !flag18;

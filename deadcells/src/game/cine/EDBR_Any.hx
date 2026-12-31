@@ -47,7 +47,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         }, 1000, null);
             this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.cd._setF(226492416, 3.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("turbo", 3.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);

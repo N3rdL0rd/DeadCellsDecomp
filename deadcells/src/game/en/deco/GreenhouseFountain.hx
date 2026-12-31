@@ -143,7 +143,7 @@ class GreenhouseFountain extends en.Deco {
         super.postUpdate();
         this.water.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
         this.smallWater.tile.setPosition(0, Std.int(pr.Game.ME.ftime * -this.speedWater));
-        if (!this.cd._hasSetF(411041792, 0.15 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 0.0 * (this.widWater * 0.25), this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + this.widWater * 0.25, this.waterSurfaceY);
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.widWater * 0.3 + 2.0 * (this.widWater * 0.25), this.waterSurfaceY);

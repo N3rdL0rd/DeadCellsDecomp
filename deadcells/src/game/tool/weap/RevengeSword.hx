@@ -20,7 +20,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
         var item: tool.InventItem = this.item;
         var d: Null<Float> = item.getItemData().props.duration;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1272971264, cast(d, Float) * this.cd.baseFps, false);
+        cd2.setF("recentRevengeHit", cast(d, Float) * this.cd.baseFps, false);
         this.setWeaponGlow();
         super.setCritFeedback(d);
     }
@@ -113,7 +113,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.setTag(2, this.cd.fastCheck.exists(1272971264) || this.owner.curseCounter > 0);
+        atk.setTag(2, this.cd.has("recentRevengeHit") || this.owner.curseCounter > 0);
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && super.get_curSkillInf().props.bump != null) {
             e.setAffectS(17, 3.0);
@@ -131,7 +131,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
     }
 
     public override function setWeaponGlow(): Void {
-        if (this.cd.fastCheck.exists(1272971264)) {
+        if (this.cd.has("recentRevengeHit")) {
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
             colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: 16731392 });
             this.owner.setGlowDatas(colorsData, null);

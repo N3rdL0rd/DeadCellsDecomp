@@ -82,7 +82,7 @@ class BonePillar extends en.Mob {
         atk.dynOnExecute = function(d: Float): Void {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         a.onHit = function(f2: Entity, t: Entity) {
-            t.cd._setF(1690304512 | (this.__uid & 2097151), t.cd.baseFps, false);
+            t.cd.setF("arrowHit" + this.__uid, t.cd.baseFps, false);
         };
         var ang: Float = (this.atkDir == 1 ? 0.0 : Math.PI);
         var startX: Float = (this.atkDir == this.dir ? this.get_frontShootX() : this.get_backShootX());
@@ -93,7 +93,7 @@ class BonePillar extends en.Mob {
         b.maxDist = (cast 11) * 2.0 * 24.0;
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
-        b.canHit = (f2: Entity) -> !f2.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+        b.canHit = (f2: Entity) -> !f2.cd.has("arrowHit" + this.__uid);
         this._level.fx.shoot(startX, startY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         return;
     };

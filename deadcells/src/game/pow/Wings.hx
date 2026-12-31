@@ -969,10 +969,10 @@ class Wings extends Power {
     public function onOwnerJump(isDoubleJump: Bool): Void {
         if (isDoubleJump) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1094713344, 0.6 * this.cd.baseFps, false);
+            cd2.setF("wingsJump", 0.6 * this.cd.baseFps, false);
         }
         var owner: Entity = this.owner;
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
         owner.setAffectS(61, (get3 == null ? 0.0 : get3.frames) / this.cd.baseFps);
         this.shootGround();
     }
@@ -1433,7 +1433,7 @@ class Wings extends Power {
         while (i < cast(propsCount, Int)) {
             i++;
             e = th.getBest();
-            if (e != null && !e.cd.fastCheck.exists(1096810496)) {
+            if (e != null && !e.cd.has("wingHit")) {
                 th.scoreOne(e, -1.0);
                 var fx2: Fx = this.owner._level.fx;
                 var owner5: Entity = this.owner;
@@ -1621,7 +1621,7 @@ class Wings extends Power {
                         itemData5 = (cast item7._itemData);
                     }
                     var frames: Float = Math.ffloor(cast(itemData5.props.effectCD, Float) * 0.5 * eCd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = eCd2.fastCheck.get(1096810496);
+                    var get2: tool.Cooldown.ToolCdInst = eCd2.fastCheck.get(eCd2.key("wingHit"));
                     if (get2 != null && frames < get2.frames && false) {
                         continue;
                     }
@@ -1636,7 +1636,7 @@ class Wings extends Power {
                             get2.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1096810496, frames);
-                            eCd2.fastCheck.set(1096810496, cdInst);
+                            eCd2.fastCheck.set(eCd2.key("wingHit"), cdInst);
                             eCd2.cdList.push(cdInst);
                         }
                     }
@@ -1728,16 +1728,16 @@ class Wings extends Power {
         } else {
             flag = false;
         }
-        if (flag && !this.isHovering && !this.cd.fastCheck.exists(1094713344)) {
+        if (flag && !this.isHovering && !this.cd.has("wingsJump")) {
             (cast this.owner : en.Hero).removeAllAffects(61);
             (cast this.owner : en.Hero).dy = 1.0;
             this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, 0.66, null, null);
             return;
         }
-        var isJumping: Bool = this.cd.fastCheck.exists(1094713344);
+        var isJumping: Bool = this.cd.has("wingsJump");
         if (this.owner.dy > 0.0 && this.owner.distToGroundCase() <= 2.0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1094713344);
+            cd2.unset("wingsJump");
             var jumpBB: tool.mainSkills.blackboards.JumpBlackBoard = (cast ((cast this.owner : en.Hero).mainSkillsManager.getBlackBoard(tool.mainSkills.blackboards.JumpBlackBoard)) : tool.mainSkills.blackboards.JumpBlackBoard);
             jumpBB.airJumps = 0;
             isJumping = false;
@@ -1802,7 +1802,7 @@ class Wings extends Power {
         }
         if (flag4) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1098907648, 1.5 * this.cd.baseFps, false);
+            cd3.setF("quickDown", 1.5 * this.cd.baseFps, false);
         }
         var map2: LevelMap = this.owner._level.map;
         var spotK: Int = 0;    var n7: Int = this.owner.cx + 1 + this.owner.cy * map2.wid;
@@ -1975,9 +1975,9 @@ class Wings extends Power {
                 this.owner.dy = heightDiff;
                 if (this.owner.dy <= 0.0) {
                     var cd4: tool.Cooldown = this.cd;
-                    cd4._unsetK(1098907648);
+                    cd4.unset("quickDown");
                 }
-                if (this.targetCy > this.owner.cy && !this.cd.fastCheck.exists(1098907648)) {
+                if (this.targetCy > this.owner.cy && !this.cd.has("quickDown")) {
                     var owner5: Entity = this.owner;
                     owner5.dy *= 0.33;
                 }
@@ -1989,7 +1989,7 @@ class Wings extends Power {
         var dodgeSkill: tool.mainSkills.Dodge = (cast ((cast this.owner : en.Hero).mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Dodge)) : tool.mainSkills.Dodge);
         var flag12: Bool;
         if (dodgeSkill != null && dodgeSkill.isActive()) {
-            var get5: tool.Cooldown.ToolCdInst = dodgeSkill.cd.fastCheck.get(721420288);
+            var get5: tool.Cooldown.ToolCdInst = dodgeSkill.cd.fastCheck.get(dodgeSkill.cd.key("active"));
             flag12 = (((get5 == null ? 0.0 : get5.frames)) : Float) / dodgeSkill.cd.baseFps > 0.25;
         } else {
             flag12 = false;
@@ -2007,7 +2007,7 @@ class Wings extends Power {
                 itemData4 = (cast item6.getItemData());
             }
             var value13: Float = ownerDir * cast(itemData4.props.speed2, Float);
-            var value14: Float = 0.5 * (1.0 - dodgeSkill.cd._getRatio(721420288));
+            var value14: Float = 0.5 * (1.0 - dodgeSkill.cd._getRatio(dodgeSkill.cd.key("active")));
             owner6.bdx = bdx + value13 * (value14 < 1.0 ? 1.0 : value14);
         }
         var cd5: tool.Cooldown = this.cd;
@@ -2021,10 +2021,10 @@ class Wings extends Power {
         }
         var value15: Float = cast(itemData5.props.effectCD, Float) * cd6.baseFps;
         var flag13: Bool;
-        if (cd5.fastCheck.exists(966787072)) {
+        if (cd5.has("shoot")) {
             flag13 = true;
         } else {
-            cd5._setF(966787072, value15, false);
+            cd5.setF("shoot", value15, false);
             flag13 = false;
         }
         if (!flag13) {
@@ -2038,11 +2038,11 @@ class Wings extends Power {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(423624704)) {
+            if (cd2.has("fx")) {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setF(423624704, value, false);
+                cd2.setF("fx", value, false);
                 flag = false;
             }
             if (!flag) {
@@ -2055,11 +2055,11 @@ class Wings extends Power {
                 var value3: Float;
                 value3 = 0.1 * this.cd.baseFps;
                 var flag3: Bool;
-                if (cd3.fastCheck.exists(1101004800)) {
+                if (cd3.has("wingsDodgeFx")) {
                     flag3 = true;
                 } else {
                     var value4: Float;
-                    cd3._setF(1101004800, value3, false);
+                    cd3.setF("wingsDodgeFx", value3, false);
                     flag3 = false;
                 }
                 flag2 = !flag3;
@@ -2073,11 +2073,11 @@ class Wings extends Power {
             var cd4: tool.Cooldown = this.cd;
             var value5: Float = 0.12 * this.cd.baseFps;
             var flag4: Bool;
-            if (cd4.fastCheck.exists(423624704)) {
+            if (cd4.has("fx")) {
                 flag4 = true;
             } else {
                 var value6: Float;
-                cd4._setF(423624704, value5, false);
+                cd4.setF("fx", value5, false);
                 flag4 = false;
             }
             if (!flag4 && this.owner.distToGroundCase() <= 4.0) {

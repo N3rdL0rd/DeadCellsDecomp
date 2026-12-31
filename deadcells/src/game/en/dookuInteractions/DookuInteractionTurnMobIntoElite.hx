@@ -56,7 +56,7 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
             this.mob.lockAiS((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time + (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).execute.time);
             var mobCd: tool.Cooldown = this.mob.cd;
             var mobCd2: tool.Cooldown = this.mob.cd;
-            mobCd._setF(1134559232, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time * mobCd2.baseFps, false);
+            mobCd.setF("risingEliteFx", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).startup.time * mobCd2.baseFps, false);
         } else {
             super.disable();
             return;

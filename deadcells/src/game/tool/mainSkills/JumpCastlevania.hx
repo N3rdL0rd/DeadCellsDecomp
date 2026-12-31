@@ -17,7 +17,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var hero2: en.Hero = this.hero;
             var flag: Bool;
             if (hero2._level != null) {
@@ -210,22 +210,22 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             }
         }
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
-        this.cd._setF(1226833920, 0.85 * this.cd.baseFps, false);
+        this.cd.setF("jumping", 0.85 * this.cd.baseFps, false);
         if (!isNeutral) {
             this.hero.tempFrict = 1.0;
-            this.hero.cd._setF(1231028224, 0.85 * this.hero.cd.baseFps, false);
-            this.hero.cd._setF(1233125376, 0.85 * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("dirLocked", 0.85 * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("moveLock", 0.85 * this.hero.cd.baseFps, false);
         }
     }
 
     public function onEndJump(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1226833920);
+        cd2.unset("jumping");
         this.hero.tempFrict = -1.0;
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(1231028224);
+        heroCd.unset("dirLocked");
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._unsetK(1233125376);
+        heroCd2.unset("moveLock");
         if (this.hero.spr != null) {
             var hero: en.Hero = this.hero;
             var flag: Bool;
@@ -274,7 +274,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
                 var heroCd3: tool.Cooldown;
                 heroCd3 = this.hero.cd;
-                heroCd3._setF(1233125376, 0.2 * this.hero.cd.baseFps, false);
+                heroCd3.setF("moveLock", 0.2 * this.hero.cd.baseFps, false);
             }
         }
     }

@@ -51,7 +51,7 @@ class Beheaded extends en.Hero {
     }
 
     public function getRunAnimId(): String {
-        if (!this.cd.fastCheck.exists(1560281088) && !this.cd.fastCheck.exists(826277888)) {
+        if (!this.cd.has("dancing") && !this.cd.has("newSubscriber")) {
             if (super.getLifeRatio() <= 0.33) {
                 return (super.hasAnySpeedBuff() ? "runBInjured" : "runInjured");
             }
@@ -103,14 +103,14 @@ class Beheaded extends en.Hero {
             var levelMap4: LevelMap;
             var n4: Int;
             var flag4: Bool;
-            if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {
                 flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 flag4 = !flag3;
             } else {
                 flag4 = false;
             }
             if (flag4 && this.dy >= 0.0) {
-                return !this.cd.fastCheck.exists(734003200);
+                return !this.cd.has("wasOnGround");
             }
             return false;
         });
@@ -128,12 +128,12 @@ class Beheaded extends en.Hero {
             var n5: Int;
             var n2: Int;
             var n2: Int;
-            if (!this.cd.fastCheck.exists(1562378240) && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
+            if (!this.cd.has("forceRunAnim") && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.collisionMode != CollisionMode.Pully) {var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return !ground;}return false;
         });
         this.spr.get_anim().registerStateAnim("climbIdleB", 9, null, function(): Bool {
             if(this.collisionMode==CollisionMode.Pully){var c=this.collisionMode==CollisionMode.Ladder||this.collisionMode==CollisionMode.WallGrab;return !c;}return false;
         });
-        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.fastCheck.exists(65011712));
+        this.spr.get_anim().registerStateAnim("land", 7, null, () -> this.cd.has("land"));
         this.spr.get_anim().registerStateAnim("stun", 6, null, function(): Bool {
             var levelMap: LevelMap;
             var arg0Cx: Int;
@@ -168,9 +168,9 @@ class Beheaded extends en.Hero {
             var n10: Int;
             flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag5: Bool;
-            if(flag||this.cd.fastCheck.exists(1562378240)){var dx=this.dx;flag5=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag5=false;
+            if(flag||this.cd.has("forceRunAnim")){var dx=this.dx;flag5=(dx<0.?-dx:dx)>=this.runSpd*0.1;}else flag5=false;
             if (flag5) {
-                return this.cd.fastCheck.exists(222298112);
+                return this.cd.has("walking");
             }
             return false;
         });
@@ -182,7 +182,7 @@ class Beheaded extends en.Hero {
                     var exists:Bool;
                     if((dx<0.?-dx:dx)>=this.runSpd*0.25 || this.affects[68].length>0){
                         var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                        exists=ground||this.cd.fastCheck.exists(1562378240);
+                        exists=ground||this.cd.has("forceRunAnim");
                     }else exists=false;
                     if(exists){
                         var controller2=this.controller;
@@ -450,7 +450,7 @@ class Beheaded extends en.Hero {
         if (this.inventory.hasItem("NotFlyingSword")) {
             var debuffedFlyingSwords3: Array<en.pet.FlyingSword> = ([] : Array<en.pet.FlyingSword>);
             for (item in (cast this._level.entitiesByClass.get(43084) : Array<en.pet.FlyingSword>)) {
-                if (item.parent == this && item.life > 0 && !item.destroyed && item.cd != null && item.cd.fastCheck.exists(230686720)) {
+                if (item.parent == this && item.life > 0 && !item.destroyed && item.cd != null && item.cd.has("buffed")) {
                     debuffedFlyingSwords3.push(item);
                 }
             }
@@ -494,7 +494,7 @@ class Beheaded extends en.Hero {
 
     public override function moveControlled(): Bool {
         if (!super.moveControlled()) {
-            return this.cd.fastCheck.exists(1241513984);
+            return this.cd.has("tentacleWhipPulling");
         }
         return true;
     }
@@ -526,11 +526,11 @@ class Beheaded extends en.Hero {
             var value = 0.06 * this.cd.baseFps;
             var flag3: Bool;
             var frames: Float;
-            if (cd2.fastCheck.exists(1577058304)) {
+            if (cd2.has("speedOnion")) {
                 flag3 = true;
             } else {
                 frames = Math.ffloor(value * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1577058304);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("speedOnion"));
                 if (!(get2 != null && frames < get2.frames && false)) {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -543,7 +543,7 @@ class Beheaded extends en.Hero {
                             get2.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1577058304, frames);
-                            cd2.fastCheck.set(1577058304, cdInst);
+                            cd2.fastCheck.set(cd2.key("speedOnion"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
@@ -590,10 +590,10 @@ class Beheaded extends en.Hero {
         var cd3: tool.Cooldown = this.cd;
         var value15: Float = 0.06 * this.cd.baseFps;
         var flag6: Bool;
-        if (cd3.fastCheck.exists(1577058304)) {
+        if (cd3.has("speedOnion")) {
             flag6 = true;
         } else {
-            cd3._setF(1577058304, value15, false);
+            cd3.setF("speedOnion", value15, false);
             flag6 = false;
         }
         if (!flag6 && super.hasAnySpeedBuff()) {
@@ -601,7 +601,7 @@ class Beheaded extends en.Hero {
                 tool.OnionSkin.fromEntity(this, null, 6984927, 0.25);
             }
         }
-        if (this.cd.fastCheck.exists(1260388352) && !this.cd._hasSetF(1579155456, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("wallRunOnionSkin") && !this.cd.hasSetF("wallOnion", 0.06 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 13138521);
         }
     }

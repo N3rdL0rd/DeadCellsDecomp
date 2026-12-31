@@ -805,11 +805,11 @@ class CollectorPanel extends Process {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(50331648)) {
+        if (cd2.has("animCells")) {
             flag = true;
         } else {
             var rtCallback: Void->Void = null;
-            cd2._setF(50331648, value, true, rtCallback);
+            cd2.setF("animCells", value, true, rtCallback);
             flag = false;
         }
         if (!flag || done) {
@@ -1033,21 +1033,21 @@ class CollectorPanel extends Process {
     }
 
     public function investAutoFire(): Bool {
-        if (this.cd.fastCheck.exists(62914560)) {
+        if (this.cd.has("investLock")) {
             return false;
         }
         var cd3: Cooldown = this.cd;
         var cd2: Cooldown = this.cd;
         var value: Float;
-        if (this.cd.fastCheck.exists(67108864)) {
+        if (this.cd.has("investFast")) {
             var value2: Float = this.adds / 30.0;
             value = 0.06 * (1.0 - 0.95 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)));
         } else {
             value = 0.2;
         }
-        cd3._setF(62914560, value * cd2.baseFps, true, null);
+        cd3.setF("investLock", value * cd2.baseFps, true, null);
         var cd4: Cooldown = this.cd;
-        cd4._setF(67108864, 0.3 * this.cd.baseFps, true, null);
+        cd4.setF("investFast", 0.3 * this.cd.baseFps, true, null);
         this.adds++;
         return true;
     }
@@ -1108,10 +1108,10 @@ class CollectorPanel extends Process {
                     var cd2: Cooldown = this.cd;
                     var value: Float = 0.066 * this.cd.baseFps;
                     var flag: Bool;
-                    if (cd2.fastCheck.exists(71303168)) {
+                    if (cd2.has("invest_sfx")) {
                         flag = true;
                     } else {
-                        cd2._setF(71303168, value, true, null);
+                        cd2.setF("invest_sfx", value, true, null);
                         flag = false;
                     }
                     if (!flag) {
@@ -1121,7 +1121,7 @@ class CollectorPanel extends Process {
                         break;
                     }
                 } else {
-                    if (!this.cd.fastCheck.exists(75497472)) {
+                    if (!this.cd.has("nopeEffect")) {
                         var metaList: MetaList = this.metaList;
                         var listEntry: ListEntry;
                         if (metaList.entries.length == 0) {
@@ -1137,7 +1137,7 @@ class CollectorPanel extends Process {
                         }
                         this.cpBaseX = listEntry.x;
                         var cd3: Cooldown = this.cd;
-                        cd3._setF(75497472, 0.4 * this.cd.baseFps, true, function() {
+                        cd3.setF("nopeEffect", 0.4 * this.cd.baseFps, true, function() {
                             var cd2_2: ListEntry;
                             var cd2: ListEntry;
                             var flag2: Bool;
@@ -1179,10 +1179,10 @@ class CollectorPanel extends Process {
                     var cd4: Cooldown = this.cd;
                     var value2: Float = 0.1 * this.cd.baseFps;
                     var flag3: Bool;
-                    if (cd4.fastCheck.exists(79691776)) {
+                    if (cd4.has("investErrorSfx")) {
                         flag3 = true;
                     } else {
-                        cd4._setF(79691776, value2, true, null);
+                        cd4.setF("investErrorSfx", value2, true, null);
                         flag3 = false;
                     }
                     if (!flag3) {
@@ -1280,7 +1280,7 @@ class CollectorPanel extends Process {
                 var isPressedDir: Bool;
                 if (!flag) {
                     var isDownDir: Bool = this.controller.isDownDir(10);
-                    isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                    isPressedDir = isDownDir && !this.cd.has("moveLock");
                 } else {
                     isPressedDir = this.controller.isPressedDir(10);
                 }
@@ -1321,8 +1321,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryDecSel();
                     var cooldownOwner2 = this.cd;
                     var cooldownRate2 = this.cd;
-                    cooldownOwner2._setF(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate2.baseFps, true, null);
-                    this.cd._setF(58720256, 0.3 * this.cd.baseFps, true, null);
+                    cooldownOwner2.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate2.baseFps, true, null);
+                    this.cd.setF("moveFast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
@@ -1348,7 +1348,7 @@ class CollectorPanel extends Process {
                 var isPressedDir2: Bool;
                 if (!flag2) {
                     var isDownDir2: Bool = this.controller.isDownDir(12);
-                    isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                    isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
                 } else {
                     isPressedDir2 = this.controller.isPressedDir(12);
                 }
@@ -1389,8 +1389,8 @@ class CollectorPanel extends Process {
                     this.metaList.tryIncSel();
                     var cooldownOwner = this.cd;
                     var cooldownRate = this.cd;
-                    cooldownOwner._setF(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate.baseFps, true, null);
-                    this.cd._setF(58720256, 0.3 * this.cd.baseFps, true, null);
+                    cooldownOwner.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate.baseFps, true, null);
+                    this.cd.setF("moveFast", 0.3 * this.cd.baseFps, true, null);
                 } else {
                     var isDownDir3: Bool = this.controller.isDownDir(10);
                     var flag3: Bool;
@@ -1420,7 +1420,7 @@ class CollectorPanel extends Process {
                 var flag4: Bool;
                 if (!isPressed2) {
                     var isDown: Bool = this.controller.isDown(14);
-                    flag4 = isDown && this.cd.fastCheck.exists(67108864);
+                    flag4 = isDown && this.cd.has("investFast");
                 } else {
                     flag4 = true;
                 }
@@ -1506,7 +1506,7 @@ class CollectorPanel extends Process {
         } else {
             flag = false;
         }
-        if (flag && this.cd.fastCheck.exists(75497472)) {
+        if (flag && this.cd.has("nopeEffect")) {
             var metaList3: MetaList = this.metaList;
             var listEntry2: ListEntry;
             if (metaList3.entries.length == 0) {

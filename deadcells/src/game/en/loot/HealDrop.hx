@@ -36,9 +36,9 @@ class HealDrop extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(371195904, 0.6 * this.cd.baseFps, false);
+        cd2.setF("pickLock", 0.6 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(455081984, (1.0 + Math.random()) * cd3.baseFps, false);
+        cd3.setF("moneyShine", (1.0 + Math.random()) * cd3.baseFps, false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.dy = -(0.9 + Math.random() * 0.09999999999999998);
@@ -87,21 +87,21 @@ class HealDrop extends en.Loot {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(459276288, 99999.0 * this.cd.baseFps, false);
-        if (!this.cd._hasSetF(461373440, 99999.0 * this.cd.baseFps, false)) {
+        cd2.setF("landedOnce", 99999.0 * this.cd.baseFps, false);
+        if (!this.cd.hasSetF("leechBounce", 99999.0 * this.cd.baseFps, false)) {
             this.dy = -(0.15 + Math.random() * 0.05000000000000002);
         }
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd.fastCheck.exists(455081984) && !this._level.game.hasCinematic()) {
+        if (!this.cd.has("moneyShine") && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
             var cdB: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * cdB.baseFps, false);
+            cd2.setF("moneyShine", (0.7 + Math.random() * 0.5) * cdB.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
-        if (!this.cd.fastCheck.exists(459276288)) {
+        if (!this.cd.has("landedOnce")) {
             var spr2: HSprite = this.spr;
             spr2.y -= 8.0;
         } else {

@@ -40,7 +40,7 @@ class FlyZombie extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.flyZombie0_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
-            return this.cd.fastCheck.exists(46137344);
+            return this.cd.has("tempDeath");
         }
         return false;
     });
@@ -78,7 +78,7 @@ class FlyZombie extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -185,7 +185,7 @@ class FlyZombie extends en.Mob {
             e.angSpeedFctr = cast(props.speed, Float);
             e.setAffectS(5, 0.4);
             var eCd: tool.Cooldown = e.cd;
-            eCd._setF(377487360, 0.4 * e.cd.baseFps, false);
+            eCd.setF("tail", 0.4 * e.cd.baseFps, false);
             var this6: en.mob.FlyZombie = this;
             this6.children.push(e);
             if (this.aTarget != null) {
@@ -215,7 +215,7 @@ class FlyZombie extends en.Mob {
     };
         atk2.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.cd._setF(1700790272, 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("rushing", 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().setStateAnimSpeed("walk", cast(inf2.props.speed, Float));
         var move: tool.AutoMove = this.move;
         move.goto(this.cx + toX * this.dir, this.cy);
@@ -236,7 +236,7 @@ class FlyZombie extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var speed: Null<Float> = (this.cd.fastCheck.exists(1700790272) ? this.rushSkillInfo.props.speed : cast 1);
+        var speed: Null<Float> = (this.cd.has("rushing") ? this.rushSkillInfo.props.speed : cast 1);
         return moveSpeedMul * cast(speed, Float);
     }
 
@@ -251,12 +251,12 @@ class FlyZombie extends en.Mob {
         if ((this.queuedOldSkill == null || this.queuedOldSkill.a != atk) && !(0.0 < atk.coolDownF) && count < cast(this.birdCageSkillInfo.props.count, Int) && count > 0) {
             super.queueAttack(atk, false, null);
         }
-        if (this.cd.fastCheck.exists(1700790272)) {
+        if (this.cd.has("rushing")) {
             tool.OnionSkin.fromEntity(this, null, null);
             if (!this.move.hasTarget() || super.hasSkillCharging()) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1700790272);
+                cd2.unset("rushing");
                 this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
                 this.move.stop();
                 var oldSkill2: OldSkill;
@@ -271,7 +271,7 @@ class FlyZombie extends en.Mob {
 
     public override function canUpdateMove(): Bool {
         if (super.canUpdateMove()) {
-            return !this.cd.fastCheck.exists(1700790272);
+            return !this.cd.has("rushing");
         }
         return false;
     }

@@ -96,7 +96,7 @@ class DookuRock extends en.Bullet {
         var spr: HSprite = this.spr;
         var rotation: Float = spr.rotation + this.rotationSpeed * super.get_tmod();
         spr.rotation = rotation;
-        if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("otStalactite", 0.03 * this.cd.baseFps, false)) {
             var os: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
             os.rotation = this.spr.rotation;
             os.onKill = function() {

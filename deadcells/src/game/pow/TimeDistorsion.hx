@@ -35,7 +35,7 @@ class TimeDistorsion extends Power {
             var item3: tool.InventItem = this.item;
             itemData = (cast item3.getItemData());
         }
-        cd2._setF(1463812096, cast(itemData.props.tick, Float) * cd3.baseFps, false);
+        cd2.setF("tick", cast(itemData.props.tick, Float) * cd3.baseFps, false);
         var itemData2: Rows.ItemRow2;
         if (this.item == null) {
             itemData2 = null;
@@ -86,23 +86,23 @@ class TimeDistorsion extends Power {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1463812096)) {
+        if (!this.cd.has("tick")) {
             this.tick();
         }
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(423624704)) {
+        if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2._setF(423624704, value, false);
+            cd2.setF("fx", value, false);
             flag = false;
         }
         if (!flag) {
             this.owner._level.fx.timeDistorsion(this.owner, 5272137, 4414582);
         }
         if (!this.endSfxLaunched) {
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             var remaining: Float = frames / this.cd.baseFps;
             var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().get_duration();

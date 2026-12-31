@@ -108,7 +108,7 @@ class KunaiMaster extends en.Mob {
         return !flag2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.25);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -158,7 +158,7 @@ class KunaiMaster extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -223,7 +223,7 @@ class KunaiMaster extends en.Mob {
         var arg0Cx: Int;
         var arg0ATarget2: Entity;
         var dir: Int;
-        if (!this.flewOnce || this.cd.fastCheck.exists(557842432)) {
+        if (!this.flewOnce || this.cd.has("alliesShootLock")) {
             return false;
         }
         {
@@ -275,7 +275,7 @@ class KunaiMaster extends en.Mob {
         this._level.fx.chargeStarFree(this.get_shootX() - this.dir * 24, this.get_shootY(), inf.charge, 16580608);
         for (e in (cast this._level.entitiesByClass.get(46303) : Array<en.mob.KunaiMaster>)) {
             if (e.life > 0 && !e.destroyed && e != this) {
-                e.cd._setF(557842432, cast(inf.props.lock, Float) * e.cd.baseFps, false);
+                e.cd.setF("alliesShootLock", cast(inf.props.lock, Float) * e.cd.baseFps, false);
             }
         }
         a.playChargeSfx(null, null);
@@ -376,11 +376,11 @@ class KunaiMaster extends en.Mob {
         this.fleeSkill.useSoundsFromMob(inf3);
         this.fleeRange = cast(inf3.props.range, Int);
         this.fleeSkill.dynOnExecute = (inf) -> {
-        this.cd._setF(559939584, cast(inf3.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("fleeing", cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.distance, Float), 0.5, cast(inf3.props.speed, Float), false);
-        this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         this.fleeSkill.playReleaseSfx(null, null);
         this.flewOnce = true;
@@ -1113,7 +1113,7 @@ class KunaiMaster extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(559939584) && !this.cd._hasSetF(589299712, 0.03 * this.cd.baseFps, false) && !super.invisibilitySuspended()) {
+        if (this.cd.has("fleeing") && !this.cd.hasSetF("fleeFx", 0.03 * this.cd.baseFps, false) && !super.invisibilitySuspended()) {
             tool.OnionSkin.fromEntity(this, null, 1472999, 0.6);
         }
     }

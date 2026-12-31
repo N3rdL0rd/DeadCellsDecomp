@@ -44,10 +44,10 @@ class CollectorFlask extends tool.mainSkills.Heal {
 
     public override function onEnd(): Void {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(819986432);
+        heroCd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("reduceInfection", 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -79,7 +79,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
         }
         playCustomSequence.playCustomSequence("drink", 14, 0, true);
-        if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("healTip", 3.0 * this.cd.baseFps, false)) {
             this.hero.popText(Lang.t.get("Maintenir pour se soigner",null), 16757504);
         }
     }
@@ -89,7 +89,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             return false;
         }
         if (super.get_healings() <= 0) {
-            if (!this.cd._hasSetF(1249902592, 0.65 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("flaskError", 0.65 * this.cd.baseFps, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;
@@ -104,7 +104,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             this.hero.heroSignals.healFailedSignal.dispatch();
             return false;
         }
-        if (this.hero.cd.fastCheck.exists(719323136) && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
+        if (this.hero.cd.has("mainSkillLock") && !this.hero.mainSkillsManager.tryInterruptBy(this)) {
             return false;
         }
         super.start();

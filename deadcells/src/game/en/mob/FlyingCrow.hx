@@ -101,7 +101,7 @@ class FlyingCrow extends en.Mob {
             return;
         }
         var cd: Float;
-        if (!e.cd.fastCheck.exists(1155530752)) {
+        if (!e.cd.has("FlyingCrowHit")) {
             if (e.affects[11].length <= 0) {
                 var values: Array<Float>;
                 values = [5.0];
@@ -150,7 +150,7 @@ class FlyingCrow extends en.Mob {
                 if (a.isSuccess()) {
                     var eCd: tool.Cooldown;
                     eCd = e.cd;
-                    eCd._setF(1155530752, cd * e.cd.baseFps, false);
+                    eCd.setF("FlyingCrowHit", cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
                     this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
@@ -207,7 +207,7 @@ class FlyingCrow extends en.Mob {
 
     public override function beforeRender(): Void {
         super.beforeRender();
-        if (!this.cd._hasSetF(377487360, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tail", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailLine(this, 16777215, 1.0, 1.0, cast 1, -this.dir * 24, cast 0);
         }
     }

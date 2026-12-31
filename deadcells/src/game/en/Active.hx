@@ -212,7 +212,7 @@ class Active extends Entity {
             var gSpr: HSprite = g.spr;
             gSpr.set(null, "alchemyGrenade");
             g.isMinorGrenade = true;
-            g.cd._setF(369098752,cast(x2.props.duration, Float)*g.cd.baseFps,false);
+            g.cd.setF("gTimer", cast(x2.props.duration, Float)*g.cd.baseFps, false);
             g.triggerOnTouchOpponent = true;
             g.throwFree(0.0, -0.5);
             g.onTrigger = () -> {

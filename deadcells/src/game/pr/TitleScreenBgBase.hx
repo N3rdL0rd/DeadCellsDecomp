@@ -166,11 +166,11 @@ class TitleScreenBgBase extends Process {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(209715200)) {
+            if (cd2.has("fx")) {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2._setF(209715200, value, true, null);
+                cd2.setF("fx", value, true, null);
                 flag = false;
             }
             if (!flag) {

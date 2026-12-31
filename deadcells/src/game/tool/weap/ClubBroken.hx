@@ -19,11 +19,11 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var frames: Float;
         var value2: Float;
         var n: Int;
-        if (this.owner != null && this.owner.cd != null && !this.owner.cd.fastCheck.exists(1304428544 | (this.item.permanentId & 2097151)) || this.owner == null || this.owner.cd == null) {
+        if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId) || this.owner == null || this.owner.cd == null) {
             value2 = 0.0;
             value = value2;
         } else {
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1304428544 | (this.item.permanentId & 2097151));
+            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -139,7 +139,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         }
         if (this.item.hasAffix("RebuildOnKill") && e.life <= 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1304428544 | (this.item.permanentId & 2097151));
+            var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("customWoodClubAutoTransform" + this.item.permanentId));
             if (get2 != null) {
                 ownerCd.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -150,23 +150,23 @@ class ClubBroken extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.owner.cd.fastCheck.exists(251658240 | (this.item.permanentId & 2097151))) {
+        if (this.owner.cd.has("autoTransformItem" + this.item.permanentId)) {
             this.woodRechargeFXDone = false;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var n: Int = 1304428544 | (this.item.permanentId & 2097151);
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
+            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("autoTransformItem" + this.item.permanentId));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             ownerCd2._setF(n, frames / this.owner.cd.baseFps * ownerCd.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var get4: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
+            var get4: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("autoTransformItem" + this.item.permanentId));
             if (get4 != null) {
                 ownerCd3.cdList.remove(get4);
                 get4.frames = 0.0;
                 ownerCd3.fastCheck.remove(get4.k);
             }
         }
-        if (this.owner != null && this.owner.cd != null && !this.owner.cd.fastCheck.exists(1304428544 | (this.item.permanentId & 2097151))) {
+        if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId)) {
             this.anticipateNext = false;
             if (!super.isCharging()) {
                 this.owner.transformInventoryItem(this.item, null);
@@ -176,7 +176,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public override function onAnticipate(): Void {
-        if (this.owner != null && this.owner.cd != null && !this.owner.cd.fastCheck.exists(1304428544 | (this.item.permanentId & 2097151))) {
+        if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId)) {
             this.anticipateNext = false;
         }
     }
@@ -357,11 +357,11 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var flag: Bool;
         if (!this.woodRechargeFXDone) {
             var value: Float;
-            if (this.owner != null && this.owner.cd != null && !this.owner.cd.fastCheck.exists(1304428544 | (this.item.permanentId & 2097151)) || this.owner == null || this.owner.cd == null) {
+            if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId) || this.owner == null || this.owner.cd == null) {
                 value = 0.0;
             } else {
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.owner.cd.fastCheck.get(1304428544 | (this.item.permanentId & 2097151));
+                get2 = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 value = frames / this.owner.cd.baseFps;
             }

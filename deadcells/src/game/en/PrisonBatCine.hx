@@ -26,7 +26,7 @@ class PrisonBatCine extends Entity {
         this.speed = speed;
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1035993088, 10.0 * this.cd.baseFps, false);
+        cd2.setF("kill", 10.0 * this.cd.baseFps, false);
         this.colLayer = 32;
     }
 

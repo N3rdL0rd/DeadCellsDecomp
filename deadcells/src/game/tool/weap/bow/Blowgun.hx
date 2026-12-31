@@ -133,7 +133,7 @@ class Blowgun extends tool.Cooldown.Weapon {
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
         super.playReleaseSfx(null, null, (null : Null<Bool>), null, null);
-        if (!this.cd.fastCheck.exists(1522532352)) {
+        if (!this.cd.has("executeFromBackpack")) {
             var ratio: Float = this.getAnimRatioFromAng(ang);
             var setPlayRatio: AnimManager = this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio);
             if (!setPlayRatio.destroyed && setPlayRatio.stack.length > 0) {

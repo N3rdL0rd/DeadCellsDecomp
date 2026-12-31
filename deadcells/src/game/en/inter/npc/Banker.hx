@@ -113,9 +113,9 @@ class Banker extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -142,14 +142,14 @@ class Banker extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float;
                         if (get4 == null) {
                             frames = 0.0;
                         } else {
                             frames = get4.frames;
                         }
-                        cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -164,14 +164,14 @@ class Banker extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float;
                         if (get6 == null) {
                             frames2 = 0.0;
                         } else {
                             frames2 = get6.frames;
                         }
-                        cd6._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -186,14 +186,14 @@ class Banker extends en.inter.Npc {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
                         var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(226492416);
+                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float;
                         if (get8 == null) {
                             frames3 = 0.0;
                         } else {
                             frames3 = get8.frames;
                         }
-                        cd8._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -208,14 +208,14 @@ class Banker extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float;
                         if (get2 == null) {
                             frames4 = 0.0;
                         } else {
                             frames4 = get2.frames;
                         }
-                        cd2._setF(226492416, frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }

@@ -149,7 +149,7 @@ class S_LilStaphy extends en.pet.PetMob {
         if (this.bodyAnimatedY) {
             return this.animPositionY;
         }
-        if (this.cd != null && this.cd.fastCheck.exists(471859200)) {
+        if (this.cd != null && this.cd.has("evolving")) {
             var headY: Float = super.get_headY();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -378,7 +378,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 var col: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(377487360);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
                 if (get2 == null || !(frames < get2.frames)) {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -391,18 +391,18 @@ class S_LilStaphy extends en.pet.PetMob {
                             get2.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(377487360, frames);
-                            arg0Cd.fastCheck.set(377487360, cdInst);
+                            arg0Cd.fastCheck.set(arg0Cd.key("tail"), cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
                     }
                 }
                 var arg0Cd2: tool.Cooldown = this.cd;
-                arg0Cd2._unsetK(494927872);
+                arg0Cd2.unset("tailDelay");
                 var pet:en.pet.PetMob = this;
                 this.tailUpdate = () -> {
-                    if(!pet.cd.fastCheck.exists(377487360) || pet.cd.fastCheck.exists(494927872))return;
+                    if(!pet.cd.has("tail") || pet.cd.has("tailDelay"))return;
                     var fx2: Fx = pet._level.fx;
-                    var value7: Float = 0.1 + 0.9 * pet.cd._getRatio(377487360);
+                    var value7: Float = 0.1 + 0.9 * pet.cd._getRatio(pet.cd.key("tail"));
                     fx2.tailLine(pet, col, value7, 0.5, null);
                     return;
                 };
@@ -1925,7 +1925,7 @@ class S_LilStaphy extends en.pet.PetMob {
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = pawCd.fastCheck;
             var get2: tool.Cooldown.ToolCdInst;
-            get2 = pawCd.fastCheck.get(945815552);
+            get2 = pawCd.fastCheck.get(pawCd.key("movingCD"));
             if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
@@ -1941,7 +1941,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(945815552, frames);
-                    pawCd.fastCheck.set(945815552, cdInst);
+                    pawCd.fastCheck.set(pawCd.key("movingCD"), cdInst);
                     pawCd.cdList.push(cdInst);
                 }
             }
@@ -1949,7 +1949,7 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function canBuff(): Bool {
-        return super.canBuff() && !this.cd.fastCheck.exists(471859200) && !this.cd.fastCheck.exists(73400320) && this.aTarget != null;
+        return super.canBuff() && !this.cd.has("evolving") && !this.cd.has("teleJumping") && this.aTarget != null;
     }
 
     public override function onBuff(): Void {
@@ -2442,7 +2442,7 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.parent.life <= 0 || this.cd.fastCheck.exists(73400320)) {
+        if (this.parent.life <= 0 || this.cd.has("teleJumping")) {
             return;
         }
         if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf()) {
@@ -2473,11 +2473,11 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function tpTo(target: Entity): Void {
-        if (target != null && this._level != null && !this.cd._hasSetF(490733568, 0.5 * this.cd.baseFps, false)) {
+        if (target != null && this._level != null && !this.cd.hasSetF("tpToHero", 0.5 * this.cd.baseFps, false)) {
             this.setPawsForJumping();
             this.teleJump.interrupt();
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(73400320);
+            cd3.unset("teleJumping");
             super.setPosCase(target.cx, target.cy, null, null);
             this.updatePaws();
             this._level.fx.petSpawn(this, 14504226);
@@ -2503,7 +2503,7 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.cd.fastCheck.exists(73400320) && this.tJumpTarget != null && Std.is(this.tJumpTarget, en.Mob)) {
+        if (this.cd.has("teleJumping") && this.tJumpTarget != null && Std.is(this.tJumpTarget, en.Mob)) {
             var jumpDataJumpTo: tool.FPoint = this.teleJump.jumpData.jumpTo;
             var tJumpTarget: Entity = this.tJumpTarget;
             jumpDataJumpTo.x = (tJumpTarget.cx + tJumpTarget.xr) * 24.0;
@@ -2517,12 +2517,12 @@ class S_LilStaphy extends en.pet.PetMob {
         super.postUpdate();
         this.updatePaws();
         this.updateWinking();
-        if (!this.wasGrouwnUpBefore && this.get_isGrownUp() && !this.cd.fastCheck.exists(950009856)) {
+        if (!this.wasGrouwnUpBefore && this.get_isGrownUp() && !this.cd.has("evolved")) {
             this.triggerEvolution();
             this.wasGrouwnUpBefore = this.get_isGrownUp();
         }
-        if (!this.cd.fastCheck.exists(73400320)) {
-            if (this.cd.fastCheck.exists(939524096)) {
+        if (!this.cd.has("teleJumping")) {
+            if (this.cd.has("overlapElevator")) {
                 this.collisionMode = CollisionMode.None;
                 this.hasGravity = false;
             } else {
@@ -2530,7 +2530,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 this.hasGravity = true;
             }
         }
-        if (this.cd.fastCheck.exists(471859200)) {
+        if (this.cd.has("evolving")) {
             this._level.fx.staphyEvolution(this);
         }
     }
@@ -2570,7 +2570,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 if (paw != null) {
                     var pt: tool.FPoint;
                     pt = paw.anchoredPoint;
-                    if (this.cd.fastCheck.exists(943718400) || paw.cd.fastCheck.exists(945815552) || paw.cd.fastCheck.exists(148897792)) {
+                    if (this.cd.has("stopPaws") || paw.cd.has("movingCD") || paw.cd.has("fixedCD")) {
                         var value: Float;
                         value = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
                         if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < value)) {
@@ -2584,7 +2584,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     paw.moveFrom = paw.anchoredPoint;
                     paw.state = en.mob.PawState.Moving;
                     var pawCooldown = paw.cd;
-                    pawCooldown._setF(945815552, paw.moveCD * paw.cd.baseFps, false);
+                    pawCooldown.setF("movingCD", paw.moveCD * paw.cd.baseFps, false);
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
@@ -2592,7 +2592,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    cd2._setF(943718400, cast(this._infos.props.delay, Float) * cd3.baseFps, false);
+                    cd2.setF("stopPaws", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
                 }
             }
         }
@@ -2607,10 +2607,10 @@ class S_LilStaphy extends en.pet.PetMob {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = this.winkingCD * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(947912704)) {
+        if (cd2.has("winkingCD")) {
             flag = true;
         } else {
-            cd2._setF(947912704, value, false);
+            cd2.setF("winkingCD", value, false);
             flag = false;
         }
         if (!flag && !super.hasSkillCharging() && !super.aiLocked()) {
@@ -2668,7 +2668,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var animLengthS: Float = n / (60.0 * cast(this._infos.props.speed, Float));
         super.lockAiS(animLengthS + 0.1);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(471859200, animLengthS * this.cd.baseFps, false);
+        cd2.setF("evolving", animLengthS * this.cd.baseFps, false);
         var n2: Int = 0;
         var paws: Array<en.mob.AnimatedPaw> = cast this.paws;
         while (n2 < paws.length) {
@@ -2705,7 +2705,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         this.initPaws(true);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(950009856, 99999.0 * this.cd.baseFps, false);
+        cd3.setF("evolved", 99999.0 * this.cd.baseFps, false);
         var adultItem: tool.InventItem = this.get_mainItem().clone(true, "AdultLilStaphyStab");
         tool.log.LogUtils.logInformation('Staphy evolution: {${Std.string(this.get_mainItem())}} -> {${Std.string(adultItem)}}', cast { fileName: "src/en/mob/S_LilStaphy.hx", lineNumber: 649, className: "en.mob.S_LilStaphy", methodName: "triggerEvolution" });
         this._level.game.hero.transformInventoryItem(this.get_mainItem(), adultItem);
@@ -2730,9 +2730,9 @@ class S_LilStaphy extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(226492416);
+                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
             }
@@ -2750,9 +2750,9 @@ class S_LilStaphy extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(226492416);
+                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
             }

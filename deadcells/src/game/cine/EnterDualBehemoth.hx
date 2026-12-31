@@ -115,7 +115,7 @@ class EnterDualBehemoth extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 8.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 8.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
                 this.cm.__add(() -> {
         var roomAt: Room;

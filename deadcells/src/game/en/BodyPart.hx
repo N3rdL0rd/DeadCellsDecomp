@@ -133,17 +133,17 @@ class BodyPart extends Entity {
         this.maxBounces = 1 + Std.random(2);
         var aliveDuration: Float = 10.0 + Math.random() * 5.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(132120576, aliveDuration * this.cd.baseFps, false);
+        cd2.setF("alive", aliveDuration * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var checkedCooldown = this.cd;
-        cd3._setF(677380096, (0.5 + Math.random() * 0.5) * checkedCooldown.baseFps, false);
+        cd3.setF("push", (0.5 + Math.random() * 0.5) * checkedCooldown.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
         var checkedCooldown2 = this.cd;
-        cd4._setF(377487360, (0.2 + Math.random() * 0.8) * checkedCooldown2.baseFps, false);
+        cd4.setF("tail", (0.2 + Math.random() * 0.8) * checkedCooldown2.baseFps, false);
         if (super.hasReceivedAffix("DeathExplosion")) {
             var cd5: tool.Cooldown = this.cd;
             var checkedCooldown3 = this.cd;
-            cd5._setF(679477248, (1.0 + Math.random() * 1.5) * checkedCooldown3.baseFps, false);
+            cd5.setF("cadaverExp", (1.0 + Math.random() * 1.5) * checkedCooldown3.baseFps, false);
         }
     }
 
@@ -841,11 +841,11 @@ class BodyPart extends Entity {
         if (flag) {
             this.dx *= 0.7;
         } else {
-            if (this.cd.fastCheck.exists(377487360) && !this.cd._hasSetF(-1684013056, 0.1 * this.cd.baseFps, false) && this.haveBlood) {
+            if (this.cd.has("tail") && !this.cd._hasSetF(-1684013056, 0.1 * this.cd.baseFps, false) && this.haveBlood) {
                 this._level.fx.tailBloodBodyPart(this);
             }
         }
-        if (!this.cd.fastCheck.exists(677380096)) {
+        if (!this.cd.has("push")) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 value = (this.cx + this.xr) * 24.0;
@@ -859,7 +859,7 @@ class BodyPart extends Entity {
                 if (Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) <= 16.0) {
                     var knockCooldown = this.cd;
                     var activeCooldown = this.cd;
-                    canBounce = !knockCooldown._hasSetF(677380096, (0.4 + Math.random() * 1.1) * activeCooldown.baseFps, false);
+                    canBounce = !knockCooldown.hasSetF("push", (0.4 + Math.random() * 1.1) * activeCooldown.baseFps, false);
                 } else {
                     canBounce = false;
                 }
@@ -874,7 +874,7 @@ class BodyPart extends Entity {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             var part = this;
             var scale = (part.sprScaleX + part.sprScaleY) * 0.5;
             scale *= 0.993;

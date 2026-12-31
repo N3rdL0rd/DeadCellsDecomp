@@ -529,7 +529,7 @@ class MobSkill extends tool.skill.Skill {
         this.announced = false;
         if (!this.ignoreGlobalCD) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(329252864, (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
+            ownerCd.setF("globalSkillCD", (cast 1) * (cast this.owner : en.Mob).multGlobalCD * this.owner.cd.baseFps, false);
         }
     }
 
@@ -589,7 +589,7 @@ class MobSkill extends tool.skill.Skill {
         var ownerAsMob: en.Mob = (cast this.owner : en.Mob);
         if (this.chargeF > 0.0) {
             var noTargetInterrupt: Bool = this.interruptOnNoTarget && ownerAsMob.aTarget == null;
-            var inAirInterrupt: Bool = !this.allowInAir && !this.owner.cd.fastCheck.exists(39845888);
+            var inAirInterrupt: Bool = !this.allowInAir && !this.owner.cd.has("onGroundRecent");
             var cantUpdate: Bool = !this.owner.canUpdate();
             if (noTargetInterrupt || inAirInterrupt || cantUpdate) {
                 super.interrupt();
@@ -621,7 +621,7 @@ class MobSkill extends tool.skill.Skill {
         if (isAiLocked) {
             return;
         }
-        var isInGlobalCD: Bool = this.owner.cd.fastCheck.exists(329252864) && !this.ignoreGlobalCD;
+        var isInGlobalCD: Bool = this.owner.cd.has("globalSkillCD") && !this.ignoreGlobalCD;
         if (isInGlobalCD) {
             return;
         }
@@ -629,7 +629,7 @@ class MobSkill extends tool.skill.Skill {
         if (hasRestrictingStatusEffect) {
             return;
         }
-        var isWalkBounceJumping: Bool = this.owner.cd.fastCheck.exists(715128832) && !this.allowInAir && !this.owner.cd.fastCheck.exists(39845888);
+        var isWalkBounceJumping: Bool = this.owner.cd.has("walkBounceJumping") && !this.allowInAir && !this.owner.cd.has("onGroundRecent");
         if (isWalkBounceJumping) {
             return;
         }
@@ -674,7 +674,7 @@ class MobSkill extends tool.skill.Skill {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var framesToSec3: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
-            ownerCd._setF(580911104, (framesToSec3 + 0.2) * ownerCd2.baseFps, false);
+            ownerCd.setF("imminentAtk", (framesToSec3 + 0.2) * ownerCd2.baseFps, false);
         }
     }
 

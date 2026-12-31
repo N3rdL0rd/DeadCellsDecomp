@@ -31,7 +31,7 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
         super.onHitHero();
         var challengeRoom: en.MIChallengeRoom = (cast this._level.entitiesByClass.get(37352) : Array<en.MIChallengeRoom>)[0];
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(952107008, 0.25 * this.cd.baseFps, false);
+        cd2.setF("hitSomething", 0.25 * this.cd.baseFps, false);
         if (challengeRoom != null) {
             challengeRoom.endChallenge();
         }
@@ -39,28 +39,28 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
         super.goOut(instant, ignoreOnOut);
-        this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.fastCheck.exists(952107008) ? 16776960 : 54015), (this.cd.fastCheck.exists(952107008) ? 16721408 : 10114219), true, true);
+        this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(165675008) && this.inGround) {
+        if (!this.cd.has("goIn") && this.inGround) {
             flag = false;
         } else {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(954204160)) {
+            if (cd2.has("wallFx")) {
                 flag2 = true;
             } else {
-                cd2._setF(954204160, value, false);
+                cd2.setF("wallFx", value, false);
                 flag2 = false;
             }
             flag = !flag2;
         }
         if (flag) {
-            this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.fastCheck.exists(952107008) ? 16776960 : 54015), (this.cd.fastCheck.exists(952107008) ? 16721408 : 10114219), true, true);
+            this._level.fx.lightningWall((this.cx + this.xr) * 24.0 - 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + 12.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, 0.0, (this.cd.has("hitSomething") ? 16776960 : 54015), (this.cd.has("hitSomething") ? 16721408 : 10114219), true, true);
         }
     }
 

@@ -221,7 +221,7 @@ class UnstablePF extends en.LevelTrap {
             this.openGfx();
             this.setCollisionState(false);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(933232640, this.openedDurationS * this.cd.baseFps, false);
+            cd2.setF("pfClose", this.openedDurationS * this.cd.baseFps, false);
             if (!this.canRepop) {
                 super.destroy();
             }
@@ -237,7 +237,7 @@ class UnstablePF extends en.LevelTrap {
             this._level.fx.unstablePfTriggered(this, this.beforeOpenS);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(935329792, this.beforeOpenS * this.cd.baseFps, false);
+        cd2.setF("pfOpen", this.beforeOpenS * this.cd.baseFps, false);
     }
 
     public function close(): Void {
@@ -259,7 +259,7 @@ class UnstablePF extends en.LevelTrap {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.y -= 24.0 + this.sprOffsetY;
-        if (this.cd.fastCheck.exists(935329792)) {
+        if (this.cd.has("pfOpen")) {
             var spr3: HSprite = this.spr;
             var y: Float = spr3.y + Std.random(2) * (Std.random(2) * 2 - 1);
             spr3.y = y;

@@ -30,7 +30,7 @@ class DookuInteractionsManager extends Entity {
         this.initInteractionList();
         var cd2: tool.Cooldown = this.cd;
         var byId: haxe.ds.StringMap<Dynamic> = Data.dookuInteraction.byId;
-        cd2._setF(784334848, (cast byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
+        cd2.setF("interactionCooldown", (cast byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
         this.colLayer = 0;
     }
 
@@ -103,7 +103,7 @@ class DookuInteractionsManager extends Entity {
                 interaction.onTriggerFail();
             }
         }
-                var canUpdate: Bool = !this.cd.fastCheck.exists(784334848) && !this.cd.fastCheck.exists(1136656384) && this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
+                var canUpdate: Bool = !this.cd.has("interactionCooldown") && !this.cd.has("retryCooldown") && this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
         if (!canUpdate) {
             return;
         }
@@ -141,14 +141,14 @@ class DookuInteractionsManager extends Entity {
         if (!canTriggerAnInteraction) {
             var cdRecv = this.cd;
             var cdFps = this.cd;
-            cdRecv._setF(1136656384, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).retryCd * cdFps.baseFps, false);
+            cdRecv.setF("retryCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).retryCd * cdFps.baseFps, false);
         }
     }
 
     public function triggerInteraction(toTrigger: en.dookuInteractions.DookuInteraction): Void {
         toTrigger.triggerStartup();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(784334848, (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
+        cd2.setF("interactionCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
         var pos: h2d.col.IPoint = toTrigger.getDookuPos();
         super.setPosCase(pos.x, pos.y, null, null);
         var dir: Int = (toTrigger.getDookuDir() >= 0 ? 1 : -1);

@@ -54,9 +54,9 @@ class Mushroom extends en.Interactive {
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1749024768, 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
+        cd2.setF("noBounce", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1751121920, 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
+        cd3.setF("noCollide", 0.9 / this.coll.currentSpeed * this.cd.baseFps, false);
         this.spr.get_anim().play("appear", null, null);
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -255,9 +255,9 @@ class Mushroom extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1749024768, this.cd.baseFps, false);
+        cd2.setF("noBounce", this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1751121920, this.cd.baseFps, false);
+        cd3.setF("noCollide", this.cd.baseFps, false);
         if (this.sideOfTheRoom == 0) {
             var get3: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
             super.initSprite(get3, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
@@ -270,7 +270,7 @@ class Mushroom extends en.Interactive {
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
             var cd4: tool.Cooldown = this.cd;
-            cd4._setF(1753219072, 0.3 * this.cd.baseFps, false);
+            cd4.setF("createMushroom", 0.3 * this.cd.baseFps, false);
             this.spr.get_anim().suspend();
             this.spr.get_anim().pauseCurrentAnim();
         }
@@ -332,8 +332,8 @@ class Mushroom extends en.Interactive {
     }
 
     public function bounce(): Void {
-        if (!this.thrown && !this.cd.fastCheck.exists(1749024768)) {
-            if (this.cd.fastCheck.exists(1755316224)) {
+        if (!this.thrown && !this.cd.has("noBounce")) {
+            if (this.cd.has("notReadyBounce")) {
                 return;
             }
             var gameHero: en.Hero = this._level.game.hero;
@@ -372,12 +372,12 @@ class Mushroom extends en.Interactive {
             }
             this._level.game.hero.setAffectS(80, 1.0);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._setF(1092616192, this._level.game.hero.cd.baseFps, false);
+            heroCd.setF("airControlBlocker", this._level.game.hero.cd.baseFps, false);
             if (this.unKillable != false && this.sideOfTheRoom == 0 || this.gardenerBoss == null) {
             }
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_bounce, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1755316224, 0.5 * this.cd.baseFps, false);
+            cd2.setF("notReadyBounce", 0.5 * this.cd.baseFps, false);
             this.willExplode();
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0, -6.0, 7682459, null);
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0 + 10.0, (this.cy + this.yr) * 24.0, 6.0, 7682459, null);
@@ -433,7 +433,7 @@ class Mushroom extends en.Interactive {
     }
 
     public override function onTouch(e: Entity): Void {
-        if (this.cd.fastCheck.exists(1751121920)) {
+        if (this.cd.has("noCollide")) {
             return;
         }
         super.onTouch(e);
@@ -457,11 +457,11 @@ class Mushroom extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        if (!(!this.cd.fastCheck.exists(1751121920) && !this.cd.fastCheck.exists(1749024768)) || this.sideOfTheRoom != 0) {
+        if (!(!this.cd.has("noCollide") && !this.cd.has("noBounce")) || this.sideOfTheRoom != 0) {
             return;
         }
         this.spr.get_anim().play("bounce", null, null);
-        if (!this.cd.fastCheck.exists(1749024768)) {
+        if (!this.cd.has("noBounce")) {
             this.willExplode();
         }
     }
@@ -851,7 +851,7 @@ class Mushroom extends en.Interactive {
         }
         if (!flag) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
-            if (!this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("onion", 0.1 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
             }
         }

@@ -63,7 +63,7 @@ class Ninja extends en.Mob {
         return !flag2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
+        this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.has("crouching"));
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
         var flag: Bool;
         var levelMap: LevelMap;
@@ -84,7 +84,7 @@ class Ninja extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -630,7 +630,7 @@ class Ninja extends en.Mob {
                     }
                 }
                 var flag7: Bool;
-                if (!this.cd.fastCheck.exists(538968064) && !super.hasSkillCharging()) {
+                if (!this.cd.has("jumpLock") && !super.hasSkillCharging()) {
                     var aTarget10: Entity;
                     aTarget10 = this.aTarget;
                     var value16: Float;
@@ -733,7 +733,7 @@ class Ninja extends en.Mob {
                                 var frames: Float;
                                 frames = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
                                 var get3: tool.Cooldown.ToolCdInst;
-                                get3 = eCd.fastCheck.get(538968064);
+                                get3 = eCd.fastCheck.get(eCd.key("jumpLock"));
                                 if (get3 != null && frames < get3.frames && false) {
                                     continue;
                                 }
@@ -749,7 +749,7 @@ class Ninja extends en.Mob {
                                     } else {
                                         var cdInst: tool.Cooldown.ToolCdInst;
                                         cdInst = new tool.Cooldown.ToolCdInst(538968064, frames);
-                                        eCd.fastCheck.set(538968064, cdInst);
+                                        eCd.fastCheck.set(eCd.key("jumpLock"), cdInst);
                                         eCd.cdList.push(cdInst);
                                     }
                                 }

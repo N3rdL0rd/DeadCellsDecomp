@@ -104,7 +104,7 @@ class HandBase extends en.Mob {
         this.shootGridPatterns.shuffle();
         this.disableDeathSplatter = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(188743680, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("noYumiGrab", 99999.0 * this.cd.baseFps, false);
     }
 
     public function initGridPatterns(): Void {
@@ -241,7 +241,7 @@ class HandBase extends en.Mob {
         this.spr.get_anim().registerStateAnim(str2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
         var str3: String = (this.right ? "rightHandClosed" : "leftHandClosed");
         this.spr.get_anim().registerStateAnim(str3, 2, null, function(): Bool {
-        if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.fastCheck.exists(1075838976) && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.fastCheck.exists(20971520) && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
+        if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.has("swiping") && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.has("superCharged") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
             return this.forceClosed;
         }
         return true;
@@ -351,15 +351,15 @@ class HandBase extends en.Mob {
         this.delayer.cancelById("shootBall");
         this.delayer.cancelById("resetAction");
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1075838976);
+        cd2.unset("swiping");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(144703488);
+        cd3.unset("stomping");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(1080033280);
+        cd4.unset("doubleStomping");
         var cd5: tool.Cooldown = this.cd;
-        cd5._unsetK(1082130432);
+        cd5.unset("shooting");
         var cd6: tool.Cooldown = this.cd;
-        cd6._unsetK(142606336);
+        cd6.unset("hellStomping");
         if (!this.justGotKilled) {
             this.setAction(en.mob.boss.giant.GHAction.GH_Idle);
         }
@@ -385,7 +385,7 @@ class HandBase extends en.Mob {
     }
 
     public function canChooseAction(newAction: en.mob.boss.giant.GHAction): Bool {
-        if (newAction != en.mob.boss.giant.GHAction.GH_Stomp && newAction != en.mob.boss.giant.GHAction.GH_StompHell || !this.giant.cd.fastCheck.exists(1077936128) && !this.giant.isChargingSkill("laserVise")) {
+        if (newAction != en.mob.boss.giant.GHAction.GH_Stomp && newAction != en.mob.boss.giant.GHAction.GH_StompHell || !this.giant.cd.has("laserVise") && !this.giant.isChargingSkill("laserVise")) {
             return true;
         }
         return false;
@@ -448,7 +448,7 @@ class HandBase extends en.Mob {
         };
             atk.dynOnExecute = (this_) -> {
             this.stopMove();
-            this.cd._setF(144703488, 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("stomping", 99999.0 * this.cd.baseFps, false);
             atk.playReleaseSfx(null, null);
             return;
         };
@@ -463,7 +463,7 @@ class HandBase extends en.Mob {
                 atk2.playChargeSfx(null, null);
             }
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1084227584);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepareDoubleStomp"));
             if (get2 != null) {
                 cd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -473,7 +473,7 @@ class HandBase extends en.Mob {
         };
             atk2.dynOnExecute = (atk) -> {
             this.stopMove();
-            this.cd._setF(1080033280, 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("doubleStomping", 99999.0 * this.cd.baseFps, false);
             if (this.right) {
                 atk2.playReleaseSfx(null, null);
             }
@@ -492,7 +492,7 @@ class HandBase extends en.Mob {
         };
             atk2.dynOnExecute = (atk) -> {
             this.stopMove();
-            this.cd._setF(1075838976, 99999.0 * this.cd.baseFps, false);
+            this.cd.setF("swiping", 99999.0 * this.cd.baseFps, false);
             var targetX = (this.right ? this.giant.combatZoneCXMin + 1 : this.giant.combatZoneCXMax - 1) * 24;
             this.moveTo(targetX, this.giant.combatZoneCYMax * 24, 0.2, null);
             this._level.viewport.shakeS(2.0, 2.0, 0.8);
@@ -508,7 +508,7 @@ class HandBase extends en.Mob {
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
             atk.dynOnExecute = function(r: Float): Void {
-                this.cd._setF(1082130432, Math.POSITIVE_INFINITY * this.cd.baseFps, false);
+                this.cd.setF("shooting", Math.POSITIVE_INFINITY * this.cd.baseFps, false);
                 var speed = inf.props.speed;
                 var delayQ = 1.0 / cast(speed, Float);
                 var maxDelay = 0.0;
@@ -545,7 +545,7 @@ class HandBase extends en.Mob {
                     }, delay);
                 }
                 this.delayer.addS("shootBall", function() {
-                    this.cd._unsetK(1082130432);
+                    this.cd.unset("shooting");
                     this.lockAiS(inf.lockAiAfter);
                     this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
                 }, maxDelay);
@@ -553,7 +553,7 @@ class HandBase extends en.Mob {
             atk.dynOnInterrupt = function(_arg: Float) {
             this.delayer.cancelById("shootBall");
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._unsetK(1082130432);
+            arg0Cd.unset("shooting");
             this.resetAction();
         };
         }
@@ -589,7 +589,7 @@ class HandBase extends en.Mob {
 
     public function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1086324736, inf.lockAiAfter * this.cd.baseFps, false);
+        cd2.setF("bulletHell", inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var nbullets: Int = 12;
         var offset: Float = Math.PI * 2.0 * 0.5 / nbullets;
@@ -657,7 +657,7 @@ class HandBase extends en.Mob {
     public function cineStomp(): Void {
         this.stopMove();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1067450368, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("cineStomp", 99999.0 * this.cd.baseFps, false);
         this.collisionMode = CollisionMode.Normal;
     }
 
@@ -673,7 +673,7 @@ class HandBase extends en.Mob {
         super.set_targetable(this.giant.isReady());
         this.moveToStep();
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1067450368)) {
+        if (this.cd.has("cineStomp")) {
             this.dy += 2.0;
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
@@ -681,7 +681,7 @@ class HandBase extends en.Mob {
                 super.cancelVelocities();
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1067450368);
+                cd2.unset("cineStomp");
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_giant_stomp_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
         }
@@ -701,7 +701,7 @@ class HandBase extends en.Mob {
     }
 
     public function isSwiping(): Bool {
-        return this.cd.fastCheck.exists(1075838976);
+        return this.cd.has("swiping");
     }
 
     public override function bump(dx: Float, dy: Float, ignoreResist: Null<Bool> = false): Void {
@@ -734,15 +734,15 @@ class HandBase extends en.Mob {
         var enumIndex: Int = Type.enumIndex(this.curAction);
         switch (enumIndex) {
             case 2:
-                if (this.cd.fastCheck.exists(144703488)) {
+                if (this.cd.has("stomping")) {
                     this.checkStompDamages("stomp");
                 }
             case 3:
-                if (this.cd.fastCheck.exists(1080033280)) {
+                if (this.cd.has("doubleStomping")) {
                     this.checkStompDamages("doubleStomp");
                 }
             case 4:
-                if (this.cd.fastCheck.exists(1075838976)) {
+                if (this.cd.has("swiping")) {
                     this.checkSwipeDamages();
                 }
         }
@@ -911,7 +911,7 @@ class HandBase extends en.Mob {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
-        if (this.cd.fastCheck.exists(1075838976)) {
+        if (this.cd.has("swiping")) {
             if (!this.cd._hasSetS(-1606418432, 0.03, false)) {
                 this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
                 this._level.fx.giantSparkTrail(this);
@@ -943,7 +943,7 @@ class HandBase extends en.Mob {
         }
     } else {
         if (!super.isChargingSkill("bulletHell") && !super.isChargingSkill("stompHell") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell") {
-            if (this.cd.fastCheck.exists(20971520)) {
+            if (this.cd.has("superCharged")) {
                 rotationTarget = this.right ? Math.PI * 0.25 : -Math.PI * 0.25;
             } else {
                 rotationTarget = 0.0;
@@ -976,7 +976,7 @@ class HandBase extends en.Mob {
         curAnim = null;
     }
     this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
-    if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.fastCheck.exists(144703488) || super.isChargingSkill("stomp") || this.cd.fastCheck.exists(1080033280) || super.isChargingSkill("doubleStomp"))) {
+    if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.has("stomping") || super.isChargingSkill("stomp") || this.cd.has("doubleStomping") || super.isChargingSkill("doubleStomp"))) {
         if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
@@ -993,13 +993,13 @@ class HandBase extends en.Mob {
             }
             this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
         }
-        if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
+        if (super.isChargingSkill("shootGrid") || this.cd.has("shooting")) {
             if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
                 var spr8: HSprite = this.spr;
                 var x4: Float = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                 spr8.x = x4;
             }
-            if (!this.cd._hasSetS(897581056, 0.06, false)) {
+            if (!this.cd.hasSetS("portalFx", 0.06, false)) {
                 this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
             }
         }
@@ -1066,7 +1066,7 @@ class HandBase extends en.Mob {
                 targetX = (this.giant.combatZoneCXMid + (this.right ? 2 : -2)) * 24;
                 this.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 5) * 24, 0.25, null);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(1084227584, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("prepareDoubleStomp", 99999.0 * this.cd.baseFps, false);
             case GH_Swipe:
                 if (this.right) {
                     target = (this.giant.combatZoneCXMax - 1) * 24;
@@ -1109,7 +1109,7 @@ class HandBase extends en.Mob {
 
     public function updateStomp(): Void {
         this.hasGravity = false;
-        if (this.cd.fastCheck.exists(1088421888)) {
+        if (this.cd.has("track")) {
             var gameHero: en.Hero = this._level.game.hero;
             var trackX: Float = (gameHero.cx + gameHero.xr) * 24.0;
             var min: Int = (this.giant.combatZoneCXMin + 2) * 24;
@@ -1132,7 +1132,7 @@ class HandBase extends en.Mob {
                 this.onStompTrackReach();
             }
         }
-        if (this.cd.fastCheck.exists(144703488)) {
+        if (this.cd.has("stomping")) {
             var inf = super.getOldSkillInfos("stomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
@@ -1164,7 +1164,7 @@ class HandBase extends en.Mob {
                 }
                 this._level.viewport.shakeS(0.0, 2.0, 1.5);
                 this._level.viewport.bumpAng(1.57, 4.0);
-                this.cd._unsetK(144703488);
+                this.cd.unset("stomping");
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
@@ -1179,13 +1179,13 @@ class HandBase extends en.Mob {
 
     public function updateSwipe(): Void {
         this.hasGravity = false;
-        if (this.cd.fastCheck.exists(1075838976)) {
+        if (this.cd.has("swiping")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
             if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1075838976);
+                cd2.unset("swiping");
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.stopMove();

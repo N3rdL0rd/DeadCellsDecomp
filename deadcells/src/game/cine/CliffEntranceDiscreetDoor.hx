@@ -51,13 +51,13 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
             if (hero.lastSay != null) {
                 heroCd = hero.cd;
                 heroCd2 = hero.cd;
-                get2 = hero.cd.fastCheck.get(226492416);
+                get2 = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                heroCd._setF(226492416, frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
+                heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }
@@ -79,13 +79,13 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
             if (hero.lastSay != null) {
                 heroCd = hero.cd;
                 heroCd2 = hero.cd;
-                get2 = hero.cd.fastCheck.get(226492416);
+                get2 = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                heroCd._setF(226492416, frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
+                heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
                 hero.lastSay.tf.set_textColor(16777215);
             }

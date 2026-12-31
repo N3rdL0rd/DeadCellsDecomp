@@ -43,7 +43,7 @@ class WallFragment extends en.Bullet {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(2092957696, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("tailFx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.wallFragmentTail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
         }
         this.bulletRotation += this.dr * super.get_tmod();

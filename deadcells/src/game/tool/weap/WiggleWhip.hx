@@ -305,7 +305,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             }
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1354760192, 0.3 * this.cd.baseFps, false);
+        cd2.setF("resetChain", 0.3 * this.cd.baseFps, false);
         return anyHit;
     }
 
@@ -355,7 +355,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
 
     public function canTouch(e: Entity): Bool {
         if (e != null && e.life > 0 && !e.destroyed && this.owner.isOpponent(e) && (e._targetable || Std.is(e, en.Bullet) || Std.is(e, en.Grenade))) {
-            return !e.cd.fastCheck.exists(1356857344);
+            return !e.cd.has("WiggleChainHit");
         }
         return false;
     }
@@ -388,7 +388,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var frames: Float;
                 frames = Math.ffloor(tick * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = eCd.fastCheck.get(1356857344);
+                get2 = eCd.fastCheck.get(eCd.key("WiggleChainHit"));
                 if (get2 != null && frames < get2.frames && false) {
                     continue;
                 }
@@ -404,7 +404,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(1356857344, frames);
-                        eCd.fastCheck.set(1356857344, cdInst);
+                        eCd.fastCheck.set(eCd.key("WiggleChainHit"), cdInst);
                         eCd.cdList.push(cdInst);
                     }
                 }

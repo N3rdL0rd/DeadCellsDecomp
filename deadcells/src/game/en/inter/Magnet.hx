@@ -27,7 +27,7 @@ class Magnet extends en.Interactive {
         super.init();
         this.infos = Data.item.byId.get("MagnetGrenade");
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(132120576, cast(this.infos.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("alive", cast(this.infos.props.duration, Float) * this.cd.baseFps, false);
         var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_gravityloop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
@@ -160,7 +160,7 @@ class Magnet extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             this.explode();
             super.destroy();
         }

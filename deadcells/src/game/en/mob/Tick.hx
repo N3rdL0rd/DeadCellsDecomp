@@ -130,7 +130,7 @@ class Tick extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -240,7 +240,7 @@ class Tick extends en.Mob {
         super.onLand(floors);
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(65011712, 0.1 * this.cd.baseFps, false);
+        cd2.setF("land", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
@@ -281,13 +281,13 @@ class Tick extends en.Mob {
         atk.dynOnChargeComplete = () -> {
         this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float), cast(inf.props.height, Float), cast(inf.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1956642816, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("jumpOver", 99999.0 * this.cd.baseFps, false);
         this.nextShot = this.shotRatio;
         return;
     };
         atk.dynOnInterrupt = function(_arg: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(1956642816);
+        arg0Cd.unset("jumpOver");
     };
         atk.canUse = () -> {
         var value: Float;
@@ -325,13 +325,13 @@ class Tick extends en.Mob {
     public override function onTouchGround(): Void {
         super.onTouchGround();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1956642816);
+        cd2.unset("jumpOver");
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var flag: Bool;
-        if (this.cd.fastCheck.exists(1956642816)) {
+        if (this.cd.has("jumpOver")) {
             var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
             var ratio: Float = (mvWalk.curJump != null ? mvWalk.curJump.ratio : -1.0);
             flag = ratio >= this.nextShot;
@@ -388,13 +388,13 @@ class Tick extends en.Mob {
         pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.enm.enm_tick_rising, this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(262144000);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
         if (get2 == null) {
             frames = 0.0;
         } else {
             frames = get2.frames;
         }
-        cd2._setF(260046848, frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
+        cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
     }
 
     public override function onDetectRevealer(h: en.Hero): Void {

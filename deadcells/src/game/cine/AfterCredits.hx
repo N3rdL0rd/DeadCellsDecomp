@@ -36,7 +36,7 @@ class AfterCredits extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
@@ -113,7 +113,7 @@ class AfterCredits extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var homCd: tool.Cooldown = this.hom.cd;
-        homCd._setF(255852544, 0.4 * this.hom.cd.baseFps, false);
+        homCd.setF("ctrlLock", 0.4 * this.hom.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, cast 1, null, null);

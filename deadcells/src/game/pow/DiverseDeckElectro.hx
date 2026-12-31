@@ -84,7 +84,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             var item: tool.InventItem = this.item;
             itemData = item.getItemData();
         }
-        cd2._setF(480247808, cast(itemData.props.tick, Float) * cd3.baseFps, false);
+        cd2.setF("lightning", cast(itemData.props.tick, Float) * cd3.baseFps, false);
         super.doActive();
     }
 
@@ -123,7 +123,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                     item = this.item;
                     itemData = item.getItemData();
                 }
-                cd2._setF(480247808, cast(itemData.props.tick, Float) * cd3.baseFps, false);
+                cd2.setF("lightning", cast(itemData.props.tick, Float) * cd3.baseFps, false);
             }
             this.lightning();
         }
@@ -186,7 +186,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             (cast this.owner : en.Hero).activeSkillsManager.onSkillSuccess(this.item, this.posId);
             if (!atk.isSuccess()) {
                 cd2 = this.cd;
-                cd2._unsetK(480247808);
+                cd2.unset("lightning");
             }
         }
     }

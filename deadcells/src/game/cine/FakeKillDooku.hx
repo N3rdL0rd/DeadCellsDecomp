@@ -94,7 +94,7 @@ class SpawnTheBeast extends Entity {
         var cdInst2: CdInst;
         var viewport: Viewport = this._level.viewport;
         var cd2: Cooldown = viewport.cd;
-        cd2._setF(226492416, 4.0 * viewport.cd.baseFps, true, null);
+        cd2.setF("turbo", 4.0 * viewport.cd.baseFps, true, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.head.visible = false;
@@ -125,7 +125,7 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function() {
         var heroCd: tool.Cooldown = hero.cd;
-        heroCd._unsetK(65011712);
+        heroCd.unset("land");
     }, 0, null);
         gc.cm.__add(function(): Void {
         }, 500, null);
@@ -159,7 +159,7 @@ class SpawnTheBeast extends Entity {
         var length: Int;
         var n: Int;
         var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
-        if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.fastCheck.exists(1629487104)) {
+        if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.has("dead")) {
             bossSprite.anim.state.setAnimationByName(0, "introduction", false);
         }
     }, 0, null);
@@ -375,7 +375,7 @@ class SpawnTheBeast extends Entity {
         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._setF(180355072, 2.0 * this.boss.cd.baseFps, false);
+        bossCd.setF("waitTime", 2.0 * this.boss.cd.baseFps, false);
     }, 0, null);
         gc.cm.__add(function(): Void {
         this.boss.unlockAi();
@@ -461,11 +461,11 @@ class FakeKillDooku extends GameCinematic {
                     var value: Float;
                     value = 0.1 * this.cd.baseFps;
                     var flag2: Bool;
-                    if (cd2.fastCheck.exists(662700032)) {
+                    if (cd2.has("fallingRocks")) {
                         flag2 = true;
                     } else {
                         var value2: Float;
-                        cd2._setF(662700032, value, true, null);
+                        cd2.setF("fallingRocks", value, true, null);
                         flag2 = false;
                     }
                     flag = !flag2;
@@ -508,11 +508,11 @@ class FakeKillDooku extends GameCinematic {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.1 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(662700032)) {
+            if (cd2.has("fallingRocks")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2._setF(662700032, value, true, null);
+                cd2.setF("fallingRocks", value, true, null);
                 flag2 = false;
             }
             flag = !flag2;

@@ -475,7 +475,7 @@ class RedTeleporter extends en.Interactive {
         super.onActivate(by, lp);
         if (!by.inventory.hasItem("TeleportKey")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(641728512, 0.7 * this.cd.baseFps, false);
+            cd2.setF("used", 0.7 * this.cd.baseFps, false);
             this._level.fx.electricPillar((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 24.0, 60.0, 2071776);
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.rune_tp_rub, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             return;
@@ -498,12 +498,12 @@ class RedTeleporter extends en.Interactive {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.y += 6.0;
-        if (this.cd.fastCheck.exists(641728512)) {
+        if (this.cd.has("used")) {
             var spr3: HSprite = this.spr;
-            var value: Float = spr3.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(641728512);
+            var value: Float = spr3.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("used"));
             spr3.y = value;
             var rate: tool.Cooldown = this.cd;
-            if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
+            if (!this.cd.hasSetF("shine", (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * Math.random(), 2071776, 72.0, 1.0 + Math.random() * 2.0, null, null);
             }
         }

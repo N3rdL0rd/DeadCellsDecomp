@@ -281,7 +281,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             case "tpInsideBossRoom":
-                if (!this.cd.fastCheck.exists(1048576000) && !super.insideRoom()) {
+                if (!this.cd.has("noChaseTpAway") && !super.insideRoom()) {
                     this.teleJump.interrupt();
                     this.unlockAi();
                     var oldSkill2: OldSkill;
@@ -313,7 +313,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.killWreckingBallAtq();
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1061158912);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("teleport"));
         if (get2 != null && frames < get2.frames && false) {} else {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -326,7 +326,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     get2.frames = frames;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1061158912, frames);
-                    cd2.fastCheck.set(1061158912, cdInst);
+                    cd2.fastCheck.set(cd2.key("teleport"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -365,7 +365,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(1044381696);
+            cd3.unset("tpAway");
         }
         if (this.inBossRoom()) {
             this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
@@ -420,9 +420,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         }
-        if (this.cd.fastCheck.exists(1056964608)) {
+        if (this.cd.has("tpInsideRoom")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1056964608);
+            cd2.unset("tpInsideRoom");
         }
         var aTarget: Entity = this.aTarget;
         if (aTarget == null) {
@@ -1160,10 +1160,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(618659840)) {
+        if (this.cd.has("wait")) {
             return;
         }
-        if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !super.insideRoom() && !this.cd.fastCheck.exists(1056964608) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(1061158912) && this.manager.activeAmazon.length == 1) {
+        if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !super.insideRoom() && !this.cd.has("tpInsideRoom") && !this.cd.fastCheck.exists(-1744830464) && !this.cd.has("teleport") && this.manager.activeAmazon.length == 1) {
             super.tpInsideBossRoom(0.1);
             return;
         }
@@ -1199,13 +1199,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
         } else {
             flag2 = false;
         }
-        if (flag2 && !this.cd.fastCheck.exists(-1732247552) && (this.cd.fastCheck.exists(-1744830464) || this.cd.fastCheck.exists(-1746927616) || this.cd.fastCheck.exists(1048576000)) && !this.cd.fastCheck.exists(1061158912)) {
+        if (flag2 && !this.cd.fastCheck.exists(-1732247552) && (this.cd.fastCheck.exists(-1744830464) || this.cd.fastCheck.exists(-1746927616) || this.cd.has("noChaseTpAway")) && !this.cd.has("teleport")) {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(-1744830464);
             var cd3: tool.Cooldown = this.cd;
             cd3._unsetK(-1746927616);
             var cd4: tool.Cooldown = this.cd;
-            cd4._unsetK(1048576000);
+            cd4.unset("noChaseTpAway");
         }
         if (this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1734344704)) {
             var anim2: AnimManager = this.spr.get_anim();
@@ -1219,11 +1219,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.spr.get_anim().play("land", null, null).stopOnLastFrame();
             }
         }
-        if (!(this.didIntroduce != false && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(1048576000))) return;
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (!(this.didIntroduce != false && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.has("noChaseTpAway"))) return;
+        if (this.cd.has("teleJumping")) {
             return;
         }
-        if (this.cd.fastCheck.exists(1042284544)) {
+        if (this.cd.has("deactivated")) {
             return;
         }
         if (this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
@@ -1366,7 +1366,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         } else {
             flag6 = false;
         }
-        if (flag6 && super.get_pf() != this.aTarget.get_pf() && this.aTarget.get_pf().wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.fastCheck.exists(1042284544)) {
+        if (flag6 && super.get_pf() != this.aTarget.get_pf() && this.aTarget.get_pf().wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.has("deactivated")) {
             var oldSkill2: OldSkill = super.getOldSkill("teleport");
             if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "teleport";
@@ -1382,7 +1382,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             flag7 = false;
         }
         var flag8: Bool;
-        if (flag7 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag7 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget11: Entity = this.aTarget;
             flag8 = aTarget11._level != null && (aTarget11._level == null ? null : aTarget11._level.map) != null && ((aTarget11._level == null ? null : aTarget11._level.map).hasColl(aTarget11.cx, aTarget11.cy + 1) && aTarget11.yr >= (aTarget11._level == null ? null : aTarget11._level.map).getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr) && aTarget11.dy == 0.0 || !aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget11._level == null ? null : aTarget11._level.map); var slopeX: Int = aTarget11.cx; var slopeY: Int = aTarget11.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
@@ -1473,7 +1473,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                             @:bypassAccessor this.dir = dir;
                             var cd5: tool.Cooldown = this.cd;
                             var rpCD = this.cd;
-                            cd5._setF(618659840, cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * rpCD.baseFps, false);
+                            cd5.setF("wait", cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * rpCD.baseFps, false);
                             return;
                         }
                     }
@@ -1669,10 +1669,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(511705088) && !this.playingDeathAnim && !this.playingPotionAnim) {
+        if (this.cd.has("forceTelejump") && !this.playingDeathAnim && !this.playingPotionAnim) {
             this.teleJump.updateJump();
         }
-        if (!this.cd.fastCheck.exists(1061158912) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this.playingDeathAnim && !this.playingPotionAnim) {
+        if (!this.cd.has("teleport") && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this.playingDeathAnim && !this.playingPotionAnim) {
             if (this.needResetFromPos) {
                 this.teleJump.jumpData.jumpFrom.x = (this.cx + this.xr) * 24.0;
                 this.teleJump.jumpData.jumpFrom.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -1684,7 +1684,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (super.inBossRoom()) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(73400320);
+                cd2.unset("teleJumping");
             }
         }
         if (this.chainLeft != null) {
@@ -1741,9 +1741,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         super.setAffectS(80, 99999.0);
         super.setAffectS(76, 99999.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1044381696);
+        cd2.unset("tpAway");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1046478848);
+        cd3.unset("tpAwayFromHero");
         Boot.ME.slowMo(1.5, 0.3, true, false);
         if (this.inSecondBossFight) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -1805,7 +1805,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var cd6: tool.Cooldown = this.cd;
                 cd6._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
                 var amazonTacticCd2: tool.Cooldown = this.manager.amazonTactic.cd;
-                amazonTacticCd2._unsetK(1042284544);
+                amazonTacticCd2.unset("deactivated");
                 super.interruptSkills();
                 this.unlockAi();
                 var oldSkill2: OldSkill = super.getOldSkill("teleport");
@@ -1967,7 +1967,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         Boot.ME.slowMo(1.5, 0.35, true, false);
         if (this._level.game.hero != null) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         }
     }
 

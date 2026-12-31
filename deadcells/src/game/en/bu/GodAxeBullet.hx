@@ -164,9 +164,9 @@ class GodAxeBullet extends en.Bullet {
             }
             if (flag4) {
                 aCd2 = a.cd;
-                aCd2._setF(958398464, cast(inf.props.limit, Float) * a.cd.baseFps, false);
+                aCd2.setF("snapMaintain", cast(inf.props.limit, Float) * a.cd.baseFps, false);
             }
-            a.lockFor((this.cd.fastCheck.exists(1512046592) ? 1.5 : 99999.0));
+            a.lockFor((this.cd.has("instantReturn") ? 1.5 : 99999.0));
         } else {
             a.unlock();
         }
@@ -176,10 +176,10 @@ class GodAxeBullet extends en.Bullet {
             var fx2: Fx = a._level.fx;
             var aCd: tool.Cooldown = a.cd;
             var sprScaleY2: Float = 0.33 * a.cd.baseFps;
-            if (aCd.fastCheck.exists(1514143744)) {
+            if (aCd.has("blink")) {
                 flag5 = true;
             } else {
-                aCd._setF(1514143744, sprScaleY2, false);
+                aCd.setF("blink", sprScaleY2, false);
                 flag5 = false;
             }
             fx2.axeShine(a, 16746547, !flag5);
@@ -203,7 +203,7 @@ class GodAxeBullet extends en.Bullet {
         } else {
             aCd2 = false;
         }
-        var flag6: Bool = aCd2 && (tickEnt == null || a.snappedEnt == tickEnt) && !a.cd._hasSetF(1516240896, cast(inf.props.tick, Float) * a.cd.baseFps, false);
+        var flag6: Bool = aCd2 && (tickEnt == null || a.snappedEnt == tickEnt) && !a.cd.hasSetF("axeRoot", cast(inf.props.tick, Float) * a.cd.baseFps, false);
         if (flag6) {
             a.snappedEnt._level.fx.roots(a.snappedEnt, cast(inf.props.aoeDuration, Float), cast(inf.props.color, Int), false);
             a.snappedEnt.setAffectS(15, cast(inf.props.aoeDuration, Float) * rootFactor);

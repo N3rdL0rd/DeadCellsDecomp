@@ -21,7 +21,7 @@ class FirePillar extends Entity {
         super.disableAllPhysics();
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1633681408, delay * this.cd.baseFps, false);
+        cd2.setF("init", delay * this.cd.baseFps, false);
         if (dookuPf != null) {
             this.dookuPf = dookuPf;
         }

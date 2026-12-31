@@ -199,7 +199,7 @@ class BaseShield extends tool.Cooldown.Weapon {
             onShortPress(r);
             var permanentId: Int = this.item.permanentId;
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._unsetK(1344274432);
+            ownerCd.unset("pressToggleShield$permanentId");
         };
     }
 
@@ -252,7 +252,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         var chargeF2: Float = super.get_curSkill().chargeF;
         if (!(0.0 < chargeF2) && !this.parriedSomething) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1348468736, 0.6 * this.owner.cd.baseFps, false);
+            ownerCd.setF("shieldLockPenalty", 0.6 * this.owner.cd.baseFps, false);
         }
         this.parriedSomething = false;
     }
@@ -1704,16 +1704,16 @@ class BaseShield extends tool.Cooldown.Weapon {
             if (Std.is((a.carrier != null ? a.carrier : a.source), en.Bullet)) {
                 this.counterBullet(a, (cast (a.carrier != null ? a.carrier : a.source) : en.Bullet), true);
             } else {
-                if (this.owner.cd.fastCheck.exists(0)) {
+                if (this.owner.cd.has("BackPack_Shield_Active")) {
                     var cd: tool.Cooldown = this.owner.cd;
-                    cd._unsetK(0);
+                    cd.unset("BackPack_Shield_Active");
                     this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : Rows.ItemRow2).props.cooldown, Float));
                 }
             }
         } else {
-            if (this.owner.cd.fastCheck.exists(0)) {
+            if (this.owner.cd.has("BackPack_Shield_Active")) {
                 var cd: tool.Cooldown = this.owner.cd;
-                cd._unsetK(0);
+                cd.unset("BackPack_Shield_Active");
                 this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : Rows.ItemRow2).props.cooldown, Float));
             }
         }

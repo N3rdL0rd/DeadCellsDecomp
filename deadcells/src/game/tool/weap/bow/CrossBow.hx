@@ -200,8 +200,8 @@ class CrossBow extends tool.weap.BaseBow {
             }
         }
         atk.overrideBaseDamage(initialDmg / n);
-        atk.setTag(2, this.owner.cd.fastCheck.exists(1530920960));
-        this.owner.cd._unsetK(1530920960);
+        atk.setTag(2, this.owner.cd.has("crossBowCrit"));
+        this.owner.cd.unset("crossBowCrit");
         super.stopCritFeedback();
         var i: Int = 0;
         var volleyDmg: haxe.ds.ObjectMap<Dynamic,Null<Int>> = new haxe.ds.ObjectMap<Dynamic,Null<Int>>();

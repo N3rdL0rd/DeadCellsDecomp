@@ -69,7 +69,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         if (retractable) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(788529152, cast(((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0 + offset), Float) * cd3.baseFps, false);
+            cd2.setF("cycle", cast(((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0 + offset), Float) * cd3.baseFps, false);
         }
     }
 
@@ -164,14 +164,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             this.glowShaders.push(glow);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(979369984, 0.1 * this.cd.baseFps, false);
+        cd2.setF("changeChainFrame", 0.1 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        if (this.cd.fastCheck.exists(983564288)) {
-            if (!this.cd._hasSetF(985661440, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("cyclePreview")) {
+            if (!this.cd.hasSetF("previewWallFx", 0.03 * this.cd.baseFps, false)) {
                 var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: this.previewBaseColor };
@@ -215,8 +215,8 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function updateLightning(): Void {
-        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
-            this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, true);
+        if (this.cd.has("active") && !this.cd.hasSetF("wallFx", 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
+            this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, true);
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             if (levelMap.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);
@@ -238,20 +238,20 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "startCyclePreview") {
-            this.cd._setS(983564288, this.previewTime, false);
+            this.cd.setS("cyclePreview", this.previewTime, false);
         }
         if (k == "cycle") {
             var alive: Bool = this.alive;
             this.alive = !alive;
             if (!this.alive) {
-                this.cd._setS(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
+                this.cd.setS("startCyclePreview", (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
                 for (c in this.chains) {
                     c.alpha = 0.0;
                 }
             } else {
                 super.initSfx();
             }
-            this.cd._setS(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
+            this.cd.setS("cycle", cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
             var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             nativeArray[0] = cast { inner: this.retractableBaseColor };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
@@ -269,7 +269,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                 fastCheck = cd5.fastCheck;
                 var get5: tool.Cooldown.ToolCdInst;
-                get5 = cd5.fastCheck.get(979369984);
+                get5 = cd5.fastCheck.get(cd5.key("changeChainFrame"));
                 if (get5 != null && frames < get5.frames && false) {
                     continue;
                 }
@@ -285,14 +285,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(979369984, frames);
-                        cd5.fastCheck.set(979369984, cdInst);
+                        cd5.fastCheck.set(cd5.key("changeChainFrame"), cdInst);
                         cd5.cdList.push(cdInst);
                     }
                 }
             }
         }
         if (k == "charging") {
-            this.cd._setS(721420288, (cast 99999), false);
+            this.cd.setS("active", (cast 99999), false);
         }
     }
 

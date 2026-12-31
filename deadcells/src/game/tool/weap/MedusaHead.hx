@@ -71,7 +71,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
             setFrame.stack[setFrame.stack.length - 1].speed = animSpd;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1340080128, cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("waitTrigger", cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);
         return false;
     }
 
@@ -81,7 +81,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
             super.prepare(this.owner.weaponsManager.getWeaponAttackSpeed(this));
             return;
         }
-        if (!this.cd.fastCheck.exists(1340080128)) {
+        if (!this.cd.has("waitTrigger")) {
             this.spawnedBullet.forceTrigger();
         }
     }

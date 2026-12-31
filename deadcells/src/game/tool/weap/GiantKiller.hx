@@ -140,7 +140,7 @@ class GiantKiller extends tool.Cooldown.Weapon {
             this.godSlayerBuff += cast((cast Data.affix.byId.get("GodSlayer") : Rows.AffixRow).props.multiplier, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(1547698176, cast((cast Data.affix.byId.get("GodSlayer") : Rows.AffixRow).props.duration, Float) * cd3.baseFps, false);
+            cd2.setF("godSlayerBuff", cast((cast Data.affix.byId.get("GodSlayer") : Rows.AffixRow).props.duration, Float) * cd3.baseFps, false);
         }
     }
 

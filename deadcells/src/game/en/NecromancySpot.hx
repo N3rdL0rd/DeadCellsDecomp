@@ -27,7 +27,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         this.mobKind = kind;
         this.activator = null;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(683671552, 3.0 * this.cd.baseFps, false);
+        cd2.setF("resurrectDelay", 3.0 * this.cd.baseFps, false);
     }
 
     public function get_activated(): Bool {
@@ -35,7 +35,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public function canStartNecromancy(): Bool {
-        if (!this.get_activated() && !this.cd.fastCheck.exists(683671552) && !this.cd.fastCheck.exists(685768704)) {
+        if (!this.get_activated() && !this.cd.has("resurrectDelay") && !this.cd.has("ressurectDelayAfterBurst")) {
             return this.isOnScreen;
         }
         return false;
@@ -150,7 +150,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             }
             this.smallSoul.setActive(true);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(685768704, 1.5 * this.cd.baseFps, false);
+            cd2.setF("ressurectDelayAfterBurst", 1.5 * this.cd.baseFps, false);
         } else {
             if (k == "ressurectDelayAfterBurst") {
             }
@@ -193,9 +193,9 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             }
         }
         var eCd: tool.Cooldown = e.cd;
-        eCd._setF(505413632, 1.5 * e.cd.baseFps, false);
+        eCd.setF("risingFx", 1.5 * e.cd.baseFps, false);
         var eCd2: tool.Cooldown = e.cd;
-        eCd2._setF(262144000, e.cd.baseFps, false);
+        eCd2.setF("rising", e.cd.baseFps, false);
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, 14305573, 1501552);
         e.setAffectS(8, 0.5);
         e.setAffectS(79, 99999.0);
@@ -304,8 +304,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
 
     public override function get_headY(): Float {
         if (this.cd != null) {
-            if (this.cd.fastCheck.exists(683671552)) {
-                return (this.cy + this.yr) * 24.0 - this.hei * (1.0 - this.cd._getRatio(683671552));
+            if (this.cd.has("resurrectDelay")) {
+                return (this.cy + this.yr) * 24.0 - this.hei * (1.0 - this.cd._getRatio(this.cd.key("resurrectDelay")));
             }
             return (this.cy + this.yr) * 24.0 - this.hei + Math.cos(pr.Game.ME.ftime * 0.03 * Math.PI * this.flameBobSpeed) * this.bobDist;
         }
@@ -314,8 +314,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(683671552)) {
-            if (!this.cd._hasSetF(687865856, 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.has("resurrectDelay")) {
+            if (!this.cd.hasSetF("beforeSoulLoadFx", 0.1 * this.cd.baseFps, false)) {
                 var wrap: ((Float, Float, Float) -> Float);
                 wrap = MLib.fwrap;
                 var sqrt: ((Float) -> Float);
@@ -379,7 +379,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var _assetsTile: tool.FxTileCache;
                 _assetsTile = Assets.fxTile;
                 var getRatio: Float;
-                getRatio = this.cd._getRatio(683671552);
+                getRatio = this.cd._getRatio(this.cd.key("resurrectDelay"));
                 var color: Int;
                 color = 12993279;
                 var clamp: ((Float, Float, Float) -> Float);

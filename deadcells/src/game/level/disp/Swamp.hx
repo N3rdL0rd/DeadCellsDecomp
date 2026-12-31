@@ -640,9 +640,9 @@ class Swamp extends BiomeDisp {
     }
 
     public override function update(): Void {
-        if (!this.cd.fastCheck.exists(675282944)) {
+        if (!this.cd.has("checkDLC")) {
             var cd2: Cooldown = this.cd;
-            cd2._setF(675282944, Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
+            cd2.setF("checkDLC", Math.POSITIVE_INFINITY * this.cd.baseFps, true, null);
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
                 var installMask: Int;
@@ -804,10 +804,10 @@ class Swamp extends BiomeDisp {
         var cd2: Cooldown = this.cd;
         var cdf: Cooldown = this.cd;
         var frames: Float = (0.6 + Math.random() * 0.30000000000000004) * cdf.baseFps;
-        if (cd2.fastCheck.exists(679477248)) {
+        if (cd2.has("flies")) {
             flag4 = true;
         } else {
-            cd2._setF(679477248, frames, true, null);
+            cd2.setF("flies", frames, true, null);
             flag4 = false;
         }
         if (!flag4) {
@@ -928,10 +928,10 @@ class Swamp extends BiomeDisp {
         var cd2: Cooldown = this.cd;
         var cd90: Cooldown = this.cd;
         var value: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
-        if (cd2.fastCheck.exists(683671552)) {
+        if (cd2.has("pollen")) {
             flag = true;
         } else {
-            cd2._setF(683671552, value, true, null);
+            cd2.setF("pollen", value, true, null);
             flag = false;
         }
         if (!flag) {
@@ -969,10 +969,10 @@ class Swamp extends BiomeDisp {
         }
         var cd3: Cooldown = this.cd;
         var value5: Float = 0.1 * this.cd.baseFps;
-        if (cd3.fastCheck.exists(687865856)) {
+        if (cd3.has("waterFlies")) {
             flag2 = true;
         } else {
-            cd3._setF(687865856, value5, true, null);
+            cd3.setF("waterFlies", value5, true, null);
             flag2 = false;
         }
         if (!flag2) {
@@ -1006,10 +1006,10 @@ class Swamp extends BiomeDisp {
         }
         var cd4: Cooldown = this.cd;
         var value13: Float = 0.2 * this.cd.baseFps;
-        if (cd4.fastCheck.exists(692060160)) {
+        if (cd4.has("disp")) {
             flag4 = true;
         } else {
-            cd4._setF(692060160, value13, true, null);
+            cd4.setF("disp", value13, true, null);
             flag4 = false;
         }
         if (!flag4) {
@@ -1059,10 +1059,10 @@ class Swamp extends BiomeDisp {
         }
         var cd5: Cooldown = this.cd;
         var value15: Float = 0.5 * this.cd.baseFps;
-        if (cd5.fastCheck.exists(696254464)) {
+        if (cd5.has("meatFlies")) {
             flag8 = true;
         } else {
-            cd5._setF(696254464, value15, true, null);
+            cd5.setF("meatFlies", value15, true, null);
             flag8 = false;
         }
         if (!flag8) {

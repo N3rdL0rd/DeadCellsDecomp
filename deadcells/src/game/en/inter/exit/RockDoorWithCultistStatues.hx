@@ -93,7 +93,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
                 this.locked = true;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(901775360, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("closeOnce", 99999.0 * this.cd.baseFps, false);
                 this.close();
             }
         }

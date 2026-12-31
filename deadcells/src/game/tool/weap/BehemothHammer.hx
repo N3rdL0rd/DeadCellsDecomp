@@ -120,7 +120,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         this.owner.lockControlFromSkill(super.get_curSkillInf().lockCtrlAfter);
         var cd2: Pkg_libs_Cooldown = super.get_curSkill().cd;
         var cd3: Pkg_libs_Cooldown = super.get_curSkill().cd;
-        cd2._setF(524288000, super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
+        cd2.setF("execute", super.get_curSkillInf().hitFrame / 30.0 * cd3.baseFps, true, null);
         var getCdObject: CdInst = super.get_curSkill().cd._getCdObject(524288000);
         if (getCdObject == null) {
             throw 'cannot bind onComplete(${524288000}): cooldown ${524288000} isn\'t running';
@@ -254,10 +254,10 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             var cd2: tool.Cooldown = this.cd;
             var value9: Float = super.get_curSkill().chargeMaxF - 1.0;
             var flag3: Bool;
-            if (cd2.fastCheck.exists(1459617792)) {
+            if (cd2.has("shockwave")) {
                 flag3 = true;
             } else {
-                cd2._setF(1459617792, value9, false);
+                cd2.setF("shockwave", value9, false);
                 flag3 = false;
             }
             flag2 = !flag3;
@@ -293,7 +293,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             e2 = e.next();
             var value10: Float = (e2.cx + e2.xr) * 24.0 - x2;
             var value11: Float = (e2.cy + e2.yr) * 24.0 - y;
-            if (value10 * value10 + value11 * value11 <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd._hasSetF(1461714944, 0.5 * e2.cd.baseFps, false)) {
+            if (value10 * value10 + value11 * value11 <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd.hasSetF("beheHammerNova", 0.5 * e2.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);

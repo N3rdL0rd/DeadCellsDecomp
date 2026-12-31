@@ -267,14 +267,14 @@ class BankEntrance extends en.Interactive {
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = by.cd.fastCheck.get(226492416);
+                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                     var frames: Float;
                     if (get2 == null) {
                         frames = 0.0;
                     } else {
                         frames = get2.frames;
                     }
-                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -370,11 +370,11 @@ class BankEntrance extends en.Interactive {
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var cd1: tool.Cooldown = this.cd;
-            if (!cd1._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
+            if (!cd1.hasSetF("shine", (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        var flag: Bool = (this.cd.fastCheck.exists(855638016) || this.isOpen) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false);
+        var flag: Bool = (this.cd.has("openShining") || this.isOpen) && !this.cd.hasSetF("openShineFx", 0.06 * this.cd.baseFps, false);
         if (flag) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 5014903);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 16757319);
@@ -408,10 +408,10 @@ class BankEntrance extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var cooldownFrames: Float = 0.2 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1002438656)) {
+        if (cd2.has("check")) {
             flag = true;
         } else {
-            cd2._setF(1002438656, cooldownFrames, false);
+            cd2.setF("check", cooldownFrames, false);
             flag = false;
         }
         if (!flag) {
@@ -424,7 +424,7 @@ class BankEntrance extends en.Interactive {
             }
         }
         var flag2: Bool;
-        if (!this.cd.fastCheck.exists(914358272)) {
+        if (!this.cd.has("announce")) {
             var gameHero: en.Hero = this._level.game.hero;
             var value: Float;
             if (gameHero == null) {
@@ -773,7 +773,7 @@ class BankEntrance extends en.Interactive {
         }
         if (flag3) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(914358272, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("announce", 99999.0 * this.cd.baseFps, false);
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom2, cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
@@ -1495,7 +1495,7 @@ class BankEntrance extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
+        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function() {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
         }, 0.2);

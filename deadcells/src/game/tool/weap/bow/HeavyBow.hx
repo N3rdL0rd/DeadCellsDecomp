@@ -148,7 +148,7 @@ class HeavyBow extends tool.weap.BaseBow {
                     dist = Math.sqrt(value2);
                 }
                 var range = this.get_curSkillInf().props.range;
-                if (dist < cast(range,Float) && e.life > 0 && !e.cd.fastCheck.exists(188743680)) {
+                if (dist < cast(range,Float) && e.life > 0 && !e.cd.has("noYumiGrab")) {
                     var bump:Null<Float> = cast(this.get_curSkillInf().props.bump,Float) * (cast(range,Float)-dist) / cast(range,Float) + 0.5;
                     var bumpDir = b.dir;
                     e.bump(cast(bump,Float)*bumpDir*(0.9+Math.random()*0.29999999999999993),-cast(bump,Float)/4.0*(0.95+Math.random()*0.15000000000000013),null);
@@ -165,10 +165,10 @@ class HeavyBow extends tool.weap.BaseBow {
                     if (!attachedEntity5.destroyed) {
                         var cd2: tool.Cooldown;
                         cd2 = attachedEntity.cd;
-                        cd2._unsetK(713031680);
+                        cd2.unset("preventDeath");
                         var cd3: tool.Cooldown;
                         cd3 = attachedEntity.cd;
-                        cd3._setF(188743680, 0.5 * attachedEntity.cd.baseFps, false);
+                        cd3.setF("noYumiGrab", 0.5 * attachedEntity.cd.baseFps, false);
                         tool.atk.AttackUtils.hit(atk, attachedEntity);
                         if (atk.isSuccess()) {
                             this.doWallShake(attachedEntity, b);
@@ -178,7 +178,7 @@ class HeavyBow extends tool.weap.BaseBow {
             }
             if (target != null && target.life > 0 && !target.destroyed) {
                 var attachedEntityCd: tool.Cooldown = target.cd;
-                attachedEntityCd._setF(188743680, 0.5 * target.cd.baseFps, false);
+                attachedEntityCd.setF("noYumiGrab", 0.5 * target.cd.baseFps, false);
                 tool.atk.AttackUtils.hit(atk, target);
                 if (atk.isSuccess()) {
                     this.doWallShake(target, b);
@@ -194,9 +194,9 @@ class HeavyBow extends tool.weap.BaseBow {
                     attachedEntity = null;
                 }
             }
-            if (!b.cd.fastCheck.exists(702545920)) {
+            if (!b.cd.has("postFall")) {
                 var attachedEntity6: en.Mob = attachedEntity;
-                if (attachedEntity6 == null && a.isSuccess() && Std.is(target, en.Mob) && target.life > 0 && !target.cd.fastCheck.exists(188743680)) {
+                if (attachedEntity6 == null && a.isSuccess() && Std.is(target, en.Mob) && target.life > 0 && !target.cd.has("noYumiGrab")) {
                     attachedEntity = (cast target : en.Mob);
                     if (!Std.is(target, en.mob.Boss) && !Std.is(target, en.mob.boss.giant.Hand)) {
                         attachedEntity.interruptSkills();
@@ -204,7 +204,7 @@ class HeavyBow extends tool.weap.BaseBow {
                     attachedEntity.setAffectS(8, 0.1);
                     var cd2: tool.Cooldown;
                     cd2 = attachedEntity.cd;
-                    cd2._setF(713031680, attachedEntity.cd.baseFps, false);
+                    cd2.setF("preventDeath", attachedEntity.cd.baseFps, false);
                     var attachTimer: Int;
                     attachTimer = 99999;
                     var resistant: Bool;
@@ -242,7 +242,7 @@ class HeavyBow extends tool.weap.BaseBow {
                     var frames: Float;
                     frames = Math.ffloor(attachTimer * 1000.0) / 1000.0;
                     var get3: tool.Cooldown.ToolCdInst;
-                    get3 = cd3.fastCheck.get(1396703232);
+                    get3 = cd3.fastCheck.get(cd3.key("detachEntity"));
                     if (!(get3 != null && frames < get3.frames && false)) {
                         if (frames <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -256,7 +256,7 @@ class HeavyBow extends tool.weap.BaseBow {
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(1396703232, frames);
-                                cd3.fastCheck.set(1396703232, cdInst);
+                                cd3.fastCheck.set(cd3.key("detachEntity"), cdInst);
                                 cd3.cdList.push(cdInst);
                             }
                         }
@@ -289,14 +289,14 @@ class HeavyBow extends tool.weap.BaseBow {
                     var attachedEntity11: en.Mob = attachedEntity;
                     if (!attachedEntity11.destroyed) {
                         cd2 = attachedEntity.cd;
-                        get2 = cd2.fastCheck.get(713031680);
+                        get2 = cd2.fastCheck.get(cd2.key("preventDeath"));
                         if (get2 != null) {
                             cd2.cdList.remove(get2);
                             get2.frames = 0.0;
                             cd2.fastCheck.remove(get2.k);
                         }
                         cd3 = attachedEntity.cd;
-                        get3 = cd3.fastCheck.get(1396703232);
+                        get3 = cd3.fastCheck.get(cd3.key("detachEntity"));
                         if (get3 != null) {
                             cd3.cdList.remove(get3);
                             get3.frames = 0.0;
@@ -350,11 +350,11 @@ class HeavyBow extends tool.weap.BaseBow {
             var life: Int = attachedEntity.life;
             if (life > 0) {
                 var attachedEntity12: en.Mob = attachedEntity;
-                if (!attachedEntity12.destroyed && !b.cd.fastCheck.exists(1396703232)) {
+                if (!attachedEntity12.destroyed && !b.cd.has("detachEntity")) {
                     cd2 = attachedEntity.cd;
-                    cd2._unsetK(713031680);
+                    cd2.unset("preventDeath");
                     cd3 = attachedEntity.cd;
-                    cd3._unsetK(1396703232);
+                    cd3.unset("detachEntity");
                     attachedEntity.bump(2 * b.dir, -0.25, null);
                     attachedEntity = null;
                 }

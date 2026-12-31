@@ -42,7 +42,7 @@ class RollingBomb extends en.Grenade {
         this.triggerOnTouchOpponent = true;
         this.announced = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1551892480, triggerDelay * this.cd.baseFps, false);
+        cd2.setF("explode", triggerDelay * this.cd.baseFps, false);
         this.offTailY = 12;
         this.announcedTime = 0.32;
     }
@@ -120,9 +120,9 @@ class RollingBomb extends en.Grenade {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         var rtCaptured:en.Grenade = this;
         super.onCooldownEnd(k, idx);
-        if (k == "explode" && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (k == "explode" && this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Rows.AffixRow;
@@ -239,8 +239,8 @@ class RollingBomb extends en.Grenade {
     public override function onTouch(e: Entity): Void {
         var self:en.Grenade=this;    if (this.canTrigger() && e.canBeHitBy(this)) {
             if(this.isFromHero && Std.is(e,en.Mob) || !this.isFromHero && Std.is(e,en.Hero) && e.affects[3].length<=0){
-                if (this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
-                    this.cd._setF(973078528, 99999.0 * this.cd.baseFps, false);
+                if (this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
+                    this.cd.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
                     this.onTrigger();
                     if (super.hasReceivedAffix("OilDeploy")) {
                         var inf2: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
@@ -348,7 +348,7 @@ class RollingBomb extends en.Grenade {
         }
         var flag: Bool;
         if (!this.announced) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1551892480);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
             flag = frames / this.cd.baseFps <= this.announcedTime;
         } else {
@@ -365,10 +365,10 @@ class RollingBomb extends en.Grenade {
         super.onOutOfGameChange();
         if (!this.isOnScreen) {
             this.isAlwaysUpdated = true;
-            if (this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+            if (this.canTrigger() && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
                 this.onTrigger();
                 if (super.hasReceivedAffix("OilDeploy")) {
                     var inf2: Rows.AffixRow;
@@ -499,14 +499,14 @@ class RollingBomb extends en.Grenade {
         var reflectLight: HSprite = this.reflectLight;
         reflectLight.x = this.spr.x;
         reflectLight.y = this.spr.y;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1551892480);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-        if (frames / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd._hasSetS(1514143744, 0.1, false)) {
+        if (frames / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd.hasSetS("blink", 0.1, false)) {
             super.colorBlink(16777215, null, null);
         } else {
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1551892480);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
             var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-            if (frames2 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd._hasSetS(1514143744, 0.3, false)) {
+            if (frames2 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd.hasSetS("blink", 0.3, false)) {
                 super.colorBlink(16777215, null, null);
             }
         }

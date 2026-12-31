@@ -46,7 +46,7 @@ class SlicePart extends Entity {
         this.isUnderSliceLine = sliceFunc;
         var aliveDuration: Float = 5.0 + Math.random() * 3.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(132120576, aliveDuration * this.cd.baseFps, false);
+        cd2.setF("alive", aliveDuration * this.cd.baseFps, false);
         this.colLayer = 0;
     }
 
@@ -171,7 +171,7 @@ class SlicePart extends Entity {
         } else {
             flag = false;
         }
-        if (!flag && !this.cd.fastCheck.exists(1331691520)) {
+        if (!flag && !this.cd.has("touchGround")) {
             var spr2: HSprite = this.spr;
             var rotation: Float = spr2.rotation + this.dx * 0.05 * super.get_tmod();
             spr2.rotation = rotation;
@@ -185,7 +185,7 @@ class SlicePart extends Entity {
             }
             spr3.rotation = rotation2;
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             var rtMotionSelf = this;
             rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.993;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.2) {

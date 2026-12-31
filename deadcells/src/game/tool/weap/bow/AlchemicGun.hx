@@ -362,7 +362,7 @@ class AlchemicGun extends tool.weap.BaseBow {
 		var idx: Int = 0;
 		b.onFixedUpdate = () -> {
 			b.bulletRotation += 0.2 * b.dir;
-			if (!b.cd._hasSetF(1526726656, 0.06 * b.cd.baseFps, false)) {
+			if (!b.cd.hasSetF("trail", 0.06 * b.cd.baseFps, false)) {
 				this.owner._level.fx.slimeTrail((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.dir, 6600567, 11491458);
 			}
 			for (off in 0...2) {

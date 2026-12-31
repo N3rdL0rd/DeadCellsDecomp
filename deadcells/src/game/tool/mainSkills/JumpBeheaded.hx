@@ -139,7 +139,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 }
             }
             if (value > 0.0) {
-                this.hero.cd._setF(736100352, 0.25 * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("climbLock", 0.25 * this.hero.cd.baseFps, false);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -161,7 +161,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             }
             if (value2 < 0.0) {
                 this.hero.dy = 0.5;
-                this.hero.cd._setF(736100352, 0.35 * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("climbLock", 0.35 * this.hero.cd.baseFps, false);
             }
             var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
             var n3: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -188,7 +188,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             if (value3 < 0.0) {
                 var hero4: en.Hero = this.hero;
                 hero4.dx -= 0.3;
-                this.hero.cd._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);
             }
             var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
             var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -215,12 +215,12 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             if (value4 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 hero5.dx += 0.3;
-                this.hero.cd._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
+                this.hero.cd.setF("climbLock", 0.4 * this.hero.cd.baseFps, false);
             }
         }
         if (wasClimbingWall) {
             var heroCd5: tool.Cooldown = this.hero.cd;
-            var get6: tool.Cooldown.ToolCdInst = heroCd5.fastCheck.get(1256194048 | (-this.hero.dir & 2097151));
+            var get6: tool.Cooldown.ToolCdInst = heroCd5.fastCheck.get(heroCd5.key("wallGrabLock" + -this.hero.dir));
             if (get6 != null) {
                 heroCd5.cdList.remove(get6);
                 get6.frames = 0.0;
@@ -229,14 +229,14 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroCd6: tool.Cooldown = this.hero.cd;
             var n5: Int = 1256194048 | (this.hero.dir & 2097151);
             heroCd6._setF(n5, 0.7 * this.hero.cd.baseFps, false);
-            this.hero.bump(-this.hero.dir * 0.6, -0.2 * this.hero.cd._getRatio(1258291200), null);
+            this.hero.bump(-this.hero.dir * 0.6, -0.2 * this.hero.cd._getRatio(this.hero.cd.key("wallClimbMomentum")), null);
             var hero6: en.Hero = (this : JumpBeheaded).hero;
             var dir: Int = ((this : JumpBeheaded).hero.dir * -1 >= 0 ? 1 : -1);
             if (hero6.onDirChange != null && hero6.dir != dir) {
                 hero6.onDirChange(dir);
             }
             @:bypassAccessor hero6.dir = dir;
-            this.hero.cd._setF(1260388352, 0.3 * this.hero.cd.baseFps, false);
+            this.hero.cd.setF("wallRunOnionSkin", 0.3 * this.hero.cd.baseFps, false);
         }
     }
 }

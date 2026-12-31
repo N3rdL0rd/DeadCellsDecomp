@@ -214,12 +214,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             focus.isActive = true;
         }
         var lDispCd: Cooldown = this._level.lDisp.cd;
-        lDispCd._setF(423624704, 2.0 * this._level.lDisp.cd.baseFps, true, null);
+        lDispCd.setF("flamesLightUp", 2.0 * this._level.lDisp.cd.baseFps, true, null);
         var lDispCd2: Cooldown = this._level.lDisp.cd;
-        lDispCd2._setF(260046848, 99999.0 * this._level.lDisp.cd.baseFps, true, null);
+        lDispCd2.setF("flamesLighted", 99999.0 * this._level.lDisp.cd.baseFps, true, null);
         if (this.nemesisTarget != null) {
             var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
-            nemesisTargetCd._setF(1063256064, 99999.0 * this.nemesisTarget.cd.baseFps, false);
+            nemesisTargetCd.setF("queenDeathProtection", 99999.0 * this.nemesisTarget.cd.baseFps, false);
         }
         this.switchToOffensive();
     }
@@ -399,7 +399,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (this.bossLevel != 6 || lastAttack) {
                         this.delayer.addS("cutScreen", () -> {
-                    if (this.cd.fastCheck.exists(1405091840)) {
+                    if (this.cd.has("queenDying")) {
                         cutLine.isActive = false;
                         return;
                     }
@@ -476,7 +476,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.delayer.addS("cutScreen", () -> {
         var power3: Float;
         var value: Float;
-        if (this.cd.fastCheck.exists(1405091840)) {
+        if (this.cd.has("queenDying")) {
             cutLine.isActive = false;
             return;
         }
@@ -748,7 +748,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.fx.attachToEntity(p, this, null, null);
                 var cd2: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(cast(inf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(33554432);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("lungeAttack"));
                 if (get2 != null && frames < get2.frames && false) {} else {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -761,7 +761,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             get2.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(33554432, frames);
-                            cd2.fastCheck.set(33554432, cdInst);
+                            cd2.fastCheck.set(cd2.key("lungeAttack"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
@@ -2587,7 +2587,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.backDashSkill.playReleaseSfx(null, null);
             if (!this.get_isInCutScreenPhase()) {
                 if (!this.get_isInCutScreenPhase()) {
-                    if (!this.cd.fastCheck.exists(35651584) && this.isAntiShieldCombo) {
+                    if (!this.cd.has("defensiveStance") && this.isAntiShieldCombo) {
                         this.chainAntiShieldCombo(false);
                     }
                 } else {
@@ -2683,11 +2683,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var cd2: tool.Cooldown = this.cd;
                 var value16: Float = 0.03 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(1740636160)) {
+                if (cd2.has("parryFx")) {
                     n2 = true;
                 } else {
                     var frames: Float = Math.ffloor(value16 * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1740636160);
+                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("parryFx"));
                     if (get2 != null && frames < get2.frames && false) {} else {
                         if (frames <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -2700,7 +2700,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 get2.frames = frames;
                             } else {
                                 cdInst = new tool.Cooldown.ToolCdInst(1740636160, frames);
-                                cd2.fastCheck.set(1740636160, cdInst);
+                                cd2.fastCheck.set(cd2.key("parryFx"), cdInst);
                                 cd2.cdList.push(cdInst);
                             }
                         }
@@ -2851,7 +2851,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var indexOf3: Int = capturedBullets.indexOf(bullet, null);
                         if (indexOf3 == -1 && !this.isIgnoredBullet(bullet)) {
                             capturedBullets.push(bullet);
-                            bullet.cd._setF(1402994688,99999.0*bullet.cd.baseFps,false);
+                            bullet.cd.setF("capturedByQueen", 99999.0*bullet.cd.baseFps, false);
                             bullet.maxDist = 2399976.0;
                             bullet.frict = 1.0;
                             bullet.hasEntityTouchChecks = false;
@@ -2920,14 +2920,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     for(i in 0...capturedBullets.length){var bullet=capturedBullets[i];
                         if (bullet==null || bullet.destroyed) continue;
                         var bulletCd2: tool.Cooldown = bullet.cd;
-                        get2 = bulletCd2.fastCheck.get(702545920);
+                        get2 = bulletCd2.fastCheck.get(bulletCd2.key("postFall"));
                         if (get2 != null) {
                             bulletCd2.cdList.remove(get2);
                             get2.frames = 0.0;
                             bulletCd2.fastCheck.remove(get2.k);
                         }
                         var bulletCd3: tool.Cooldown = bullet.cd;
-                        bulletCd3._unsetK(704643072);
+                        bulletCd3.unset("postDisable");
                         var newCoords: h2d.col.Point = points[i];
                         if (newCoords == null) {
                             continue;
@@ -3150,7 +3150,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var focusedGrenade2: en.Grenade = this.focusedGrenade;
                 var cd2: tool.Cooldown = focusedGrenade2.cd;
                 var frames3: Float = Math.ffloor(99999.0 * focusedGrenade2.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(369098752);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("gTimer"));
                 if (get2 != null && frames3 < get2.frames && false) {} else {
                     if (frames3 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -3163,7 +3163,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             get2.frames = frames3;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(369098752, frames3);
-                            cd2.fastCheck.set(369098752, cdInst);
+                            cd2.fastCheck.set(cd2.key("gTimer"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
@@ -4008,7 +4008,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(264241152);
+            cd2.unset("fatalFalling");
             this.ignoreGround = null;
             this.cancelVelocities();
             this.setAffectS(28, cast(immunityTime, Float));
@@ -4080,7 +4080,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.fxChargeEntity(this.focusedActive, r, inf.charge);
                         var focusedActiveCd: tool.Cooldown = this.focusedActive.cd;
                         frames4 = Math.ffloor(this.focusedActive.cd.baseFps * 1000.0) / 1000.0;
-                        get2 = focusedActiveCd.fastCheck.get(1872756736);
+                        get2 = focusedActiveCd.fastCheck.get(focusedActiveCd.key("disableShoot"));
                         if (get2 != null && frames4 < get2.frames && false) {} else {
                             if (frames4 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
@@ -4093,7 +4093,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     get2.frames = frames4;
                                 } else {
                                     cdInst = new tool.Cooldown.ToolCdInst(1872756736, frames4);
-                                    focusedActiveCd.fastCheck.set(1872756736, cdInst);
+                                    focusedActiveCd.fastCheck.set(focusedActiveCd.key("disableShoot"), cdInst);
                                     focusedActiveCd.cdList.push(cdInst);
                                 }
                             }
@@ -5511,7 +5511,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(-1520435200, 0.5 * this.cd.baseFps, false);
         }
-        if (isActive && !this.get_isInCutScreenPhase() && (this.get_isInCutScreenPhase() || !this.cd.fastCheck.exists(35651584)) && (x == 8 || x == 23) && !this.get_isInCutScreenPhase()) {
+        if (isActive && !this.get_isInCutScreenPhase() && (this.get_isInCutScreenPhase() || !this.cd.has("defensiveStance")) && (x == 8 || x == 23) && !this.get_isInCutScreenPhase()) {
             this.shieldAnnoyanceLevel += this.attackDealtMemory.parried + 1;
             this.shieldAnnoyanceLevel *= 2;
             this.switchToDefensive();
@@ -5629,7 +5629,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onStep(): Void {
         super.onStep();
-        if (this.cd.fastCheck.exists(33554432)) {
+        if (this.cd.has("lungeAttack")) {
             this.checkDashHit();
         }
     }
@@ -5882,7 +5882,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (atk.hitResult != HitResult.Miss) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
+                    cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
                     o.cancelVelocities();
                     var dir: Float;
                     dir = this.dir;
@@ -5969,7 +5969,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function stopDash(): Void {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("lungeAttack");
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(33554432);
+        cd2.unset("lungeAttack");
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(-1533018112);
         super.cancelVelocities();
@@ -6043,9 +6043,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cBullet.bulletRotation = 0.0;
         cBullet.hasGravity = false;
         var cBulletCd: tool.Cooldown = cBullet.cd;
-        cBulletCd._setF(1512046592, 99999.0 * cBullet.cd.baseFps, false);
+        cBulletCd.setF("instantReturn", 99999.0 * cBullet.cd.baseFps, false);
         var cBulletCd2: tool.Cooldown = cBullet.cd;
-        cBulletCd2._unsetK(1402994688);
+        cBulletCd2.unset("capturedByQueen");
         if (cBullet.isHeavy) {
             cBullet.isHeavy = true;
             cBullet.enableDefaultGravity(null);
@@ -6247,7 +6247,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function switchToDefensive(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(35651584, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("defensiveStance", 99999.0 * this.cd.baseFps, false);
         this.move.stop();
         super.checkForLevelUp();
         if (!this.get_isInCutScreenPhase() && this.backDashSkill != null) {
@@ -6286,7 +6286,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(35651584);
+        cd2.unset("defensiveStance");
         this.initialAttackDone = false;
         var bossLevel: Int = this.bossLevel;
         var nbCombo: Int = switch (bossLevel) {
@@ -6305,7 +6305,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function aiLocked(): Bool {
-        if (!super.aiLocked() && !this.cd.fastCheck.exists(33554432)) {
+        if (!super.aiLocked() && !this.cd.has("lungeAttack")) {
             if (this.affects[23].length <= 0) {
                 return this.affects[8].length > 0;
             }
@@ -6347,7 +6347,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onScream(): Void {
         if (this.bossLevel > 3 && this.nemesisTarget != null) {
             var nemesisTargetCd: tool.Cooldown = this.nemesisTarget.cd;
-            nemesisTargetCd._unsetK(1063256064);
+            nemesisTargetCd.unset("queenDeathProtection");
         }
         if (this.get_isInCutScreenPhase()) {
             this.interruptSkills();
@@ -6686,7 +6686,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         var chargingSkill: OldSkill = super.getChargingOldSkill();
-        if (!this.get_isInCutScreenPhase() && (this.get_isInCutScreenPhase() || !this.cd.fastCheck.exists(35651584))) {
+        if (!this.get_isInCutScreenPhase() && (this.get_isInCutScreenPhase() || !this.cd.has("defensiveStance"))) {
             super.setAttackTarget(this.nemesisTarget);
             if (!this.isAntiShieldCombo) {
                 if ((chargingSkill == null || Std.is(chargingSkill, tool.skill.OldMobSkill) && this.quickMeleeAttacks.indexOf((cast chargingSkill : tool.skill.OldMobSkill), null) != -1) && this.detectedUrgentThreat()) {
@@ -6892,7 +6892,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
-        if (this.cd.fastCheck.exists(1405091840) && k != "fatalFallRepop") {
+        if (this.cd.has("queenDying") && k != "fatalFallRepop") {
             return;
         }
         switch (k) {
@@ -7001,7 +7001,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             lastStablePt.cy = this.middlePoint.cy;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(264241152);
+        cd2.unset("fatalFalling");
         this.ignoreGround = null;
         super.cancelVelocities();
         super.setAffectS(8, immunityS);
@@ -7135,7 +7135,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return !flag && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && this.dy > 0.2;
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("lunge", 4, null, () -> this.cd.fastCheck.exists(33554432));
+        this.spr.get_anim().registerStateAnim("lunge", 4, null, () -> this.cd.has("lungeAttack"));
         this.spr.get_anim().registerStateAnim("backDash", 3, null, function(): Bool {
         var value2: Float;
         var get2: Int;
@@ -7175,7 +7175,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return true;
     });
         this.spr.get_anim().registerStateAnim("idleDEFENSE", 1, null, function(): Bool {
-        if (!this.get_isInCutScreenPhase() && this.cd.fastCheck.exists(35651584)) {
+        if (!this.get_isInCutScreenPhase() && this.cd.has("defensiveStance")) {
             return true;
         }
         return this.parrySkill != null && this.parrySkill.chargeF > 0.0;
@@ -7874,7 +7874,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var itemData: Rows.ItemRow2;
         super.tryToPreventDeath(a, prevLife);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1405091840, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("queenDying", 99999.0 * this.cd.baseFps, false);
         var heroLife: Int = this._level.game.hero.life;
         if (heroLife <= 0) {
             this.life = 1;
@@ -7887,7 +7887,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var activeCutLines: Array<{ var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }> = cast this.activeCutLines;
             activeCutLines.splice(0, activeCutLines.length);
         }
-        if (this.cd.fastCheck.exists(264241152)) {
+        if (this.cd.has("fatalFalling")) {
             this.gravity = 0.0;
             this.dy = 0.0;
             this.visible = false;
@@ -8018,7 +8018,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this._level.game.isScoring()) {
             Boot.ME.slowMo(1.5, 0.35, true, null);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+            heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
             for (e in (cast this._level.entitiesByClass.get(47407) : Array<en.inter.ForceField>)) {
                 e.open();
             }
@@ -8036,7 +8036,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.cd.fastCheck.exists(-1514143744)) {
                     this._level.game.endGameAchievements.push(EAchievement.FIGHT_BEAT_QUEEN_FALL);
                 }
-                if (this.cd.fastCheck.exists(1407188992)) {
+                if (this.cd.has("throwingCardsDeath")) {
                     this._level.game.endGameAchievements.push(EAchievement.FIGHT_BEAT_QUEEN_CARDS);
                 }
             }
@@ -8201,8 +8201,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eye5.scaleX = 1.2;
         var eye6: HSprite = this.eye;
         eye6.scaleY = 1.0;
-        if (this.eye.visible && !this.cd.fastCheck.exists(1558183936)) {
-            var cd2=this.cd;cd2._setS(1558183936, (3.0 + Math.random() * 12.0), false);
+        if (this.eye.visible && !this.cd.has("eyeShine")) {
+            var cd2=this.cd;cd2.setS("eyeShine", (3.0 + Math.random() * 12.0), false);
             this.eyeShine(16760576);
         }
         var eyeLeft2: HSprite = this.eyeLeft;
@@ -8312,11 +8312,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         var value20: Float = 0.04 * this.cd.baseFps;
         var remove: Bool;
-        if (cd3.fastCheck.exists(1023410176)) {
+        if (cd3.has("headFxTick")) {
             remove = true;
         } else {
             var frames: Float = Math.ffloor(value20 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1023410176);
+            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("headFxTick"));
             if (get3 != null && frames < get3.frames && false) {} else {
                 if (frames <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -8329,7 +8329,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         get3.frames = frames;
                     } else {
                         var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1023410176, frames);
-                        cd3.fastCheck.set(1023410176, cdInst2);
+                        cd3.fastCheck.set(cd3.key("headFxTick"), cdInst2);
                         cd3.cdList.push(cdInst2);
                     }
                 }
@@ -8578,11 +8578,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd4: tool.Cooldown = this.cd;
         var value55: Float = 0.02 * this.cd.baseFps;
         var remove2: Bool;
-        if (cd4.fastCheck.exists(1029701632)) {
+        if (cd4.has("headTailFx")) {
             remove2 = true;
         } else {
             var frames2: Float = Math.ffloor(value55 * 1000.0) / 1000.0;
-            var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(1029701632);
+            var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("headTailFx"));
             if (get4 != null && frames2 < get4.frames && false) {} else {
                 if (frames2 <= 0.0 && get4 != null) {
                     if (get4 != null) {
@@ -8595,7 +8595,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         get4.frames = frames2;
                     } else {
                         var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1029701632, frames2);
-                        cd4.fastCheck.set(1029701632, cdInst3);
+                        cd4.fastCheck.set(cd4.key("headTailFx"), cdInst3);
                         cd4.cdList.push(cdInst3);
                     }
                 }
@@ -8897,12 +8897,12 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (isInCutScreenPhase && this.isInPlaceForCutScreen) {
             var cd2: tool.Cooldown = this.cd;
             var value = 0.12 * this.cd.baseFps;
-            isInCutScreenPhase = cd2.fastCheck.exists(1858076672);
+            isInCutScreenPhase = cd2.has("fxStones");
             var flag2: Bool;
             if (isInCutScreenPhase) {
                 flag2 = true;
             } else {
-                cd2._setF(1858076672, value, false);
+                cd2.setF("fxStones", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -9334,7 +9334,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        if (a.hasTag(18) && !this.get_isInCutScreenPhase() && this.cd.fastCheck.exists(35651584) && !super.hasSkillCharging() && this.groundStompAnswerAtk != null) {
+        if (a.hasTag(18) && !this.get_isInCutScreenPhase() && this.cd.has("defensiveStance") && !super.hasSkillCharging() && this.groundStompAnswerAtk != null) {
             super.queueAttack(this.groundStompAnswerAtk, false, null);
             return;
         }

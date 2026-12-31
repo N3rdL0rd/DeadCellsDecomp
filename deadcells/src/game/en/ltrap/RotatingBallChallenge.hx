@@ -414,7 +414,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     public override function onHitHero(h: en.Hero): Void {
         super.onHitHero(h);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(952107008, 0.25 * this.cd.baseFps, false);
+        cd2.setF("hitSomething", 0.25 * this.cd.baseFps, false);
         if (!this.useOnChallenge) {
             return;
         }

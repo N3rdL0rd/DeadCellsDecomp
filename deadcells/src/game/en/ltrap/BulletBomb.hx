@@ -154,7 +154,7 @@ class BulletBomb extends en.LevelTrap {
                 }
             }
         }
-        if (this.scount > 0 && !this.cd._hasSetF(966787072, 0.3 * this.cd.baseFps, false)) {
+        if (this.scount > 0 && !this.cd.hasSetF("shoot", 0.3 * this.cd.baseFps, false)) {
             this.shoot();
             this.scount--;
         }

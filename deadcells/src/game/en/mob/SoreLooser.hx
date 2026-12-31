@@ -124,7 +124,7 @@ class SoreLooser extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -197,9 +197,9 @@ class SoreLooser extends en.Mob {
         }
         this.teleJump.playHitSfx(null, null);
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(73400320);
+        arg0Cd.unset("teleJumping");
         var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd2._unsetK(511705088);
+        arg0Cd2.unset("forceTelejump");
         this.setDepth(Const.DP_ROOM_MAIN);
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
@@ -207,7 +207,7 @@ class SoreLooser extends en.Mob {
         this.teleJump.startCooldown(null);
         this.lockAiS(this.teleJump.infos.lockAiAfter);
         var arg0Cd3: tool.Cooldown = this.cd;
-        arg0Cd3._setF(65011712, this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps, false);
+        arg0Cd3.setF("land", this.teleJump.infos.lockAiAfter * 0.5 * this.cd.baseFps, false);
         this.teleJump.onJumpEndCallback();
     };
         var shuffle: hl.types.ArrayObj<tool.skill.Skill> = (cast (ArrayStd.shuffle((cast this.skills : Array<Dynamic>), null)) : hl.types.ArrayObj<tool.skill.Skill>);
@@ -270,7 +270,7 @@ class SoreLooser extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             return;
         }
         if (this.nemesisTarget != null) {
@@ -406,7 +406,7 @@ class SoreLooser extends en.Mob {
             flag3 = false;
         }
         var flag4: Bool;
-        if (flag3 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+        if (flag3 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
             var aTarget5: Entity = this.aTarget;
             if (aTarget5._level != null) {
                 var levelMap10: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
@@ -527,7 +527,7 @@ class SoreLooser extends en.Mob {
         if (hasOtherSkillCharging) {
             return;
         }
-        var isInGlobalCD: Bool = this.cd.fastCheck.exists(329252864) && !skill.ignoreGlobalCD;
+        var isInGlobalCD: Bool = this.cd.has("globalSkillCD") && !skill.ignoreGlobalCD;
         if (isInGlobalCD) {
             return;
         }
@@ -535,7 +535,7 @@ class SoreLooser extends en.Mob {
         if (hasRestrictingStatusEffect) {
             return;
         }
-        var isWalkBounceJumping: Bool = this.cd.fastCheck.exists(715128832) && !skill.allowInAir && !this.cd.fastCheck.exists(39845888);
+        var isWalkBounceJumping: Bool = this.cd.has("walkBounceJumping") && !skill.allowInAir && !this.cd.has("onGroundRecent");
         if (isWalkBounceJumping) {
             return;
         }

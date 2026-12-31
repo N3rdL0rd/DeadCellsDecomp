@@ -22,7 +22,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     }
 
     public function get_isRunning(): Bool {
-        return this.cd.fastCheck.exists(199229440);
+        return this.cd.has("running");
     }
 
     public override function initGfx(): Void {
@@ -65,7 +65,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var n3: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -156,7 +156,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         return atk;
     };
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");
-        swordAttackA.canUse = () -> this.cd.fastCheck.exists(1893728256);
+        swordAttackA.canUse = () -> this.cd.has("canAttack");
         var swordAttackB: tool.skill.OldMobSkill = initMeleeAttack("swordAttackB", "fxSaberB", null);
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("roll");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
@@ -168,10 +168,10 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         if (heroDir == dir) {
             atk.interrupt();
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(595591168, 0.01 * this.cd.baseFps, false);
+            cd2.setF("rolling", 0.01 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            cd3._setF(1893728256, cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd4.baseFps, false);
+            cd3.setF("canAttack", cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd4.baseFps, false);
             this.queueAttack(swordAttackA, true, 0);
             return;
         }
@@ -181,7 +181,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         var cd5: tool.Cooldown = this.cd;
-        cd5._setF(595591168, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+        cd5.setF("rolling", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         this.lockAiS(cast(inf.props.duration, Float));
         this.setAffectS(3, cast(inf.props.duration, Float));
         this.disableRepellingForS(cast(inf.props.duration, Float), true);
@@ -189,7 +189,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         this.queueAttack(swordAttackA, true, 0);
         var cd6: tool.Cooldown = this.cd;
         var cd7: tool.Cooldown = this.cd;
-        cd6._setF(1893728256, cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd7.baseFps, false);
+        cd6.setF("canAttack", cast(this.getOldSkillInfos("swordAttackA").props.duration, Float) * cd7.baseFps, false);
         return;
     };
     }
@@ -197,7 +197,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var speed: Null<Float>;
-        if (this.cd.fastCheck.exists(595591168)) {
+        if (this.cd.has("rolling")) {
             speed = super.getOldSkillInfos("roll").props.speed;
         } else {
             if (this.get_isRunning()) {
@@ -226,7 +226,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
         if (this.aTarget != null && this.queuedOldSkill == null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(199229440, 1.5 * this.cd.baseFps, false);
+            cd2.setF("running", 1.5 * this.cd.baseFps, false);
         }
     }
 

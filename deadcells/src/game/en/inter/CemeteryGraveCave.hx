@@ -273,7 +273,7 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
             gc.cm.__add(function() {
                 var byCd: tool.Cooldown = by.cd;
-                byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
+                byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
             }, 0, null);
             gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
         } else {
@@ -303,7 +303,7 @@ class CemeteryGraveCave extends en.Interactive {
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var byCd: tool.Cooldown = by.cd;
-                byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
+                byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
             }, 0, null);
             gc.cm.__add(() -> by.lookAt(this), 0, null);
         }

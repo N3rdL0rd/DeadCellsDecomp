@@ -45,7 +45,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         var inf: Rows.ItemRow2;
         var heroInventory: tool.Inventory;
         super.onEnd();
-        this.hero.cd._setS(673185792, 6, true);
+        this.hero.cd.setS("bloodThirstLock", 6, true);
         if (this.hero.inventory.hasItem("P_CorruptedHealing")) {
             inf = Data.item.byId.get("P_CorruptedHealing");
             this.hero.setAffectS(55, cast(inf.props.duration, Float));
@@ -68,12 +68,12 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             HUD.ME.initItems(this.hero);
             this.hero.computeTiers();
         }
-        if (this.hero.inventory.hasItem("P_QuickHeal") && !this.cd.fastCheck.exists(1247805440)) {
+        if (this.hero.inventory.hasItem("P_QuickHeal") && !this.cd.has("quickHealShieldCd")) {
             var shieldDuration: Null<Float> = (cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.duration;
             this.hero.setAffectS(28, cast(shieldDuration, Float));
-            this.cd._setS(1247805440, (cast(shieldDuration, Float) + cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.limit, Float)), false);
+            this.cd.setS("quickHealShieldCd", (cast(shieldDuration, Float) + cast((cast Data.item.byId.get("P_QuickHeal") : Rows.ItemRow2).props.limit, Float)), false);
         }
-        this.hero.cd._unsetK(765460480);
+        this.hero.cd.unset("suddenDeath");
     }
 
     public override function isUsingInputs(): Bool {

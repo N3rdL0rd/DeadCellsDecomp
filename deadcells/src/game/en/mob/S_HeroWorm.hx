@@ -32,12 +32,12 @@ class S_HeroWorm extends en.Mob {
         super.set_team(this._level.teamHero);
         this.distort = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        this.cd._setF(138412032, Math.random() * 1.5 * cd2.baseFps, false);
+        this.cd.setF("turboLock", Math.random() * 1.5 * cd2.baseFps, false);
         this.ratSpeed = 0.8 + Math.random() * 0.3999999999999999;
         var cd3: tool.Cooldown = this.cd;
-        this.cd._setF(132120576, 99999.0 * cd3.baseFps, false);
+        this.cd.setF("alive", 99999.0 * cd3.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        this.cd._setF(140509184, (1.0 + Math.random() * 7.0) * cd4.baseFps, false);
+        this.cd.setF("jump", (1.0 + Math.random() * 7.0) * cd4.baseFps, false);
         super.setAffectS(5, 1.0);
         this.dontStopBullets = true;
         this.colLayer = 32;
@@ -55,7 +55,7 @@ class S_HeroWorm extends en.Mob {
 
     public function setDurationS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(132120576, t * this.cd.baseFps, false);
+        cd2.setF("alive", t * this.cd.baseFps, false);
     }
 
     public override function initGfx(): Void {
@@ -81,7 +81,7 @@ class S_HeroWorm extends en.Mob {
             atk.dynOnAttackAnim = function() {
             var cooldown = this.cd;
             var timer = this.cd;
-            if (!cooldown._hasSetF(1728053248, (2.0 + Math.random() * 6.0) * timer.baseFps, false)) {
+            if (!cooldown.hasSetF("jumpAtk", (2.0 + Math.random() * 6.0) * timer.baseFps, false)) {
                 var bumpX = this.dir * (0.1 + Math.random() * 0.1);
                 var bumpY = 0.2 + Math.random() * 0.09999999999999998;
                 if (this.life > 0 && !this.destroyed) {
@@ -148,18 +148,18 @@ class S_HeroWorm extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        return super.getMoveSpeedMul() * (this.cd.fastCheck.exists(1730150400) ? 2.1 : 1.0) * this.ratSpeed;
+        return super.getMoveSpeedMul() * (this.cd.has("turbo") ? 2.1 : 1.0) * this.ratSpeed;
     }
 
     public override function onHorizontalStep(): Void {
         super.onHorizontalStep();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(222298112, 0.2 * this.cd.baseFps, false);
+        cd2.setF("walking", 0.2 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(1730150400) && !this.cd._hasSetF(2097152000, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("turbo") && !this.cd.hasSetF("groundFx", 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var value: Float = this.cx + this.xr;
             var value2: Float = this.cy + this.yr;
@@ -172,7 +172,7 @@ class S_HeroWorm extends en.Mob {
             }
             fx2.slimeGroundWalk(value * 24.0, value2 * 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
         }
-        if (this.cd.fastCheck.exists(222298112)) {
+        if (this.cd.has("walking")) {
             this.distort += 0.3 * super.get_tmod();
             var spr2: HSprite = this.spr;
             var scaleX: Float = spr2.scaleX * (1.0 + 0.15 * Math.cos(this.distort));
@@ -250,9 +250,9 @@ class S_HeroWorm extends en.Mob {
             }
             value = Math.sqrt(value2);
         }
-        if (value >= 3.0 && !this.cd.fastCheck.exists(138412032)) {
-            this.cd._setF(1730150400, 2.0 * this.cd.baseFps, false);
-            this.cd._setF(138412032, ({ var cdFps: tool.Cooldown = this.cd; (2.0 + Math.random() * 2.0) * cdFps.baseFps; }), false);
+        if (value >= 3.0 && !this.cd.has("turboLock")) {
+            this.cd.setF("turbo", 2.0 * this.cd.baseFps, false);
+            this.cd.setF("turboLock", ({ var cdFps: tool.Cooldown = this.cd; (2.0 + Math.random() * 2.0) * cdFps.baseFps; }), false);
         }
         if (t == null) {
             super.behaviour_platformPatrol();
@@ -278,7 +278,7 @@ class S_HeroWorm extends en.Mob {
                     }
                 } else {
                     if (t.get_pf() != null && t.get_pf() == super.get_pf()) {
-                        if (!this.cd._hasSetF(1732247552, ({ var cdFps: tool.Cooldown = this.cd; (1.0 + Math.random()) * cdFps.baseFps; }), false)) {
+                        if (!this.cd.hasSetF("wanderPt", ({ var cdFps: tool.Cooldown = this.cd; (1.0 + Math.random()) * cdFps.baseFps; }), false)) {
                             var move2: tool.AutoMove = this.move;
                             var n: Int = t.cx + Std.random(d + 1) * (Std.random(2) * 2 - 1);
                             var left2: Int = super.get_pf().left;
@@ -290,7 +290,7 @@ class S_HeroWorm extends en.Mob {
                 }
             } else {
                 var value9: Float = t.cx - this.cx;
-                if ((value9 < 0.0 ? -value9 : value9) > 2.0 && !this.cd.fastCheck.exists(140509184)) {
+                if ((value9 < 0.0 ? -value9 : value9) > 2.0 && !this.cd.has("jump")) {
                     var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("jump");
                     var dir: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
@@ -323,8 +323,8 @@ value11;
                         }
                     }
                     this.frict = cast(inf.props.frict, Float);
-                    this.cd._setF(140509184, ({ var cdFps: tool.Cooldown = this.cd; inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps; }), false);
-                    this.cd._setF(1226833920, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+                    this.cd.setF("jump", ({ var cdFps: tool.Cooldown = this.cd; inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps; }), false);
+                    this.cd.setF("jumping", cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 } else {
                     if (t.cx > this.cx) {
                         var move3: tool.AutoMove = this.move;
@@ -345,9 +345,9 @@ value11;
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(1226833920)) {
+        if (this.cd.has("jumping")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1226833920);
+            cd2.unset("jumping");
             this.frict = 0.3;
         }
     }
@@ -398,7 +398,7 @@ value11;
         if (flag) {
             this.depop();
         }
-        if (!this.cd.fastCheck.exists(132120576)) {
+        if (!this.cd.has("alive")) {
             this.depop();
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }

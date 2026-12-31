@@ -53,8 +53,8 @@ class VoteWindowManager extends Process {
     for (v in game.twitchVotes) {
         if (!v.isSuspended() && v.visible) {
             v.onResize();
-            if (!v.cd._hasSetS(161480704, 99999.0, false)) {
-                v.cd._setS(163577856, 0.45, false);
+            if (!v.cd.hasSetS("introTween", 99999.0, false)) {
+                v.cd.setS("isArriving", 0.45, false);
                 var n: Int;
                 var get4: tool.Cooldown.ToolCdInst;
                 if (Main.ME.options.twitchUIIsOnRight) {
@@ -63,7 +63,7 @@ class VoteWindowManager extends Process {
                     var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
                     var windowBox: UIBox = v.window.box;
                     n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
-                    get4 = v.cd.fastCheck.get(163577856);
+                    get4 = v.cd.fastCheck.get(v.cd.key("isArriving"));
                     var _tween: Tween = tw2.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
                         var vWindow: FlowBox = v.window;
                         vWindow.x = cast(_setV, Float);
@@ -73,7 +73,7 @@ class VoteWindowManager extends Process {
                     var windowBox2: UIBox = v.window.box;
                     var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
                     var pixelScale: Int = Std.int(this.get_pixelScale());
-                    var get5: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(163577856);
+                    var get5: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
                     var _tween2: Tween = tw3.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
                         var vWindow: FlowBox = v.window;
                         vWindow.x = cast(_setV, Float);
@@ -82,7 +82,7 @@ class VoteWindowManager extends Process {
                 var vWindow2: FlowBox = v.window;
                 vWindow2.y = Std.int(y);
             } else {
-                if (!v.cd.fastCheck.exists(163577856)) {
+                if (!v.cd.has("isArriving")) {
                     var vWindow3: FlowBox = v.window;
                     var pixelScale2: Float;
                     if (Main.ME.options.twitchUIIsOnRight) {

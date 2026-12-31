@@ -175,7 +175,7 @@ class Hammer extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -323,7 +323,7 @@ class Hammer extends en.Mob {
         var propsTriggerDelay: Null<Float> = inf3.props.triggerDelay;
         var value5: Float = 1.0 + Math.random() * 0.30000000000000004;
         var gCd: tool.Cooldown = g.cd;
-        gCd._setF(369098752, cast(propsTriggerDelay, Float) * value5 * g.cd.baseFps, false);
+        gCd.setF("gTimer", cast(propsTriggerDelay, Float) * value5 * g.cd.baseFps, false);
         g.onTrigger = () -> {
         var e: tool.Team.TeamIterator;
         var value6: Float;

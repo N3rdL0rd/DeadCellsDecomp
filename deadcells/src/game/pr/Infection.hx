@@ -146,7 +146,7 @@ class Infection extends Process {
 
     public function updateGracePeriod(): Void {
         for (mob in this.gracePeriodSources) {
-            if (mob.life > 0 && !mob.destroyed && mob.cd != null && mob.cd.fastCheck.exists(109051904)) {
+            if (mob.life > 0 && !mob.destroyed && mob.cd != null && mob.cd.has("infectionGracePeriod")) {
                 continue;
             }
             this.cancelGracePeriodFrom(mob);
@@ -191,7 +191,7 @@ class Infection extends Process {
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
             var overrideTime2: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
-            mobCd._setF(109051904, overrideTime2 * mob.cd.baseFps, false);
+            mobCd.setF("infectionGracePeriod", overrideTime2 * mob.cd.baseFps, false);
         }
     }
 
@@ -199,7 +199,7 @@ class Infection extends Process {
         this.gracePeriodSources.remove(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
-            mobCd._unsetK(109051904);
+            mobCd.unset("infectionGracePeriod");
         }
     }
 }

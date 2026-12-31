@@ -222,7 +222,7 @@ class Saying extends Process {
             this.destroyed = true;
             return;
         }
-        if (!this.cd.fastCheck.exists(859832320) && !this.destroyed && !(this.charId >= this.chars.length - 1)) {
+        if (!this.cd.has("pause") && !this.destroyed && !(this.charId >= this.chars.length - 1)) {
             var speed: Float = 1.0;
             var i: Int = Std.int(this.charId);
             var len: Int = 0;
@@ -295,28 +295,28 @@ class Saying extends Process {
                         this.shake = 0.5;
                         var cd2: Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(859832320, 0.5 * this.cd.baseFps, true, null);
+                        cd2.setF("pause", 0.5 * this.cd.baseFps, true, null);
                     }
                     if (c == 46 || c == 65294) {
                         var cd3: Cooldown;
                         cd3 = this.cd;
                         var cdFps: Cooldown = this.cd;
-                        cd3._setF(859832320, ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, true, null);
+                        cd3.setF("pause", ((this.chars[Std.int(this.charId) + 1] : Null<Int>) == 46 || (this.chars[Std.int(this.charId) + 1] : Null<Int>) == 65294 ? 0.2 : 0.3) * cdFps.baseFps, true, null);
                     }
                     if (c == 8230) {
                         var cd4: Cooldown;
                         cd4 = this.cd;
-                        cd4._setF(859832320, 0.4 * this.cd.baseFps, true, null);
+                        cd4.setF("pause", 0.4 * this.cd.baseFps, true, null);
                     }
                     if (c == 44 || c == 65292) {
                         var cd5: Cooldown;
                         cd5 = this.cd;
-                        cd5._setF(859832320, 0.2 * this.cd.baseFps, true, null);
+                        cd5.setF("pause", 0.2 * this.cd.baseFps, true, null);
                     }
                     if ((this.chars[Std.int(this.charId)] : Null<Int>) != null && (this.chars[Std.int(this.charId) + 1] : Null<Int>) != null && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId)] : Null<Int>), Int) <= 90 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) >= 65 && cast((this.chars[Std.int(this.charId) + 1] : Null<Int>), Int) <= 90) {
                         this.shake = (punct == 63 || punct == 33 ? 1.0 : 0.4);
                     }
-                    if (this.cd.fastCheck.exists(859832320)) {
+                    if (this.cd.has("pause")) {
                         accu = 0.0;
                     } else {
                         if (this.sfxDeck != null && (this.box.visible || this.forceSfxPlay)) {
@@ -334,10 +334,10 @@ class Saying extends Process {
         if (this.sfxDeck != null) {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.075 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(817889280)) {
+            if (cd2.has("speech")) {
                 flag = true;
             } else {
-                cd2._setF(817889280, value, true, null);
+                cd2.setF("speech", value, true, null);
                 flag = false;
             }
         } else {

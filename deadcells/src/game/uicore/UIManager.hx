@@ -64,7 +64,7 @@ class UIManager extends Process {
             } else {
                 flag = false;
             }
-            if (flag && !this.cd.fastCheck.exists(54525952)) {
+            if (flag && !this.cd.has("moveLock")) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
                 var flag2: Bool;
@@ -100,8 +100,8 @@ class UIManager extends Process {
                 this.handleAction(moveAct, flag2);
                 var cdOwner: libs.Cooldown = this.cd;
                 var cdFps: libs.Cooldown = this.cd;
-                cdOwner._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdOwner.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
         }
         var act: Int = 14;

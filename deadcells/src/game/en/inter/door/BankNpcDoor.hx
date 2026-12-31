@@ -56,7 +56,7 @@ class BankNpcDoor extends en.inter.Door {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.shine) {
-            if (this._closed && this.locked && !this.cd._hasSetF(146800640, 1.4 * this.cd.baseFps, false)) {
+            if (this._closed && this.locked && !this.cd.hasSetF("shine", 1.4 * this.cd.baseFps, false)) {
                 this._level.fx.doorShine(this, 3342335, 0.6, 0.8);
             }
         }

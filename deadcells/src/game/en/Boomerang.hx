@@ -57,7 +57,7 @@ class Boomerang extends Entity {
         dx *= 3.0;
         this.dy = dx;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1400897536, cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("lifeLimit", cast(this.inf.props.duration, Float) * this.cd.baseFps, false);
         var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_boomerang_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.4, null, null);
         e.holdWhile(function(): Bool {
         if (this.life > 0) {
@@ -86,10 +86,10 @@ class Boomerang extends Entity {
     public function updateSkin(): Void {
         if (this.isPowerful) {
             var spr2: HSprite = this.spr;
-            spr2.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBloodPower" : "boomerangPower"));
+            spr2.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBloodPower" : "boomerangPower"));
         } else {
             var spr3: HSprite = this.spr;
-            spr3.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBlood" : "boomerang"));
+            spr3.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.has("blood") ? "boomerangBlood" : "boomerang"));
         }
     }
 
@@ -113,7 +113,7 @@ class Boomerang extends Entity {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151)) || !e._targetable || !super.isOpponent(e)) {
+        if (this.cd.has("ignore" + e.__uid) || !e._targetable || !super.isOpponent(e)) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
@@ -128,7 +128,7 @@ class Boomerang extends Entity {
         }
         if (!flag && this.onTouchTarget(e)) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1000341504, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("blood", 99999.0 * this.cd.baseFps, false);
             this.updateSkin();
             var parent: Entity = this.parent;
             var value2: Float = this.backHits / cast(this.inf.props.count, Int);
@@ -156,10 +156,10 @@ class Boomerang extends Entity {
         var maxAmmo3: Int;
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 99999.0 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(1358954496)) {
+        if (cd2.has("retrieved")) {
             flag = true;
         } else {
-            cd2._setF(1358954496, value, false);
+            cd2.setF("retrieved", value, false);
             flag = false;
         }
         if (!flag && this.parent != null) {
@@ -204,7 +204,7 @@ class Boomerang extends Entity {
     }
 
     public function comeBack(causedByObstacle: Bool): Void {
-        if (causedByObstacle && !this.cd._hasSetF(1518338048, 99999.0 * this.cd.baseFps, false)) {
+        if (causedByObstacle && !this.cd.hasSetF("obstacle", 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.boomerangSparks(this, 16762368);
             this.onObstacle();
             this.dx = 0.0;
@@ -214,7 +214,7 @@ class Boomerang extends Entity {
         if (!this.comingBack) {
             this.comingBack = true;
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1520435200, 0.23 * this.cd.baseFps, false);
+            cd3.setF("recentComeBack", 0.23 * this.cd.baseFps, false);
             this.ang += 3.14 + (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         }
     }
@@ -338,8 +338,8 @@ this.ang += ({
         if (flag3 && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
-        this.dx += Math.cos(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.fastCheck.exists(127926272) ? 0.5 : 1.0);
-        this.dy += Math.sin(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.fastCheck.exists(127926272) ? 0.5 : 1.0);
+        this.dx += Math.cos(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.has("slow") ? 0.5 : 1.0);
+        this.dy += Math.sin(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.has("slow") ? 0.5 : 1.0);
         super.fixedUpdate();
         if (!this.destroyed) {
             this.onFixedUpdate();
@@ -370,7 +370,7 @@ this.ang += ({
         if (flag4) {
             this.retrieve();
         } else {
-            if (!this.cd.fastCheck.exists(1400897536)) {
+            if (!this.cd.has("lifeLimit")) {
                 this.retrieve();
             }
         }

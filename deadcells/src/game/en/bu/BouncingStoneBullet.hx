@@ -140,7 +140,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        if (this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151)) || this.cd.fastCheck.exists(-1996488704)) {
+        if (this.cd.has("ignore" + e.__uid) || this.cd.fastCheck.exists(-1996488704)) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;

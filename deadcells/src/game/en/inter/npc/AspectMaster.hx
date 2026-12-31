@@ -82,13 +82,13 @@ class AspectMaster extends en.inter.Npc {
                 if (this.lastSay != null) {
                     cd3 = this.cd;
                     cd4 = this.cd;
-                    get3 = this.cd.fastCheck.get(226492416);
+                    get3 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     if (get3 == null) {
                         frames = 0.0;
                     } else {
                         frames = get3.frames;
                     }
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -98,7 +98,7 @@ class AspectMaster extends en.inter.Npc {
             }
             return;
         }
-        if (this.progress == 0 && !this.cd.fastCheck.exists(1017118720)) {
+        if (this.progress == 0 && !this.cd.has("hasChatted")) {
             var onComplete: (Void -> Void) = () -> {
         var user2: User;
         this.h.spr.get_anim().stopWithStateAnims();
@@ -111,7 +111,7 @@ class AspectMaster extends en.inter.Npc {
             user2 = this._level.game.user;
         }
         user2.story.incNpcProgress(this.npcId);
-        this.cd._setF(1017118720, 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("hasChatted", 99999.0 * this.cd.baseFps, false);
         if (hasJustUnlockedGuillainHead) {
             this._level.game.log.head("Guillain");
         }
@@ -170,9 +170,9 @@ class AspectMaster extends en.inter.Npc {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
+                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                        cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -187,9 +187,9 @@ class AspectMaster extends en.inter.Npc {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
+                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-                        cd4._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -204,9 +204,9 @@ class AspectMaster extends en.inter.Npc {
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
                         var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
+                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get6 == null ? 0.0 : get6.frames);
-                        cd6._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -216,7 +216,7 @@ class AspectMaster extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = dir != this.dir;

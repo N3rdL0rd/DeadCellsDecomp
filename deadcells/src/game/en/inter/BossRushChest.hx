@@ -565,19 +565,19 @@ class BossRushChest extends en.Interactive {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
             var rtClock = this.cd;
             var rtRate = this.cd;
-            if (!rtClock._hasSetF(146800640, (0.1 + Math.random() * 0.1) * rtRate.baseFps, false)) {
+            if (!rtClock.hasSetF("shine", (0.1 + Math.random() * 0.1) * rtRate.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(855638016) || this.isOpen) {
+        if (this.cd.has("openShining") || this.isOpen) {
             var cd3: tool.Cooldown = this.cd;
             var value8: Float = 0.06 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd3.fastCheck.exists(910163968)) {
+            if (cd3.has("openShineFx")) {
                 flag2 = true;
             } else {
-                cd3._setF(910163968, value8, false);
+                cd3.setF("openShineFx", value8, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -645,7 +645,7 @@ class BossRushChest extends en.Interactive {
                     var cd3: tool.Cooldown = this.cd;
                     var value2: Float = 0.04 + Math.random() * 0.04;
                     value2 *= cd3.baseFps;
-                    cd2._setF(859832320, value2, false);
+                    cd2.setF("dropContent", value2, false);
                 }
         }
     }
@@ -672,7 +672,7 @@ class BossRushChest extends en.Interactive {
         if (this.blueprints.length > 0) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(857735168, (0.2 + Math.random() * 0.09999999999999998) * cd3.baseFps, false);
+            cd2.setF("dropBlueprint", (0.2 + Math.random() * 0.09999999999999998) * cd3.baseFps, false);
         }
     }
 
@@ -684,7 +684,7 @@ class BossRushChest extends en.Interactive {
         @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(914358272)) {
+        if (!this.cd.has("announce")) {
             var gameHero: en.Hero = this._level.game.hero;
             var value: Float;
             if (gameHero == null) {
@@ -1121,7 +1121,7 @@ class BossRushChest extends en.Interactive {
         }
         if (flag2) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("announce", 99999.0 * this.cd.baseFps, false);
             Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom2, cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
@@ -2021,7 +2021,7 @@ class BossRushChest extends en.Interactive {
         }
         this._level.fx.customMask(8936388, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
+        cd2.setF("openShining", 1.6 * this.cd.baseFps, false);
         this.delayer.addS(null, function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null); }, 0.2);
         var viewport: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport.tw;
@@ -2032,11 +2032,11 @@ class BossRushChest extends en.Interactive {
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.bossrush_chest, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         if (this.blueprints != null && this.blueprints.length > 0) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(857735168, 0.2 * this.cd.baseFps, false);
+            cd3.setF("dropBlueprint", 0.2 * this.cd.baseFps, false);
         }
         if (this.contents != null && this.contents.length > 0) {
             var cd4: tool.Cooldown = this.cd;
-            cd4._setF(859832320, 0.1 * this.cd.baseFps, false);
+            cd4.setF("dropContent", 0.1 * this.cd.baseFps, false);
         }
         this.minimapTracking();
     }

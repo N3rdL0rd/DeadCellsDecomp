@@ -359,7 +359,7 @@ class LightningWall extends en.LevelTrap {
         super.onCooldownEnd(k, subIndex);
         if (k == "charging") {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(721420288, (cast 99999) * this.cd.baseFps, false);
+            cd2.setF("active", (cast 99999) * this.cd.baseFps, false);
         }
     }
 
@@ -371,36 +371,36 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function updateLightning(): Void {
-        if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(954204160, 0.03, false) && this.canBeActive()) {
+        if (this.cd.has("active") && !this.cd.hasSetS("wallFx", 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
-            fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, null);
+            fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.has("hitSomething") ? 16776960 : this.lightningMainColor, this.cd.has("hitSomething") ? 16721408 : this.lightningSecColor, true, null);
             var levelMap: LevelMap = this._level == null ? null : this._level.map;
             if (levelMap.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
             }
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(134217728)) {
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
+        if (this.cd.has("charging")) {
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
             var frames: Float = get3 == null ? 0.0 : get3.frames;
             flag = frames / this.cd.baseFps <= (cast 0) * 0.5;
         } else {
             flag = false;
         }
-        if (flag && !this.cd._hasSetS(987758592, 0.03, false)) {
+        if (flag && !this.cd.hasSetS("chargeFx", 0.03, false)) {
             this._level.fx.lightningWallPreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), (this.len - 0.5) * 24.0, 16711680);
         }
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("active") && !this.cd.has("charging")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(134217728, (cast 0) * this.cd.baseFps, false);
+            cd2.setF("charging", (cast 0) * this.cd.baseFps, false);
         }
-        if (this.cd.fastCheck.exists(721420288) && !this.isOutOfGame) {
+        if (this.cd.has("active") && !this.isOutOfGame) {
             for (e in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
-                if (e != this && e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.fastCheck.exists(981467136)) {
+                if (e != this && e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.has("lWallHit")) {
                     if (e.affects[73].length > 0) {
                         continue;
                     }
@@ -474,9 +474,9 @@ class LightningWall extends en.LevelTrap {
                                 e.bump(0.0, 0.45 * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
                         }
                         cd = e.cd;
-                        cd._setF(981467136, 0.1 * e.cd.baseFps, false);
+                        cd.setF("lWallHit", 0.1 * e.cd.baseFps, false);
                         cd3 = this.cd;
-                        cd3._setF(952107008, 0.25 * this.cd.baseFps, false);
+                        cd3.setF("hitSomething", 0.25 * this.cd.baseFps, false);
                         var r = (Std.is(e, en.Mob) || Std.is(e, en.Hero)) ? 1.0 : 0.1;
                         rot = this.rot;
                         switch (rot) {

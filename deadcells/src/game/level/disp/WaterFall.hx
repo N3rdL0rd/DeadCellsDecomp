@@ -117,10 +117,10 @@ class WaterFall extends Process {
             var cd2: Cooldown = this.cd;
             var value3: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(239075328)) {
+            if (cd2.has("fxTick")) {
                 flag2 = true;
             } else {
-                cd2._setF(239075328, value3, true, null);
+                cd2.setF("fxTick", value3, true, null);
                 flag2 = false;
             }
             flag = !flag2;

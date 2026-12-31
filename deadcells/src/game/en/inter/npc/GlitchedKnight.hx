@@ -24,12 +24,12 @@ class GlitchedKnight extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/knight.atlas"), "npcKnightIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("npcKnightFlipIdleTalk", 3, 0.4, function(): Bool {
-        if (this.cd.fastCheck.exists(228589568)) {
+        if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("npcKnightIdleTalk", 2, 0.4, () -> this.cd.has("talking"));
         this.spr.get_anim().registerStateAnim("npcKnightFlipIdle", 1, 0.2, () -> this.headFlip);
         this.spr.get_anim().registerStateAnim("npcKnightIdle", 0, 0.2, null);
         super.setGlitch(true);
@@ -82,9 +82,9 @@ class GlitchedKnight extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -93,7 +93,7 @@ class GlitchedKnight extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.progress > 0 || this.cd.fastCheck.exists(878706688)) {
+        if (this.progress > 0 || this.cd.has("chatted")) {
             var sentence: String = this.getSentence();
             if (this.life > 0 && !this.destroyed) {
                 super.say(sentence, null, null, null);
@@ -103,9 +103,9 @@ class GlitchedKnight extends en.inter.Npc {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -174,7 +174,7 @@ class GlitchedKnight extends en.inter.Npc {
             });
             gc.onSkip = onComplete;
         }
-        this.cd._setS(878706688, 99999.0, false);
+        this.cd.setS("chatted", 99999.0, false);
     }
 
     public function setHeadFlip(v: Bool): Void {
@@ -183,9 +183,9 @@ class GlitchedKnight extends en.inter.Npc {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(884998144)) {
+        if (this.cd.has("shaking")) {
             var spr: HSprite = this.spr;
-            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shaking"));
             spr.x = value;
         }
     }
@@ -561,10 +561,10 @@ class GlitchedKnight extends en.inter.Npc {
         } else {
             flag17 = false;
         }
-        if (flag17 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1));
             var flag18: Bool;

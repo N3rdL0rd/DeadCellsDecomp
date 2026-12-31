@@ -34,7 +34,7 @@ class RedTeleportation extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 750, null);
         this.cm.__add(function(): Void {
-            teleport.cd._setF(641728512, teleport.cd.baseFps, false);
+            teleport.cd.setF("used", teleport.cd.baseFps, false);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776);
@@ -73,7 +73,7 @@ class RedTeleportation extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(hero, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-            arrival.cd._setF(641728512, arrival.cd.baseFps, false);
+            arrival.cd.setF("used", arrival.cd.baseFps, false);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776);

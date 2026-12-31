@@ -65,7 +65,7 @@ class AnimatedPaw {
         this.comfortAng = ang;
         this.anchoredPoint = this.parentMob.chooseRandomAnchoredPoint(pawRadius);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(148897792, startingCD * this.cd.baseFps, false);
+        cd2.setF("fixedCD", startingCD * this.cd.baseFps, false);
         this.lastParentPos = new tool.FPoint(0.0, 0.0);
         this.relativeToParent = false;
         this.paw.init(level, minSegmentCount, null, Const.DP_ROOM_MAIN);
@@ -122,16 +122,16 @@ class AnimatedPaw {
             lastParentPos.x = (parentMob4.cx + parentMob4.xr) * 24.0;
             lastParentPos.y = (parentMob5.cy + parentMob5.yr) * 24.0 - parentMob5.hei * 0.5;
         } else {
-            if (this.cd.fastCheck.exists(945815552) || this.parentMob.canMovePaws()) {
+            if (this.cd.has("movingCD") || this.parentMob.canMovePaws()) {
                 this.cd.update(pr.Game.ME.tmod);
             }
             var enumIndex: Int = Type.enumIndex(this.state);
             switch (enumIndex) {
                 case 0, 2:
                 case 1:
-                    if (this.cd.fastCheck.exists(945815552)) {
+                    if (this.cd.has("movingCD")) {
                         var ratio: Float;
-                        ratio = this.cd._getRatio(945815552);
+                        ratio = this.cd._getRatio(this.cd.key("movingCD"));
                         var moveToX: Float;
                         moveToX = this.moveTo.x;
                         var anchoredPoint4: tool.FPoint;
@@ -170,7 +170,7 @@ class AnimatedPaw {
                         this.state = en.mob.PawState.Fixed;
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(148897792, this.fixedCD / currentMobSpeed * this.cd.baseFps, false);
+                        cd2.setF("fixedCD", this.fixedCD / currentMobSpeed * this.cd.baseFps, false);
                     }
             }
         }

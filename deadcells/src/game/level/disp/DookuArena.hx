@@ -376,7 +376,7 @@ class DookuArena extends DynamicBiomeDisp {
                 super.renderParallax(null, p);
             }
             var cd2: Cooldown = this.cd;
-            cd2._setF(658505728, 5.0 * this.cd.baseFps, true, null);
+            cd2.setF("initFallingObjectWaitTime", 5.0 * this.cd.baseFps, true, null);
             var getCdObject: CdInst = this.cd._getCdObject(658505728);
             if (getCdObject == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
@@ -616,7 +616,7 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setF(654311424 | (thunderDepth & 4194303), (thunderDepth + 1) * 0.6 * this.cd.baseFps, true, () -> {
+        cd2.setF("thunderSoundDelay" + thunderDepth, (thunderDepth + 1) * 0.6 * this.cd.baseFps, true, () -> {
             var volume: Float = 1.0 - thunderDepth * 0.1;
             if (volume > 0.0) {
                 var sound: hxd.res.Sound = this.rng.arrayPick(cast this.thunderSoundsDeck);
@@ -651,7 +651,7 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function createFallingObject(par: { var dissolve: Bool; var kind: String; var randDepth: Bool; }): Void {
-        if (this.cd.fastCheck.exists(650117120) && par.dissolve) {
+        if (this.cd.has("dissolveAllFallingObj") && par.dissolve) {
             return;
         }
         super.renderParallax(null, par.kind);
@@ -805,7 +805,7 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
         var cd2: Cooldown = this.cd;
-        cd2._setF(650117120, forS * this.cd.baseFps, true, null);
+        cd2.setF("dissolveAllFallingObj", forS * this.cd.baseFps, true, null);
         var getCdObject: CdInst = this.cd._getCdObject(650117120);
         if (getCdObject == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
@@ -861,7 +861,7 @@ class DookuArena extends DynamicBiomeDisp {
                 }
             }
         }
-        if (this.cd.fastCheck.exists(650117120) && this.fallingObject.length > 0) {
+        if (this.cd.has("dissolveAllFallingObj") && this.fallingObject.length > 0) {
             var fallingObjectLength: Int = this.fallingObject.length;
             for (i in 0...fallingObjectLength) {
                 var shader: Dissolve;

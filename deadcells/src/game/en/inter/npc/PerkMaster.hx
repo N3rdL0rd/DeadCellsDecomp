@@ -98,7 +98,7 @@ class PerkMaster extends en.inter.Npc {
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
             super.say(Lang.t.get("Vous... vous z'avez pas le droit aux mutations auzourd'hui !",null), null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(522190848, 0.5 * this.cd.baseFps, false);
+            cd2.setF("doorCheck", 0.5 * this.cd.baseFps, false);
             if (hasJustUnlockedGuillainHead) {
                 this._level.game.log.head("Guillain");
             }
@@ -144,7 +144,7 @@ class PerkMaster extends en.inter.Npc {
                 uiSelect.onClose = () -> this._level.game.log.head("Guillain");
             }
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(522190848, 0.5 * this.cd.baseFps, false);
+            cd3.setF("doorCheck", 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -190,9 +190,9 @@ class PerkMaster extends en.inter.Npc {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -234,13 +234,13 @@ class PerkMaster extends en.inter.Npc {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 2.0 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(522190848)) {
+        if (cd2.has("doorCheck")) {
             flag = true;
         } else {
-            cd2._setF(522190848, value, false);
+            cd2.setF("doorCheck", value, false);
             flag = false;
         }
-        if (!flag && !this.cd.fastCheck.exists(228589568)) {
+        if (!flag && !this.cd.has("talking")) {
             var n: Int = this.getAvailablePerks();
             if (n <= 0) {
                 this.setDoor(true);
@@ -258,7 +258,7 @@ class PerkMaster extends en.inter.Npc {
                 }
             }
         }
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = dir != this.dir;

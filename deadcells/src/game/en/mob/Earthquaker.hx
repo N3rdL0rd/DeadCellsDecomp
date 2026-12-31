@@ -65,7 +65,7 @@ class Earthquaker extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(2086666240);
+            return this.cd.has("delayedRocks");
         }
         return false;
     });
@@ -128,7 +128,7 @@ class Earthquaker extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -167,15 +167,15 @@ class Earthquaker extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd.fastCheck.exists(2088763392)) {
+            if (!this.cd.has("spikeBlink")) {
                 var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
                 var colorsData = hl.types.ArrayObj.alloc(nativeArray);
                 ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast colorsData));
-                this.cd._setF(2088763392, 0.06 * this.cd.baseFps, false);
+                this.cd.setF("spikeBlink", 0.06 * this.cd.baseFps, false);
             }
-            if (!this.cd._hasSetF(2090860544, 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blockedBlink", 0.1 * this.cd.baseFps, false)) {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {

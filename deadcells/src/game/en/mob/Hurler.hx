@@ -146,7 +146,7 @@ class Hurler extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -235,7 +235,7 @@ class Hurler extends en.Mob {
             this._level.fx.wood(x * 24, (this.cy + this.yr) * 24.0, 6, null);
             this._level.viewport.shakeS(0.0, 0.8, 0.5);
             this.queueAttack(this.jumpBack, false, null);
-            barrel.cd._setF(1925185536 | (this.__uid & 2097151), 99999.0 * barrel.cd.baseFps, false);
+            barrel.cd.setF("hurlerBarrel" + this.__uid, 99999.0 * barrel.cd.baseFps, false);
         };
         melee.dynOnInterrupt = function(_arg: Float) {
             return this.barrelSpr.set_visible(false);
@@ -268,7 +268,7 @@ class Hurler extends en.Mob {
             barrel.bounce(true);
             barrel.setAffectS(5, 0.1);
             this.hurl.playReleaseSfx(null, null);
-            barrel.cd._setF(1925185536 | (this.__uid & 2097151), 99999.0 * barrel.cd.baseFps, false);
+            barrel.cd.setF("hurlerBarrel" + this.__uid, 99999.0 * barrel.cd.baseFps, false);
         };
     }
 
@@ -324,7 +324,7 @@ class Hurler extends en.Mob {
 
     public override function onDamage(atk: tool.atk.AttackData): Void {
         super.onDamage(atk);
-        if (this.life <= 0 && atk.source != null && Std.is(atk.source, en.inter.ExplosiveBarrel) && atk.source.cd.fastCheck.exists(1925185536 | (this.__uid & 2097151))) {
+        if (this.life <= 0 && atk.source != null && Std.is(atk.source, en.inter.ExplosiveBarrel) && atk.source.cd.has("hurlerBarrel" + this.__uid)) {
             Achievements.setAchievement(EAchievement.FEAT_KILLWITH_BARREL);
         }
     }

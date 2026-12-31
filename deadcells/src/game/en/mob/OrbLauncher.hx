@@ -123,7 +123,7 @@ class OrbLauncher extends en.Mob {
             grounded = false;
         }
         if (grounded) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });

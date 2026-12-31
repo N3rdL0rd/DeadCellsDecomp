@@ -36,12 +36,12 @@ class Tailor extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/taylor.atlas"), "taylorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("taylorTalkFlip", 3, 0.25, function(): Bool {
-        if (this.cd.fastCheck.exists(228589568)) {
+        if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
     });
-        this.spr.get_anim().registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("taylorTalk", 2, 0.25, () -> this.cd.has("talking"));
         this.spr.get_anim().registerStateAnim("taylorIdleFlip", 1, 0.25, () -> this.headFlip);
         this.spr.get_anim().registerStateAnim("taylorIdle", 0, 0.25, null);
         Assets.lib.get("atlas/heroSkins.atlas");
@@ -177,9 +177,9 @@ class Tailor extends en.inter.Npc {
             if (this.lastSay != null) {
                 var cd4: tool.Cooldown = this.cd;
                 var cd5: tool.Cooldown = this.cd;
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -750,10 +750,10 @@ class Tailor extends en.inter.Npc {
         } else {
             flag16 = false;
         }
-        if (flag16 && !this._level.game.hasCinematic() && !this.cd._hasSetF(880803840, 99999.0 * this.cd.baseFps, false)) {
+        if (flag16 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
             this.onActivate(h, false);
         }
-        if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
+        if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = this.dir;
             var dir3: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));

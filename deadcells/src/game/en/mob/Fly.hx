@@ -58,7 +58,7 @@ class Fly extends en.Mob {
         super.initSkills();
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !this.cd.fastCheck.exists(559939584);
+        atk.canUse = () -> !this.cd.has("fleeing");
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
             var loop: AnimManager = this.spr.get_anim().play("atkLoad", null, null).loop(null);
@@ -94,7 +94,7 @@ class Fly extends en.Mob {
 
     public function onFlee(r: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        this.cd._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * cd2.baseFps, false);
+        this.cd.setF("fleeing", (1.2 + Math.random() * 1.0000000000000002) * cd2.baseFps, false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
         var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
@@ -543,11 +543,11 @@ class Fly extends en.Mob {
         var y2: Float = spr.y;
         var random: Float = Math.random();
         spr.y = y2 - random;
-        if (this.cd.fastCheck.exists(377487360)) {
+        if (this.cd.has("tail")) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
         }
         if (this.aTarget != null && !super.hasSkillCharging()) {
-            if (this.cd.fastCheck.exists(559939584)) {
+            if (this.cd.has("fleeing")) {
                 this._level.fx.tailLine(this, 5075891, 0.5, 1.0, null);
             } else {
                 this._level.fx.tailLine(this, 16711680, 0.5, 1.0, null);
@@ -630,9 +630,9 @@ class Fly extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(648019968)) {
+        if (flag && !this.cd.has("friendlyFlee")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setF("friendlyFlee", (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
@@ -641,7 +641,7 @@ class Fly extends en.Mob {
         var d: Float;
         if (this.aTarget != null) {
             if (super.lookAtDelayed(this.aTarget)) {
-                if (this.cd.fastCheck.exists(559939584)) {
+                if (this.cd.has("fleeing")) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
                     a = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -659,10 +659,10 @@ class Fly extends en.Mob {
                     aTarget4 = this.aTarget;
                     move.gotoPixel(value, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
                 } else {
-                    if (!this.cd.fastCheck.exists(650117120)) {
+                    if (!this.cd.has("sideSwitch")) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        cd3._setF(650117120, (2.0 + Math.random()) * cd3.baseFps, false);
+                        cd3.setF("sideSwitch", (2.0 + Math.random()) * cd3.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -678,12 +678,12 @@ class Fly extends en.Mob {
                 this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                cd4._unsetK(645922816);
+                cd4.unset("wander");
             }
-            if (!this.cd.fastCheck.exists(645922816)) {
+            if (!this.cd.has("wander")) {
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                cd5._setF(645922816, (1.5 + Math.random() * 1.5) * cd5.baseFps, false);
+                cd5.setF("wander", (1.5 + Math.random() * 1.5) * cd5.baseFps, false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 var wander: tool.FPoint;

@@ -63,9 +63,9 @@ class WeakHomunculusHead extends Entity {
         super.setSurvivalTier(n);
         super.setTacticTier(n);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(801112064, 0.28 * this.cd.baseFps, false);
+        cd2.setF("firstLock", 0.28 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(803209216, 99999.0 * this.cd.baseFps, false);
+        cd3.setF("reincarnate", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function shouldSave(): Bool {
@@ -409,11 +409,11 @@ class WeakHomunculusHead extends Entity {
         @:bypassAccessor this.dir = dir2;
         this.collisionMode = CollisionMode.Normal;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1170210816, 0.2 * this.cd.baseFps, false);
+        cd2.setF("dashing", 0.2 * this.cd.baseFps, false);
     }
 
     public function comeBack(): Void {
-        if (this.life <= 0 || this.destroyed || this.cd.fastCheck.exists(1166016512)) {
+        if (this.life <= 0 || this.destroyed || this.cd.has("comingBack")) {
             return;
         }
         this.body.throwHead.startCooldown(null);
@@ -424,14 +424,14 @@ class WeakHomunculusHead extends Entity {
         this.comeBackDir = dir;
         this.victim = null;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1166016512, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("comingBack", 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1170210816);
+        cd3.unset("dashing");
         var body3: en.mob.BootlegHomunculus = this.body;
         var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body3.get_headX() - (this.cx + this.xr) * 24.0));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
+        cd4.setF("reincarnateComeBack", 0.3 * this.cd.baseFps, false);
     }
 
     public function isAttachedToVictim(): Bool {
@@ -447,9 +447,9 @@ class WeakHomunculusHead extends Entity {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(801112064)) {
+        if (this.cd.has("firstLock")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(801112064);
+            cd2.unset("firstLock");
         }
         if (this.hasMoveSounds) {
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move1, 0.25, null, null);
@@ -457,7 +457,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (floors >= 1.0) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(255852544, 0.15 * this.cd.baseFps, false);
+            cd3.setF("ctrlLock", 0.15 * this.cd.baseFps, false);
             this._level.viewport.shakeS(0.3, 0.5, 0.4);
             this._level.fx.homunculusLand((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
             this._level.fx.landDirt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
@@ -530,7 +530,7 @@ class WeakHomunculusHead extends Entity {
             var value2: Float;
             var flag2: Bool;
             if (flag && this.dx + this.bdx != 0.0) {
-                flag2=!this.cd._hasSetF(1904214016,0.05*this.cd.baseFps,false);
+                flag2=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
             } else {
                 flag2 = false;
             }
@@ -629,7 +629,7 @@ class WeakHomunculusHead extends Entity {
             }
             var flag6: Bool;
             if (flag4) {
-                flag6=!this.cd._hasSetF(1906311168,0.5*this.cd.baseFps,false);
+                flag6=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
             } else {
                 flag6 = false;
             }
@@ -711,7 +711,7 @@ class WeakHomunculusHead extends Entity {
                 var moveSoundToggle: Bool = this.moveSoundToggle;
                 this.moveSoundToggle = !moveSoundToggle;
             }
-            if (this.visible && !this.cd._hasSetF(377487360, 0.03*this.cd.baseFps, false)) {
+            if (this.visible && !this.cd.hasSetF("tail", 0.03*this.cd.baseFps, false)) {
                 this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
                 var value21: Float = this.dx + this.bdx;
                 var flag7:Bool; if(!((value21<0.?-value21:value21)>=0.07)){var v=this.dy+this.bdy;flag7=(v<0.?-v:v)>=0.07;}else flag7=true;if(flag7){this._level.fx.tailHomunculus(this,this.color,this.wallClimbing?(this.dir*5:Float):cast 0,cast 0);
@@ -730,8 +730,8 @@ class WeakHomunculusHead extends Entity {
             } else {
                 flag9 = false;
             }
-            if (flag9 && !this.cd.fastCheck.exists(1908408320)) {
-                this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
+            if (flag9 && !this.cd.has("loop")) {
+                this.cd.setF("loop", 99999.0*this.cd.baseFps, false);
                 var e: Event = this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move_loop, 0.7, null, null);
                 e.holdWhile(function(): Bool {
                     var headY: LevelMap;
@@ -751,7 +751,7 @@ class WeakHomunculusHead extends Entity {
                 }, true, (null : Null<(hxd.snd.Channel) -> Void>));
             }
             var flag10: Bool;
-            if (this.cd.fastCheck.exists(1908408320)) {
+            if (this.cd.has("loop")) {
                 var value24: Float = this.dx + this.bdx;
                 flag10 = (value24 < 0.0 ? -value24 : value24) < 0.05;
             } else {
@@ -759,7 +759,7 @@ class WeakHomunculusHead extends Entity {
             }
             if (flag10) {
                 var cd6: tool.Cooldown = this.cd;
-                cd6._unsetK(1908408320);
+                cd6.unset("loop");
             }
             if (this.wallClimbing) {
                 @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
@@ -881,7 +881,7 @@ class WeakHomunculusHead extends Entity {
             e2.posChanged = true;
             @:bypassAccessor e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
-        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02*this.cd.baseFps, false)) {
+        if (this.eye.visible && !this.cd.hasSetF("eyeFx", 0.02*this.cd.baseFps, false)) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var body2: en.mob.BootlegHomunculus = this.body;
@@ -971,7 +971,7 @@ class WeakHomunculusHead extends Entity {
                     var body6: en.mob.BootlegHomunculus = this.body;
                     var headY2: Float = body6.get_headY();
                     var cd8: tool.Cooldown = this.cd;
-                    var exists: Bool = cd8.fastCheck.exists(1166016512);
+                    var exists: Bool = cd8.has("comingBack");
                     var value53: Float;
                     if (exists) {
                         value53 = 1.0;
@@ -1026,23 +1026,23 @@ class WeakHomunculusHead extends Entity {
     public override function onTouchWall(wDir: Int): Void {
         super.onTouchWall(wDir);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1912602624, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onTouchGround(): Void {
         super.onTouchGround();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1912602624, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("finishedDash", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
-        if (this.cd.fastCheck.exists(1170210816)) {
+        if (this.cd.has("dashing")) {
             this.bdx = this.dir * 0.95;
         }
         if (!this._level.game.hasCinematic()) {
-            this.hasGravity = this.victim == null && !this.cd.fastCheck.exists(1170210816) && !this.wallClimbing && !this.cd.fastCheck.exists(1166016512);
+            this.hasGravity = this.victim == null && !this.cd.has("dashing") && !this.wallClimbing && !this.cd.has("comingBack");
         }
-        if (this.cd.fastCheck.exists(1166016512)) {
+        if (this.cd.has("comingBack")) {
             var body2: en.mob.BootlegHomunculus = this.body;
             var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
             this.dx += Math.cos(a) * 0.45;
@@ -1084,7 +1084,7 @@ class WeakHomunculusHead extends Entity {
             return;
         }
         var flag2: Bool;
-        if (this.cd.fastCheck.exists(1166016512)) {
+        if (this.cd.has("comingBack")) {
             var value4: Float = (this.cx + this.xr) * 24.0;
             var value5: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var headX: Float = this.body.get_headX();
@@ -1093,13 +1093,13 @@ class WeakHomunculusHead extends Entity {
         } else {
             flag2 = false;
         }
-        if (flag2 && !this.cd.fastCheck.exists(1172307968)) {
+        if (flag2 && !this.cd.has("reincarnateComeBack")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1166016512);
+            cd2.unset("comingBack");
             this.onReattach();
         }
         var atk: tool.atk.AttackData;
-        if (!this.onHead && this.victim == null && !this.cd.fastCheck.exists(1914699776) && (!this.cd.fastCheck.exists(1912602624) || this.cd.fastCheck.exists(1166016512))) {
+        if (!this.onHead && this.victim == null && !this.cd.has("noVictimSeek") && (!this.cd.has("finishedDash") || this.cd.has("comingBack"))) {
             var body5: en.mob.BootlegHomunculus = this.body;
             var reset: tool.Team.TeamIterator;
             if (body5._team == null) {
@@ -1731,7 +1731,7 @@ class WeakHomunculusHead extends Entity {
                 if (atk.isSuccess() && !Std.is(e, en.PerfectDodgeCollision)) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(1916796928, cast(this.skillInf.props.duration, Float) * this.cd.baseFps, false);
+                    cd4.setF("grabLimit", cast(this.skillInf.props.duration, Float) * this.cd.baseFps, false);
                     this.victim = e;
                     this.collisionMode = CollisionMode.None;
                     if (cast(this.skillInf.props.duration2, Float) > 0.0) {
@@ -1739,24 +1739,24 @@ class WeakHomunculusHead extends Entity {
                     }
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    cd5._unsetK(1170210816);
+                    cd5.unset("dashing");
                     var cd6: tool.Cooldown;
                     cd6 = this.cd;
-                    cd6._unsetK(1166016512);
+                    cd6.unset("comingBack");
                     var cd7: tool.Cooldown;
                     cd7 = this.cd;
-                    cd7._setF(1918894080, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false);
+                    cd7.setF("atk", cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false);
                     var cd8: tool.Cooldown;
                     cd8 = this.cd;
-                    cd8._setF(1914699776, 99999.0 * this.cd.baseFps, false);
+                    cd8.setF("noVictimSeek", 99999.0 * this.cd.baseFps, false);
                 }
             }
         }
-        if (this.victim != null && !this.cd.fastCheck.exists(1166016512) && !this.cd.fastCheck.exists(1916796928)) {
+        if (this.victim != null && !this.cd.has("comingBack") && !this.cd.has("grabLimit")) {
             this.comeBack();
         }
         var flag7: Bool;
-        if (this.attachedToBody && !this.cd.fastCheck.exists(1166016512)) {
+        if (this.attachedToBody && !this.cd.has("comingBack")) {
             var body6: en.mob.BootlegHomunculus = this.body;
             var value24: Float;
             if (body6 == null) {
@@ -1793,7 +1793,7 @@ class WeakHomunculusHead extends Entity {
                 this.comeBack();
             } else {
                 super.cancelVelocities();
-                if (!this.cd._hasSetF(1918894080, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("atk", cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this.body, cast(this.skillInf.props.dps, Int) * cast(this.skillInf.props.tick, Float), null);
                     a.addTags([7, 4, 9]);

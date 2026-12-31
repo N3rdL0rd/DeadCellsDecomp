@@ -24,7 +24,7 @@ class Trident extends tool.Cooldown.Weapon {
 
     public function canInterruptCharge(): Bool {
         if (super.get_cycle() == 1 && this.hasBegunCharge) {
-            return !this.owner.cd.fastCheck.exists(1409286144);
+            return !this.owner.cd.has("lockTridentCharge");
         }
         return false;
     }
@@ -48,8 +48,8 @@ class Trident extends tool.Cooldown.Weapon {
     }
 
     public override function allowTurnDuringCharge(): Bool {
-        var canTurnFreely: Bool = super.get_cycle() != 1 || this.owner.cd.fastCheck.exists(1411383296);
-        var canTurnDuringCharge: Bool = this.canTurnNbLeft > 0 && !this.owner.cd.fastCheck.exists(1413480448);
+        var canTurnFreely: Bool = super.get_cycle() != 1 || this.owner.cd.has("unlockTridentChargeLoad");
+        var canTurnDuringCharge: Bool = this.canTurnNbLeft > 0 && !this.owner.cd.has("lockTridentChargeTurn");
         return (!canTurnFreely ? canTurnDuringCharge : true);
     }
 
@@ -57,7 +57,7 @@ class Trident extends tool.Cooldown.Weapon {
         this.canTurnNbLeft--;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1413480448, cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps, false);
+        ownerCd.setF("lockTridentChargeTurn", cast(super.get_curSkillInf().props.aoeDuration, Float) * ownerCd2.baseFps, false);
     }
 
     public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
@@ -84,9 +84,9 @@ class Trident extends tool.Cooldown.Weapon {
             this.owner.yr = 1.0;
         }
         var ownerCd: tool.Cooldown = this.owner.cd;
-        ownerCd._setF(1411383296, cast(chainInf.props.duration, Float) * this.owner.cd.baseFps, false);
+        ownerCd.setF("unlockTridentChargeLoad", cast(chainInf.props.duration, Float) * this.owner.cd.baseFps, false);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        ownerCd2._setF(1409286144, (cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps, false);
+        ownerCd2.setF("lockTridentCharge", (cast(chainInf.props.duration, Float) + cast(chainInf.props.duration2, Float)) * this.owner.cd.baseFps, false);
         this.hasBegunCharge = true;
         this.isCrit = false;
         var this2: tool.weap.Trident = this;
@@ -539,7 +539,7 @@ class Trident extends tool.Cooldown.Weapon {
                 if (fastCheck2.exists(1415577600)) {
                     flag11 = true;
                 } else {
-                    e1Cd._setF(1415577600, value26, false);
+                    e1Cd.setF("tridentBump", value26, false);
                     flag11 = false;
                 }
                 flag10 = !flag11;
@@ -632,7 +632,7 @@ class Trident extends tool.Cooldown.Weapon {
                         if (fastCheck5.exists(1417674752)) {
                             flag13 = true;
                         } else {
-                            cd2._setF(1417674752, value30, false);
+                            cd2.setF("tridentHitFx", value30, false);
                             flag13 = false;
                         }
                         flag12 = !flag13;

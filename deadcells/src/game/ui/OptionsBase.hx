@@ -786,7 +786,7 @@ class OptionsBase extends Process {
         }
         ow.interactive.onClick = (e) -> this.onValidate();
         ow.interactive.onMove = (e) -> {
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             if (this.curWidgetId != this.widgets.indexOf(ow)) {
                 this.select(this.widgets.indexOf(ow), false);
             }
@@ -972,7 +972,7 @@ class OptionsBase extends Process {
         ow.interactive.propagateEvents = true;
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var curWidgetId: Int = this.curWidgetId;
             if (curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
@@ -1018,7 +1018,7 @@ class OptionsBase extends Process {
         ow.interactive.onClick = (e) -> this.onValidate();
         ow.interactive.propagateEvents = true;
         ow.interactive.onMove = (e) -> {
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             if (this.curWidgetId != this.widgets.indexOf(ow, null)) {
                 this.select(this.widgets.indexOf(ow, null), false);
             }
@@ -1054,7 +1054,7 @@ class OptionsBase extends Process {
         ow.interactive.onClick = (e) -> { this.onValidate(); };
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var curWidgetId: Int = this.curWidgetId;
             if (curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
@@ -1114,9 +1114,9 @@ class OptionsBase extends Process {
         return;
     };
         ow.onValidate = () -> {
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var cd2: Cooldown = this.cd;
-            cd2._setF(285212672, 99999.0, true, null);
+            cd2.setF("waitingForMapping", 99999.0, true, null);
             icon.set_visible(false);
             this.pressText.set_visible(true);
             var pressText3: Text = this.pressText;
@@ -1130,7 +1130,7 @@ class OptionsBase extends Process {
             var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
             pressText4.y = y;
             var cd3: Cooldown = this.cd;
-            cd3._setF(293601280, 1.0, true, null);
+            cd3.setF("setPad", 1.0, true, null);
         }
         return;
     };
@@ -1145,7 +1145,7 @@ class OptionsBase extends Process {
         var flag3: Bool;
         var isPressed: Bool;
         var cd3: Cooldown;
-        if (this.cd.fastCheck.exists(285212672) && !this.cd.fastCheck.exists(293601280)) {
+        if (this.cd.has("waitingForMapping") && !this.cd.has("setPad")) {
             for (k in this.get_padKeys()) {
                 controller2 = this.controller;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer) && controller2.parent.gc != null && controller2.parent.gc.isPressed(k)) {
@@ -1153,7 +1153,7 @@ class OptionsBase extends Process {
                     icon.set_visible(true);
                     this.pressText.set_visible(false);
                     cd2 = this.cd;
-                    cd2._setF(285212672, 5.0, true, null);
+                    cd2.setF("waitingForMapping", 5.0, true, null);
                     Main.ME.options.setPadMapping(action, k);
                     Main.ME.options.apply();
                     return;
@@ -1163,7 +1163,7 @@ class OptionsBase extends Process {
             isPressed = controller3.isPressed(16);
             if (isPressed) {
                 cd3 = this.cd;
-                cd3._setF(285212672, 5.0, true, null);
+                cd3.setF("waitingForMapping", 5.0, true, null);
                 icon.set_visible(true);
                 this.pressText.set_visible(false);
             }
@@ -1179,7 +1179,7 @@ class OptionsBase extends Process {
     };
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var curWidgetId: Int = this.curWidgetId;
             if (curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
@@ -1227,7 +1227,7 @@ class OptionsBase extends Process {
             sf.interactive.onMove = (e) -> {
                 var curSubKeyboard: Int;
                 var index: Int;
-                if (!this.cd.fastCheck.exists(285212672)) {
+                if (!this.cd.has("waitingForMapping")) {
                     var ow2: Pkg_ui_OptionsBase_OptionWidget = ow;
                     var widget: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
                     if (ow2 != widget || this.curSubKeyboard != subs.indexOf(sub,null)) {
@@ -1296,7 +1296,7 @@ class OptionsBase extends Process {
         };
         ow.onValidate = () -> {
             var getCdObject: CdInst;
-            if (!this.cd.fastCheck.exists(285212672)) {
+            if (!this.cd.has("waitingForMapping")) {
                 var cd2: Cooldown = this.cd;
                 var frames = 99999.0; var zzCb:(Void->Void) = null; var frames2 = Math.ffloor(frames * 1000.0) / 1000.0; frames = frames2;
                 var widget: CdInst = cd2._getCdObject(285212672);
@@ -1309,7 +1309,7 @@ class OptionsBase extends Process {
                             cd2.fastCheck.remove(widget.k);
                         }
                     } else {
-                        cd2.fastCheck.set(285212672, true);
+                        cd2.fastCheck.set(libs.Cooldown.getKey("waitingForMapping"), true);
                         if (widget != null) {
                             widget.frames = frames2;
                         } else {
@@ -1341,12 +1341,12 @@ class OptionsBase extends Process {
                 var y: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
                 pressText4.y = y;
                 var cd3: Cooldown = this.cd;
-                cd3._setF(293601280, 1.0, true, null);
+                cd3.setF("setPad", 1.0, true, null);
             }
             return;
         };
         ow.onUpdate = () -> {
-            if(!this.cd.fastCheck.exists(285212672) || this.cd.fastCheck.exists(293601280)) {
+            if(!this.cd.has("waitingForMapping") || this.cd.has("setPad")) {
                 if(this.controller.isPressedDir(11)) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     this.curSubKeyboard--;
@@ -1379,14 +1379,14 @@ class OptionsBase extends Process {
                         subs[this.curSubKeyboard].icon.alpha = 1.0;
                         this.pressText.set_visible(false);
                         var cd2 = this.cd;
-                        cd2._setF(285212672, 5.0, true, null);
+                        cd2.setF("waitingForMapping", 5.0, true, null);
                         break;
                     }
                 }
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 if (((controller2.isPressed(16)) : Bool)) {
                     var cd3 = this.cd;
-                    cd3._setF(285212672, 5.0, true, null);
+                    cd3.setF("waitingForMapping", 5.0, true, null);
                     subs[this.curSubKeyboard].icon.alpha = 1.0;
                     this.pressText.set_visible(false);
                 }
@@ -1518,25 +1518,25 @@ class OptionsBase extends Process {
         var frameData: FrameData;
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var isDownDir: Bool = controller2.isDownDir(11);
-        if (isDownDir && !this.cd.fastCheck.exists(297795584)) {
+        if (isDownDir && !this.cd.has("sliderMoveLock")) {
             v += -step;
             updatePos();
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setF(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd2.baseFps, true, null);
+            cd3.setF("sliderMoveLock", (this.cd.has("sliderFast") ? 0.06 : 0.2) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4._setF(301989888, 0.3 * this.cd.baseFps, true, null);
+            cd4.setF("sliderFast", 0.3 * this.cd.baseFps, true, null);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var isDownDir2: Bool = controller3.isDownDir(13);
-        if (isDownDir2 && !this.cd.fastCheck.exists(297795584)) {
+        if (isDownDir2 && !this.cd.has("sliderMoveLock")) {
             v += step;
             updatePos();
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setF(297795584, (this.cd.fastCheck.exists(301989888) ? 0.06 : 0.2) * cd6.baseFps, true, null);
+            cd5.setF("sliderMoveLock", (this.cd.has("sliderFast") ? 0.06 : 0.2) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7._setF(301989888, 0.3 * this.cd.baseFps, true, null);
+            cd7.setF("sliderFast", 0.3 * this.cd.baseFps, true, null);
         }
         if (!this.controller.isDownDir(13) && !this.controller.isDownDir(11)) {
             var cd8: Cooldown = this.cd;
@@ -1818,7 +1818,7 @@ class OptionsBase extends Process {
         ow.interactive.onClick = (e) -> this.onValidate();
         ow.interactive.onMove = (e) -> {
         var indexOf: Int;
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var curWidgetId: Int = this.curWidgetId;
             if (curWidgetId != this.widgets.indexOf(ow, null)) {
                 indexOf = this.widgets.indexOf(ow, null);
@@ -1985,10 +1985,10 @@ class OptionsBase extends Process {
             var cd2: Cooldown = this.cd;
             var value3: Float = 0.2 * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(289406976)) {
+            if (cd2.has("listMoveLock")) {
                 flag = true;
             } else {
-                cd2._setF(289406976, value3, true, null);
+                cd2.setF("listMoveLock", value3, true, null);
                 flag = false;
             }
             if (flag) {
@@ -2166,7 +2166,7 @@ class OptionsBase extends Process {
     };
         ow.interactive.propagateEvents = true;
         ow.interactive.onPush = function(decrease: hxd.Event): Void {
-            if (this.cd.fastCheck.exists(285212672)) {
+            if (this.cd.has("waitingForMapping")) {
                 return;
             }
             var mouseX: Float = decrease.relX;
@@ -2180,7 +2180,7 @@ class OptionsBase extends Process {
             updateEntry();
         };
         ow.interactive.onMove = (e) -> {
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var curWidgetId: Int = this.curWidgetId;
             if (curWidgetId != this.widgets.indexOf(ow, null)) {
                 var indexOf: Int = this.widgets.indexOf(ow, null);
@@ -2257,7 +2257,7 @@ class OptionsBase extends Process {
 
     public override function update(): Void {
         super.update();
-        if (!this.cd.fastCheck.exists(285212672)) {
+        if (!this.cd.has("waitingForMapping")) {
             var actUp: Int = (this.widgetsHorizontal ? 11 : 10);
             var actDown: Int = (this.widgetsHorizontal ? 13 : 12);
             if (this.widgets.length > 0) {
@@ -2266,7 +2266,7 @@ class OptionsBase extends Process {
                     var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
                     var flag2: Bool = (!controller2.isInputLocked() && controller2.parent.isDownDir(actDown));
-                    flag = flag2 && !this.cd.fastCheck.exists(54525952);
+                    flag = flag2 && !this.cd.has("moveLock");
                 } else {
                     var controller4: tool.Controller.ControllerAccess;
                     controller4 = this.controller;
@@ -2282,17 +2282,17 @@ class OptionsBase extends Process {
                     var cd2: Cooldown;
                     cd2 = this.cd;
                     var rtTimer1238 = this.cd;
-                    cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1238.baseFps, true, null);
+                    cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1238.baseFps, true, null);
                     var cd3: Cooldown;
                     cd3 = this.cd;
-                    cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                    cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var flag3: Bool;
                 if (this.curWidgetId > 0) {
                     var controller5: tool.Controller.ControllerAccess;
                     controller5 = this.controller;
                     var flag4: Bool = (!controller5.isInputLocked() && controller5.parent.isDownDir(actUp));
-                    flag3 = flag4 && !this.cd.fastCheck.exists(54525952);
+                    flag3 = flag4 && !this.cd.has("moveLock");
                 } else {
                     var controller6: tool.Controller.ControllerAccess;
                     controller6 = this.controller;
@@ -2308,10 +2308,10 @@ class OptionsBase extends Process {
                     var cd4: Cooldown;
                     cd4 = this.cd;
                     var rtTimer2453 = this.cd;
-                    cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer2453.baseFps, true, null);
+                    cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer2453.baseFps, true, null);
                     var cd5: Cooldown;
                     cd5 = this.cd;
-                    cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                    cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
                 }
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;

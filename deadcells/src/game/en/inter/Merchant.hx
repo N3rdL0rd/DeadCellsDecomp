@@ -163,31 +163,31 @@ class Merchant extends en.Interactive {
                     this.initSprite(Assets.lib.get("atlas/merchantHeal.atlas"), "npcMerchantHealIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantHealIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
-            return !this.cd.fastCheck.exists(616562688);
+            return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantHealIdle", 1, 0.2, () -> !this.cd.fastCheck.exists(616562688));
+                    this.spr.get_anim().registerStateAnim("npcMerchantHealIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
                     this.spr.get_anim().registerStateAnimWithDuration("npcMerchantHealMimic", 0, mimicTransTime, null, false, null);
                 case 3:
                     this.initSprite(Assets.lib.get("atlas/merchantWeapon.atlas"), "npcMerchantWeaponIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantWeaponIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
-            return !this.cd.fastCheck.exists(616562688);
+            return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantWeaponIdle", 1, 0.2, () -> !this.cd.fastCheck.exists(616562688));
+                    this.spr.get_anim().registerStateAnim("npcMerchantWeaponIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
                     this.spr.get_anim().registerStateAnimWithDuration("npcMerchantWeaponMimic", 0, mimicTransTime, null, false, null);
                 default:
                     this.initSprite(Assets.lib.get("atlas/merchantDefault.atlas"), "npcMerchantIdle", null, null, Const.DP_ROOM_MAIN_BACK, null, null, null);
                     this.spr.get_anim().registerStateAnim("npcMerchantIdleFlip", 2, 0.2, function(): Bool {
         if (this.headFlip) {
-            return !this.cd.fastCheck.exists(616562688);
+            return !this.cd.has("merchantMimicTransformation");
         }
         return false;
     });
-                    this.spr.get_anim().registerStateAnim("npcMerchantIdle", 1, 0.2, () -> !this.cd.fastCheck.exists(616562688));
+                    this.spr.get_anim().registerStateAnim("npcMerchantIdle", 1, 0.2, () -> !this.cd.has("merchantMimicTransformation"));
                     this.spr.get_anim().registerStateAnimWithDuration("npcMerchantMimic", 0, mimicTransTime, null, false, null);
             }
         }
@@ -239,8 +239,8 @@ class Merchant extends en.Interactive {
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                    cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -279,8 +279,8 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                        cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd4.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -292,8 +292,8 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
-                        cd6._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd6.setF("keepSaying", (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -1173,7 +1173,7 @@ class Merchant extends en.Interactive {
         } else {
             flag18 = false;
         }
-        if (flag18 && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag18 && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
             this.talk();
         }
     }

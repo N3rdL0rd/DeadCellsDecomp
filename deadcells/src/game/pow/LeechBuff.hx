@@ -27,7 +27,7 @@ class LeechBuff extends PassivePower {
         var d: Float = this.owner.spr.get_anim().getDurationS(30.0) / spd - 0.05;
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(257949696, d * this.cd.baseFps, false);
+        cd2.setF("casting", d * this.cd.baseFps, false);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
     }
 
@@ -134,7 +134,7 @@ class LeechBuff extends PassivePower {
                 item9 = this.item;
                 itemData7 = (cast item9.getItemData());
             }
-            cd2._setF(245366784, cast(itemData7.props.duration2, Float) * cd3.baseFps, false);
+            cd2.setF("LeechBuffEnd", cast(itemData7.props.duration2, Float) * cd3.baseFps, false);
             if (this.item.hasAffix("EternalHunger")) {
                 cd4 = this.cd;
                 cd5 = this.cd;
@@ -144,7 +144,7 @@ class LeechBuff extends PassivePower {
                     item10 = this.item;
                     itemData8 = (cast item10.getItemData());
                 }
-                cd4._setF(243269632, cast(itemData8.props.duration2, Float) * cd5.baseFps, false);
+                cd4.setF("checkEternalHunger", cast(itemData8.props.duration2, Float) * cd5.baseFps, false);
             }
             Boot.ME.slowMo(1.0, 0.5, null, null);
             var anim: AnimManager = this.owner.spr.get_anim();
@@ -164,19 +164,19 @@ class LeechBuff extends PassivePower {
     }
 
     public function onOwnerAttackResultDealt(atk: tool.atk.AttackData, target: Entity): Void {
-        if (this.cd.fastCheck.exists(243269632) && this.item.hasAffix("EternalHunger") && target.life <= 0 && Std.is(target, en.Mob) && !(cast target : en.Mob).isTrashMob()) {
+        if (this.cd.has("checkEternalHunger") && this.item.hasAffix("EternalHunger") && target.life <= 0 && Std.is(target, en.Mob) && !(cast target : en.Mob).isTrashMob()) {
             var affInf: Rows.AffixRow = Data.affix.byId.get("EternalHunger");
             this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var get2: tool.Cooldown.ToolCdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-            cd3._setF(245366784, (frames / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps, false);
+            cd3.setF("LeechBuffEnd", (frames / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps, false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(243269632);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("checkEternalHunger"));
             var frames2: Float = (get4 == null ? 0.0 : get4.frames);
-            cd4._setF(243269632, (frames2 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
+            cd4.setF("checkEternalHunger", (frames2 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
             var owner2: Entity = this.owner;
             var owner3: Entity = this.owner;
             FlashLight.create(this.owner._level, (owner2.cx + owner2.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.color, 192.0, 0.5, 0.3, null);

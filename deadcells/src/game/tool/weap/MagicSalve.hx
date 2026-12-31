@@ -59,11 +59,11 @@ class MagicSalve extends tool.Cooldown.Weapon {
         } else {
             ang = super.getBowTargetAng(cast 11, 0.4, null);
         }
-        if (e == null && this.owner.cd.fastCheck.exists(1444937728)) {
+        if (e == null && this.owner.cd.has("magicSalveRecentTarget")) {
             ang = this.recentAng + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
         if (e != null) {
-            this.owner.cd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
+            this.owner.cd.setF("magicSalveRecentTarget", 0.5 * this.owner.cd.baseFps, false);
         }
         this.recentAng = ang;
         var item4: tool.InventItem = this.item;

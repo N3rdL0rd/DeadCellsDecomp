@@ -266,7 +266,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2 = this.cd;
             var dur = cast(inf.props.duration, Float);
             dur *= this.cd.baseFps;
-            cd2._setF(1077936128, dur, false);
+            cd2.setF("laserVise", dur, false);
             atk.playReleaseSfx(null, null);
             var e = this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_giant_laser_loop, 0.5, null, null);
             e.holdWhile(this.isLasering, true, 0.2, null);
@@ -275,7 +275,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function isLasering(): Bool {
-        return this.cd.fastCheck.exists(1077936128);
+        return this.cd.has("laserVise");
     }
 
     public override function onBossLevelUp(): Void {
@@ -830,7 +830,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.interruptSkills();
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1077936128);
+            cd2.unset("laserVise");
         }
         if (this.delayer != null) {
             this.delayer.cancelById("popAdds");
@@ -871,7 +871,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 dir = (dist > 0.0 ? 1 : -1);
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e.bump(dir * strength / 30.0 * 2.0, 0.0, null);
-                if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd._hasSetF(1654652928, e.cd.baseFps, false)) {
+                if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd.hasSetF("laserDamage", e.cd.baseFps, false)) {
                     var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("laserVise");
                     var a: tool.atk.AttackData;
@@ -888,11 +888,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.lastGroundedHand != null) {
             this.weakenedTime += super.get_tmod() / 60.0;
         }
-        if (this.cd.fastCheck.exists(1602224128)) {
+        if (this.cd.has("screaming")) {
             if (!this.cd._hasSetF(-1625292800, 0.05 * this.cd.baseFps, false)) {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
-            var rate: Float = this.cd._getRatio(1602224128);
+            var rate: Float = this.cd._getRatio(this.cd.key("screaming"));
             var openHei: Int = 24;
             if (rate < 0.25) {
                 this.jawsOffsetY = rate / 0.25 * openHei;
@@ -908,7 +908,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         } else {
-            if (this.lastSay != null && this.lastSay.cd.fastCheck.exists(817889280)) {
+            if (this.lastSay != null && this.lastSay.cd.has("speech")) {
                 var sayTime: Float;
                 sayTime = this.lastSay.ftime / 60.0;
                 var openRate: Float;
@@ -1045,7 +1045,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         this.jaws.set(null, "rightMouthSide", destroyedLevel);
                 }
             } else {
-                if (this.cd.fastCheck.exists(1077936128)) {
+                if (this.cd.has("laserVise")) {
                     this.jaws.set_visible(false);
                                         this.spr.set(null, "headMiddle", destroyedLevel);
                 } else {
@@ -1118,7 +1118,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             var toY: Int = this.combatZoneCYMax * 24;
-            if (!this.cd._hasSetF(1656750080, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("laserWarn", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.chargeGiantEye(r, this.leftEyePoint.x, this.leftEyePoint.y, 15229200);
                 this._level.fx.chargeGiantEye(r, this.rightEyePoint.x, this.rightEyePoint.y, 15229200);
                 this._level.fx.warnGiantLaserBeam(r, this.leftEyePoint.x, this.leftEyePoint.y, this.leftEyeTargetX, toY, 15229200);
@@ -1216,7 +1216,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.curHeadOffsetX = this.curHeadOffsetX + (this.headOffsetTargetX - this.curHeadOffsetX) * 0.2;
         this.curHeadOffsetY = this.curHeadOffsetY + (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(1077936128)) {
+        if (this.cd.has("laserVise")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("laserVise");
             var dt: Float = 0.03333333333333333;
             var leftEyeTargetX2: Float = this.leftEyeTargetX;
@@ -1239,7 +1239,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.onScream();
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
+        cd2.setF("screaming", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_shout, null, null, null);
         if (!this._level.game.hasCinematic()) {
             var viewport: Viewport = this._level.viewport;
@@ -1250,7 +1250,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 viewport.set_zoom(cast(obj, Float));
             }, null, 1.1, null, 1500.0).update(viewport.updateSizes);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1837105152, 0.5 * this.cd.baseFps, false);
+            cd3.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
     }
 

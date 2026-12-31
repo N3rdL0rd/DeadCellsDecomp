@@ -428,7 +428,7 @@ class Pokecharge extends Power {
             play.play("castA", 1, true);
             play.loop(null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(134217728, cast(ct, Float) * this.cd.baseFps, false);
+            cd2.setF("charging", cast(ct, Float) * this.cd.baseFps, false);
             var itemData3: Rows.ItemRow2;
             if (this.item == null) {
                 itemData3 = null;
@@ -461,7 +461,7 @@ class Pokecharge extends Power {
                 }
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
                         owner2.lockControlsS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.06);
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_extractor, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
         }
@@ -579,7 +579,7 @@ class Pokecharge extends Power {
         }
         this.owner.lookAt(this.target);
         var flag2: Bool;
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             var anim: AnimManager = this.owner.spr.get_anim();
             flag2 = !(!anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "castA");
         } else {
@@ -589,14 +589,14 @@ class Pokecharge extends Power {
             this.owner.spr.get_anim().play("castA", null, null).loop(null);
         }
         var flag3: Bool;
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.12 * this.cd.baseFps;
             var flag4: Bool;
-            if (cd2.fastCheck.exists(423624704)) {
+            if (cd2.has("fx")) {
                 flag4 = true;
             } else {
-                cd2._setF(423624704, value, false);
+                cd2.setF("fx", value, false);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -637,7 +637,7 @@ class Pokecharge extends Power {
                 target5 = this.target;
                 var target6: en.Mob;
                 target6 = this.target;
-                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0), (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0) - this.target.hei * 0.5, 48.0, 1.0 - this.cd._getRatio(241172480), 9684253, 14784512);
+                this.owner._level.fx.pokeCharge((target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0), (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0) - this.target.hei * 0.5, 48.0, 1.0 - this.cd._getRatio(this.cd.key("duration")), 9684253, 14784512);
             }
         }
     }

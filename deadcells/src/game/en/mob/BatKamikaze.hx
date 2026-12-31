@@ -786,7 +786,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function dropLoot(): Void {
-        if (!this.cd.fastCheck.exists(668991488)) {
+        if (!this.cd.has("suicided")) {
             super.dropLoot();
         }
     }
@@ -811,7 +811,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        if (!this.cd._hasSetF(1734344704, (0.1 * this.cd.baseFps : Float), false)) {
+        if (!this.cd.hasSetF("batBlink", (0.1 * this.cd.baseFps : Float), false)) {
             this.colorBlink(16711680, cast 1, 0.1);
         }
     };
@@ -830,7 +830,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     var e: en.gr.EnemyFloatingGrenade;
                     e = new en.gr.EnemyFloatingGrenade(this);
                     e.init();
-                    e.cd._setF(369098752, (inf2.charge + 0.3 * i / (cast(n, Int) - 1) : Float) * e.cd.baseFps, false);
+                    e.cd.setF("gTimer", (inf2.charge + 0.3 * i / (cast(n, Int) - 1) : Float) * e.cd.baseFps, false);
                     e.throwFree(Math.cos(a) * cast(s, Float), Math.sin(a) * cast(s, Float));
                     e.frict = 0.9;
                     e.onTrigger = () -> en.mob.BatKamikazeTemplate.explode(e, inf2);
@@ -843,7 +843,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.dynOnExecute = (inf) -> {
-        this.cd._setF(1730150400, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
+        this.cd.setF("turbo", cast(inf2.props.duration, Float) * this.cd.baseFps, false);
         return;
     };
     }
@@ -857,7 +857,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function behaviourAi(): Void {
-        var value: Float = (this.cd.fastCheck.exists(1730150400) ? 1.5 : 0.5);
+        var value: Float = (this.cd.has("turbo") ? 1.5 : 0.5);
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         super.get_mvFly().speed = value * moveSpeedMul;
         super.behaviourAi();
@@ -866,7 +866,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.awake) {
-            if (this.cd.fastCheck.exists(1730150400)) {
+            if (this.cd.has("turbo")) {
                 this._level.fx.tailLine(this, 14867741, 1.0, 2.0, null);
             } else {
                 this._level.fx.tailLine(this, 2676591, 0.6, 1.0, null);

@@ -75,17 +75,17 @@ class FakeHeroDeath extends GameCinematic {
         var heroCd2: tool.Cooldown = this.hero.cd;
         heroCd2._setF(-1807745024, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd3: tool.Cooldown = this.hero.cd;
-        heroCd3._setF(815792128, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd3.setF("ignoreFatalFalls", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd4: tool.Cooldown = this.hero.cd;
-        heroCd4._setF(335544320, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd4.setF("inWallTolerance", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd5: tool.Cooldown = this.hero.cd;
-        heroCd5._setF(264241152, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd5.setF("fatalFalling", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd6: tool.Cooldown = this.hero.cd;
-        heroCd6._setF(736100352, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd6.setF("climbLock", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd7: tool.Cooldown = this.hero.cd;
-        heroCd7._setF(1258291199, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd7.setF("wallGrabLock" + 2097151, 99999.0 * this.hero.cd.baseFps, false);
         var heroCd8: tool.Cooldown = this.hero.cd;
-        heroCd8._setF(1256194049, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd8.setF("wallGrabLock" + 1, 99999.0 * this.hero.cd.baseFps, false);
         this.hero.setAffectS(13, 99999.0);
         if (this.queen != null && this.queen.spr != null) {
             var corpse2: en.HeroDeadCorpse = this.corpse;
@@ -221,7 +221,7 @@ class FakeHeroDeath extends GameCinematic {
             } else {
                 flag = false;
             }
-            if (!flag || this.corpse.cd.fastCheck.exists(264241152)) {
+            if (!flag || this.corpse.cd.has("fatalFalling")) {
                 this.cm.__add(function(): Void {
         this.lostBody = true;
     }, 0, null);
@@ -371,7 +371,7 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(805306368, 2.0 * this.hero.cd.baseFps, false);
+        heroCd.setF("hDrip", 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 400, null);
@@ -440,27 +440,27 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(815792128);
+        heroCd.unset("ignoreFatalFalls");
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(335544320);
+        heroCd.unset("inWallTolerance");
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(264241152);
+        heroCd.unset("fatalFalling");
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(736100352);
+        heroCd.unset("climbLock");
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(1258291199);
+        heroCd.unset("wallGrabLock" + 2097151);
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(1256194049);
+        heroCd.unset("wallGrabLock" + 1);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.removeAllAffects(13);
@@ -692,7 +692,7 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function homunculusExit(): Void {
-        if (this.corpse.destroyed || this.corpse.cd.fastCheck.exists(264241152) || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
+        if (this.corpse.destroyed || this.corpse.cd.has("fatalFalling") || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);

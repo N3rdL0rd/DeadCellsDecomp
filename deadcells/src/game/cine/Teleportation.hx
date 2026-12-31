@@ -24,7 +24,7 @@ class Teleportation extends GameCinematic {
         hero.disableRepellingForS(ds + 1.2, true);
         hero.lockControlsS(2.5);
         var heroCd: tool.Cooldown = hero.cd;
-        heroCd._setF(1323302912, (ds + 1.2) * hero.cd.baseFps, false);
+        heroCd.setF("teleporting", (ds + 1.2) * hero.cd.baseFps, false);
         hero.cancelVelocities();
         hero.dx = ((from.cx + from.xr) * 24.0 - (hero.cx + hero.xr) * 24.0) * 0.03;
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
@@ -40,14 +40,14 @@ class Teleportation extends GameCinematic {
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
         var cd3: Cooldown = this.cd;
-        cd3._setF(792723456, df, true, () -> {
+        cd3.setF("preMove", df, true, () -> {
             hero.visible = false;
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             var tw2: Tweenie = curLevelViewport.tw;
             tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport.set_zoom(cast(chromaticAberration, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
-            this.cd._setF(796917760, 0.2 * this.cd.baseFps, true, this.move);
+            this.cd.setF("move", 0.2 * this.cd.baseFps, true, this.move);
         });
     }
 
@@ -70,7 +70,7 @@ class Teleportation extends GameCinematic {
                     cd2.fastCheck.remove(getCdObject.k);
                 }
             } else {
-                cd2.fastCheck.set(805306368, true);
+                cd2.fastCheck.set(libs.Cooldown.getKey("end"), true);
                 if (getCdObject != null) {
                     getCdObject.frames = frames;
                 } else {
@@ -119,7 +119,7 @@ class Teleportation extends GameCinematic {
                     cd2.fastCheck.remove(getCdObject2.k);
                 }
             } else {
-                cd2.fastCheck.set(268435456, true);
+                cd2.fastCheck.set(libs.Cooldown.getKey("destroy"), true);
                 if (getCdObject2 != null) {
                     getCdObject2.frames = frames;
                 } else {

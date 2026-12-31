@@ -26,11 +26,11 @@ class PlagueDoctor extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.cd.fastCheck.exists(878706688)) {
+        if (this.cd.has("chatted")) {
             this.playCuring();
             return;
         }
-        if (this.cd.fastCheck.exists(882900992)) {
+        if (this.cd.has("cured")) {
             var text: String = Lang.t.get("Je sais que c'est bon, mais il ne faut pas en abuser...",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(text, null, null, null);
@@ -40,9 +40,9 @@ class PlagueDoctor extends en.inter.Npc {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
+                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -90,7 +90,7 @@ class PlagueDoctor extends en.inter.Npc {
             });
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(878706688, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }
 
     public function playCuring(): Void {
@@ -116,14 +116,14 @@ class PlagueDoctor extends en.inter.Npc {
             gc.destroyed = true;
         });
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(882900992, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("cured", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(884998144)) {
+        if (this.cd.has("shaking")) {
             var spr: HSprite = this.spr;
-            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(884998144);
+            var value: Float = spr.x + (1.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("shaking"));
             spr.x = value;
         }
     }

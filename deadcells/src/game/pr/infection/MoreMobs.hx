@@ -27,7 +27,7 @@ class MoreMobs extends pr.InfectionRule {
 
     public override function onActivate(): Void {
         var cd: Cooldown = this.cd;
-        cd._setF(734003200, this.generateCDforMoreMobsRule() * cd.baseFps, true, null);
+        cd.setF("spawnMob", this.generateCDforMoreMobsRule() * cd.baseFps, true, null);
 }
 
     public override function onDeactivate(): Void {
@@ -46,7 +46,7 @@ class MoreMobs extends pr.InfectionRule {
         } else {
             flag = true;
         }
-        if (flag || super.get_game().curLevel.map.infos.group == 1 || super.get_game().hasCinematic() || super.get_game().paused || this.cd.fastCheck.exists(734003200)) {
+        if (flag || super.get_game().curLevel.map.infos.group == 1 || super.get_game().hasCinematic() || super.get_game().paused || this.cd.has("spawnMob")) {
             return;
         }
         var hero: en.Hero = super.get_game().hero;
@@ -56,7 +56,7 @@ class MoreMobs extends pr.InfectionRule {
                 this.spawnMobAtPos(mobSpawningPoint);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setF(734003200, this.generateCDforMoreMobsRule() * cd2.baseFps, true, null);
+                cd2.setF("spawnMob", this.generateCDforMoreMobsRule() * cd2.baseFps, true, null);
             }
         }
     }
@@ -217,11 +217,11 @@ class MoreMobs extends pr.InfectionRule {
             var lifeTier: Int = super.get_game().curLevel.map.mobLifeTier;
             var mob: en.Mob = en.Mob.create(mobKind, super.get_game().curLevel, pos.cx, pos.cy, dmgTier, lifeTier);
             var mobCd: tool.Cooldown = mob.cd;
-            mobCd._setF(505413632, 1.5 * mob.cd.baseFps, false);
+            mobCd.setF("risingFx", 1.5 * mob.cd.baseFps, false);
             var mobCd2: tool.Cooldown = mob.cd;
-            mobCd2._setF(262144000, mob.cd.baseFps, false);
+            mobCd2.setF("rising", mob.cd.baseFps, false);
             var mobCd3: tool.Cooldown = mob.cd;
-            mobCd3._setF(322961408, 99999.0 * mob.cd.baseFps, false);
+            mobCd3.setF("malaiseSpawnedMob", 99999.0 * mob.cd.baseFps, false);
             var game: pr.Game = super.get_game();
             mob.setAttackTarget(game.hero);
             mob._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tp, null, null, null);
@@ -239,10 +239,10 @@ class MoreMobs extends pr.InfectionRule {
                         var mobCd5: tool.Cooldown;
                         mobCd5 = mob.cd;
                         var get5: tool.Cooldown.ToolCdInst;
-                        get5 = mob.cd.fastCheck.get(226492416);
+                        get5 = mob.cd.fastCheck.get(mob.cd.key("keepSaying"));
                         var frames: Float = (get5 == null ? 0.0 : get5.frames);
                         var value: Float;
-                        mobCd4._setF(226492416, frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
+                        mobCd4.setF("keepSaying", frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
                         mob.lastSay.hideBg();
                         mob.lastSay.tf.set_textColor(16777215);
                     }

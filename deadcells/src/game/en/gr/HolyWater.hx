@@ -29,7 +29,7 @@ class HolyRain extends Entity {
         var itemInf: Rows.ItemRow2 = (cast item.getItemData());
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(52428800, cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
+        cd2.setF("destroy", cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
         super.disableAllPhysics();
         var value: Null<Float> = 0.5;
         var value2: Null<Float> = cast 3;
@@ -209,9 +209,9 @@ class HolyWater extends en.gr.GrenadeSkill {
         this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
-            this.cd._setF(364904448, 0.05 * this.cd.baseFps, false);
+            this.cd.setF("tailLock", 0.05 * this.cd.baseFps, false);
         }
-        if (!this.cd.fastCheck.exists(364904448)) {
+        if (!this.cd.has("tailLock")) {
             this._level.fx.tailLine(this, 16593201, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);
         }
     }
@@ -219,9 +219,9 @@ class HolyWater extends en.gr.GrenadeSkill {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         var rtCaptured:en.Grenade = this;
         super.onCooldownEnd(k, subIndex);
-        if (k == "prepare" && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
+        if (k == "prepare" && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
                 var inf2: Rows.AffixRow;

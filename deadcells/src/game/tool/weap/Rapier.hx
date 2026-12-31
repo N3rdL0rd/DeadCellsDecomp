@@ -42,7 +42,7 @@ class Rapier extends tool.Cooldown.Weapon {
             }
         }
         this.canCrit = false;
-        if (this.owner.cd.fastCheck.exists(1539309568)) {
+        if (this.owner.cd.has("rapierRollCrit")) {
             this.canCrit = true;
         }
         var anyHit: Bool = false;
@@ -66,7 +66,7 @@ class Rapier extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        if (this.owner.cd.fastCheck.exists(1275068416) || this.owner.cd.fastCheck.exists(1539309568)) {
+        if (this.owner.cd.has("rapierParryCrit") || this.owner.cd.has("rapierRollCrit")) {
             this.canCrit = true;
         }
         super.hitFromWeapon(e, _cycle);
@@ -78,7 +78,7 @@ class Rapier extends tool.Cooldown.Weapon {
     public function onOwnerAttackResultDealt(a: tool.atk.AttackData, target: Entity): Void {
         if (a.isSuccess() && a.hasTag(13)) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1275068416, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("rapierParryCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
         }
     }
@@ -87,7 +87,7 @@ class Rapier extends tool.Cooldown.Weapon {
         super.fixedUpdate();
         if (this.owner.affects[3].length > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1539309568, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
+            ownerCd.setF("rapierRollCrit", cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
             super.setCritFeedback(this.itemInf.props.duration);
         }
     }

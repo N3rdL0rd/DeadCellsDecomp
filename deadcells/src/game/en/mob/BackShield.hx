@@ -35,7 +35,7 @@ class BackShield extends en.Mob {
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("defend", 4, null, function(): Bool {
-            if (this.cd.fastCheck.exists(2134900736)) {
+            if (this.cd.has("keepDir")) {
                 return !this.hasSkillCharging();
             }
             return false;
@@ -169,7 +169,7 @@ class BackShield extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                return this.cd.fastCheck.exists(65011712);
+                return this.cd.has("land");
             }
             return false;
         });
@@ -313,7 +313,7 @@ class BackShield extends en.Mob {
     }
 
     public override function setDirDelayed(d: Int): Bool {
-        if (this.cd.fastCheck.exists(2134900736) && d != this.dir) {
+        if (this.cd.has("keepDir") && d != this.dir) {
             return false;
         }
         return super.setDirDelayed(d);
@@ -322,7 +322,7 @@ class BackShield extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 16777215, null);
             }
             this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
@@ -344,7 +344,7 @@ class BackShield extends en.Mob {
                 }
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(2134900736, this.cd.baseFps, false);
+                cd3.setF("keepDir", this.cd.baseFps, false);
                 super.lockAiS(0.3);
             }
         }
@@ -363,7 +363,7 @@ class BackShield extends en.Mob {
         e.cancelVelocities();
         e.bump(-e.dir * 0.3, 0.0, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
+        cd2.setF("recentContact", 0.5 * this.cd.baseFps, false);
     }
 
     public override function behaviourAi(): Void {
@@ -425,7 +425,7 @@ class BackShield extends en.Mob {
                         }
                         var d: Int;
                         d = Std.int(value2);
-                        if (d < minDist && !this.cd._hasSetF(2136997888, 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
+                        if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             var mvWalk: tool.mv.MobWalk;
                             mvWalk = super.get_mvWalk();
                             var aTarget2: Entity;

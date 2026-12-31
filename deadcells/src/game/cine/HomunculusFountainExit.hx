@@ -58,7 +58,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 800, null);
@@ -152,7 +152,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
@@ -194,7 +194,7 @@ class HomunculusFountainExit extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);
@@ -211,7 +211,7 @@ class HomunculusFountainExit extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         super.showGameTime();
-        if (pr.Game.ME.cd.fastCheck.exists(583008256)) {
+        if (pr.Game.ME.cd.has("creditsAlreadySeen")) {
             this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
         pr.Game.ME.user.endMainGame();
         Main.ME.writeSave();

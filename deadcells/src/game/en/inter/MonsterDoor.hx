@@ -413,10 +413,10 @@ class MonsterDoor extends en.inter.ZDoor {
     public function shake(pow: Float, t: Float, push: Bool): Void {
         this.shakePow = pow;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, t * this.cd.baseFps, false);
+        cd2.setF("shake", t * this.cd.baseFps, false);
         if (push) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(920649728, t * this.cd.baseFps, false);
+            cd3.setF("pushed", t * this.cd.baseFps, false);
         }
     }
 
@@ -502,9 +502,9 @@ class MonsterDoor extends en.inter.ZDoor {
         var shadow2: HSprite = this.shadow;
         shadow2.x = this.circle.x + 3.0;
         shadow2.y = this.circle.y;
-        if (this.cd.fastCheck.exists(413138944)) {
-            var r: Float = this.cd._getRatio(413138944) * this.shakePow;
-            if (this.cd.fastCheck.exists(920649728)) {
+        if (this.cd.has("shake")) {
+            var r: Float = this.cd._getRatio(this.cd.key("shake")) * this.shakePow;
+            if (this.cd.has("pushed")) {
                 var doorBack2: HSprite;
                 doorBack2 = this.doorBack;
                 var scaleX: Float;

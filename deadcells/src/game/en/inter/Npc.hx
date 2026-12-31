@@ -101,12 +101,12 @@ class Npc extends en.Interactive {
 
     public function stopTalking(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(228589568);
+        cd2.unset("talking");
     }
 
     public function talkFor(s: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(228589568, s * this.cd.baseFps, false);
+        cd2.setF("talking", s * this.cd.baseFps, false);
     }
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
@@ -565,7 +565,7 @@ class Npc extends en.Interactive {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -1000,7 +1000,7 @@ class Npc extends en.Interactive {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd._hasSetF(520093696, 99999.0 * this.cd.baseFps, false)) {
+        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
             this.onGreet(this._level.game.hero);
         }
         this.checkCanGreet();

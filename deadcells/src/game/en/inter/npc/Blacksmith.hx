@@ -47,13 +47,13 @@ class Blacksmith extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.cd.fastCheck.exists(1019215872)) {
+        if (this.cd.has("talked")) {
             this.openUI();
             return;
         }
         if (this.progress == 0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1019215872, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("talked", 99999.0 * this.cd.baseFps, false);
             new MeetBlacksmith(this);
         } else {
             this.openUI();
@@ -323,7 +323,7 @@ class Blacksmith extends en.inter.Npc {
         var flag36: Bool;
         var n127: Int;
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(1019215872) && this.progress == 0) {
+        if (!this.cd.has("talked") && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
             var tr0_var9: level.LevelMap;
             var tr0_var129: level.LevelMap;

@@ -148,7 +148,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var arg0Cx2: Int;
         var arg0Cy: Int;
         var collision: Int;
-        if (this.cd.fastCheck.exists(65011712)) {
+        if (this.cd.has("land")) {
             if (this._level != null) {
                 if (this._level == null) {
                     loader = null;
@@ -251,7 +251,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.interruptSkills();
         super.cancelVelocities();
-        this.cd._unsetK(1828716544);
+        this.cd.unset("blazeArmor");
         super.setAffectS(5, 99999.0);
         if (this.isLast()) {
             Boot.ME.slowMo(1.5, 0.3, true, false);
@@ -293,7 +293,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             });
         } else {
             this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame();
-            this.cd._setF(1830813696, this.spr.get_anim().getDurationF(), false);
+            this.cd.setF("delayedKill", this.spr.get_anim().getDurationF(), false);
             var behemoths: Array<en.mob.boss.Behemoth> = ([] : Array<en.mob.boss.Behemoth>);
             for (item in (cast this._level.entitiesByClass.get(13045) : Array<en.mob.boss.Behemoth>)) {
                 if (item != this) {
@@ -341,7 +341,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
-        heroCd._setF(1809842176, this._level.game.hero.cd.baseFps, false);
+        heroCd.setF("ViewportTrack", this._level.game.hero.cd.baseFps, false);
         if (this._level.game.isScoring()) {
             this._level.game.scoring.endScoring();
         } else {
@@ -427,7 +427,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.blazeArea.setRelativePos(this, 0.0, 0.0);
             atk.canUse = function(): Bool {
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.bossRushClone != null && this.bossRushModifiers.bossRushClone.cd != null) {
-            return !this.bossRushModifiers.bossRushClone.cd.fastCheck.exists(1832910848);
+            return !this.bossRushModifiers.bossRushClone.cd.has("onBlazeArmor");
         }
         return true;
     };
@@ -436,7 +436,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.ToolCdInst;
         atk.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1832910848, (cast(inf.props.duration, Float) + inf.charge) * this.cd.baseFps, false);
+        cd2.setF("onBlazeArmor", (cast(inf.props.duration, Float) + inf.charge) * this.cd.baseFps, false);
         return;
     };
             atk.dynOnAttackAnim = function(): Void {
@@ -450,10 +450,10 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.playReleaseSfx(null, null);
             this._level.fx.radiusCase((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16711680, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1828716544, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            cd2.setF("blazeArmor", cast(inf.props.duration, Float) * this.cd.baseFps, false);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_auraloop, this, 0.5, null, null).holdWhile(function(): Bool {
             if (!this.destroyed) {
-                return this.cd.fastCheck.exists(1828716544);
+                return this.cd.has("blazeArmor");
             }
             return false;
         }, true, (null:hxd.snd.Channel->Void));
@@ -555,7 +555,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var behemoth4: en.mob.boss.Behemoth;
         var cy7: Int;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1459617792, this.cd.baseFps, false);
+        cd2.setF("shockwave", this.cd.baseFps, false);
         atk2.playReleaseSfx(null, null);
         shockDir = this.dir;
         this._level.fx.playEnmAnim("exportFxBehe/fxBeheAtkB", (this.cx + this.xr) * 24.0 + shockDir * 45, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 7.0, shockDir, 1.5, atk2.getCastSpeed(), null);
@@ -627,8 +627,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.getSameSkillLockDuration = (chargeF, cooldownF) -> chargeF + cooldownF + 60.0 * cast(inf2.props.duration2, Float);
         atk2.canUse = function(): Bool {
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.bossRushClone != null && this.bossRushModifiers.bossRushClone.cd != null) {
-            if (!this.bossRushModifiers.bossRushClone.cd.fastCheck.exists(1226833920)) {
-                return !this.bossRushModifiers.bossRushClone.cd.fastCheck.exists(1459617792);
+            if (!this.bossRushModifiers.bossRushClone.cd.has("jumping")) {
+                return !this.bossRushModifiers.bossRushClone.cd.has("shockwave");
             }
             return false;
         }
@@ -660,14 +660,14 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         fx.animXr = 0.5;
         fx.animYr = 0.7;
         this.get_mvWalk().hJump(this.dir * (cast(inf3.props.distance, Float) + 3.0), 1.2, 2.5, false);
-        this.cd._setF(1226833920, 0.2 * this.cd.baseFps, false);
+        this.cd.setF("jumping", 0.2 * this.cd.baseFps, false);
         this.isJumping = true;
         return;
     };
         atk3.canUse = function(): Bool {
         if (this.bossRushModifiers.enabled && this.bossRushModifiers.bossRushClone != null && this.bossRushModifiers.bossRushClone.cd != null) {
-            if (!this.cd.fastCheck.exists(1832910848) && !this.bossRushModifiers.bossRushClone.cd.fastCheck.exists(1226833920)) {
-                return !this.bossRushModifiers.bossRushClone.cd.fastCheck.exists(1459617792);
+            if (!this.cd.has("onBlazeArmor") && !this.bossRushModifiers.bossRushClone.cd.has("jumping")) {
+                return !this.bossRushModifiers.bossRushClone.cd.has("shockwave");
             }
             return false;
         }
@@ -691,7 +691,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("behemothShout", null, null);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_behemoth_shout, null, null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1837105152, 0.5 * this.cd.baseFps, false);
+            cd2.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
     }
 
@@ -932,7 +932,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.fixedUpdate();
         if (super.isReady()) {
             var flag: Bool;
-            if (!this.cd.fastCheck.exists(1226833920) && this.isJumping) {
+            if (!this.cd.has("jumping") && this.isJumping) {
                 if (this._level != null) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     if (levelMap != null) {
@@ -964,7 +964,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (flag) {
                 this.isJumping = false;
             }
-            if (this.cd.fastCheck.exists(1828716544)) {
+            if (this.cd.has("blazeArmor")) {
                 var e: tool.Team.TeamIterator;
                 if (this._team == null) {
                     e = null;
@@ -1203,7 +1203,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         flag2 = false;
                     }
                     if (flag2) {
-                        if (!this.cd._hasSetF(1839202304, 0.1 * this.cd.baseFps, false)) {
+                        if (!this.cd.hasSetF("dotBlazeArmor", 0.1 * this.cd.baseFps, false)) {
                             var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 2, null);
                             a.addTag(7);
@@ -1221,7 +1221,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isJumping) {
             this._level.fx.tailLine(this, 16711680, 1.0, 3.0, null);
         }
-        if (this.cd.fastCheck.exists(1828716544) && !this.cd._hasSetF(1841299456, 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("blazeArmor") && !this.cd.hasSetF("fxBlaze", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.behemothBlazeArmor(this, this.blazeArea.widPx / 24.0 * 24.0 * 0.5, 16711680);
         }
     }

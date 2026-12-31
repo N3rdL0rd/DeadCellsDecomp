@@ -139,10 +139,10 @@ class QueenRapier extends tool.Cooldown.Weapon {
         if (target != null && target.life > 0 && !target.destroyed) {
             var targetCd: tool.Cooldown = target.cd;
             var value: Float = 0.1 * target.cd.baseFps;
-            if (targetCd.fastCheck.exists(1390411776)) {
+            if (targetCd.has("queenRapierStrike")) {
                 flag = true;
             } else {
-                targetCd._setF(1390411776, value, false);
+                targetCd.setF("queenRapierStrike", value, false);
                 flag = false;
             }
         } else {

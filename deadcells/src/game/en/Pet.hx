@@ -113,7 +113,7 @@ class Pet extends Entity {
 
     public function depop(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(236978176, 1.0, false);
+        cd2.setF("isBeingDestroyed", 1.0, false);
         this.destroy();
         for (i in (cast this.parent : en.Hero).inventory.items) {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
@@ -159,18 +159,18 @@ class Pet extends Entity {
     public function lockAiS(sec: Float): Void {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(486539264, sec * this.cd.baseFps, false);
+            cd2.setF("aiLocked", sec * this.cd.baseFps, false);
         }
     }
 
     public function aiLocked(): Bool {
-        return this.cd.fastCheck.exists(486539264);
+        return this.cd.has("aiLocked");
     }
 
     public function unlockAi(): Void {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(486539264);
+            cd2.unset("aiLocked");
         }
     }
 
@@ -231,7 +231,7 @@ class Pet extends Entity {
                     buffedInfCache = item7;
                 }
             }
-            cd3._setF(230686720, cast(buffedInfCache.props.duration, Float) * cd2.baseFps, false);
+            cd3.setF("buffed", cast(buffedInfCache.props.duration, Float) * cd2.baseFps, false);
             this.onBuff(buffItem);
         }
     }
@@ -239,7 +239,7 @@ class Pet extends Entity {
     public function debuff(buffItem: tool.InventItem): Void {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(230686720);
+            cd2.unset("buffed");
             this.onDebuff(buffItem);
         }
     }
@@ -422,7 +422,7 @@ class Pet extends Entity {
             this.onTargetLost();
         }
         if (!this.aiLocked()) {
-            if (this.target == null && !this.cd._hasSetF(488636416, 0.1 * this.cd.baseFps, false)) {
+            if (this.target == null && !this.cd.hasSetF("targetChk", 0.1 * this.cd.baseFps, false)) {
                 this.initTarget();
             }
         }
@@ -441,11 +441,11 @@ class Pet extends Entity {
     }
 
     public override function destroy(): Void {
-        if (!this.cd.fastCheck.exists(236978176)) {
+        if (!this.cd.has("isBeingDestroyed")) {
             tool.log.LogUtils.logWarning("Pet is being destroyed in an unusual way", cast { fileName: "src/en/Pet.hx", lineNumber: 299, className: "en.Pet", methodName: "destroy" });
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(236978176);
+        cd2.unset("isBeingDestroyed");
         super.destroy();
     }
 

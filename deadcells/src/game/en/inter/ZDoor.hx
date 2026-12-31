@@ -800,7 +800,7 @@ class ZDoor extends en.Interactive {
             flag = false;
         }
         if (flag) {
-            return !by.cd.fastCheck.exists(1128267776);
+            return !by.cd.has("noZDoor");
         }
         return false;
     }

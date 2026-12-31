@@ -32,9 +32,9 @@ class RootBomb extends en.gr.GrenadeSkill {
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(364904448, 0.05 * this.cd.baseFps, false);
+            cd2.setF("tailLock", 0.05 * this.cd.baseFps, false);
         }
-        if (!this.cd.fastCheck.exists(364904448)) {
+        if (!this.cd.has("tailLock")) {
             this._level.fx.tailLine(this, 11665199, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);
         }
     }

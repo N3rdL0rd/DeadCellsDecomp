@@ -81,9 +81,9 @@ class NecromantForceField extends en.Interactive {
         super.disableAllPhysics();
         this.applyCollisions();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1895825408, lifeDuration * this.cd.baseFps, false);
+        cd2.setF("autoDestroy", lifeDuration * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(1897922560, invulnerabilityDuration * this.cd.baseFps, false);
+        cd3.setF("invulnerability", invulnerabilityDuration * this.cd.baseFps, false);
         super.initLife(99999.0, null);
         super.setAffectS(25, 99999.0);
         super.setAffectS(26, 99999.0);
@@ -120,7 +120,7 @@ class NecromantForceField extends en.Interactive {
             var b2: Float = b + ((c & 255 : UInt) - b) * ratio;
             p.b = Std.int((b2 > 0.0 ? b2 + 0.5 : (b2 < 0.0 ? b2 - 0.5 : 0.0))) / 255.0;
         }
-        if (a.isSuccess() && !this.cd.fastCheck.exists(1897922560)) {
+        if (a.isSuccess() && !this.cd.has("invulnerability")) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;
@@ -368,11 +368,11 @@ class NecromantForceField extends en.Interactive {
         } else {
             flag3 = true;
         }
-        if (flag3 || !this.cd.fastCheck.exists(1895825408)) {
+        if (flag3 || !this.cd.has("autoDestroy")) {
             this.open();
             this.destroy();
         }
-        if (this.closed && !this.cd._hasSetF(1006632960, 0.04 * this.cd.baseFps, false)) {
+        if (this.closed && !this.cd.hasSetF("colFx", 0.04 * this.cd.baseFps, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

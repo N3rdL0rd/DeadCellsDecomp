@@ -817,7 +817,7 @@ class WallEgg extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.mobData != null) {
-            var spd: Float = (this.cd.fastCheck.exists(870318080) ? 3.0 : 0.5);
+            var spd: Float = (this.cd.has("delayedHatch") ? 3.0 : 0.5);
             var spr2: HSprite = this.spr;
             var scaleX: Float = spr2.scaleX + 0.05 * Math.cos(this.__uid + pr.Game.ME.ftime * 0.17 * spd);
             spr2.scaleX = scaleX;
@@ -832,11 +832,11 @@ class WallEgg extends en.Interactive {
             core23.scaleY = scaleY2;
             var spr4: HSprite = this.spr;
             var x2: Float = spr4.x;
-            var value: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
+            var value: Float = (this.cd.has("delayedHatch") && this.cd._getRatio(this.cd.key("delayedHatch")) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr4.x = x2 + value;
             var spr5: HSprite = this.spr;
             var y2: Float = spr5.y;
-            var value2: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
+            var value2: Float = (this.cd.has("delayedHatch") && this.cd._getRatio(this.cd.key("delayedHatch")) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr5.y = y2 + value2;
         }
         var spr6: HSprite = this.spr;
@@ -883,11 +883,11 @@ class WallEgg extends en.Interactive {
             i++;
         }
         var rate1: tool.Cooldown = this.cd;
-        if (this.mobData == null && !this.cd._hasSetF(872415232, (0.3 + Math.random() * 2.7) * rate1.baseFps, false)) {
+        if (this.mobData == null && !this.cd.hasSetF("gibDrop", (0.3 + Math.random() * 2.7) * rate1.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
         var rate2: tool.Cooldown = this.cd;
-        if (this.mobData != null && !this.cd._hasSetF(872415232, (2.0 + Math.random() * 3.0) * rate2.baseFps, false)) {
+        if (this.mobData != null && !this.cd.hasSetF("gibDrop", (2.0 + Math.random() * 3.0) * rate2.baseFps, false)) {
             this._level.fx.gibDrop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
     }
@@ -899,7 +899,7 @@ class WallEgg extends en.Interactive {
         for (e in (cast this._level.entitiesByClass.get(35915) : Array<en.inter.WallEgg>)) {
             var value: Float;
             var flag: Bool;
-            if (e != this && e.mobData == null && !e.cd.fastCheck.exists(870318080)) {
+            if (e != this && e.mobData == null && !e.cd.has("delayedHatch")) {
                 var value2: Float = (e == null ? 99999.0 : Math.sqrt((e == null ? 99999.0 : {
                     var ratio: Float = 0.020833333333333332;
                     var value3: Float = (this.cx + this.xr) - (e.cx + e.xr);
@@ -1295,7 +1295,7 @@ class WallEgg extends en.Interactive {
             }
             if (flag2) {
                 var cdRecv = e.cd; var cdFps = e.cd;
-                cdRecv._setF(870318080, en.inter.WallEgg.HATCH_DURATION * 2.0 * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps, false);
+                cdRecv.setF("delayedHatch", en.inter.WallEgg.HATCH_DURATION * 2.0 * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps, false);
             }
         }
         this.setDepth(Const.DP_ROOM_BACK);
@@ -1346,7 +1346,7 @@ class WallEgg extends en.Interactive {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.mobData != null && this.isOnScreen && !this.cd.fastCheck.exists(870318080)) {
+        if (this.mobData != null && this.isOnScreen && !this.cd.has("delayedHatch")) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value: Float;
                 if (e == null) {
@@ -1755,7 +1755,7 @@ class WallEgg extends en.Interactive {
                     value9 = en.inter.WallEgg.HATCH_DURATION * (0.6 + Math.random() * 0.9);
                     var baseFps: Float;
                     baseFps = cd2.baseFps;
-                    cd3._setF(870318080, value9 * cd2.baseFps, false);
+                    cd3.setF("delayedHatch", value9 * cd2.baseFps, false);
                     break;
                 }
             }

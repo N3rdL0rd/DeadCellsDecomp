@@ -526,10 +526,10 @@ class DeathArena extends BiomeDisp {
         var cdA: Cooldown = this.cd;
         var value7: Float = rnd(4.0, 6.0) * cdA.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(394264576)) {
+        if (cd2.has("fogFx")) {
             flag = true;
         } else {
-            cd2._setF(394264576, value7, true, null);
+            cd2.setF("fogFx", value7, true, null);
             flag = false;
         }
         if (!flag) {
@@ -546,7 +546,7 @@ class DeathArena extends BiomeDisp {
             var cd3: Cooldown = this.cd;
             var cdB: Cooldown = this.cd;
             var value8: Float = rnd(0.0, 1.5) * cdB.baseFps;
-            cd3._setF(398458880, value8, true, function(): AnimManager {
+            cd3.setF("fogFx2", value8, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var fogFxSpr2: HSprite = self.fogFx.sprites[1];
         fogFxSpr2.set_visible(true);
@@ -563,10 +563,10 @@ class DeathArena extends BiomeDisp {
         var cdC: Cooldown = this.cd;
         var value9: Float = rnd(1.0, 1.5) * cdC.baseFps;
         var flag2: Bool;
-        if (cd5.fastCheck.exists(402653184)) {
+        if (cd5.has("spectreFx")) {
             flag2 = true;
         } else {
-            cd5._setF(402653184, value9, true, null);
+            cd5.setF("spectreFx", value9, true, null);
             flag2 = false;
         }
         if (!flag2) {
@@ -583,7 +583,7 @@ class DeathArena extends BiomeDisp {
             var cd4: Cooldown = this.cd;
             var cdD: Cooldown = this.cd;
             var value10: Float = rnd(0.0, 0.5) * cdD.baseFps;
-            cd4._setF(406847488, value10, true, function(): AnimManager {
+            cd4.setF("spectreFx2", value10, true, function(): AnimManager {
         var yMin: (Void -> Void);
         var spectreFxSpr2: HSprite = self.spectreFx.sprites[1];
         spectreFxSpr2.set_visible(true);

@@ -80,7 +80,7 @@ class Morpher extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -131,7 +131,7 @@ class Morpher extends en.Mob {
         this.setLocksAround(cast 10);
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(664797184);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suicide"));
         if (get2 == null || !(frames < get2.frames) || !false) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -144,7 +144,7 @@ class Morpher extends en.Mob {
                     get2.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(664797184, frames);
-                    cd2.fastCheck.set(664797184, cdInst);
+                    cd2.fastCheck.set(cd2.key("suicide"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -278,14 +278,14 @@ class Morpher extends en.Mob {
                     if (sec <= 0.0) {
                         var eCd: tool.Cooldown;
                         eCd = e.cd;
-                        eCd._unsetK(662700032);
+                        eCd.unset("triggerLock");
                     } else {
                         var eCd2: tool.Cooldown;
                         eCd2 = e.cd;
                         var frames: Float;
                         frames = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
                         var get3: tool.Cooldown.ToolCdInst;
-                        get3 = eCd2.fastCheck.get(662700032);
+                        get3 = eCd2.fastCheck.get(eCd2.key("triggerLock"));
                         if (get3 != null && frames < get3.frames && false) {
                             continue;
                         }
@@ -301,7 +301,7 @@ class Morpher extends en.Mob {
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(662700032, frames);
-                                eCd2.fastCheck.set(662700032, cdInst);
+                                eCd2.fastCheck.set(eCd2.key("triggerLock"), cdInst);
                                 eCd2.cdList.push(cdInst);
                             }
                         }
@@ -371,14 +371,14 @@ class Morpher extends en.Mob {
         } else {
             flag2 = false;
         }
-        if (flag2 && !this.cd.fastCheck.exists(662700032)) {
+        if (flag2 && !this.cd.has("triggerLock")) {
             var ctlCD = this.cd;
             var ctlRate = this.cd;
-            ctlCD._setF(696254464, (0.5 + Math.random() * 0.5) * ctlRate.baseFps, false);
+            ctlCD.setF("delayedMorph", (0.5 + Math.random() * 0.5) * ctlRate.baseFps, false);
             this.phase = 1;
             var ctlCD = this.cd;
             var ctlRate = this.cd;
-            ctlCD._setF(662700032, (7.0 + Math.random()) * ctlRate.baseFps, false);
+            ctlCD.setF("triggerLock", (7.0 + Math.random()) * ctlRate.baseFps, false);
             super.lookAt(this._level.game.hero);
             for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
                 var flag3: Bool;
@@ -405,18 +405,18 @@ class Morpher extends en.Mob {
                 if (flag3) {
                     var ctlCD = e.cd;
                     var ctlRate = e.cd;
-                    ctlCD._setF(662700032, (9.0 + Math.random()) * ctlRate.baseFps, false);
+                    ctlCD.setF("triggerLock", (9.0 + Math.random()) * ctlRate.baseFps, false);
                 }
             }
         }
         var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag4 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
+        if (flag4 && this.cd.has("delayedMorph") && !this.cd.hasSetF("announceMorphOnce", 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();
         }
         var flag5: Bool;
-        if (this.phase == 1 && !this.cd.fastCheck.exists(696254464)) {
+        if (this.phase == 1 && !this.cd.has("delayedMorph")) {
             flag5 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             flag5 = false;
@@ -437,13 +437,13 @@ class Morpher extends en.Mob {
             if (this.shootCount > 0 && super.getOldSkill("shoot").isReady()) {
                 super.getOldSkill("shoot").prepare(null);
             }
-            if (!this.cd.fastCheck.exists(664797184)) {
+            if (!this.cd.has("suicide")) {
                 super.kill();
                 for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
                     if (e.life > 0 && !e.destroyed) {
                         var ctlCD = e.cd;
                         var ctlRate = e.cd;
-                        ctlCD._setF(662700032, (10.0 + Math.random() * 3.0) * ctlRate.baseFps, false);
+                        ctlCD.setF("triggerLock", (10.0 + Math.random() * 3.0) * ctlRate.baseFps, false);
                     }
                 }
             }

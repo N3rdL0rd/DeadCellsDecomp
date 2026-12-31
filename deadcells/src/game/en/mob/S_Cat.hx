@@ -49,8 +49,8 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function aiLocked(): Bool {
-        if (super.aiLocked() && !this.cd.fastCheck.exists(1205862400)) {
-            return !this.cd.fastCheck.exists(1203765248);
+        if (super.aiLocked() && !this.cd.has("chargingClawFury")) {
+            return !this.cd.has("clawFury");
         }
         return false;
     }
@@ -76,13 +76,13 @@ class S_Cat extends en.pet.PetMob {
             super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
-            if (this.cd.fastCheck.exists(73400320)) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
+            if (this.cd.has("teleJumping")) {
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
                 return (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps >= 0.1;
             }
             return false;
         });
-        this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.fastCheck.exists(1203765248));
+        this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.has("clawFury"));
         this.spr.get_anim().registerStateAnim("FallLocked", 3, 1.5, function(): Bool {
             var levelMap: LevelMap;
             var levelMap2: LevelMap;
@@ -171,9 +171,9 @@ class S_Cat extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -536,7 +536,7 @@ class S_Cat extends en.pet.PetMob {
             }
             (cast (this.parent) : en.Hero).onInvisibilityBreakingAction();
             this.randomClawSkillFollowUp.prepare(null);
-            this.cd._setF(1207959552, 0.5 * this.cd.baseFps, false);
+            this.cd.setF("canChainAtkB", 0.5 * this.cd.baseFps, false);
         };
         this.randomClawSkillFollowUp.dynOnAttackAnim = function(): Void { this.randomClawSkillFollowUp.playReleaseSfx(null, null); };
         this.randomClawSkillFollowUp.dynOnExecute = function(value: Float): Void {
@@ -708,7 +708,7 @@ class S_Cat extends en.pet.PetMob {
         var itemEquipped: tool.InventItem = (cast this.parent : en.Hero).inventory.getByPermanentId(this.item.permanentId);
         var parent3: en.Hero = (cast this.parent : en.Hero);
         parent3.startCooldownForItem(itemEquipped, itemEquipped.getItemData().props.cooldown);
-        this.cd._setF(1205862400, this.furySkillInf.charge * this.cd.baseFps, false);
+        this.cd.setF("chargingClawFury", this.furySkillInf.charge * this.cd.baseFps, false);
         this.spr.get_anim().play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);
         catInitPosX[0] = (this.cx + this.xr) * 24.0;
@@ -737,7 +737,7 @@ class S_Cat extends en.pet.PetMob {
     };
         this.furySkill.dynOnExecute = function(value: Float): Void {
             this.setPosPixel(catTargetPosX[0], catTargetPosY[0]);
-            this.cd._setF(1203765248, cast(this.furySkillInf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("clawFury", cast(this.furySkillInf.props.duration, Float) * this.cd.baseFps, false);
         };
     }
 
@@ -755,7 +755,7 @@ class S_Cat extends en.pet.PetMob {
 
     public function canAttach(): Bool {
         if (this.parent.collisionMode != CollisionMode.Ladder) {
-            return !this.cd.fastCheck.exists(1210056704);
+            return !this.cd.has("noAttach");
         }
         return false;
     }
@@ -801,27 +801,27 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.parent.life <= 0 || this.cd.fastCheck.exists(73400320) || this.cd.fastCheck.exists(1205862400) || this.cd.fastCheck.exists(1203765248) || this._level.game.hasCinematic()) {
+        if (this.parent.life <= 0 || this.cd.has("teleJumping") || this.cd.has("chargingClawFury") || this.cd.has("clawFury") || this._level.game.hasCinematic()) {
             return;
         }
         if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.attached) {
             if (!(this.aTarget != null && this.aTarget.get_pf() == super.get_pf())) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(1212153856);
+                cd2.unset("jumpToParent");
                 this.teleJump.prepare(null);
             } else {
-                if (!this.cd.fastCheck.exists(1212153856)) {
+                if (!this.cd.has("jumpToParent")) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._setF(1212153856, this.cd.baseFps, false);
+                    cd3.setF("jumpToParent", this.cd.baseFps, false);
                 }
             }
         } else {
             if (this.parent.get_pf() == super.get_pf()) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                cd4._unsetK(1212153856);
+                cd4.unset("jumpToParent");
             }
         }
         if (this.parent.affects[48].length <= 0) {
@@ -2207,7 +2207,7 @@ class S_Cat extends en.pet.PetMob {
                 } else {
                     flag9 = false;
                 }
-                if (flag9 && this.cd.fastCheck.exists(1207959552)) {
+                if (flag9 && this.cd.has("canChainAtkB")) {
                     var is3: Bool;
                     is3 = Std.is(e2, en.Mob);
                     if (is3) {
@@ -2421,7 +2421,7 @@ class S_Cat extends en.pet.PetMob {
         if (this.attached && !this.canAttach()) {
             this.detach();
         }
-        if (this.cd.fastCheck.exists(1203765248)) {
+        if (this.cd.has("clawFury")) {
             this.clawFuryUpdate();
         }
     }
@@ -2509,9 +2509,9 @@ class S_Cat extends en.pet.PetMob {
             } else {
                 flag = true;
             }
-            if (!flag && !target.cd.fastCheck.exists(1214251008)) {
+            if (!flag && !target.cd.has("catClawCd")) {
                 var target1Cd: tool.Cooldown = target.cd;
-                target1Cd._setF(1214251008, cast(this.furySkillInf.props.tick, Float) * target.cd.baseFps, false);
+                target1Cd.setF("catClawCd", cast(this.furySkillInf.props.tick, Float) * target.cd.baseFps, false);
                 attackData.setTag(2, Std.is(target, en.Mob));
                 var attackDataCritMul: Float = attackData.critMul;
                 var item3: tool.InventItem = this.item;
@@ -2563,10 +2563,10 @@ class S_Cat extends en.pet.PetMob {
         var prevY: Float = (this.cy + this.yr) * 24.0;
         super.postUpdate();
         if ((cast this.parent : en.Hero) != null && (cast this.parent : en.Hero).spr != null) {
-            var alpha: Float = (this.cd.fastCheck.exists(1203765248) ? 0.0 : (cast this.parent : en.Hero).spr.alpha);
+            var alpha: Float = (this.cd.has("clawFury") ? 0.0 : (cast this.parent : en.Hero).spr.alpha);
             super.set_sprAlpha(alpha);
         }
-        if (this.cd.fastCheck.exists(73400320)) {
+        if (this.cd.has("teleJumping")) {
             var diffY: Float = (this.cy + this.yr) * 24.0 - prevY;
             var diffX: Float = (this.cx + this.xr) * 24.0 - prevX;
             var angle: Float = Math.atan2(diffY, diffX);
@@ -2607,9 +2607,9 @@ class S_Cat extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(226492416);
+                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
             }
@@ -2627,9 +2627,9 @@ class S_Cat extends en.pet.PetMob {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }

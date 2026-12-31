@@ -125,10 +125,10 @@ class GiantEscape extends GameCinematic {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(566231040)) {
+        if (cd2.has("lavaFx")) {
             flag = true;
         } else {
-            cd2._setF(566231040, value, true, null);
+            cd2.setF("lavaFx", value, true, null);
             flag = false;
         }
         if (!flag) {

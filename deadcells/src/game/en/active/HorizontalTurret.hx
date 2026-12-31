@@ -248,7 +248,7 @@ class HorizontalTurret extends en.active.Turret {
             bow13.scaleY += 0.5;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
+        cd2.setF("shake", 0.2 * this.cd.baseFps, false);
         var itemData2: Rows.ItemRow2;
         if (this.item == null) {
             itemData2 = null;
@@ -324,7 +324,7 @@ class HorizontalTurret extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
+        var d: Float = (this.cd.has("shake") ? -(Math.random() * 2.0) : 0.0);
         var spr: HSprite = this.spr;
         spr.y += d;
         var bow02: HSprite = this.bow0;

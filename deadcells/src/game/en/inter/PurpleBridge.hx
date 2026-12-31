@@ -287,14 +287,14 @@ class PurpleBridge extends en.Interactive {
         if (this.chain != null) {
             this.chain.tense();
             var flag: Bool;
-            if (this.cd.fastCheck.exists(1140850688)) {
+            if (this.cd.has("chainWobble")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var flag2: Bool;
-                if (cd2.fastCheck.exists(1142947840)) {
+                if (cd2.has("straighten")) {
                     flag2 = true;
                 } else {
-                    cd2._setF(1142947840, 5.0, false);
+                    cd2.setF("straighten", 5.0, false);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -388,7 +388,7 @@ class PurpleBridge extends en.Interactive {
             i++;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1145044992, this.cd.baseFps, false);
+        cd2.setF("bridgeMoveStart", this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -403,11 +403,11 @@ class PurpleBridge extends en.Interactive {
                 this._level.viewport.shakeS(0.0, 3.0, 0.6);
                 var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;
                 this._level.fx.bridgeSmoke(endPosX, (this.cy + this.yr) * 24.0 - 2.4000000000000004, 48.0, 12434877, this.dir, null);
-                this.cd._setF(1140850688, this.cd.baseFps, false);
+                this.cd.setF("chainWobble", this.cd.baseFps, false);
             };
             _tween.onUpdateT = function(t: Float): Void {
                 var sparksDelay: Int = (t < 0.1 ? 10 : (t < 0.3 ? 4 : (t < 0.6 ? 2 : 1)));
-                if (!this.cd._hasSetF(1147142144, sparksDelay, false)) {
+                if (!this.cd.hasSetF("sparksFx", sparksDelay, false)) {
                     this._level.fx.bridgeSparks(this.bridgeSpr.x, this.bridgeSpr.y, 36.0, 16732416);
                 }
             };

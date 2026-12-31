@@ -186,7 +186,7 @@ class EliteShrine extends en.Interactive {
         }
         this._level.fx.eliteShrineSpawn((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 13132599, 1.6);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(874512384, 1.6 * this.cd.baseFps, false);
+        cd2.setF("spawn", 1.6 * this.cd.baseFps, false);
         super.removeAllLights(false);
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);

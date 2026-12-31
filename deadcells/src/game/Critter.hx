@@ -345,9 +345,9 @@ class Critter {
             var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
             var flag: Bool = ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) && ((value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float));
             if (flag) {
-                this.cd._setF(356515840, this.onScreenPersistenceS * this.cd.baseFps, true, null);
+                this.cd.setF("onScreen", this.onScreenPersistenceS * this.cd.baseFps, true, null);
             } else {
-                if (!this.cd.fastCheck.exists(356515840)) {
+                if (!this.cd.has("onScreen")) {
                     this.onLeaveScreen();
                 }
             }

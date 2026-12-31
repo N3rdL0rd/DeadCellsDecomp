@@ -36,7 +36,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         }
         if (waitTime != (cast 0)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(786432000, cast(waitTime, Float) * this.cd.baseFps, false);
+            cd2.setF("waitToMove", cast(waitTime, Float) * this.cd.baseFps, false);
         }
         this.savedSnappeds = new Array();
     }
@@ -54,7 +54,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public function killPf(overrideRespawnTime: Null<Float>, variance: Int = 2, force: Bool = false): Void {
-        if ((this._level.game.hero == null || this.cd.fastCheck.exists(834666496)) && !force) {
+        if ((this._level.game.hero == null || this.cd.has("respawn")) && !force) {
             return;
         }
         var snappeds: Array<Entity> = cast this.snappeds;
@@ -101,7 +101,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         sprColor.w = (n >>> 24) / 255.0;
         if (respawnTime != 0.0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(834666496, respawnTime * this.cd.baseFps, false);
+            cd2.setF("respawn", respawnTime * this.cd.baseFps, false);
         } else {
             this.respawn();
         }
@@ -112,15 +112,15 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         }
         var middlePF: en.inter.DookuBreakableFloor = (cast this._level.entitiesByClass.get(24137) : Array<en.inter.DookuBreakableFloor>)[1];
         var middlePFCd: tool.Cooldown = middlePF.cd;
-        middlePFCd._unsetK(834666496);
+        middlePFCd.unset("respawn");
         middlePF.respawn();
     }
 
     public function respawn(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1623195648, 3.0 * this.cd.baseFps, false);
+        cd2.setF("justRespawned", 3.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(834666496);
+        cd3.unset("respawn");
         super.setAsNotAStablePos(false);
         this.enabled = true;
         this.spr.set_visible(true);
@@ -178,7 +178,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
 
     public function targetedOrBroken(): Bool {
         if (this.targetTween == null) {
-            return this.cd.fastCheck.exists(834666496);
+            return this.cd.has("respawn");
         }
         return true;
     }

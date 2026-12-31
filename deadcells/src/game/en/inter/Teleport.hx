@@ -260,7 +260,7 @@ class Teleport extends en.Interactive {
 			flag = false;
 		}
 		if (flag) {
-			return !by.cd.fastCheck.exists(1323302912);
+			return !by.cd.has("teleporting");
 		}
 		return false;
 	}

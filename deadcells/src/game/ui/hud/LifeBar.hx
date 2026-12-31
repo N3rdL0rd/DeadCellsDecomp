@@ -1058,10 +1058,10 @@ class LifeBar extends h2d.Object {
         if (this.lowLife) {
             var cd2: Cooldown = HUD.ME.cd;
             var value: Float = 0.5 * HUD.ME.cd.baseFps;
-            if (cd2.fastCheck.exists(721420288)) {
+            if (cd2.has("lowLifeWarning")) {
                 flag = true;
             } else {
-                cd2._setF(721420288, value, true, null);
+                cd2.setF("lowLifeWarning", value, true, null);
                 flag = false;
             }
             if (!flag) {

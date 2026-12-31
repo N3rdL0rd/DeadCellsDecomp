@@ -137,7 +137,7 @@ class Worm extends en.Mob {
             var value4: Float = Math.random() * 0.15;
             var gCd: tool.Cooldown = g.cd;
             var gCd2: tool.Cooldown = g.cd;
-            gCd._setF(369098752, (value3 + value4) * g.cd.baseFps, false);
+            gCd.setF("gTimer", (value3 + value4) * g.cd.baseFps, false);
             g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
         var value5: Float;

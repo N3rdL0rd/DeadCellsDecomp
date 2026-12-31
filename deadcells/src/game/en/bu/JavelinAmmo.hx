@@ -123,7 +123,7 @@ class JavelinAmmo extends Entity {
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1889533952);
+        cd2.unset("locateTip");
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {

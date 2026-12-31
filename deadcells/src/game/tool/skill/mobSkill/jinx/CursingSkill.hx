@@ -17,10 +17,10 @@ class CursingSkill extends tool.skill.MobSkill {
             if (Std.is(target, en.Hero)) {
                 var cd2: Cooldown = this.cd;
                 var flag: Bool;
-                if (cd2.fastCheck.exists(222298112)) {
+                if (cd2.has("curse")) {
                     flag = true;
                 } else {
-                    cd2._setF(222298112, 1.0, true, null);
+                    cd2.setF("curse", 1.0, true, null);
                     flag = false;
                 }
                 flag = !flag;

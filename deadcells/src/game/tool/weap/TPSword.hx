@@ -72,7 +72,7 @@ class TPSword extends tool.Cooldown.Weapon {
     public function get_shouldDoSpecialAtk(): Bool {
         var aShield: tool.Cooldown.Weapon = this.owner.weaponsManager.findInMain(tool.weap.AlucardShield);
         if (aShield != null) {
-            return aShield.cd.fastCheck.exists(1325400064);
+            return aShield.cd.has("specialAtk");
         }
         return false;
     }
@@ -879,7 +879,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         this.prepareTeleport();
         var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-        if (area != null && !this.owner.cd.fastCheck.exists(1105199104)) {
+        if (area != null && !this.owner.cd.has("suspendAutoAim")) {
             super.autoAim();
         }
     }
@@ -912,7 +912,7 @@ class TPSword extends tool.Cooldown.Weapon {
         this.owner.tryToPlayAtkSound();
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(1325400064, ((this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1)) * cd3.baseFps, false);
+        cd2.setF("specialAtk", ((this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1)) * cd3.baseFps, false);
         return anyHit;
     }
 
@@ -1090,7 +1090,7 @@ class TPSword extends tool.Cooldown.Weapon {
         }
         viewport.customSlowSpeed = cast(customSlowSpeed, Float);
         var cd2: Pkg_libs_Cooldown = viewport.cd;
-        cd2._setF(159383552, viewport.cd.baseFps, true, null);
+        cd2.setF("slow", viewport.cd.baseFps, true, null);
         this.tpOnion((tcx + txr) * 24.0, (tcy + tyr) * 24.0);
         var previousEyeX: Float = this.owner.get_headX() + this.owner.dir * 24 * 1.0;
         var previousEyeY: Float = this.owner.get_headY();

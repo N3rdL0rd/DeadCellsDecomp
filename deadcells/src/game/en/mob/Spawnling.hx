@@ -17,8 +17,8 @@ class Spawnling extends en.Mob {
         super(lvl, x, y, "Spawnling", dmgTier, lifeTier);
         this.hei = 30.0;
         this.radius = 16.799999999999997;
-        this.cd._setS(125829120, 0.3, false);
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(125829120);
+        this.cd.setS("poping", 0.3, false);
+        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("poping"));
         var frames: Float = (get3 == null ? 0.0 : get3.frames);
         super.lockAiS(frames / this.cd.baseFps);
         this.oldDir = this.dir;
@@ -64,8 +64,8 @@ class Spawnling extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(125829120)) {
-            var r: Float = 1.0 - this.cd._getRatio(125829120);
+        if (this.cd.has("poping")) {
+            var r: Float = 1.0 - this.cd._getRatio(this.cd.key("poping"));
             this.spr.alpha = 0.5 + 0.5 * r;
             var spr2: HSprite = this.spr;
             spr2.scaleX = this.sprScaleX * this.dir * (0.5 + 0.5 * r);

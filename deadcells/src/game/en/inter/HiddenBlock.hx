@@ -306,11 +306,11 @@ class HiddenBlock extends en.Interactive {
         var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, true, false);
         e.init();
         var e1Cd: tool.Cooldown = e.cd;
-        e1Cd._setF(425721856, 0.2 * e.cd.baseFps, false);
+        e1Cd.setF("useLocked", 0.2 * e.cd.baseFps, false);
         e.xr = (this.dir == 1 ? 0.6 : 0.4);
         e.yr = 1.0;
         var e1Cd2: tool.Cooldown = e.cd;
-        e1Cd2._setF(234881024, 99999.0 * e.cd.baseFps, false);
+        e1Cd2.setF("disableHidden", 99999.0 * e.cd.baseFps, false);
         e.minimapTracking();
         e.cancelVelocities();
         var spr: HSprite = this.spr;
@@ -384,7 +384,7 @@ class HiddenBlock extends en.Interactive {
         }
         if (flag2) {
             var heroCd: tool.Cooldown = this._level.game.hero.cd;
-            heroCd._unsetK(427819008);
+            heroCd.unset("sawSecretRecently");
         }
         if (this.outlineShader != null) {
             this.outlineShader.color.w = 0.0;
@@ -449,7 +449,7 @@ class HiddenBlock extends en.Interactive {
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var back3: HSprite = this.back;
         back3.scaleX = this.spr.scaleX;
-        if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
+        if (this.item != null && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
             var e: tool.Team.TeamIterator;
@@ -554,7 +554,7 @@ class HiddenBlock extends en.Interactive {
                             if (roomAt3.rType != "TubeEntrance") {
                                 var heroCd: tool.Cooldown;
                                 heroCd = this._level.game.hero.cd;
-                                heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
+                                heroCd.setF("sawSecretRecently", (cast 25) * this._level.game.hero.cd.baseFps, false);
                             }
                         }
                     }
@@ -578,7 +578,7 @@ class HiddenBlock extends en.Interactive {
                         }
                         value18 = Math.sqrt(value19);
                     }
-                    if (value18 <= 6.0 && !this.cd._hasSetF(398458880, 2.0 * this.cd.baseFps, false)) {
+                    if (value18 <= 6.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
                         this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                     }
                 }
@@ -609,7 +609,7 @@ class HiddenBlock extends en.Interactive {
             cachedLight.invalidateDebug = true;
             cachedLight.l.shader.decayStart = decayStart;
         }
-        if (Main.ME != null && Main.ME.options != null && this.foodKind != FoodKind.Random && !this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
+        if (Main.ME != null && Main.ME.options != null && this.foodKind != FoodKind.Random && !this.cd.hasSetF("patch", this.cd.baseFps, false)) {
             this.patchUsingOptions();
         }
     }

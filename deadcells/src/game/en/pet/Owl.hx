@@ -36,7 +36,7 @@ class Owl extends en.Pet {
         var propsFrict: Null<Float> = itemData.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
+        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
     }
 
     public override function get_shootX(): Float {
@@ -200,7 +200,7 @@ class Owl extends en.Pet {
         var item27: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind: tool.InventItemKind;
         var owl: en.pet.Owl;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
             } else {
@@ -376,7 +376,7 @@ class Owl extends en.Pet {
         var item29: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind15: tool.InventItemKind;
         var owl2: en.pet.Owl;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache2 = this._buffedInfCache;
             } else {
@@ -548,13 +548,13 @@ class Owl extends en.Pet {
             }
         }
         var t: Float = cast(propsEffectCharge, Float) + cast(buffedInfCache2.props.effectCD, Float);
-        var n: Int = (this.cd != null && this.cd.fastCheck.exists(230686720) ? 2 : 1);
+        var n: Int = (this.cd != null && this.cd.has("buffed") ? 2 : 1);
         var dps2: Dynamic;
         var item30: tool.InventItem;
         var item31: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind16: tool.InventItemKind;
         var owl3: en.pet.Owl;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache3 = this._buffedInfCache;
             } else {
@@ -859,7 +859,7 @@ class Owl extends en.Pet {
             }
             b.maxDist = cast(baseInfCache8.props.range, Float) * 2.0 * 24.0;
             b.onScreenPadding = 150;
-            if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+            if (this.cd != null && this.cd.has("buffed")) {
                 b.tail = en.BulletTail.Line(16728064, 1.0, cast 2);
             }
         }
@@ -904,7 +904,7 @@ class Owl extends en.Pet {
         } else {
             baseInfCache9 = this._baseInfCache;
         }
-        cd3._setF(689963008, cast(baseInfCache9.props.lock, Float) * cd2.baseFps, false);
+        cd3.setF("atkLock", cast(baseInfCache9.props.lock, Float) * cd2.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
         return;
     };
@@ -1037,7 +1037,7 @@ class Owl extends en.Pet {
             }
         }
         shoot.setTimers(cast(propsEffectCharge, Float), cast(buffedInfCache2.props.effectCD, Float), null);
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache3 = this._buffedInfCache;
             } else {
@@ -1123,7 +1123,7 @@ class Owl extends en.Pet {
         }
         shoot.setTimers(cast(propsEffectCharge, Float), cast(itemData2.props.effectCD, Float), null);
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (this._buffedInfCache != null) {
                 buffedInfCache = this._buffedInfCache;
             } else {
@@ -1319,11 +1319,11 @@ class Owl extends en.Pet {
             var rpY2 = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
             spr4.y = rpY2;
         }
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             if (!this.cd._hasSetF(-1910505472, 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.buffedOwl(this, 44799);
             }
-            if (!this.cd._hasSetF(597688320, 0.06 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("onion", 0.06 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 44799, 0.4);
             }
             var ty = this.dx + this.bdx;
@@ -2391,7 +2391,7 @@ class Owl extends en.Pet {
                 var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                 var dx2: Float = (this : Owl).dx;
                 var value10: Float = Math.cos(a);
-                if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache = this._buffedInfCache;
                     } else {
@@ -2449,7 +2449,7 @@ class Owl extends en.Pet {
                 (this : Owl).dx = dx2 + value11 * (1.0 + cast(itemData7.props.bonus, Float) * (value12 < 0.0 ? 0.0 : (value12 > 1.0 ? 1.0 : value12)));
                 var dy2: Float = (this : Owl).dy;
                 var value13: Float = Math.sin(a);
-                if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache2 = this._buffedInfCache;
                     } else {
@@ -2507,7 +2507,7 @@ class Owl extends en.Pet {
                 (this : Owl).dy = dy2 + value14 * (1.0 + cast(itemData12.props.bonus, Float) * (value15 < 0.0 ? 0.0 : (value15 > 1.0 ? 1.0 : value15)));
             }
             if (d <= 30.0) {
-                if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+                if (this.cd != null && this.cd.has("buffed")) {
                     this.dx *= 0.6;
                     this.dy *= 0.6;
                 } else {
@@ -2546,7 +2546,7 @@ class Owl extends en.Pet {
                 }
             }
             var tr1_var361_2: Bool;
-            if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(689963008) && this.target != null && this.shoot.isReady()) {
+            if (!this._level.game.hasCinematic() && !this.cd.has("atkLock") && this.target != null && this.shoot.isReady()) {
                 var target8: Entity = this.target;
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;

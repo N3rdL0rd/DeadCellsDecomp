@@ -136,11 +136,11 @@ class IceArmor extends Power {
             var ice: en.gr.Ice = new en.gr.Ice((cast this.owner : en.Hero), this.item);
             ice.init();
             var sourceGrenade: en.Grenade = ice;
-            if (ice.canTrigger() && !ice.destroyed && !ice.cd.fastCheck.exists(973078528)) {
+            if (ice.canTrigger() && !ice.destroyed && !ice.cd.has("triggerOnce")) {
                 var cd2: tool.Cooldown;
                 cd2 = ice.cd;
                 var value: Float;
-                cd2._setF(973078528, 99999.0 * ice.cd.baseFps, false);
+                cd2.setF("triggerOnce", 99999.0 * ice.cd.baseFps, false);
                 ice.onTrigger();
                 if (ice.hasReceivedAffix("OilDeploy")) {
                     var inf2: Rows.AffixRow;

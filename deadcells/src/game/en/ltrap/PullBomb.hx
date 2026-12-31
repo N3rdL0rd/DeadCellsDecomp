@@ -107,7 +107,7 @@ class PullBomb extends en.LevelTrap {
         }
         var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
         var py: Float = Math.sin(a) * pow * dr;
-        if (!e.cd._hasSetF(790626304, 3.0 * e.cd.baseFps, false)) {
+        if (!e.cd.hasSetF("pullBombInitialGrab", 3.0 * e.cd.baseFps, false)) {
             var f: Float = 0.2;
             e.dx *= f;
             e.dy *= f;
@@ -143,7 +143,7 @@ class PullBomb extends en.LevelTrap {
         }
         e.bump(value, (flag ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
         e.setAffectS(68, 0.1);
-        if (!e.cd._hasSetF(792723456, 0.06 * e.cd.baseFps, false)) {
+        if (!e.cd.hasSetF("PullBombBlink", 0.06 * e.cd.baseFps, false)) {
             var n: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);
             e.colorBlink(n, dr, 0.15);
         }
@@ -166,16 +166,16 @@ class PullBomb extends en.LevelTrap {
         super.postUpdate();
         var spr: HSprite = this.spr;
         spr.y -= this.hei * 0.5;
-        if (this.warnLevel > 0.0 && !this.cd._hasSetF(962592768, 0.03 * this.cd.baseFps, false)) {
+        if (this.warnLevel > 0.0 && !this.cd.hasSetF("warnFx", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.pullTrapRadius((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, this.warnLevel, 16711680);
         }
         var cd3: tool.Cooldown = this.cd;
         var value: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd3.fastCheck.exists(964689920)) {
+        if (cd3.has("readyFx")) {
             flag = true;
         } else {
-            cd3._setF(964689920, value, false);
+            cd3.setF("readyFx", value, false);
             flag = false;
         }
         if (!flag && this.skill.isReady()) {

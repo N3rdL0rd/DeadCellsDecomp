@@ -57,10 +57,10 @@ class BulletKiller extends Power {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.2 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(1463812096)) {
+        if (cd2.has("tick")) {
             flag = true;
         } else {
-            cd2._setF(1463812096, value, false);
+            cd2.setF("tick", value, false);
             flag = false;
         }
         if (!flag) {

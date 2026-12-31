@@ -25,7 +25,7 @@ class WorkInProgress extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (!this.cd._hasSetF(1182793728, this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("use", this.cd.baseFps, false)) {
             super.say(this.text, null, null, null);
         }
     }

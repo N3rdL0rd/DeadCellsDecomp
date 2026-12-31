@@ -148,7 +148,7 @@ class EnterThroneBossRush extends GameCinematic {
         this.cm.__add(function() {
         var cdInst: CdInst;
         var arg0Cd: Cooldown = this.cd;
-        arg0Cd._setF(532676608, 0.72 * this.cd.baseFps, true, null);
+        arg0Cd.setF("jumping", 0.72 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 620, null);
@@ -310,7 +310,7 @@ class EnterThroneBossRush extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var bossCd: tool.Cooldown = this.boss.cd;
-        bossCd._unsetK(157286400);
+        bossCd.unset("introWait");
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -319,9 +319,9 @@ class EnterThroneBossRush extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        if (this.cd.fastCheck.exists(532676608)) {
+        if (this.cd.has("jumping")) {
             var value: Float = 0.67 * this.boss.dir;
-            var value2: Float = 0.6 + 0.4 * this.cd._getRatio(532676608);
+            var value2: Float = 0.6 + 0.4 * this.cd._getRatio(libs.Cooldown.getKey("jumping"));
             this.boss.dx = value * value2;
         }
     }

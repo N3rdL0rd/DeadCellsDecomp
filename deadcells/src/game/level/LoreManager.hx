@@ -127,10 +127,10 @@ class LoreManager implements hxbit.Serializable {
                         var cd2: Cooldown = e.cd;
                         var value3: Float = 0.03 * e.cd.baseFps;
                         var flag: Bool;
-                        if (cd2.fastCheck.exists(239075328)) {
+                        if (cd2.has("fxTick")) {
                             flag = true;
                         } else {
-                            cd2._setF(239075328, value3, true, null);
+                            cd2.setF("fxTick", value3, true, null);
                             flag = false;
                         }
                         if (!flag) {
@@ -167,10 +167,10 @@ class LoreManager implements hxbit.Serializable {
         var cd2: Cooldown = e.cd;
         var cd3: Cooldown = e.cd;
         var value5: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
-        if (cd2.fastCheck.exists(239075328)) {
+        if (cd2.has("fxTick")) {
             emitters = true;
         } else {
-            cd2._setF(239075328, value5, true, null);
+            cd2.setF("fxTick", value5, true, null);
             emitters = false;
         }
         if (!emitters) {
@@ -1098,14 +1098,14 @@ class LoreManager implements hxbit.Serializable {
             if (e.lastSay != null) {
                 var cd2: tool.Cooldown = e.cd;
                 var cd3: tool.Cooldown = e.cd;
-                get2 = e.cd.fastCheck.get(226492416);
+                get2 = e.cd.fastCheck.get(e.cd.key("keepSaying"));
                 var frames: Float;
                 if (get2 == null) {
                     frames = 0.0;
                 } else {
                     frames = get2.frames;
                 }
-                cd2._setF(226492416, frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
                 e.lastSay.hideBg();
                 e.lastSay.tf.set_textColor(16777215);
             }
@@ -1200,7 +1200,7 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
         this.gc.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
-        by.cd._setF(538968064, 0.15 * by.cd.baseFps, false);
+        by.cd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
     }, 0, null);
         this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
     }
@@ -1441,7 +1441,7 @@ class LoreManager implements hxbit.Serializable {
                     var frames: Float;
                     frames = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
                     var get2: Dynamic;
-                    get2 = altarCd.fastCheck.get(#if deadcells_windows 849346560 #else 847249408 #end);
+                    get2 = altarCd.fastCheck.get(altarCd.key("fadePulse"));
                     var get3: tool.Cooldown.ToolCdInst;
                     get3 = get2;
                     if (get3 != null && frames < get3.frames && false) {
@@ -1459,7 +1459,7 @@ class LoreManager implements hxbit.Serializable {
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, frames);
-                            altarCd.fastCheck.set(#if deadcells_windows 849346560 #else 847249408 #end, cdInst);
+                            altarCd.fastCheck.set(altarCd.key("fadePulse"), cdInst);
                             altarCd.cdList.push(cdInst);
                         }
                     }

@@ -25,7 +25,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
 
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
-        if (this.hero.cd.fastCheck.exists(819986432)) {
+        if (this.hero.cd.has("chickenHealReq")) {
             this.triggerHeal();
         }
     }
@@ -57,10 +57,10 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
     }
 
     public function triggerHeal(): Void {
-        this.hero.cd._unsetK(819986432);
+        this.hero.cd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("reduceInfection", 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -108,7 +108,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
 
     public override function prepare(): Bool {
         if (super.get_healings() <= 0) {
-            if (!this.cd._hasSetF(1249902592, 0.65 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("flaskError", 0.65 * this.cd.baseFps, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;
@@ -118,7 +118,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             this.hero.popError(Lang.t.get("Pas besoin de soin",null), null);
             return false;
         }
-        if (this.hero._level.game.data.twitchChicken && !this.cd._hasSetF(1251999744, 5.0 * this.cd.baseFps, false)) {
+        if (this.hero._level.game.data.twitchChicken && !this.cd.hasSetF("callHeal", 5.0 * this.cd.baseFps, false)) {
             super.start();
             return true;
         }

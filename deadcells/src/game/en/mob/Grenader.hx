@@ -93,7 +93,7 @@ class Grenader extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -275,7 +275,7 @@ class Grenader extends en.Mob {
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
         var gCd: tool.Cooldown = g.cd;
-        gCd._setF(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.7 : 1.0) * g.cd.baseFps, false);
+        gCd.setF("gTimer", cast(inf.props.triggerDelay, Float) * (this.elite ? 0.7 : 1.0) * g.cd.baseFps, false);
         g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.onTrigger = () -> this.explosion(inf, g, 1.0);
         return;
@@ -309,7 +309,7 @@ class Grenader extends en.Mob {
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
-        this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
+        this.cd.setF("smokeLand", 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
     };
@@ -353,7 +353,7 @@ class Grenader extends en.Mob {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        if (this.cd.fastCheck.exists(562036736)) {
+        if (this.cd.has("smokeLand")) {
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         }
     }

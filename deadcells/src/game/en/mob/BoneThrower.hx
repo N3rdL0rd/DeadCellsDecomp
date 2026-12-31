@@ -163,7 +163,7 @@ class BoneThrower extends en.Mob {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -235,7 +235,7 @@ class BoneThrower extends en.Mob {
             flag2 = false;
         }
         if (flag2 && !this.isUnconscious() && !this.moveBlocked() && !this.aiLocked()) {
-            return this.cd.fastCheck.exists(1723858944);
+            return this.cd.has("runAway");
         }
         return false;
     });
@@ -307,7 +307,7 @@ class BoneThrower extends en.Mob {
             flag2 = false;
         }
         if (flag2 && !this.isUnconscious() && !this.moveBlocked() && !this.aiLocked()) {
-            return !this.cd.fastCheck.exists(1723858944);
+            return !this.cd.has("runAway");
         }
         return false;
     });
@@ -466,7 +466,7 @@ class BoneThrower extends en.Mob {
         var aTarget2: Entity = this.aTarget;
         mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
+        cd2.setF("smokeLand", 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         var aTarget3: Entity = this.aTarget;
         if (aTarget3 == null) {
@@ -480,7 +480,7 @@ class BoneThrower extends en.Mob {
         }
         @:bypassAccessor this.dir = dir5;
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(1723858944);
+        cd3.unset("runAway");
         return;
     };
     }
@@ -515,7 +515,7 @@ class BoneThrower extends en.Mob {
         if (super.get_pf() == null) {
             return;
         }
-        var exists: Bool = this.cd.fastCheck.exists(1723858944);
+        var exists: Bool = this.cd.has("runAway");
         (cast this.move : tool.mv.MobWalk).reverseWalk = exists;
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
@@ -549,7 +549,7 @@ class BoneThrower extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag && !this.cd.fastCheck.exists(1723858944)) {
+            if (flag && !this.cd.has("runAway")) {
                 this.move.stop();
             } else {
                 var value3: Float = this.cy - this.aTarget.cy;
@@ -744,7 +744,7 @@ class BoneThrower extends en.Mob {
     }
 
     public override function setDirDelayed(d: Int): Bool {
-        if (this.cd.fastCheck.exists(1723858944) && this.aTarget != null) {
+        if (this.cd.has("runAway") && this.aTarget != null) {
             var aTarget: Entity = this.aTarget;
             var dir: Int = (aTarget == null ? this.dir : ((aTarget.cx + aTarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             d = dir;
@@ -753,11 +753,11 @@ class BoneThrower extends en.Mob {
     }
 
     public function runAwayFromTarget(): Void {
-        if (super.get_pf() == null || this.aTarget == null || this.cd.fastCheck.exists(1723858944)) {
+        if (super.get_pf() == null || this.aTarget == null || this.cd.has("runAway")) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1723858944, 0.3 * this.cd.baseFps, false);
+        cd2.setF("runAway", 0.3 * this.cd.baseFps, false);
         this.delayedVolte = null;
         if (this.delayedVolte == null) {
             var aTarget: Entity = this.aTarget;

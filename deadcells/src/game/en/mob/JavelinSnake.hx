@@ -95,7 +95,7 @@ class JavelinSnake extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -1517,7 +1517,7 @@ class JavelinSnake extends en.Mob {
             this._level.fx.debugShockWaveHit(x, y, attackWid, attackHeight, 16711680);
         }
         var value2: Float = (e2.cx + e2.xr) * 24.0 - x;
-        var atkSucceed: Bool = (attackWid : Float) >= (value2 < 0.0 ? -value2 : value2) && y >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0 && attackHeight >= y - ((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0) && !e2.cd.fastCheck.exists(1920991232);
+        var atkSucceed: Bool = (attackWid : Float) >= (value2 < 0.0 ? -value2 : value2) && y >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0 && attackHeight >= y - ((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0) && !e2.cd.has("snakeTeleportAttack");
         if (atkSucceed) {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, e.power, null, e2);
             if (atk.isSuccess() && e2.life > 0 && !e2.destroyed) {
@@ -1525,7 +1525,7 @@ class JavelinSnake extends en.Mob {
                 e2.bump(value3, 0.0, null);
                 var this_Cd: tool.Cooldown = e2.cd;
                 var frames: Float = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = this_Cd.fastCheck.get(1920991232);
+                var get2: tool.Cooldown.ToolCdInst = this_Cd.fastCheck.get(this_Cd.key("snakeTeleportAttack"));
                 if (get2 == null || !(frames < get2.frames) || !false) {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -1538,7 +1538,7 @@ class JavelinSnake extends en.Mob {
                             get2.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1920991232, frames);
-                            this_Cd.fastCheck.set(1920991232, cdInst);
+                            this_Cd.fastCheck.set(this_Cd.key("snakeTeleportAttack"), cdInst);
                             this_Cd.cdList.push(cdInst);
                         }
                     }
@@ -1797,7 +1797,7 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        atk2.canUse = () -> !this.cd.fastCheck.exists(65011712);
+        atk2.canUse = () -> !this.cd.has("land");
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("tail");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk3.addFrontRect(inf4.radius, cast(inf4.props.height, Float), cast 0, inf4.props.distance, null);

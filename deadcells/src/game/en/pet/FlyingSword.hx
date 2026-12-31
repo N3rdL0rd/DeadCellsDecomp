@@ -63,7 +63,7 @@ class FlyingSword extends en.Pet {
         var propsFrict: Null<Float> = itemData.props.frict;
         this.frict = cast(propsFrict, Float);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(689963008, 0.5 * this.cd.baseFps, false);
+        cd2.setF("atkLock", 0.5 * this.cd.baseFps, false);
         if (!this.item.hasAffix("DurabilityUp")) {
             if (this._baseInfCache == null) {
                 item4 = this.item;
@@ -344,7 +344,7 @@ class FlyingSword extends en.Pet {
                     this.attackList[this.currentAttackId].prepare(null);
                     this.currentPetToKill = pet;
                     cd2 = this.cd;
-                    cd2._setF(1319108608, 0.5 * this.cd.baseFps, false);
+                    cd2.setF("petDie", 0.5 * this.cd.baseFps, false);
                 }
                 break;
             }
@@ -353,7 +353,7 @@ class FlyingSword extends en.Pet {
             this.swordSay(this.appearDeck);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1321205760, 10.0 * this.cd.baseFps, false);
+            cd3.setF("noTalking", 10.0 * this.cd.baseFps, false);
         }
     }
 
@@ -997,7 +997,7 @@ class FlyingSword extends en.Pet {
                 }
                 var cd2 = this.cd;
             var rpCD = this.cd;
-                cd2._setF(1317011456, (1.0 + Math.random()) * rpCD.baseFps, false);
+                cd2.setF("punchlineCD", (1.0 + Math.random()) * rpCD.baseFps, false);
             }
         }
         var flag: Bool;
@@ -1277,21 +1277,21 @@ class FlyingSword extends en.Pet {
     }
 
     public override function get_globalUiX(): Float {
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             return (cast this.parent : en.Hero).get_globalUiX();
         }
         return super.get_globalUiX();
     }
 
     public override function get_globalUiY(): Float {
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             return (cast this.parent : en.Hero).get_globalUiY() - 24.0 * this._level.scroller.scaleY;
         }
         return super.get_globalUiY();
     }
 
     public function onMoveTargetReached(): Void {
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             var parent2: Entity = this.parent;
             var parent3: Entity = this.parent;
             this.move.gotoPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5);
@@ -1328,7 +1328,7 @@ class FlyingSword extends en.Pet {
     public function unsetDepopTimer(): Void {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(1268776960);
+            cd2.unset("noCombatCD");
         }
     }
 
@@ -1336,7 +1336,7 @@ class FlyingSword extends en.Pet {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1268776960);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("noCombatCD"));
             if (get2 == null || !(frames < get2.frames)) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -1350,7 +1350,7 @@ class FlyingSword extends en.Pet {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(1268776960, frames);
-                        cd2.fastCheck.set(1268776960, cdInst);
+                        cd2.fastCheck.set(cd2.key("noCombatCD"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -1361,7 +1361,7 @@ class FlyingSword extends en.Pet {
     public function getRemainingTime(): Float {
         var frames: Float;
         if (this.cd != null) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1268776960);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("noCombatCD"));
             if (get2 == null) {
                 frames = 0.0;
             } else {
@@ -1468,7 +1468,7 @@ class FlyingSword extends en.Pet {
     }
 
     public function swordSay(textDeck: Array<String>, textColor: Int = 16723744, bgColor: Int = 1118481, forced: Bool = false): Void {
-        if (this.cd == null || this.cd.fastCheck.exists(1321205760) && !forced) {
+        if (this.cd == null || this.cd.has("noTalking") && !forced) {
             return;
         }
         var text: String = textDeck[Std.random(textDeck.length - 1 + 1)];
@@ -1485,16 +1485,16 @@ class FlyingSword extends en.Pet {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(textColor2, Int));
             }
         }
         this.lastSay.forceSfxPlay = true;
         this.lastSay.speechVolume = 0.5;
-        this.cd._setS(1317011456, (5.0 + Math.random() * 5.0), false);
+        this.cd.setS("punchlineCD", (5.0 + Math.random() * 5.0), false);
     }
 
     public override function onTargetLost(): Void {
@@ -1514,7 +1514,7 @@ class FlyingSword extends en.Pet {
             case "despawnCD":
                 this.depop();
             case "noCombatCD":
-                if (this.cd == null || !this.cd.fastCheck.exists(230686720)) {
+                if (this.cd == null || !this.cd.has("buffed")) {
                     this.swordSay(this.disappearDeck);
                     var parent: en.Hero;
                     parent = (cast this.parent : en.Hero);
@@ -1526,8 +1526,8 @@ class FlyingSword extends en.Pet {
                     }
                     @:bypassAccessor this.dir = dir2;
                     this.move.stop();
-                    this.cd._setF(1549795328, 1.5 * this.cd.baseFps, false);
-                    this.cd._setF(486539264, 1.5 * this.cd.baseFps, false);
+                    this.cd.setF("despawnCD", 1.5 * this.cd.baseFps, false);
+                    this.cd.setF("aiLocked", 1.5 * this.cd.baseFps, false);
                 }
             case "petDie":
                 if (this.currentPetToKill.destroyed) {
@@ -2158,14 +2158,14 @@ class FlyingSword extends en.Pet {
     public override function aiLocked(): Bool {
         if (!super.aiLocked()) {
             if (this.cd != null) {
-                return this.cd.fastCheck.exists(230686720);
+                return this.cd.has("buffed");
             }
             return false;
         }
         return true;
     }
 
-    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Rows.ItemRow2; var flag: Bool; var flag2: Bool; var dist: Float; var value: Float; var value2: Float; var value3: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Rows.ItemRow2; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Rows.ItemRow2; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Rows.ItemRow2; if ((this.cd == null || !this.cd.fastCheck.exists(230686720)) && !this.cd.fastCheck.exists(1317011456)) { if (this.isImpatient() && (this.cd == null || !this.cd.fastCheck.exists(230686720))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.fastCheck.exists(230686720)) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (cast item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { value = 99999.0; } else { value2 = this.cx + this.xr - (parent5.cx + parent5.xr); value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); value = value2 * value2 + value3 * value3; } dist = Math.sqrt(value); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (cast item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (cast item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (cast item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
+    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Rows.ItemRow2; var flag: Bool; var flag2: Bool; var dist: Float; var value: Float; var value2: Float; var value3: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Rows.ItemRow2; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Rows.ItemRow2; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Rows.ItemRow2; if ((this.cd == null || !this.cd.has("buffed")) && !this.cd.has("punchlineCD")) { if (this.isImpatient() && (this.cd == null || !this.cd.has("buffed"))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.has("buffed")) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (cast item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { value = 99999.0; } else { value2 = this.cx + this.xr - (parent5.cx + parent5.xr); value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); value = value2 * value2 + value3 * value3; } dist = Math.sqrt(value); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (cast item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (cast item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (cast item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
 
     public function updateAttack(): Void {
         if (this.currentAttackId < 0) {
@@ -2194,7 +2194,7 @@ class FlyingSword extends en.Pet {
         var item6: tool.InventItem;
         var itemData4: Rows.ItemRow2;
         super.postUpdate();
-        if (this.cd == null || !this.cd.fastCheck.exists(230686720)) {
+        if (this.cd == null || !this.cd.has("buffed")) {
             this._level.fx.tailLine(this, this.fxColor, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
         }
         if (!this.item.hasAffix("DurabilityUp")) {
@@ -2202,7 +2202,7 @@ class FlyingSword extends en.Pet {
             if (heroItem != null && heroItem.getCountdown() == null) {
                 heroItem.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
         var time2: Int;
-        var time: Float = (this.cd != null && this.cd.fastCheck.exists(230686720) ? this.savedDepopCd : this.getRemainingTime());
+        var time: Float = (this.cd != null && this.cd.has("buffed") ? this.savedDepopCd : this.getRemainingTime());
         if (time >= 0.0) {
             time2 = Std.int(time);
         } else {
@@ -2261,7 +2261,7 @@ class FlyingSword extends en.Pet {
     }
 
     public override function depop(): Void {
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             super.debuff(null);
         }
         super.depop();
@@ -2274,13 +2274,13 @@ class FlyingSword extends en.Pet {
     }
 
     public override function buff(buffItem: tool.InventItem): Void {
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
+        if (this.cd != null && this.cd.has("buffed")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(230686720);
+            cd2.unset("buffed");
             this.onDebuff(buffItem);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(230686720, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("buffed", 99999.0 * this.cd.baseFps, false);
             this.onBuff(buffItem);
         }
     }
@@ -2491,9 +2491,9 @@ class FlyingSword extends en.Pet {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -2502,7 +2502,7 @@ class FlyingSword extends en.Pet {
 
     public override function petReaction(): Void {
         this._level.fx.attackAnnounce(this);
-        this.cd._setS(1321205760, 2.0, false);
+        this.cd.setS("noTalking", 2.0, false);
         if (this.petCount == 0) {
             var text: String = Lang.t.get("U30_SERENADE_PAT_1",null);
             if (this.life > 0 && !this.destroyed) {
@@ -2513,9 +2513,9 @@ class FlyingSword extends en.Pet {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     var get5: tool.Cooldown.ToolCdInst;
-                    get5 = this.cd.fastCheck.get(226492416);
+                    get5 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames: Float = (get5 == null ? 0.0 : get5.frames);
-                    cd3._setF(226492416, frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -2532,9 +2532,9 @@ class FlyingSword extends en.Pet {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
                         var get7: tool.Cooldown.ToolCdInst;
-                        get7 = this.cd.fastCheck.get(226492416);
+                        get7 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float = (get7 == null ? 0.0 : get7.frames);
-                        cd5._setF(226492416, frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
+                        cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -2550,9 +2550,9 @@ class FlyingSword extends en.Pet {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
                         var get9: tool.Cooldown.ToolCdInst;
-                        get9 = this.cd.fastCheck.get(226492416);
+                        get9 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float = (get9 == null ? 0.0 : get9.frames);
-                        cd7._setF(226492416, frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
+                        cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -2580,13 +2580,13 @@ class FlyingSword extends en.Pet {
             if (this.lastSay != null) {
                 arg0Cd = this.cd;
                 arg0Cd2 = this.cd;
-                get2 = this.cd.fastCheck.get(226492416);
+                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                 if (get2 == null) {
                     frames4 = 0.0;
                 } else {
                     frames4 = get2.frames;
                 }
-                arg0Cd._setF(226492416, frames4 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps, false);
+                arg0Cd.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
             }
@@ -2601,7 +2601,7 @@ class FlyingSword extends en.Pet {
     public override function canBeActivated(by: en.Hero): Bool {
         var flag: Bool;
         if (super.canBeActivated(by)) {
-            flag = this.cd != null && this.cd.fastCheck.exists(230686720);
+            flag = this.cd != null && this.cd.has("buffed");
         } else {
             return false;
         }

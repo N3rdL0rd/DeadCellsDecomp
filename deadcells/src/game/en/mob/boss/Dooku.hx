@@ -163,7 +163,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var battleZone: Marker = roomAt2.getMarker("CustomSpot", "battleZone", false);
         if (battleZone != null) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(180355072, 99999.0 * this.cd.baseFps, false);
+            cd2.setF("waitTime", 99999.0 * this.cd.baseFps, false);
             this.battleZoneWid = battleZone.width;
             var roomAt3: Room;
             if (this._level == null) {
@@ -307,7 +307,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onBossLevelUp(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(180355072, 2.0 * this.cd.baseFps, false);
+        cd2.setF("waitTime", 2.0 * this.cd.baseFps, false);
         this.interruptSkills();
         this.levelUptaunt();
         this.delayer.addS("onLevelUp", function() {
@@ -349,7 +349,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1629487104, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("dead", 99999.0 * this.cd.baseFps, false);
         super.tryToPreventDeath(a, prevLife);
         this.tw.terminate_(function(): Dynamic {
             return this.spr.alpha;
@@ -370,7 +370,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(99999.0);
         super.closeSay();
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(180355072, 99999.0 * this.cd.baseFps, false);
+        cd3.setF("waitTime", 99999.0 * this.cd.baseFps, false);
         this.delayer.cancelById("onLevelUp");
         this.delayer.cancelById("shootExploBall");
         for (i in 0...((cast(this.shootAngInf.props.count, Int) : Int) * 2)) {
@@ -451,9 +451,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             var managerCd: tool.Cooldown = this.manager.cd;
-            managerCd._setF(1671430144, 14.5 * this.manager.cd.baseFps, false);
+            managerCd.setF("dookuNextPhase", 14.5 * this.manager.cd.baseFps, false);
             var managerCd2: tool.Cooldown = this.manager.cd;
-            managerCd2._setF(1673527296, 9.3 * this.manager.cd.baseFps, false);
+            managerCd2.setF("startShake", 9.3 * this.manager.cd.baseFps, false);
         }
         super.onDie();
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
@@ -508,10 +508,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function sayCombatTaunt(): Void {
-        if (this.cd.fastCheck.exists(1031798784)) {
+        if (this.cd.has("taunt")) {
             return;
         }
-        if (!this.cd._hasSetF(1675624448, 18.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("combatTaunt", 18.0 * this.cd.baseFps, false)) {
             var taunt: String;
             if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
                 if (this._level.game.hero.hasSkin("beheadedDooku", null)) {
@@ -545,7 +545,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var enumParam2: String;
         var flag: Bool;
         super.onDamage(a);
-        if (this.cd.fastCheck.exists(1031798784)) {
+        if (this.cd.has("taunt")) {
             return;
         }
         if (a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.VampireKiller)) {
@@ -556,7 +556,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var rtMotionLast723 = this.hitVampireKillerAsBourvilTaunts.length - 1;
                 taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(rtMotionLast723 + 1)];
             }
-            if (!this.cd._hasSetF(1677721600, 31.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("VKTaunt", 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
         } else {
@@ -574,7 +574,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (flag) {
                 var rtMotionLast3825 = this.hitByCatTaunts.length - 1;
                 taunt = this.hitByCatTaunts[Std.random(rtMotionLast3825 + 1)];
-                if (!this.cd._hasSetF(1679818752, 31.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("catTaunt", 31.0 * this.cd.baseFps, false)) {
                     this.sayTaunt(taunt, 5, 10);
                 }
             }
@@ -582,13 +582,13 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function onHeroUseSkill(item: String): Void {
-        if (this.cd.fastCheck.exists(1031798784)) {
+        if (this.cd.has("taunt")) {
             return;
         }
         if (item == "BatVolley") {
             var rtMotionLast = this.playerUseBatVolleyTaunts.length - 1;
             var taunt: String = this.playerUseBatVolleyTaunts[Std.random(rtMotionLast + 1)];
-            if (!this.cd._hasSetF(1681915904, 31.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("heroBatTaunt", 31.0 * this.cd.baseFps, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
         }
@@ -596,7 +596,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function sayTaunt(str: String, minWaitTime: Int = 8, maxWaitTime: Int = 16): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1031798784, (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * cd2.baseFps, false);
+        cd2.setF("taunt", (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * cd2.baseFps, false);
         super.closeSay();
         super.say(str, 0, 0, 0);
     }
@@ -885,7 +885,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("shadowStep");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addSurroundingCircle(inf3.radius);
-        atk3.canUse = () -> this.cd.fastCheck.exists(39845888);
+        atk3.canUse = () -> this.cd.has("onGroundRecent");
         if (this.bossLevel >= 3) {
             atk3.chargeMul = this.speedMultiplier;
         }
@@ -928,7 +928,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addSurroundingCircle(inf4.radius);
-        atk4.canUse = () -> this.cd.fastCheck.exists(39845888);
+        atk4.canUse = () -> this.cd.has("onGroundRecent");
         atk4.dynOnChargeStart = function(): Void {
             atk4.playChargeSfx(null, null);
             this.spr.get_anim().play("tpLoad", null, null).play("tpLoop", 1, true);
@@ -1067,7 +1067,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.setAffectS(5, inf5.charge * 1.2);
             this.setAffectS(80, inf5.charge * 1.2);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1669332992, inf5.charge * 1.5 * this.cd.baseFps, false);
+            cd2.setF("intengibleAffect", inf5.charge * 1.5 * this.cd.baseFps, false);
             return;
         };
         atk7.dynOnExecute = (inf) -> {
@@ -1494,8 +1494,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        if (this.curAction != en.mob.boss.DookuAction.Teleport && this.curAction != en.mob.boss.DookuAction.ShadowStep && !this.cd.fastCheck.exists(1629487104)) {
-            if (this.grabbedHero != null || super.isChargingSkill("shadowStep") || super.isChargingSkill("grab") || this.cd.fastCheck.exists(1669332992)) {
+        if (this.curAction != en.mob.boss.DookuAction.Teleport && this.curAction != en.mob.boss.DookuAction.ShadowStep && !this.cd.has("dead")) {
+            if (this.grabbedHero != null || super.isChargingSkill("shadowStep") || super.isChargingSkill("grab") || this.cd.has("intengibleAffect")) {
                 return;
             }
             if (x != 8 && x != 15 && x != 23) {
@@ -1546,7 +1546,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function resetAndWait(waitTime: Float = 2.0, ignoreCancelVel: Bool = false): Void {
-        if (this.cd.fastCheck.exists(1629487104)) {
+        if (this.cd.has("dead")) {
             return;
         }
         if (!ignoreCancelVel) {
@@ -1556,11 +1556,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.unlockAi();
         super.checkForLevelUp();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(180355072, waitTime * this.cd.baseFps, false);
+        cd2.setF("waitTime", waitTime * this.cd.baseFps, false);
     }
 
     public function resetAction(): Void {
-        if (this.cd.fastCheck.exists(1629487104)) {
+        if (this.cd.has("dead")) {
             return;
         }
         super.cancelVelocities();
@@ -1585,7 +1585,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function pickNextAction(): Void {
-        if (this.curAction != en.mob.boss.DookuAction.Idle || this.cd.fastCheck.exists(1629487104)) {
+        if (this.curAction != en.mob.boss.DookuAction.Idle || this.cd.has("dead")) {
             return;
         }
         var newAction: en.mob.boss.DookuAction = en.mob.boss.DookuAction.Idle;
@@ -1622,7 +1622,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function setAction(newAction: en.mob.boss.DookuAction): Void {
         this.curAction = newAction;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(180355072);
+        cd2.unset("waitTime");
         if (!this.startAction(newAction)) {
             this.resetAndWait(cast 1);
         }
@@ -1932,7 +1932,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function behaviourAi(): Void {
         super.behaviourAi();
-        if (this.curAction != en.mob.boss.DookuAction.Idle || this.cd.fastCheck.exists(180355072) || this.cd.fastCheck.exists(1629487104)) {
+        if (this.curAction != en.mob.boss.DookuAction.Idle || this.cd.has("waitTime") || this.cd.has("dead")) {
             return;
         }
         if (this.curAction == en.mob.boss.DookuAction.Idle && this.life > 0 && !this.destroyed) {
@@ -1951,7 +1951,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw "Not a OldMobSkill: " + "shadowStep";
         }
         var chargeF: Float = Std.downcast(oldSkill, tool.skill.OldMobSkill).chargeF;
-        if (chargeF > 0.0 && !this.cd._hasSetF(1688207360, 0.08 * this.cd.baseFps, false)) {
+        if (chargeF > 0.0 && !this.cd.hasSetF("onionSkin", 0.08 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, this.getShadowStepColor(), 0.8, false);
         }
     }

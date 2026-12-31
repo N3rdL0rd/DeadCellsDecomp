@@ -348,10 +348,10 @@ class BossCell extends Pkg_libs_Process {
         var cd2: Cooldown = this.cd;
         var value5: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(209715200)) {
+        if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2._setF(209715200, value5, true, null);
+            cd2.setF("fx", value5, true, null);
             flag = false;
         }
         if (!flag) {

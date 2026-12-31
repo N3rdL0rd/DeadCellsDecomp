@@ -460,10 +460,10 @@ class Crusher extends en.Active {
         var levelMap: LevelMap;
         var hasColl: Bool;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             if (this.affects[37].length > 0) {
                 var cd2: tool.Cooldown = this.cd;
-                cd2._unsetK(134217728);
+                cd2.unset("charging");
             }
         }
         var parent2: Entity = this.parent;
@@ -508,7 +508,7 @@ class Crusher extends en.Active {
                 e2.setAffectS(133, cast(propsDuration, Float), itemData2.props.count, null);
             }
         }
-        if (!this.cd.fastCheck.exists(2101346304) && !({ var cdRecv = this.cd; cdRecv._hasSetF(1463812096, 0.25 * this.cd.baseFps, false); })) {
+        if (!this.cd.has("coolDown") && !({ var cdRecv = this.cd; cdRecv.hasSetF("tick", 0.25 * this.cd.baseFps, false); })) {
             if (this.affects[37].length <= 0) {
                 var parent3: Entity = this.parent;
                 if (parent3._team == null) {
@@ -528,10 +528,10 @@ class Crusher extends en.Active {
                             var item6: tool.InventItem = this.item;
                             itemData3 = (cast item6.getItemData());
                         }
-                        cd4._setF(134217728, cast(itemData3.props.effectCharge, Float) * cd5.baseFps, false);
+                        cd4.setF("charging", cast(itemData3.props.effectCharge, Float) * cd5.baseFps, false);
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
+                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
                         if (get6 == null) {
                             frames = 0.0;
                         } else {
@@ -544,13 +544,13 @@ class Crusher extends en.Active {
                             var item7: tool.InventItem = this.item;
                             itemData4 = (cast item7.getItemData());
                         }
-                        cd6._setF(2101346304, (value2 + cast(itemData4.props.effectCD, Float)) * cd7.baseFps, false);
+                        cd6.setF("coolDown", (value2 + cast(itemData4.props.effectCD, Float)) * cd7.baseFps, false);
                         break;
                     }
                 }
             }
         }
-        if (!({ var cdRecv2 = this.cd; cdRecv2._hasSetF(2097152000, 0.06 * this.cd.baseFps, false); })) {
+        if (!({ var cdRecv2 = this.cd; cdRecv2.hasSetF("groundFx", 0.06 * this.cd.baseFps, false); })) {
             if (this.affects[37].length <= 0) {
                 c = this.activeCells.iterator();
                 while (c.hasNext()) {
@@ -573,8 +573,8 @@ class Crusher extends en.Active {
                 }
             }
         }
-        if (this.cd.fastCheck.exists(134217728)) {
-            this._level.fx.chargeCaster(this, 1.0 - this.cd._getRatio(134217728), 6439167);
+        if (this.cd.has("charging")) {
+            this._level.fx.chargeCaster(this, 1.0 - this.cd._getRatio(this.cd.key("charging")), 6439167);
         }
     }
 

@@ -125,7 +125,7 @@ class BootlegBowman extends en.mob.BootlegBase {
             flag = false;
         }
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -169,7 +169,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                 this.bowAtk.playReleaseSfx(null, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 a.onHit = function(value: Entity, t: Entity) {
-                t.cd._setF(1690304512 | (this.__uid & 2097151), t.cd.baseFps, false);
+                t.cd.setF("arrowHit" + this.__uid, t.cd.baseFps, false);
             };
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
                 for (i in 0...(this.elite ? 2 : 1)) {
@@ -186,7 +186,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     b.maxDist = (cast 11) * 2.0 * 24.0;
                     b.tail = en.BulletTail.Line(16711680, 1.0, null);
                     b.sprScaleX = b.sprScaleY = 1.0;
-                    b.canHit = (value) -> !value.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+                    b.canHit = (value) -> !value.cd.has("arrowHit" + this.__uid);
                     this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
                 }
         };
@@ -768,7 +768,7 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
         if (flag) {
             var fleeDestinationJumpOrigin: tool.CPoint = this.fleeDestination.jumpOrigin;
-            if (this.cx == fleeDestinationJumpOrigin.cx && this.cy == this.fleeDestination.jumpOrigin.cy && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+            if (this.cx == fleeDestinationJumpOrigin.cx && this.cy == this.fleeDestination.jumpOrigin.cy && !super.moveBlocked() && !this.cd.has("tJumpLock") && this.teleJump.isReady()) {
                 this.teleJump.prepare(null);
             } else {
                 var moveGoto: Bool;

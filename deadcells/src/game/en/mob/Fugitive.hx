@@ -514,7 +514,7 @@ class Fugitive extends en.Mob {
                 grounded = false;
             }
             if (grounded) {
-                return this.cd.fastCheck.exists(65011712);
+                return this.cd.has("land");
             }
             return false;
         });
@@ -590,12 +590,12 @@ class Fugitive extends en.Mob {
                 var n: Int = Std.int(this.cx + cast(inf.props.distance, Float) * this.dir);
                 var pf: Platform = this.get_pf();
                 this.destX = fn(n, (this.dir == -1 ? pf.left : pf.left + pf.wid - 1));
-                this.cd._setF(134217728, 99999.0 * this.cd.baseFps, false);
+                this.cd.setF("charging", 99999.0 * this.cd.baseFps, false);
                 var loop: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
                 if (!loop.destroyed && loop.stack.length > 0) {
                     loop.stack[loop.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
-                atk.playReleaseSfx(null, () -> this.cd.fastCheck.exists(134217728));
+                atk.playReleaseSfx(null, () -> this.cd.has("charging"));
                 this.delayer.addS(null, function() {
                 this.move.goto(this.destX, this.cy);
                 this.chargeFx.set_visible(true);
@@ -611,7 +611,7 @@ class Fugitive extends en.Mob {
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("thrust");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 1.0, null, null, null);
-        atk2.canUse = () -> !this.cd.fastCheck.exists(134217728);
+        atk2.canUse = () -> !this.cd.has("charging");
         atk2.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
@@ -638,7 +638,7 @@ class Fugitive extends en.Mob {
     public function onChargeEnd(): Void {
         this.spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(134217728);
+        cd2.unset("charging");
         this.delayer.cancelEverything();
         if (this.chargeFx != null) {
             var chargeFx: HSprite = this.chargeFx;
@@ -650,7 +650,7 @@ class Fugitive extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             super.behaviourAi();
         }
     }
@@ -660,7 +660,7 @@ class Fugitive extends en.Mob {
         if (this.hasGravity) {
             this.hei = 48.0;
         }
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             var flag: Bool = (!super.isUnconscious() && !super.moveBlocked() && this.dir <= 0 ? this.cx <= this.destX : this.cx >= this.destX);
             if (flag) {
                 this.onChargeEnd();
@@ -947,7 +947,7 @@ class Fugitive extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         var scaleX: Float;
-        if (!this.cd.fastCheck.exists(134217728)) {
+        if (!this.cd.has("charging")) {
             scaleX = (this.aTarget != null ? 1.8 : 1.0);
             this.spr.get_anim().setStateAnimSpeed("walk", scaleX);
             if (this.chargeFx != null && this.chargeFx.visible) {
@@ -1000,13 +1000,13 @@ class Fugitive extends en.Mob {
             this.lastHiddenSprY = this.spr.y;
         }
         var flag: Bool;
-        if (this.cd.fastCheck.exists(134217728)) {
+        if (this.cd.has("charging")) {
             var cd2: tool.Cooldown = this.cd;
             scaleX = 0.2 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(1688207360)) {
+            if (cd2.has("onionSkin")) {
                 flag = true;
             } else {
-                cd2._setF(1688207360, scaleX, false);
+                cd2.setF("onionSkin", scaleX, false);
                 flag = false;
             }
         } else {
@@ -1029,7 +1029,7 @@ class Fugitive extends en.Mob {
     }
 
     public override function canUseAggressiveTeleport(): Bool {
-        if (!this.cd.fastCheck.exists(134217728) && this.hasGravity) {
+        if (!this.cd.has("charging") && this.hasGravity) {
             return super.canUseAggressiveTeleport();
         }
         return false;
@@ -1037,7 +1037,7 @@ class Fugitive extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul = super.getMoveSpeedMul();
-        var multiplier: Null<Float> = if (this.cd != null && this.cd.fastCheck.exists(134217728)) {
+        var multiplier: Null<Float> = if (this.cd != null && this.cd.has("charging")) {
             this.chargeInfo != null ? this.chargeInfo.props.speed : (cast 1 : Null<Float>);
         } else {
             var speed: Float = this.aTarget != null ? 1.8 : 1.0;

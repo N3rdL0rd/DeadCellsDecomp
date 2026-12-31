@@ -1417,7 +1417,7 @@ class TargetHelper {
                         if (Std.is(t.e, en.Mob)) {
                             var tE: en.Mob;
                             tE = (cast t.e : en.Mob);
-                            flag2 = tE.cd != null && tE.cd.fastCheck.exists(46137344);
+                            flag2 = tE.cd != null && tE.cd.has("tempDeath");
                         } else {
                             flag2 = false;
                         }

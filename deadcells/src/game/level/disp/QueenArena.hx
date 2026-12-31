@@ -47,7 +47,7 @@ class QueenArena extends BiomeDisp {
         super(p, map, (cast Data.level.byId.get("QueenArena") : Rows.LevelRow2).parallax);
         this.biome = biome;
         var cd2: Cooldown = this.cd;
-        cd2._setF(260046848, 99999.0 * this.cd.baseFps, true, null);
+        cd2.setF("flamesLighted", 99999.0 * this.cd.baseFps, true, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxQueen);
     }
 
@@ -354,10 +354,10 @@ class QueenArena extends BiomeDisp {
         var cd2: Cooldown = this.cd;
         var value: Float = 0.2 * this.cd.baseFps;
         var exists: Bool;
-        if (cd2.fastCheck.exists(415236096)) {
+        if (cd2.has("biomeFxUpdate")) {
             exists = true;
         } else {
-            cd2._setF(415236096, value, true, null);
+            cd2.setF("biomeFxUpdate", value, true, null);
             exists = false;
         }
         var PIHALF: Float;
@@ -492,7 +492,7 @@ class QueenArena extends BiomeDisp {
                 }
             }
         }
-        exists = this.cd.fastCheck.exists(419430400);
+        exists = this.cd.has("queenArenaComets");
         if (!exists) {
             {
                 wrap = MLib.fwrap;
@@ -562,7 +562,7 @@ class QueenArena extends BiomeDisp {
             var cd3: Cooldown = this.cd;
             var dyn: Float = cast(this.cometsInf.props.range[0], Float);
             var dyn2: Float = cast(this.cometsInf.props.range[1], Float);
-            cd4._setF(419430400, (dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps, true, null);
+            cd4.setF("queenArenaComets", (dyn + Math.random() * (dyn2 - dyn)) * cd3.baseFps, true, null);
         }
     }
 
@@ -593,9 +593,9 @@ class QueenArena extends BiomeDisp {
             @:bypassAccessor toRotateP.rotation += this.tmod * toRotate.speed;
         }
         var ratioLightUp: Float;
-        if (this.cd.fastCheck.exists(260046848)) {
-            if (this.cd.fastCheck.exists(423624704)) {
-                ratioLightUp = (1.0 - this.cd._getRatio(423624704));
+        if (this.cd.has("flamesLighted")) {
+            if (this.cd.has("flamesLightUp")) {
+                ratioLightUp = (1.0 - this.cd._getRatio(libs.Cooldown.getKey("flamesLightUp")));
             } else {
                 ratioLightUp = 1.0 + this.paddingAfter;
             }

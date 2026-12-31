@@ -55,7 +55,7 @@ class DookuMagmaBall extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd._hasSetF(1619001344, 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("fxTick", 0.3 * this.cd.baseFps, false)) {
             this._level.fx.dookuGiantMagmaBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         }
         this.a.setAbsolutePos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 72.0);
@@ -298,7 +298,7 @@ class DookuMagmaBall extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !e2.cd._hasSetF(1621098496, 0.8 * e2.cd.baseFps, false) && super.isOpponent(e2)) {
+            if (flag && !e2.cd.hasSetF("magmaTouchDamage", 0.8 * e2.cd.baseFps, false) && super.isOpponent(e2)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.dooku, this.damage, null);
                 atk.addTag(9);
                 atk.addTag(7);
@@ -319,9 +319,9 @@ class DookuMagmaBall extends Entity {
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
         var distToMax: Float = Math.sqrt((cx2 - ox2) * (cx2 - ox2) + (cy2 - oy2) * (cy2 - oy2));
-        if (this.pfSpawnDist < distToMax && !this.cd.fastCheck.exists(1625292800)) {
+        if (this.pfSpawnDist < distToMax && !this.cd.has("pfSpawned")) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1625292800, 99999.0 * this.cd.baseFps, false);
+            cd3.setF("pfSpawned", 99999.0 * this.cd.baseFps, false);
             this.dooku.spawnTempPlatforms();
         }
         if (this.destroyDist < distToMax) {
@@ -356,7 +356,7 @@ class DookuMagmaBall extends Entity {
             this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.destroyDist * 24.0, this._level.viewport);
             this._level.fx.attackAnnounceOutOfScreen(null, (this.cx + this.xr) * 24.0 + 168.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.destroyDist * 24.0, this._level.viewport);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1627389952, 1.2 * this.cd.baseFps, false);
+            cd2.setF("alterTick", 1.2 * this.cd.baseFps, false);
         }
     }
 

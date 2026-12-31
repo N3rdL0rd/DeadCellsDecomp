@@ -7628,7 +7628,7 @@ class StatsPanel extends Process {
                 controller5 = this.controller;
                 var rtInputAction345: Int = 12;
                 var isDownDir: Bool = controller5.isDownDir(12);
-                isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
@@ -7639,8 +7639,8 @@ class StatsPanel extends Process {
                 this.select(this.curStatId + 1);
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
-                cdRecv1._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curStatId > 0) {
@@ -7648,7 +7648,7 @@ class StatsPanel extends Process {
                 controller7 = this.controller;
                 var rtInputAction5237: Int = 10;
                 var isDownDir2: Bool = controller7.isDownDir(10);
-                isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
@@ -7659,8 +7659,8 @@ class StatsPanel extends Process {
                 this.select(this.curStatId - 1);
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
-                cdRecv2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
+                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction9984: Int = 12;

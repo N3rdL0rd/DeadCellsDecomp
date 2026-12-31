@@ -103,7 +103,7 @@ class CrossFake extends HSprite {
             }
         }
         var mul: Int = 1;
-        if (this.parentCross.cd != null && this.parentCross.cd.fastCheck.exists(1361051648)) {
+        if (this.parentCross.cd != null && this.parentCross.cd.has("stay")) {
             mul = 2;
         }
         var self: CrossFake = this;
@@ -309,7 +309,7 @@ class CrossEntity extends Entity {
         super.fixedUpdate();
         this.counter++;
         if (this.active) {
-            if (!this.cd.fastCheck.exists(1361051648)) {
+            if (!this.cd.has("stay")) {
                 if (this.inAccelerationRegion()) {
                     this.accelerate();
                 } else {
@@ -363,7 +363,7 @@ class CrossEntity extends Entity {
             }
         }
         var mul: Int = 1;
-        if (this.cd.fastCheck.exists(1361051648)) {
+        if (this.cd.has("stay")) {
             mul = 2;
         }
         var spr: HSprite = this.spr;
@@ -386,7 +386,7 @@ class CrossEntity extends Entity {
         this.targetX = this.cx + this.xr;
         this.dx = 0.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1361051648, cast(this.infos.props.duration2, Float) * this.cd.baseFps, false);
+        cd2.setF("stay", cast(this.infos.props.duration2, Float) * this.cd.baseFps, false);
         this.attackData.addTag(2);
     }
 
@@ -400,7 +400,7 @@ class CrossEntity extends Entity {
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1363148800, cast(this.infos.props.duration3, Float) * this.cd.baseFps, false);
+        cd2.setF("lifeTime", cast(this.infos.props.duration3, Float) * this.cd.baseFps, false);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -426,7 +426,7 @@ class CrossEntity extends Entity {
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         var flag2: Bool;
-        if (this.item != null && !this.cd._hasSetF(1358954496, 99999.0 * this.cd.baseFps, false) && this.parent != null) {
+        if (this.item != null && !this.cd.hasSetF("retrieved", 99999.0 * this.cd.baseFps, false) && this.parent != null) {
             var parent: Entity = this.parent;
             flag2 = parent.life > 0 && !parent.destroyed;
         } else {
@@ -477,7 +477,7 @@ class CrossEntity extends Entity {
         if (opponent == null || opponent.life <= 0 || opponent.destroyed || !opponent._targetable) {
             return;
         }
-        var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.fastCheck.exists(1361051648) ? 0.5 : 1.0);
+        var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.has("stay") ? 0.5 : 1.0);
         var cd2: tool.Cooldown = this.cd;
         var n: Int = 956301312 | (opponent.__uid & 2097151);
         var value: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;

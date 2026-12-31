@@ -157,7 +157,7 @@ class TimedDoor extends en.inter.Door {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var value: Float = this.limitS - this._level.game.data.gameTimeS;
-        if ((value < 0.0 ? 0.0 : value) <= 0.0 && !this.cd._hasSetS(1115684864, 0.4, false) && !this.cd.fastCheck.exists(1117782016)) {
+        if ((value < 0.0 ? 0.0 : value) <= 0.0 && !this.cd.hasSetS("talk", 0.4, false) && !this.cd.has("done")) {
             var text: String = Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
                 by.say(text, null, null, null);
@@ -167,9 +167,9 @@ class TimedDoor extends en.inter.Door {
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
                     var get3: tool.Cooldown.ToolCdInst;
-                    get3 = by.cd.fastCheck.get(226492416);
+                    get3 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
                     var frames: Float = (get3 == null ? 0.0 : get3.frames);
-                    byCd._setF(226492416, frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -246,7 +246,7 @@ class TimedDoor extends en.inter.Door {
             this.pText.set_textColor(9226015);
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                if (!this.cd._hasSetF(796917760, 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("close", 99999.0 * this.cd.baseFps, false)) {
                     var tw2: Tweenie;
                     tw2 = this.tw;
 
@@ -255,7 +255,7 @@ class TimedDoor extends en.inter.Door {
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
                 }
-                if (!this.cd._hasSetF(1119879168, 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("lockedFx", 0.03 * this.cd.baseFps, false)) {
                     this._level.fx.timedDoorCondemnedState(this);
                 }
                 this.pText.set_text(Lang.t.untranslated(""));
@@ -265,7 +265,7 @@ class TimedDoor extends en.inter.Door {
             }
         }
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(1117782016)) {
+        if (!this.cd.has("done")) {
             var value2: Float = this.limitS - this._level.game.data.gameTimeS;
             flag = (value2 < 0.0 ? 0.0 : value2) > 0.0;
         } else {
@@ -295,13 +295,13 @@ class TimedDoor extends en.inter.Door {
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(1121976320, 0.8 * this.cd.baseFps, false);
+                    cd4.setF("autoOpen", 0.8 * this.cd.baseFps, false);
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    cd5._setF(914358272, 1.2 * this.cd.baseFps, false);
+                    cd5.setF("announce", 1.2 * this.cd.baseFps, false);
                     var cd6: tool.Cooldown;
                     cd6 = this.cd;
-                    cd6._setF(1117782016, 99999.0 * this.cd.baseFps, false);
+                    cd6.setF("done", 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
                         new tool.vote.Praise(Lang.t.get("Porte minutée ouverte !",null));
                     }

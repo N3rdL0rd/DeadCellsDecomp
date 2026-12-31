@@ -39,7 +39,7 @@ class Rat extends Critter {
         }
         spr2._animManager.registerStateAnim("critterRatRun", 3, null, function(): Bool {
         var spr5: Int;
-        if (!this.cd.fastCheck.exists(373293056)) {
+        if (!this.cd.has("moving")) {
             var levelMap: LevelMap = this.level.map;
             var arg0Cx: Int = this.cx;
             var arg0Cy: Int = this.cy;
@@ -62,7 +62,7 @@ class Rat extends Critter {
                 spr3.onAnimManAlloc(spr3._animManager);
             }
         }
-        spr3._animManager.registerStateAnim("critterRatSitBack", 2, null, () -> this.cd.fastCheck.exists(348127232));
+        spr3._animManager.registerStateAnim("critterRatSitBack", 2, null, () -> this.cd.has("lookingBack"));
         var spr4: HSpriteBE = this.spr;
         if (spr4._animManager == null) {
             spr4._animManager = new AnimManager(spr4);
@@ -73,7 +73,7 @@ class Rat extends Critter {
                 spr4.onAnimManAlloc(spr4._animManager);
             }
         }
-        spr4._animManager.registerStateAnim("critterRatSit", 1, null, () -> this.cd.fastCheck.exists(377487360));
+        spr4._animManager.registerStateAnim("critterRatSit", 1, null, () -> this.cd.has("sitting"));
         var spr5: HSpriteBE = this.spr;
         if (spr5._animManager == null) {
             spr5._animManager = new AnimManager(spr5);
@@ -215,15 +215,15 @@ class Rat extends Critter {
             super.relocate(this.cx, y);
         }
         var flag3: Bool;
-        if (!this.cd.fastCheck.exists(381681664)) {
+        if (!this.cd.has("panic")) {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.1 * this.cd.baseFps;
             var flag4: Bool;
-            if (cd2.fastCheck.exists(385875968)) {
+            if (cd2.has("check")) {
                 flag4 = true;
             } else {
                 var value2: Float;
-                cd2._setF(385875968, value, true, null);
+                cd2.setF("check", value, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -242,10 +242,10 @@ class Rat extends Critter {
                     var cd3: Cooldown = this.cd;
                     var cd4: Cooldown = cd3;
                     var value7: Float;
-                    cd3._setF(373293056, d * this.cd.baseFps, true, null);
+                    cd3.setF("moving", d * this.cd.baseFps, true, null);
                     var cd5: Cooldown = this.cd;
                     var cd6: Cooldown = cd5;
-                    cd5._setF(381681664, d * this.cd.baseFps, false, null);
+                    cd5.setF("panic", d * this.cd.baseFps, false, null);
                     {
                     var foe: Entity = this.foe;
                     var value8 = -(((foe.cx + foe.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
@@ -274,16 +274,16 @@ class Rat extends Critter {
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = cd7;
                         var value9: Float;
-                        cd7._setF(381681664, 1.5 * this.cd.baseFps, true, null);
+                        cd7.setF("panic", 1.5 * this.cd.baseFps, true, null);
                     }
                     break;
                 }
             }
         }
-        if (this.cd.fastCheck.exists(373293056)) {
-            this.dx += 0.04 * this.dir * this.spd * (this.cd.fastCheck.exists(381681664) ? 1.6 : 1.0);
+        if (this.cd.has("moving")) {
+            this.dx += 0.04 * this.dir * this.spd * (this.cd.has("panic") ? 1.6 : 1.0);
             var flag6: Bool;
-            if (this.cd.fastCheck.exists(381681664) && this.pf != null) {
+            if (this.cd.has("panic") && this.pf != null) {
                 var pf3: Platform = this.pf;
                 var cx12: Int = this.cx;
                 var n4: Int = (this.dir == -1 ? cx12 - pf3.left : pf3.left + pf3.wid - 1 - cx12);
@@ -321,57 +321,57 @@ class Rat extends Critter {
                         }
                     }
                 } else {
-                    if (!this.cd.fastCheck.exists(335544320)) {
+                    if (!this.cd.has("switchDir")) {
                     {
                         var n8: Int = (this : Critter).dir * -1;
                     @:bypassAccessor (this : Critter).dir = n8 > 0 ? 1 : (n8 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd10: Cooldown = this.cd;
                     var rpCd = this.cd;
-                        cd10._setF(335544320, (2.0 + Math.random() * 4.0) * rpCd.baseFps, true, null);
+                        cd10.setF("switchDir", (2.0 + Math.random() * 4.0) * rpCd.baseFps, true, null);
                     }
                 }
             }
         } else {
-            if (!this.cd.fastCheck.exists(360710144)) {
+            if (!this.cd.has("lookBackLock")) {
                 var cd11: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd11._setF(348127232, (0.3 + Math.random() * 0.3) * rpCd.baseFps, true, null);
+                cd11.setF("lookingBack", (0.3 + Math.random() * 0.3) * rpCd.baseFps, true, null);
                 var cd12: Cooldown = this.cd;
                 var cd13: Cooldown = this.cd;
                 var getCdObject: CdInst = this.cd._getCdObject(348127232);
                 var frames: Float = (getCdObject == null ? 0.0 : getCdObject.frames);
                 var value10: Float;
-                cd12._setF(360710144, (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, true, null);
+                cd12.setF("lookBackLock", (frames / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps, true, null);
             }
-            if (!this.cd.fastCheck.exists(390070272)) {
+            if (!this.cd.has("sitLock")) {
                 var cd14: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd14._setF(377487360, (0.5 + Math.random() * 1.5) * rpCd.baseFps, true, null);
+                cd14.setF("sitting", (0.5 + Math.random() * 1.5) * rpCd.baseFps, true, null);
                 var cd15: Cooldown = this.cd;
                 var cd16: Cooldown = this.cd;
                 var getCdObject2: CdInst = this.cd._getCdObject(377487360);
                 var frames2: Float = (getCdObject2 == null ? 0.0 : getCdObject2.frames);
                 var value11: Float;
-                cd15._setF(390070272, (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, true, null);
+                cd15.setF("sitLock", (frames2 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps, true, null);
             }
-            if (!this.cd.fastCheck.exists(54525952)) {
+            if (!this.cd.has("moveLock")) {
                 this.spd = 0.6 + Math.random() * 0.7000000000000001;
                 var cd17: Cooldown = this.cd;
                     var rpCd = this.cd;
-                cd17._setF(373293056, (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, true, null);
+                cd17.setF("moving", (0.1 + Math.random() * 1.0999999999999999) * rpCd.baseFps, true, null);
                 var cd18: Cooldown = this.cd;
                 var cd19: Cooldown = this.cd;
                 var getCdObject3: CdInst = this.cd._getCdObject(373293056);
                 var frames3: Float = (getCdObject3 == null ? 0.0 : getCdObject3.frames);
                 var value12: Float;
-                cd18._setF(54525952, (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, true, null);
+                cd18.setF("moveLock", (frames3 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps, true, null);
                 var cd20: Cooldown = this.cd;
                 var cd21: Cooldown = this.cd;
                 var getCdObject4: CdInst = this.cd._getCdObject(373293056);
                 var frames4: Float = (getCdObject4 == null ? 0.0 : getCdObject4.frames);
                 var value13: Float;
-                cd20._setF(390070272, (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, true, null);
+                cd20.setF("sitLock", (frames4 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps, true, null);
             }
         }
     }

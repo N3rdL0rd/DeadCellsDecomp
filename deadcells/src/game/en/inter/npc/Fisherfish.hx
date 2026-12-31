@@ -37,9 +37,9 @@ class Fisherfish extends en.inter.Npc {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/fisherman.atlas"), "fishermanScavengeFood/fishermanScavFood_idle", 0.5, 0.8074, Const.DP_ROOM_MAIN, null, null, null);
-        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.fastCheck.exists(228589568));
+        this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkright", 2, 0.2, () -> this.cd.has("talking"));
         this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_talkleft", 3, 0.2, function(): Bool {
-        if (this.cd.fastCheck.exists(228589568)) {
+        if (this.cd.has("talking")) {
             return this.headFlip;
         }
         return false;
@@ -227,7 +227,7 @@ class Fisherfish extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var h = this._level.game.hero;
-        if (!this.cd.fastCheck.exists(228589568)) {
+        if (!this.cd.has("talking")) {
             var facing = if (h == null) this.dir else {
                 var x = (this.cx + this.xr) * 24.0;
                 (h.cx + h.xr) * 24.0 < x ? -1 : 1;

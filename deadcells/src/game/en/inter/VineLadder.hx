@@ -477,7 +477,7 @@ class VineLadder extends en.Interactive {
         super.onActivate(by, lp);
         if (!this._level.game.hero.inventory.hasItem("LadderKey")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(413138944, 0.5 * this.cd.baseFps, false);
+            cd2.setF("shake", 0.5 * this.cd.baseFps, false);
         } else {
             this.activate();
             return;
@@ -763,7 +763,7 @@ class VineLadder extends en.Interactive {
             e.x = value2 * 24.0 + d * value3;
             i++;
         }
-        this.distort += super.get_tmod() * 0.1 * (this.cd.fastCheck.exists(413138944) ? 3 : 1) * (this.cd.fastCheck.exists(415236096) ? 2 : 1);
+        this.distort += super.get_tmod() * 0.1 * (this.cd.has("shake") ? 3 : 1) * (this.cd.has("excited") ? 2 : 1);
         var spr2: HSprite = this.spr;
         var scaleX: Float = spr2.scaleX * (0.92 + 0.08 * Math.cos(this.distort));
         spr2.scaleX = scaleX;
@@ -774,7 +774,7 @@ class VineLadder extends en.Interactive {
             var p: HSprite = this.parts[Std.random(this.parts.length)];
             this._level.fx.vineLadderPart(p.x, p.y, 3234098);
         }
-        if (!this.cd._hasSetF(417333248, 0.07 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("smoke", 0.07 * this.cd.baseFps, false)) {
             this._level.fx.smellSmoke(this, this.color, null);
         }
     }
@@ -805,7 +805,7 @@ class VineLadder extends en.Interactive {
         }
         if (value <= 9.0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(415236096, this.cd.baseFps, false);
+            cd2.setF("excited", this.cd.baseFps, false);
         }
         var flag: Bool;
         if (!this.used) {

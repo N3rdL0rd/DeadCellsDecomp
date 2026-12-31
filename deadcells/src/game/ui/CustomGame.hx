@@ -2367,7 +2367,7 @@ class CustomGame extends Process {
         if (v < max) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller2.isDownDir(13);
-            isPressedDir = isDownDir && !this.cd.fastCheck.exists(272629760);
+            isPressedDir = isDownDir && !this.cd.has("moveLockH");
         } else {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             isPressedDir = controller4.isPressedDir(13);
@@ -2376,16 +2376,16 @@ class CustomGame extends Process {
             v = v + step;
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
-            cd3._setF(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, true, null);
+            cd3.setF("moveLockH", (this.cd.has("fastH") ? 0.06 : 0.2) * cd2.baseFps, true, null);
             var cd4: Cooldown = this.cd;
-            cd4._setF(276824064, 0.3 * this.cd.baseFps, true, null);
+            cd4.setF("fastH", 0.3 * this.cd.baseFps, true, null);
             updatePos();
         }
         var isPressedDir2: Bool;
         if (v > min) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller5.isDownDir(11);
-            isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(272629760);
+            isPressedDir2 = isDownDir2 && !this.cd.has("moveLockH");
         } else {
             var controller6: tool.Controller.ControllerAccess = this.controller;
             isPressedDir2 = controller6.isPressedDir(11);
@@ -2394,9 +2394,9 @@ class CustomGame extends Process {
             v = v - step;
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
-            cd5._setF(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, true, null);
+            cd5.setF("moveLockH", (this.cd.has("fastH") ? 0.06 : 0.2) * cd6.baseFps, true, null);
             var cd7: Cooldown = this.cd;
-            cd7._setF(276824064, 0.3 * this.cd.baseFps, true, null);
+            cd7.setF("fastH", 0.3 * this.cd.baseFps, true, null);
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
@@ -3551,7 +3551,7 @@ class CustomGame extends Process {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
                 var isDownDir: Bool = controller6.isDownDir(12);
-                isPressedDir = isDownDir && !this.cd.fastCheck.exists(54525952);
+                isPressedDir = isDownDir && !this.cd.has("moveLock");
             } else {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
@@ -3563,17 +3563,17 @@ class CustomGame extends Process {
                 var cd2: Cooldown;
                 cd2 = this.cd;
                 var rtTimer911 = this.cd;
-                cd2._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer911.baseFps, true, null);
+                cd2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer911.baseFps, true, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
-                cd3._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cd3.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var isPressedDir2: Bool;
             if (this.curWidgetId > 0) {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
                 var isDownDir2: Bool = controller8.isDownDir(10);
-                isPressedDir2 = isDownDir2 && !this.cd.fastCheck.exists(54525952);
+                isPressedDir2 = isDownDir2 && !this.cd.has("moveLock");
             } else {
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
@@ -3585,10 +3585,10 @@ class CustomGame extends Process {
                 var cd4: Cooldown;
                 cd4 = this.cd;
                 var rtTimer1935 = this.cd;
-                cd4._setF(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1935.baseFps, true, null);
+                cd4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * rtTimer1935.baseFps, true, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
-                cd5._setF(218103808, 0.3 * this.cd.baseFps, true, null);
+                cd5.setF("fast", 0.3 * this.cd.baseFps, true, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller10.isDownDir(12);

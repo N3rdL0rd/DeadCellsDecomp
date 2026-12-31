@@ -30,7 +30,7 @@ class SharkAmmo extends en.loot.Ammo {
         this.hasSnapped = false;
         var itemProps: Rows.ItemRowProps = i.getItemData().props;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(371195904, cast(itemProps.duration2, Float) * this.cd.baseFps, false);
+        cd2.setF("pickLock", cast(itemProps.duration2, Float) * this.cd.baseFps, false);
         this.radius *= cast(itemProps.size, Float);
         this.hei *= cast(itemProps.size, Float);
     }
@@ -116,7 +116,7 @@ class SharkAmmo extends en.loot.Ammo {
             }
             var duration: Float = value3 * cast(prct, Float);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(958398464, duration * this.cd.baseFps, false);
+            cd2.setF("snapMaintain", duration * this.cd.baseFps, false);
             this.victim.setAffectS(15, duration);
             var dotDmg: Float = 0.0;
             if (this.hero != null) {
@@ -132,7 +132,7 @@ class SharkAmmo extends en.loot.Ammo {
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var item4: tool.InventItem = this.item;
-            cd3._setF(958398464, cast(item4.getItemData().props.duration, Float) * cd4.baseFps, false);
+            cd3.setF("snapMaintain", cast(item4.getItemData().props.duration, Float) * cd4.baseFps, false);
         }
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         super.disableAllPhysics(this.hasEntityTouchChecks);
@@ -146,7 +146,7 @@ class SharkAmmo extends en.loot.Ammo {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.victim != null && this.cd.fastCheck.exists(958398464)) {
+        if (this.victim != null && this.cd.has("snapMaintain")) {
             var victim2: Entity = this.victim;
             victim2.dx *= 0.5;
             var victim3: Entity = this.victim;

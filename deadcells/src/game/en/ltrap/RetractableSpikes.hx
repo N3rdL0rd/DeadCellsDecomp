@@ -16,15 +16,15 @@ class RetractableSpikes extends en.ltrap.Spikes {
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
         super.goOut(instant, ignoreOnOut);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(165675008, this.tIn * this.cd.baseFps, false);
+        cd2.setF("goIn", this.tIn * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.inGround && this.checkHeroPositionInCase() && !this.cd.fastCheck.exists(167772160)) {
+        if (this.inGround && this.checkHeroPositionInCase() && !this.cd.has("goOut")) {
             this._level.fx.prepareRSpikes(this, 0.3, 16777215);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(167772160, (this.tOut + (Main.ME.options.assistMode.easyTrap ? 0.3 : 0.0)) * this.cd.baseFps, false);
+            cd2.setF("goOut", (this.tOut + (Main.ME.options.assistMode.easyTrap ? 0.3 : 0.0)) * this.cd.baseFps, false);
         }
     }
 

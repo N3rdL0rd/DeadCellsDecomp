@@ -71,10 +71,10 @@ class Lightning extends tool.Cooldown.Weapon {
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var value: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
         var flag: Bool;
-        if (ownerCd.fastCheck.exists(1281359872)) {
+        if (ownerCd.has("lightningWeapon")) {
             flag = true;
         } else {
-            ownerCd._setF(1281359872, value, false);
+            ownerCd.setF("lightningWeapon", value, false);
             flag = false;
         }
         if (flag) {
@@ -109,11 +109,11 @@ class Lightning extends tool.Cooldown.Weapon {
             if (a.isSuccess()) {
                 var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
                 e.setAffectS(91, cast 3, dotDmg, null);
-                if (!e.cd.fastCheck.exists(1283457024)) {
+                if (!e.cd.has("lightningStun")) {
                     var d: Float = 0.1 + Math.random() * 0.19999999999999998;
                     e.setAffectS(16, d);
                     var eCd: tool.Cooldown = e.cd;
-                    eCd._setF(1283457024, (d + 0.2) * e.cd.baseFps, false);
+                    eCd.setF("lightningStun", (d + 0.2) * e.cd.baseFps, false);
                 }
             }
             this.curveDir *= -1;

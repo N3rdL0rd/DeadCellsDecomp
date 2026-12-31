@@ -88,7 +88,7 @@ class TimeKeeperBot extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -582,7 +582,7 @@ class TimeKeeperBot extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag && !e2.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
+            if (flag && !e2.cd.has("recentContactBy" + this.__uid)) {
                 var flag8: Bool;
                 if (this.dir == 1) {
                     var value17: Float = (e2.spr != null ? e2.spr.x : (e2.cx + e2.xr) * 24.0);
@@ -701,14 +701,14 @@ class TimeKeeperBot extends en.Mob {
         super.postUpdate();
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
-            if (!this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("fxberserkDashSpark", 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.timeKeeperDashSpark(this);
                 var prevSprX: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 this.prevSprX = prevSprX;
             }
         }
         if (this.hidden) {
-            if (!this.cd._hasSetF(211812352, 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("invisDisp", 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.invisibility(this);
             }
             if (this.lifeBar != null) {

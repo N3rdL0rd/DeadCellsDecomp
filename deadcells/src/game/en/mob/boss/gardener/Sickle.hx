@@ -28,7 +28,7 @@ class Sickle extends en.Bullet {
         this.ignoreTrashMobs = true;
         this.hasEntityTouchChecks = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1967128576, 0.5 * this.cd.baseFps, false);
+        cd2.setF("noParentCheck", 0.5 * this.cd.baseFps, false);
     }
 
     public override function init(): Void {
@@ -39,7 +39,7 @@ class Sickle extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1969225728, 2.5 * this.cd.baseFps, false);
+        cd2.setF("sickleTimeLimit", 2.5 * this.cd.baseFps, false);
         var get3: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/Gardener_Sickle_Bullet_tracks.json"));
@@ -83,7 +83,7 @@ class Sickle extends en.Bullet {
     }
 
     public function checkCollisions(): Void {
-        if (this.cd.fastCheck.exists(1971322880)) {
+        if (this.cd.has("disabled")) {
             return;
         }
         var e: tool.Team.TeamIterator;
@@ -420,7 +420,7 @@ class Sickle extends en.Bullet {
     public function updateTrajectory(): Void {
         this.accelerateTowardsParent();
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(1967128576)) {
+        if (!this.cd.has("noParentCheck")) {
             var sickleHitBox: tool.Area = this.sickleHitBox;
             var from: en.mob.boss.GardenerBoss = this.from;
             if (from.life > 0 && !from.destroyed) {
@@ -656,7 +656,7 @@ class Sickle extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        if (this.life > 0 && !this.destroyed && !this.isOutOfGame && this.life > 0 && this.cd.fastCheck.exists(1969225728)) {
+        if (this.life > 0 && !this.destroyed && !this.isOutOfGame && this.life > 0 && this.cd.has("sickleTimeLimit")) {
             this.sickleHitBox.setAbsolutePos(this.get_headX(), this.get_headY());
             this.checkCollisions();
             super.fixedUpdate();
@@ -757,7 +757,7 @@ class Sickle extends en.Bullet {
             flag = false;
         }
         if (!flag) {
-            if (this.cd._hasSetF(597688320, 0.2 * this.cd.baseFps, false)) {
+            if (this.cd.hasSetF("onion", 0.2 * this.cd.baseFps, false)) {
                 var onion: tool.OnionSkin;
                 onion = tool.OnionSkin.fromEntity(this, null, 8545535, 0.2, 0.3, false);
                 var from2: en.mob.boss.GardenerBoss;

@@ -12,7 +12,7 @@ class EntranceTeleportation extends GameCinematic {
         var endAnim: (Void -> Void) = function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = hero.cd;
-        cd2._setF(1128267776, 0.5 * hero.cd.baseFps, false);
+        cd2.setF("noZDoor", 0.5 * hero.cd.baseFps, false);
         this.cm.create({
             pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
             pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
@@ -61,7 +61,7 @@ class EntranceTeleportation extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
-        teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
+        teleporterCd.setF("used", teleporter.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function(): Void {
         endAnim();
@@ -90,7 +90,7 @@ class EntranceTeleportation extends GameCinematic {
             this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
-        teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
+        teleporterCd.setF("used", teleporter.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function(): Void {
         Main.ME.fadeIn(null, null, 0.5, () -> this.delayer.addF(null, loadSubLevel, 1.0));

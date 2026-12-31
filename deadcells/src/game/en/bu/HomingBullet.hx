@@ -18,7 +18,7 @@ class HomingBullet extends en.Bullet {
         this.hasGravity = false;
         this.maxDist = 99999.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(700448768, lifeDuration * this.cd.baseFps, false);
+        cd2.setF("life", lifeDuration * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {

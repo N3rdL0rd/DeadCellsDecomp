@@ -595,7 +595,7 @@ class BreakableTile extends en.Interactive {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
                     var value: Float;
                     value = h.cx - this.cx;
-                    if ((value < 0.0 ? -value : value) <= 2.0 && !this.cd._hasSetF(421527552, this.cd.baseFps, false)) {
+                    if ((value < 0.0 ? -value : value) <= 2.0 && !this.cd.hasSetF("rollHit", this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                         this.destroyBreakableAbove(null);
                     }

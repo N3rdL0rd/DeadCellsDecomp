@@ -71,7 +71,7 @@ class Arbiter extends en.Mob {
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
         if (flag) {
-            return this.cd.fastCheck.exists(65011712);
+            return this.cd.has("land");
         }
         return false;
     });
@@ -598,7 +598,7 @@ class Arbiter extends en.Mob {
         var value2: Float;
         var grenade6: en.Grenade;
         var hei: Float;
-        var get2: tool.Cooldown.ToolCdInst = g.cd.fastCheck.get(369098752);
+        var get2: tool.Cooldown.ToolCdInst = g.cd.fastCheck.get(g.cd.key("gTimer"));
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         var value3: Float = frames / g.cd.baseFps;
         if (t >= value3) {

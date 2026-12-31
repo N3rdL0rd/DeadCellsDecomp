@@ -32,7 +32,7 @@ class ModalPopUp extends Process {
         ModalPopUp.ME = this;
         this.controller = Boot.ME.controller.createAccess("modal", true);
         var cd2: Cooldown = this.cd;
-        cd2._setF(33554432, 0.15 * this.cd.baseFps, true, null);
+        cd2.setF("lock", 0.15 * this.cd.baseFps, true, null);
         if (pr.Game.ME != null) {
             if (pause) {
                 pr.Game.ME.modalPause();
@@ -165,7 +165,7 @@ class ModalPopUp extends Process {
                 arg0Root.y = cast(_setV, Float);
             }, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float), this.root.y, TType.TElasticEnd, 200.0);
         }
-        if (!this.cd.fastCheck.exists(33554432) && (this.controller.isPressed(14) || this.controller.isPressed(16))) {
+        if (!this.cd.has("lock") && (this.controller.isPressed(14) || this.controller.isPressed(16))) {
             this.close();
         }
     }

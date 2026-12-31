@@ -259,9 +259,9 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (en.deco.CliffCraneCage.tingleSounds == null) {
             en.deco.CliffCraneCage.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
-        if (fromHero && !this.cd.fastCheck.exists(832569344)) {
+        if (fromHero && !this.cd.has("tingleSound")) {
             this._level.lAudio.playEventAt(en.deco.CliffCraneCage.tingleSounds[Std.random(en.deco.CliffCraneCage.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
-            this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
+            this.cd.setF("tingleSound", 0.2 * this.cd.baseFps, false);
         }
     }
 

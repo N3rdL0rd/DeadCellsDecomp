@@ -116,7 +116,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(150994944, 4.0 * this.cd.baseFps, false);
+        cd2.setF("checkSisters", 4.0 * this.cd.baseFps, false);
         this.registerToManager();
         if (pr.Game.ME.isBossRush()) {
             pr.Game.ME.bossRush.registerBoss(this);
@@ -157,18 +157,18 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function tpInsideBossRoom(delay: Float = 1.0): Void {
-        if (this.insideRoom() || this.cd.fastCheck.exists(1042284544)) {
+        if (this.insideRoom() || this.cd.has("deactivated")) {
             return;
         }
         super.setAffectResist(9, 1.0);
         this.setDotsResistance(false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1056964608, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("tpInsideRoom", 99999.0 * this.cd.baseFps, false);
         this.tpAwayFromHeroBool = false;
         this.spr.get_anim().play("jumpLoad", null, null).stopOnLastFrame();
-        if (!this.cd.fastCheck.exists(1059061760)) {
+        if (!this.cd.has("tpInsideBossRoom")) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1059061760, delay * this.cd.baseFps, false);
+            cd3.setF("tpInsideBossRoom", delay * this.cd.baseFps, false);
         }
     }
 
@@ -185,7 +185,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this.tpAwayFromHero(0.1, true, false);
             return;
         }
-        var exists: Bool = this.cd.fastCheck.exists(1061158912);
+        var exists: Bool = this.cd.has("teleport");
         if (!exists) {
             if (this.playingDelayTpAction) {
                 this.nextIsTPBool = true;
@@ -209,7 +209,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     cd2 = this.cd;
                     remainingCharge2 += this.getNextIsTpWaitTime();
                     remainingCharge2 *= cd2.baseFps;
-                    cd3._setF(1046478848, remainingCharge2, false);
+                    cd3.setF("tpAwayFromHero", remainingCharge2, false);
                 }
             } else {
                 this.tpAwayFromHero(0.1, true, false);
@@ -849,11 +849,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.isFallInSecondFight() || this.cd.fastCheck.exists(1044381696) || this.cd.fastCheck.exists(1046478848) || this.cd.fastCheck.exists(1061158912)) {
+        if (!this.isFallInSecondFight() || this.cd.has("tpAway") || this.cd.has("tpAwayFromHero") || this.cd.has("teleport")) {
             return;
         }
-        if (!this.cd.fastCheck.exists(1042284544) && (!this.cd.fastCheck.exists(-1744830464) || !this.cd.fastCheck.exists(-1746927616))) {
-            if (!this.cd.fastCheck.exists(1056964608)) {
+        if (!this.cd.has("deactivated") && (!this.cd.fastCheck.exists(-1744830464) || !this.cd.fastCheck.exists(-1746927616))) {
+            if (!this.cd.has("tpInsideRoom")) {
                 this.tpAwayFromHeroBool = false;
                 this.tpInsideBossRoom(0.1);
             }
@@ -883,7 +883,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             value = Math.sqrt(value2);
         }
         var distToHero: Float = Math.abs(value);
-        if (distToHero > 50.0 && this.didIntroduce && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(1042284544) && !this.cd.fastCheck.exists(1048576000) && !this.cd.fastCheck.exists(1061158912) && !this._level.game.hasCinematic()) {
+        if (distToHero > 50.0 && this.didIntroduce && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this.cd.has("deactivated") && !this.cd.has("noChaseTpAway") && !this.cd.has("teleport") && !this._level.game.hasCinematic()) {
             if (this.teleJump != null) {
                 this.teleJump.interrupt();
             }
@@ -1024,7 +1024,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         var loots: Array<tool.InventItem>;
         if (this.inThirdBossFight && this.manager.activeAmazon.length == 1) {
-            if (this._level.game.isTraining() && !this._level.game.hero.cd.fastCheck.exists(771751936)) {
+            if (this._level.game.isTraining() && !this._level.game.hero.cd.has("noUpdate")) {
                 this._level.game.delayer.addS(null, this.tpHeroBackToTraining, 1.0);
                 Audio.ME.stopOverrideMusic(null);
                 return;
@@ -1228,7 +1228,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function tpAwayFromHero(delay: Float = 1.0, forced: Bool = false, _endBossFight: Bool = false): Void {
-        if ((!this.tpAwayFromHeroBool || forced) && !this.cd.fastCheck.exists(1044381696)) {
+        if ((!this.tpAwayFromHeroBool || forced) && !this.cd.has("tpAway")) {
             this.tpResistance(true);
             super.removeAllAffects(8);
             this.tpAwayFromHeroBool = true;
@@ -1247,12 +1247,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this.hasFight = false;
             }
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1044381696, delay * this.cd.baseFps, false);
+            cd2.setF("tpAway", delay * this.cd.baseFps, false);
         }
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        if ((!this.invicibleOutsideBossRoom || this.invicibleOutsideBossRoom && this.insideRoom()) && !this.cd.fastCheck.exists(1048576000)) {
+        if ((!this.invicibleOutsideBossRoom || this.invicibleOutsideBossRoom && this.insideRoom()) && !this.cd.has("noChaseTpAway")) {
             super.applyAttackResult(a);
         }
         if (!this.inBossRoom()) {
@@ -1285,7 +1285,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.setAffectS(27, 99999.0);
         this.setDotsResistance(true);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1042284544, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("deactivated", 99999.0 * this.cd.baseFps, false);
         this.move.stop();
         super.interruptSkills();
         var cd3: tool.Cooldown = this.cd;
@@ -1322,7 +1322,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         for (s in this.manager.activeAmazon) {
             if (s.amazon != null && s.amazon != this) {
                 var flag: Bool;
-                if (!this.dashPhase && !this.spinning && !this.cd.fastCheck.exists(73400320)) {
+                if (!this.dashPhase && !this.spinning && !this.cd.has("teleJumping")) {
                     var sAmazon: en.mob.AmazonBase;
                     sAmazon = s.amazon;
                     if (sAmazon._level != null) {

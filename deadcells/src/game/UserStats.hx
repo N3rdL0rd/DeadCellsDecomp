@@ -296,7 +296,7 @@ class UserStats implements hxbit.Serializable {
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_DISTILLERY);
                 if (pr.Game.ME.hero != null && !pr.Game.ME.hero.weaponsManager.hasItemKindInMain("BarrelLauncher")) {
                     var heroCd: tool.Cooldown = pr.Game.ME.hero.cd;
-                    heroCd._setF(775946240, 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
+                    heroCd.setF("NoLauncherAchievement", 99999.0 * pr.Game.ME.hero.cd.baseFps, false);
                 }
             case "DookuArena":
                 Achievements.setAchievement(EAchievement.BIOME_REACHED_DOOKU);
@@ -579,7 +579,7 @@ class UserStats implements hxbit.Serializable {
         if (pr.Game.ME.user.br_numActivated() >= 4) {
             Achievements.setAchievement(EAchievement.FEAT_ENDGAME_BOSSRUNE_4);
         }
-        if ((by.inventory.hasItem("SpawnFriendlyHardy") || by.inventory.hasItem("ExplodeFriendlyHardy")) && !by.cd.fastCheck.exists(778043392)) {
+        if ((by.inventory.hasItem("SpawnFriendlyHardy") || by.inventory.hasItem("ExplodeFriendlyHardy")) && !by.cd.has("killedMushroomBoi")) {
             Achievements.setAchievement(EAchievement.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI);
         }
     }

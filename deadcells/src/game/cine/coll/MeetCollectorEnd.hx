@@ -171,7 +171,7 @@ class MeetCollectorEnd extends GameCinematic {
         if (!flag) {
             this.cm.__add(function(): Void {
         var cdInst2: CdInst;
-        this.cd._setF(171966464, 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setF("waitForGround", 99999.0 * this.cd.baseFps, true, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "onGround");
@@ -244,7 +244,7 @@ class MeetCollectorEnd extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.4, 0.1, 0.5, null);
@@ -264,7 +264,7 @@ class MeetCollectorEnd extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -297,7 +297,7 @@ class MeetCollectorEnd extends GameCinematic {
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.realY; }, function(realX: Dynamic): Void {
         (curLevelViewport).realY = cast(realX, Float);
         }, null, value, null, cast 3000);
-        curLevelViewport.cd._setF(155189248, 3.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("linearMovement", 3.0 * curLevelViewport.cd.baseFps, true, null);
         curLevelViewport.goTo(viewportX, value, true);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -310,7 +310,7 @@ class MeetCollectorEnd extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -373,7 +373,7 @@ class MeetCollectorEnd extends GameCinematic {
         var cdInst4: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + 50.0, pr.Game.ME.curLevel.viewport.y - 40.0, null);
@@ -390,7 +390,7 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var cdInst2: CdInst;
-        this.cd._setF(176160768, 0.5 * this.cd.baseFps, true, null);
+        this.cd.setF("chargeCell", 0.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 5.0);
@@ -482,7 +482,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -532,7 +532,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -569,7 +569,7 @@ class MeetCollectorEnd extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -648,7 +648,7 @@ class MeetCollectorEnd extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd._setF(159383552, 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
         }, 0, null);
         this.cm.__add(function() {
         var arg0Collector: en.inter.npc.Collector = this.collector;
@@ -688,7 +688,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -755,7 +755,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -838,7 +838,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -862,7 +862,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.cureMachine.cd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
+        this.cureMachine.cd.setF("emptyLittleTank", 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_ping, null, null, null); }, 300, null);
@@ -918,7 +918,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0SmallTankFill.scaleY = cast(realX, Float);
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
                     var cd2: tool.Cooldown = arg0CureMachine.cd;
-                    cd2._setF(536870912, arg0CureMachine.cd.baseFps, false);
+                    cd2.setF("emptyLittleTank", arg0CureMachine.cd.baseFps, false);
                     arg0CureMachine.delayer.addS(null, function(): Void {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
@@ -1083,7 +1083,7 @@ class MeetCollectorEnd extends GameCinematic {
     public override function update(): Void {
         super.update();
         var flag: Bool;
-        if (this.cd.fastCheck.exists(171966464)) {
+        if (this.cd.has("waitForGround")) {
             var hero: en.Hero = this.hero;
             flag = hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
@@ -1102,16 +1102,16 @@ class MeetCollectorEnd extends GameCinematic {
             }
             this.cm.signal("onGround");
         }
-        if (this.cd.fastCheck.exists(176160768)) {
-            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd._getRatio(176160768)), cast(Text.COLORS.get("CE"), Int));
+        if (this.cd.has("chargeCell")) {
+            pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("chargeCell"))), cast(Text.COLORS.get("CE"), Int));
         }
         var cd3: Cooldown = this.cd;
         var value: Float = (1.0 + Math.random()) * cd3.baseFps;
         var flag2: Bool;
-        if (cd3.fastCheck.exists(180355072)) {
+        if (cd3.has("electricFx")) {
             flag2 = true;
         } else {
-            cd3._setF(180355072, value, true, null);
+            cd3.setF("electricFx", value, true, null);
             flag2 = false;
         }
         if (!flag2) {

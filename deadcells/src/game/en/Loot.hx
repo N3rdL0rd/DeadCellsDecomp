@@ -173,11 +173,11 @@ class Loot extends Entity {
         super.set_easeSpritePos(true);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        cd2._setF(371195904, (0.4 + Math.random() * 0.19999999999999996) * cd3.baseFps, false);
+        cd2.setF("pickLock", (0.4 + Math.random() * 0.19999999999999996) * cd3.baseFps, false);
         this.dy = -(0.3 + Math.random() * 0.5);
         this.frict = 0.92;
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(377487360, 0.3 * this.cd.baseFps, false);
+        cd4.setF("tail", 0.3 * this.cd.baseFps, false);
         this.lockFor(0.4 + Math.random() * 0.19999999999999996);
         this.colLayer = 0;
     }
@@ -196,12 +196,12 @@ class Loot extends Entity {
 
     public function unlock(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(371195904);
+        cd2.unset("pickLock");
     }
 
     public function lockFor(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(371195904, sec * this.cd.baseFps, false);
+        cd2.setF("pickLock", sec * this.cd.baseFps, false);
     }
 
     public override function onTouchWall(wDir: Int): Void {
@@ -248,15 +248,15 @@ class Loot extends Entity {
             spr3.y = y;
         }
         if (this.magnetedTo == null && this.lifeTimer >= 0.0) {
-            if (this.lifeTimer <= 180.0 && !this.cd._hasSetF(463470592, 0.1 * this.cd.baseFps, false)) {
+            if (this.lifeTimer <= 180.0 && !this.cd.hasSetF("cblink", 0.1 * this.cd.baseFps, false)) {
                 this.spr.alpha = (this.spr.alpha == 1.0 ? 0.35 : 1.0);
             } else {
-                if (this.lifeTimer <= 360.0 && !this.cd._hasSetF(463470592, 0.2 * this.cd.baseFps, false)) {
+                if (this.lifeTimer <= 360.0 && !this.cd.hasSetF("cblink", 0.2 * this.cd.baseFps, false)) {
                     this.spr.alpha = (this.spr.alpha == 1.0 ? 0.35 : 1.0);
                 }
             }
         }
-        if (this.magneting && this.tailColor != null && !this.cd.fastCheck.exists(377487360)) {
+        if (this.magneting && this.tailColor != null && !this.cd.has("tail")) {
             if (this.magnetedTo != null && Std.is(this.magnetedTo, en.mob.U28_VacuumCleaner)) {
                 this._level.fx.tailLine(this, 16711735, 0.35, 1.5, null);
             } else {
@@ -279,7 +279,7 @@ class Loot extends Entity {
 
     public function loseMagnet(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(457179136);
+        cd2.unset("waterFxLock");
         this.magnetedTo = null;
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
@@ -290,7 +290,7 @@ class Loot extends Entity {
 
     public function startMagnet(e: Entity): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(457179136, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("waterFxLock", 99999.0 * this.cd.baseFps, false);
         var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var value: Float = Math.random() * 0.15000000000000002;
         this.dx = -dir * (0.25 + value);
@@ -338,7 +338,7 @@ class Loot extends Entity {
         if (this.magnetedTo == null) {
             this.pickMagnetTarget();
         }
-        if (this.magnetedTo != null && !this.magneting && !this.cd.fastCheck.exists(371195904)) {
+        if (this.magnetedTo != null && !this.magneting && !this.cd.has("pickLock")) {
             this.startMagnet(this.magnetedTo);
         }
         if (this.magneting) {
@@ -346,7 +346,7 @@ class Loot extends Entity {
             this.updateMagnet((value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)));
             this.magnetFrames += 1.0;
         }
-        if (!this.cd.fastCheck.exists(371195904)) {
+        if (!this.cd.has("pickLock")) {
             this.pickUpdate();
         }
         if (this.magnetedTo == null && this.lifeTimer > 0.0) {
