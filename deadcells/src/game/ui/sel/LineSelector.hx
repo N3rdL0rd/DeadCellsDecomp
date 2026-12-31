@@ -95,8 +95,7 @@ class LineSelector extends Process {
         rightArrow.rotation = Math.PI;
         this.root.addChild(this.rightArrow);
         this.fbSelect = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 10, cast 10);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbSelect.alpha; }, function(_setV: Dynamic): Void { this.fbSelect.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0);
+        var _tween: Tween = this.tw.createMs(this.fbSelect.alpha, 0>1.0, 200.0);
         this.selectText = Assets.makeText(this.get_selectTextStr(), null, true, null);
         this.fbSelect.addChild(this.selectText);
         this.currentText = Assets.makeText(this.get_currentTextStr(), 16760576, true, null);
@@ -126,8 +125,7 @@ class LineSelector extends Process {
         this.nameText.alpha = 0.0;
         this.wrapperSkin.alpha = 0.0;
         var i: Float = 0.0;
-        var tw5: Tweenie = this.tw;
-        _tween = tw5.create_(function(): Dynamic { return i; }, function(_setV: Dynamic): Void { i = cast(_setV, Float); }, null, 1.0, null, 300.0);
+        _tween = this.tw.createMs(i, 1.0, 300.0);
         var t: Tween = _tween;
         var box6: UIBox = this.box;
         box6.scaleX = 0.0;
@@ -187,30 +185,24 @@ class LineSelector extends Process {
     }
 
     public function showContent(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftArrow.alpha; },function(_setV: Dynamic): Void { this.leftArrow.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
-        var tw3: Tweenie = this.tw;
+        this.tw.createMs(this.leftArrow.alpha, 0>1.0, 200.0);
 
-        _tween = tw3.create_(function(): Dynamic { return this.rightArrow.alpha; },function(_setV: Dynamic): Void { this.rightArrow.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
-        var tw4: Tweenie = this.tw;
+        this.tw.createMs(this.rightArrow.alpha, 0>1.0, 200.0);
 
-        _tween = tw4.create_(function(): Dynamic { return this.currentText.alpha; },function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
-        var tw5: Tweenie = this.tw;
+        this.tw.createMs(this.currentText.alpha, 0>1.0, 200.0);
 
-        _tween = tw5.create_(function(): Dynamic { return this.nameText.alpha; },function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
-        var tw6: Tweenie = this.tw;
+        this.tw.createMs(this.nameText.alpha, 0>1.0, 200.0);
 
-        _tween = tw6.create_(function(): Dynamic { return this.descText.alpha; },function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
-        var tw7: Tweenie = this.tw;
+        this.tw.createMs(this.descText.alpha, 0>1.0, 200.0);
 
-        _tween = tw7.create_(function(): Dynamic { return this.wrapperSkin.alpha; },function(_setV: Dynamic): Void { this.wrapperSkin.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+        this.tw.createMs(this.wrapperSkin.alpha, 0>1.0, 200.0);
         this.onResize();
     }
 
     public function updateData(isCurrent: Bool, name: String, desc: String): Void {
-        this.tw.create_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, null, (isCurrent ? 1.0 : 0.0), null, 200.0, false);
-        this.tw.create_(function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0, false);
+        this.tw.createMs(this.currentText.alpha, (isCurrent ? 1.0 : 0.0), 200.0);
+        this.tw.createMs(this.nameText.alpha, 0>1.0, 200.0);
         this.nameText.set_text(name);
         var nameText3: Text = this.nameText;
         var nameText2: Text = this.nameText;
@@ -219,7 +211,7 @@ class LineSelector extends Process {
         nameText3.x = x;
         nameText3.y = y;
         if (desc != null) {
-            this.tw.create_(function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0, false);
+            this.tw.createMs(this.descText.alpha, 0>1.0, 200.0);
             this.descText.set_text(desc);
             var descText2: Text = this.descText;
             var descText3: Text = this.descText;
@@ -232,8 +224,7 @@ class LineSelector extends Process {
 
     public function validate(): Void {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.currentText.alpha; },function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); },null,1.0, null,200.0);
+        this.tw.createMs(this.currentText.alpha, 1.0, 200.0);
         this.close();
     }
 
@@ -405,8 +396,7 @@ class LineSelector extends Process {
             }
         }
         this.curId = newId;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.wrapperSkin.x; },function(_setV: Dynamic) { var ws: h2d.Object = this.wrapperSkin; ws.x = cast(_setV, Float); },null,(this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, null,0.2 * speedMult * 1000.0);
+        this.tw.createS(this.wrapperSkin.x, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult);
         for (i in 0...this.getItemNumber()) {
             var item: { var name: String; var object: h2d.Object; };
             item = this.getItem(i);

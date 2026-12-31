@@ -207,7 +207,7 @@ class EDBR_Richter extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 700, null);
             this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         FlashLight.create(h._level, (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5, 16777215, 432.0, cast 4, 0.4, null);

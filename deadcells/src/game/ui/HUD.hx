@@ -615,17 +615,16 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.alpha = 0.0;
         } else {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return cast this.alpha; }, function(_setV: Dynamic) { this.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.alpha, 0.0, TType.TEaseOut, 250.0);
         }
     }
 
     public function hideRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
-        var getter: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
 
-        var _tween: Tween = this.tw.create_(getter, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
+        this.tw.createS(this.rightFlow.alpha, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
 
-        _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
+        this.tw.createS(this.topRightFlow.alpha, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
     }
 
     public function showCanBeEquippedHighlightFor(item: tool.InventItem): Void {
@@ -688,13 +687,13 @@ class HUD extends Process {
             this.topRightFlow.alpha = 0.0;
             this.perkStock.alpha = 0.0;
         } else {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return cast this.rightFlow.alpha; }, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.rightFlow.alpha, 0.0, TType.TEaseOut, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.topRightFlow.alpha, 0.0, TType.TEaseOut, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.perkStock.alpha; }, function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.perkStock.alpha, 0.0, TType.TEaseOut, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.aspectStock.alpha; }, function(_setV: Dynamic) { this.aspectStock.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.aspectStock.alpha, 0.0, TType.TEaseOut, 250.0);
         }
     }
 
@@ -703,9 +702,7 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.scoringInfo.root.alpha = 0.0;
         } else {
-            var getter: (Void -> Dynamic) = () -> cast this.scoringInfo.root.alpha;
-            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.scoringInfo.root.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter, setter,  null, 0.0, TType.TEaseOut, 250.0);
+            this.tw.createMs(this.scoringInfo.root.alpha, 0.0, TType.TEaseOut, 250.0);
         }
     }
 
@@ -715,20 +712,15 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.alpha = this.get_maxAlpha();
         } else {
-            var getter: (Void -> Dynamic) = () -> cast this.alpha;
-            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter, setter,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
         }
     }
 
     public function showRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
-        var getter10: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
-        var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); };
-        var _tween: Tween = this.tw.create_(getter10, setter,  null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
-        var getter11: (Void -> Dynamic) = () -> cast this.topRightFlow.alpha;
+        this.tw.createS(this.rightFlow.alpha, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
 
-        _tween = this.tw.create_(getter11, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
+        this.tw.createS(this.topRightFlow.alpha, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25));
     }
 
     public function showRightAndPerks(instant: Null<Bool> = false): Void {
@@ -738,15 +730,13 @@ class HUD extends Process {
             this.topRightFlow.alpha = this.get_maxAlpha();
             this.perkStock.alpha = this.get_maxAlpha();
         } else {
-            var getter: (Void -> Dynamic) = () -> cast this.perkStock.alpha;
-            var setter: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); };
-            var _tween: Tween = this.tw.create_(getter, setter,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.perkStock.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.rightFlow.alpha; }, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
 
-            _tween = this.tw.create_(function(): Dynamic { return cast this.aspectStock.alpha; }, function(_setV: Dynamic) { this.aspectStock.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
+            this.tw.createMs(this.aspectStock.alpha, this.get_maxAlpha(), TType.TEaseIn, 250.0);
         }
     }
 
@@ -1591,18 +1581,12 @@ class HUD extends Process {
         icon.blendMode = h2d.BlendMode.Add;
         icon.x = fromX;
         icon.y = fromY;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return icon.x; }, function(value:Dynamic):Void { icon.x = cast(value, Float); }, null, ptTo.x, TType.TEaseOut, 500.0);
+        var _tween: Tween = this.tw.createMs(icon.x, ptTo.x, TType.TEaseOut, 500.0);
         var t: Tween = _tween;
-        var tw3: Tweenie = this.tw;
-        var _tween1: Tween = tw3.create_(function(): Dynamic { return icon.y; }, function(value:Dynamic):Void { icon.y = cast(value, Float); }, null, ptTo.y, TType.TEaseIn, 500.0);
-        var tw4: Tweenie = this.tw;
-        _tween1 = tw4.create_(function(): Dynamic { return icon.scaleX; }, function(value:Dynamic):Void { icon.scaleX = cast(value, Float); }, (2:Float), 1.0, TType.TEaseIn, 500.0);
-        var tw5: Tweenie = this.tw;
-        _tween1 = tw5.create_(function(): Dynamic { return icon.scaleY; }, function(value:Dynamic):Void { icon.scaleY = cast(value, Float); }, (2:Float), 1.0, TType.TEaseIn, 500.0);
-        var tw6: Tweenie = this.tw;
-        _tween1 = tw6.create_(function(): Dynamic { return icon.alpha; }, function(value:Dynamic):Void { icon.alpha = cast(value, Float); }, (0:Float), 1.0, TType.TEaseIn, 200.0);
-        _tween1.delayMs(50.0);
+        this.tw.createMs(icon.y, ptTo.y, TType.TEaseIn, 500.0);
+        this.tw.createMs(icon.scaleX, 2>1.0, TType.TEaseIn, 500.0);
+        this.tw.createMs(icon.scaleY, 2>1.0, TType.TEaseIn, 500.0);
+        this.tw.createMs(icon.alpha, 50.0|0>1.0, TType.TEaseIn, 200.0);
         this.heroLifeBar.freeze();
         _tween.onUpdate = function():Void {
             var enumParam: String;
@@ -1913,16 +1897,13 @@ class HUD extends Process {
     }
 
     public function toggleVisibilityLeftUI(b: Bool): Void {
-        var _tween: Tween;
         if (b && !this.leftUIIsSemiHidden) {
             this.leftUIIsSemiHidden = b;
-            var tw2: Tweenie = this.tw;
-            _tween = tw2.create_(function(): Dynamic { return this.leftFlow.alpha; }, function(_setV: Dynamic): Void { this.leftFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, null, 200.0);
+            this.tw.createMs(this.leftFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
         } else {
             if (!b && this.leftUIIsSemiHidden) {
                 this.leftUIIsSemiHidden = b;
-                var tw3: Tweenie = this.tw;
-                _tween = tw3.create_(function(): Dynamic { return this.leftFlow.alpha; }, function(_setV: Dynamic): Void { this.leftFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), null, 200.0);
+                this.tw.createMs(this.leftFlow.alpha, this.get_maxAlpha(), 200.0);
             }
         }
     }
@@ -1930,13 +1911,13 @@ class HUD extends Process {
     public function toggleVisibilityRightUI(b: Bool): Void {
         if (b && !this.rightUIIsSemiHidden) {
             this.rightUIIsSemiHidden = b;
-            this.tw.create_(function(): Dynamic { return this.rightFlow.alpha; }, function(_setV: Dynamic): Void { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, null, 200.0);
-            this.tw.create_(function(): Dynamic { return this.topRightFlow.alpha; }, function(_setV: Dynamic): Void { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, null, 200.0);
+            this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
+            this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha() / 3.0, 200.0);
         } else {
             if (!b && this.rightUIIsSemiHidden) {
                 this.rightUIIsSemiHidden = b;
-                this.tw.create_(function(): Dynamic { return this.rightFlow.alpha; }, function(_setV: Dynamic): Void { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), null, 200.0);
-                this.tw.create_(function(): Dynamic { return this.topRightFlow.alpha; }, function(_setV: Dynamic): Void { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), null, 200.0);
+                this.tw.createMs(this.rightFlow.alpha, this.get_maxAlpha(), 200.0);
+                this.tw.createMs(this.topRightFlow.alpha, this.get_maxAlpha(), 200.0);
             }
         }
     }

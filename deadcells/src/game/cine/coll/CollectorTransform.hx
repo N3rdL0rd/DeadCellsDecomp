@@ -24,9 +24,8 @@ class CollectorTransform extends KeyframesCinematic {
         this.onResize();
         Audio.ME.stopMusic(1.0);
         this.delayer.addS(null, function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.startMask.alpha; },function(_setV: Dynamic): Void { this.startMask.alpha = cast(_setV, Float); },cast 1,0.0, null,200.0);
+        this.tw.createMs(this.startMask.alpha, 1>0.0, 200.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_collector_transform", null), null);
         this.next();
     }, 1.0);
@@ -36,13 +35,7 @@ class CollectorTransform extends KeyframesCinematic {
         if (this.music != null) {
             this.music.stop();
         }
-        var tw2: Tweenie = Main.ME.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic {
-            return this.endMask.alpha;
-        },function(_setV: Dynamic): Void {
-            this.endMask.alpha = cast(_setV, Float);
-        },cast 0,1.0, null,500.0);
-        _tween.end(function() {
+        Main.ME.tw.createMs(this.endMask.alpha, 0>1.0, 500.0).end(function() {
         this.destroyed = true;
         if (this.endCb != null) {
             this.endCb();

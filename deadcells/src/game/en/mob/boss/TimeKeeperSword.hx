@@ -36,11 +36,7 @@ class TimeKeeperSword extends Entity {
 
     public override function init(): Void {
         super.init();
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.sprAlpha;
-        },function(_setV: Dynamic): Void {
-            this.set_sprAlpha(cast(_setV, Float));
-        },cast 0,1.0, null,250.0);
+        this.tw.createMs(this.sprAlpha, 0>1.0, 250.0);
         this.area = new tool.Area(this.radius * 2.0, this.hei);
         this.area.setRelativePos(this, 0.0, 0.0);
     }
@@ -84,11 +80,7 @@ class TimeKeeperSword extends Entity {
         var t: Float = 0.1;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("disappear", t * this.cd.baseFps, false);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.sprAlpha;
-        },function(_setV: Dynamic): Void {
-            this.set_sprAlpha(cast(_setV, Float));
-        },null,0.0, null,t * 1000.0);
+        this.tw.createS(this.sprAlpha, 0.0, t);
     }
 
     public override function dispose(): Void {

@@ -84,10 +84,8 @@ class TakeControlCultist extends GameCinematic {
             hom.disableAllPhysics();
         });
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
-        _tween.end(() -> this.cm.signal("fadeToBlack"));
+        this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
         level.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
@@ -98,9 +96,8 @@ class TakeControlCultist extends GameCinematic {
         doSwap();
     }, 0, null);
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 500.0);
+        this.tw.createMs(this.blackScreen.alpha, 1>0.0, TType.TEaseIn, 500.0);
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("rebirth", null, null);

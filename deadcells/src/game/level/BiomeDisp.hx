@@ -4741,10 +4741,8 @@ class BiomeDisp extends LevelDisp {
                                                                 hammerBot.y = botY;
                                                             }
                                                             var dur: Float = 1.0 + Math.random();
-                                                            var pxTw: Tweenie = p.tw;
-                                                            var _tween: Tween = pxTw.create_(function(): Dynamic { return light2.alpha; },function(p: Dynamic): Void { light2.alpha = cast(p, Float); },cast 1,0.0, null,dur * 1000.0);
-                                                            var pxTw2: Tweenie = p.tw;
-                                                            _tween = pxTw2.create_(function(): Dynamic { return lightHammer.shader.intensity; },function(p: Dynamic): Void { lightHammer.shader.intensity = cast(p, Float); },1.5,0.0, null,dur * 1000.0);
+                                                            p.tw.createS(light2.alpha, 1>0.0, dur);
+                                                            p.tw.createS(lightHammer.shader.intensity, 1.5>0.0, dur);
                                                             var levelViewport: Viewport = this.level.viewport;
                                                             var value8: Float = px - levelViewport.x;
                                                             var flag2: Bool;

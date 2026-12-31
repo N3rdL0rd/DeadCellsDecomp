@@ -53,7 +53,7 @@ class Tooltip extends Window {
             this.root.set_visible((this.visible = false));
             super.pause();
         } else {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return cast this.root.alpha; }, function(_setV: Dynamic) { this.root.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 300);
+            var _tween: Tween = this.tw.createMs(this.root.alpha, 1>0.0, 300);
             var t: Tween = _tween;
             _tween.onEnd = function() {
         this.root.set_visible((this.visible = false));
@@ -67,7 +67,7 @@ class Tooltip extends Window {
         this.pos = pos;
         this.offset = Std.int(cast(off, Float));
         if (this.offset != 0) {
-            this.tw.create_(function(): Dynamic { return this.offset; },function(_setV: Dynamic): Void { this.offset = cast(_setV, Int); },(this.offset + 8 : Float),this.offset, null,cast 250);
+            this.tw.createMs(this.offset, (this.offset + 8 : Float)>this.offset, 250);
         }
         this.x = this.getTrackedX();
         this.y = this.getTrackedY();

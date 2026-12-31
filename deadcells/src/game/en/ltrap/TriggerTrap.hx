@@ -215,8 +215,7 @@ class TriggerTrap extends en.LevelTrap {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "triggerCD") {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, this.endingAng, TType.TBurnIn, 0.5 * 1000.0);
+            var _tween: Tween = this.tw.createS(this.ang, this.endingAng, TType.TBurnIn, 0.5);
             var tween: Tween = _tween;
             _tween.onUpdateT = function(t: Float) {
         if (this.triggered && t > 0.7) {
@@ -394,9 +393,8 @@ class TriggerTrap extends en.LevelTrap {
     public function hitFx(): Void {
         if (!this.hit) {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
-            var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.globalAlpha; }, function(_setV: Dynamic): Void { this.globalAlpha = cast(_setV, Float); }, null, 0.0, TType.TBurn, 0.5 * 1000.0);
+            var _tween: Tween = this.tw.createS(this.globalAlpha, 0.0, TType.TBurn, 0.5);
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;

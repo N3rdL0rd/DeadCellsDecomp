@@ -343,53 +343,33 @@ class ScoringDoor extends en.Interactive {
             });
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.circleClock.alpha; }, function(_setV:Dynamic) { this.circleClock.alpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.circleClock.alpha, 0.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.minutesClock.alpha; }, function(_setV:Dynamic) { this.minutesClock.alpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.minutesClock.alpha, 0.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.hourClock.alpha; }, function(_setV:Dynamic) { this.hourClock.alpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.hourClock.alpha, 0.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(function() { Audio.ME.playUIEvent(hxd.Res.sfx.inter.door_iron2, null); }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.leftTriangle.scaleY; }, function(_setV: Dynamic) {
-        var arg0LeftTriangle: HSprite = this.leftTriangle;
-        arg0LeftTriangle.scaleY = cast(_setV, Float);
-        }, null, 1.5, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.leftTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightTriangle.scaleY; }, function(_setV: Dynamic) {
-        var arg0RightTriangle: HSprite = this.rightTriangle;
-        arg0RightTriangle.scaleY = cast(_setV, Float);
-        }, null, 1.5, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.rightTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightDoor.scaleX; }, function(_setV: Dynamic) {
-        var arg0RightDoor: HSprite = this.rightDoor;
-        arg0RightDoor.scaleX = cast(_setV, Float);
-        }, null, 0.5, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.rightDoor.scaleX, 0.5, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftDoor.scaleX; }, function(this_: Dynamic) {
-            var leftDoor: HSprite = this.leftDoor;
-            leftDoor.scaleX = cast(this_, Float);
-        }, null, 0.5, TType.TBurnOut, 500.0);
-            _tween.end(() -> gc.cm.signal("endOpening"));
+            this.tw.createMs(this.leftDoor.scaleX, 0.5, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
         }, 0, null);
             gc.cm.__add(function() {}, 0, "endOpening");
             gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
@@ -401,8 +381,7 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var byTw: Tweenie = by.tw;
-        var _tween:Tween = byTw.create_(function():Dynamic { return by.sprAlpha; }, function(_setV:Dynamic) { by.set_sprAlpha(cast(_setV, Float)); }, (1:Float), 0.0, null, (1000:Float));
+        by.tw.createMs(by.sprAlpha, 1>0.0, 1000);
     }, 0, null);
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.None; }, 0, null);
@@ -410,52 +389,32 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(() -> gc.cm.__addParallel(function() { Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null); }, 300, null), 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.leftTriangle.scaleY; }, function(_setV: Dynamic) {
-        var arg0LeftTriangle: HSprite = this.leftTriangle;
-        arg0LeftTriangle.scaleY = cast(_setV, Float);
-        }, null, 0.0, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.leftTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightTriangle.scaleY; }, function(_setV: Dynamic) {
-        var arg0RightTriangle: HSprite = this.rightTriangle;
-        arg0RightTriangle.scaleY = cast(_setV, Float);
-        }, null, 0.0, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.rightTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightDoor.scaleX; }, function(_setV: Dynamic) {
-        var arg0RightDoor: HSprite = this.rightDoor;
-        arg0RightDoor.scaleX = cast(_setV, Float);
-        }, null, 1.0, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.rightDoor.scaleX, 1.0, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function():Dynamic { return this.leftDoor.scaleX; }, function(this_: Dynamic) {
-            var leftDoor: HSprite = this.leftDoor;
-            leftDoor.scaleX = cast(this_, Float);
-        }, null, 1.0, TType.TBurnOut, 500.0);
-            _tween.end(() -> gc.cm.signal("endOpening"));
+            this.tw.createMs(this.leftDoor.scaleX, 1.0, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
         }, 0, null);
             gc.cm.__add(function() {}, 0, "endOpening");
             gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.circleClock.alpha; }, function(_setV:Dynamic) { this.circleClock.alpha = cast(_setV, Float); }, null, 1.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.circleClock.alpha, 1.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.minutesClock.alpha; }, function(_setV:Dynamic) { this.minutesClock.alpha = cast(_setV, Float); }, null, 1.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.minutesClock.alpha, 1.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.hourClock.alpha; }, function(_setV:Dynamic) { this.hourClock.alpha = cast(_setV, Float); }, null, 1.0, TType.TBurnOut, (1000:Float));
+        this.tw.createMs(this.hourClock.alpha, 1.0, TType.TBurnOut, 1000);
     }, 0, null);
             gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);

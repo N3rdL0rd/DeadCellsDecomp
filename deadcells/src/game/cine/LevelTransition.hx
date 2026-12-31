@@ -184,8 +184,7 @@ class LevelTransition extends GameCinematic {
                 }, 0, null);
                 this.cm.__add(function() {
                     var fn: ((Float) -> Void);
-                    var arg0Tw: Tweenie = this.tw;
-                    var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
+                    this.tw.createMs(this.bars, 0>1.0, TType.TEaseOut, 400.0);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                 }, 500, null);
@@ -212,21 +211,17 @@ class LevelTransition extends GameCinematic {
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     var fn2: ((Float) -> Void);
-                    var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.gravity; }, function(hero: Dynamic): Void { hero2.gravity = cast(hero, Float); }, null, 0.0, TType.TLoop, cast 750);
+                    this.tw.createMs(hero2.gravity, 0.0, TType.TLoop, 750);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     var fn2: ((Float) -> Void);
-                    var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.dx; }, function(hero: Dynamic): Void { hero2.dx = cast(hero, Float); }, cast 0, 0.35, TType.TEase, cast 500);
+                    this.tw.createMs(hero2.dx, 0>0.35, TType.TEase, 500);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
                     var fn2: ((Float) -> Void);
-                    var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.dx; }, function(hero: Dynamic): Void { hero2.dx = cast(hero, Float); }, 0.35, 0.0, TType.TEase, cast 1500);
-                    lastTw[0] = _tween;
+                    lastTw[0] = this.tw.createMs(hero2.dx, 0.35>0.0, TType.TEase, 1500);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     lastTw[0].update(function() {

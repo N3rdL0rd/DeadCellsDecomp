@@ -1843,8 +1843,7 @@ class Cliff extends DynamicBiomeDisp {
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
         var duration: Float = (value + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value2 - value)) * this.lightningFlashPower;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightningFlashPower; }, function(_setV: Dynamic): Void { this.lightningFlashPower = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, duration * 1000.0);
+        this.tw.createS(this.lightningFlashPower, 0.0, TType.TBurnOut, duration);
         var flashPosX: Float = this.level.viewport.x + this.level.viewport.wid * 2;
         var rng4: Rand = this.rng;
         var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
@@ -2040,7 +2039,7 @@ class Cliff extends DynamicBiomeDisp {
         var value2: Float = values2[1];
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightningParallaxes[index].curAlpha; }, function(this_: Dynamic): Void { this.lightningParallaxes[index].curAlpha = cast(this_, Float); }, null, 0.0, TType.TBurnOut, (value + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value2 - value)) * 1000.0);
+        tw2.createS(this.lightningParallaxes[index].curAlpha, 0.0, TType.TBurnOut, (value + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value2 - value)));
         this.countParallaxFlash[index]++;
         var rng5: Rand = this.rng;
         var seed3: Float = (rng5.seed * 16807.0) % 2147483647.0;

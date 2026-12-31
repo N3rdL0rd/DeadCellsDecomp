@@ -117,9 +117,8 @@ class HeroDeathRespawn extends GameCinematic {
         Audio.ME.stopMusic(cast 2);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskBack.alpha; }, function(_setV: Dynamic): Void { this.maskBack.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
+        this.tw.createMs(this.maskBack.alpha, 0>0.6, 500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         Boot.ME.slowMo(0.8, 0.25, true, false);
@@ -148,18 +147,14 @@ class HeroDeathRespawn extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 100, null);
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 300.0);
-        _tween.end(this.respawn);
+        this.tw.createMs(this.maskFront.alpha, 0>1.0, 300.0).end(this.respawn);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 600, null);
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 300.0);
-        _tween.end(this.destroy);
+        this.tw.createMs(this.maskFront.alpha, 1>0.0, 300.0).end(this.destroy);
     }, 0, null);
         this.onDisposeCb = this.onDispose;
         this.cancellable = false;

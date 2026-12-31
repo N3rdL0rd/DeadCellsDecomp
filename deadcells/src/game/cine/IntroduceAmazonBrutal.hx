@@ -45,11 +45,8 @@ class IntroduceAmazonBrutal extends GameCinematic {
             });
             this.cm.__add(function() {
         var viewport: Viewport = this.servante._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.lookAt(this.servante);
@@ -58,9 +55,8 @@ class IntroduceAmazonBrutal extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
@@ -82,10 +78,8 @@ class IntroduceAmazonBrutal extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }, 0, null);
             this.cm.__add(function() {
-        var tw2: Tweenie = pr.Game.ME.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); },null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
@@ -119,11 +113,8 @@ class IntroduceAmazonBrutal extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var viewport: Viewport = this.hero._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.hasGravity = true;

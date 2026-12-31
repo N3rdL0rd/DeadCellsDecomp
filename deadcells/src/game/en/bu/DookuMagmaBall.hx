@@ -32,9 +32,7 @@ class DookuMagmaBall extends en.Bullet {
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku), "dookuMiniFireBall", 0.5, 0.5, null, true, null, null);
         this.spr.get_anim().play("dookuMiniFireBall", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 1.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; },function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); },cast 0,1.0, null,250.0);
-        this.alphaTween = _tween;
+        this.alphaTween = this.tw.createMs(this.spr.alpha, 0>1.0, 250.0);
         var color: Int = this.color;
         var value: Null<Float> = cast 5;
         if (value == null) {

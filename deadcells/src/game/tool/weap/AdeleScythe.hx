@@ -109,7 +109,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         @:bypassAccessor ghost.dir = dir;
         ghost.setPosPixel((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - 1.0);
         ghost.set_sprAlpha(0.0);
-        var _tween: Tween = ghost.tw.create_(function(): Dynamic { return ghost.sprAlpha; },function(_setV: Dynamic): Void { ghost.set_sprAlpha(cast(_setV, Float)); },cast 0,0.85, null,300.0);
+        ghost.tw.createMs(ghost.sprAlpha, 0>0.85, 300.0);
         return;
     }, 22.0);
 }

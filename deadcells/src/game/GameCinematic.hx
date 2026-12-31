@@ -78,8 +78,7 @@ class GameCinematic extends Process {
             this.bottomBar.set_visible(false);
         }
         Main.ME.root.addChildAt(this.bottomBar, Const.ROOT_DP_CINE_BARS);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
+        this.tw.createMs(this.bars, 0>1.0, TType.TEaseOut, 400.0);
         this.onResize();
         var cd2: Cooldown = this.cd;
         cd2.setF("skipBlock", 0.4 * this.cd.baseFps, true, null);
@@ -97,8 +96,7 @@ class GameCinematic extends Process {
         tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.topBar.set_visible(this.bottomBar.set_visible(false));
         if (this.timeText != null) {
-            var tw3: Tweenie = this.tw;
-            var _tween: Tween = tw3.create_(function(): Dynamic { return this.timeText.alpha; },function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); },null,0.0, null,200.0);
+            this.tw.createMs(this.timeText.alpha, 0.0, 200.0);
         }
     }
 
@@ -108,7 +106,7 @@ class GameCinematic extends Process {
             return;
         }
         if (this.bars > 0.0) {
-            var tw: Tween = Main.ME.tw.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, 600.0);
+            var tw: Tween = Main.ME.tw.createMs(this.bars, 0.0, TType.TEaseIn, 600.0);
             var t: Tween = tw.update(this.updateBars);
             if (cb != null) {
                 t.end(cb);
@@ -134,7 +132,7 @@ class GameCinematic extends Process {
         t2.onResize();
         this.timeText.set_textAlign(h2d.Text.Align.Center);
         Main.ME.root.addChildAt(this.timeText, Const.ROOT_DP_MAX);
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.timeText.alpha; },function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+        this.tw.createMs(this.timeText.alpha, 0>1.0, 200.0);
     }, 0.5);
     }
 
@@ -229,8 +227,7 @@ class GameCinematic extends Process {
         var framesToSec: Float = pr.Game.ME.framesToSec(pr.Game.ME.ftime);
         bytes.setF64(0 << 3, framesToSec);
         var last: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return v; },function(_setV: Dynamic): Void { v = cast(_setV, Float); },cast 0,1.0, null,totalDurationS * 1000.0);
+        var _tween: Tween = this.tw.createS(v, 0>1.0, totalDurationS);
         var cb2: (Void -> Void) = () -> cb(0.0);
         var cb3: (Void -> Void) = () -> cb(1.0);
         _tween.start(cb2).updateT(function(ratio: Float): Void {

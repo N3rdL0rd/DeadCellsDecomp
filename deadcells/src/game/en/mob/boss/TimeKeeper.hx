@@ -478,8 +478,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             var viewport: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport.tw;
-            tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 0.85, null, cast 1000).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, 0.85, 1000).update(viewport.updateSizes);
             this.lockAiS(99999.0);
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_lvluploop, null, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
@@ -1624,12 +1623,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.initSkills();
         this.levelUpRadiusAttk.playReleaseSfx(null, null);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         super.setAffectResist(8, this.resistStun);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("castIdle", null, null);
@@ -3549,12 +3543,7 @@ private class RadiusSword {
     public function show(baseRadius: Float): Void {
         this.baseRadius = baseRadius;
         this.radius = baseRadius;
-        var beTw: Tweenie = this.be.tw;
-        var _tween: Tween = beTw.create_(function(): Dynamic {
-            return this.spr.alpha;
-        },function(_setV: Dynamic): Void {
-            this.spr.alpha = cast(_setV, Float);
-        },null,1.0, null,100.0);
+        this.be.tw.createMs(this.spr.alpha, 1.0, 100.0);
         this.isHidden = false;
         this.speedAng = this.defaultSpeedAng;
         this.ang = this.idx * (6.28 / this.max);

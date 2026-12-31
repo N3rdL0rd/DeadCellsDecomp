@@ -205,14 +205,13 @@ class TailorDaughter extends en.inter.Npc {
     public function openHeadSelectUI(): Void {
         if (!this.cd.hasSetS("lockUI", 1.5, false)) {
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(cd2: Dynamic): Void { viewport2.set_zoom(cast(cd2, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
+            viewport2.tw.createMs(viewport2.zoom, 1.25, 250.0).update(viewport2.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport3: Viewport = this._level.viewport;
             var value: Float = (this.cx + this.xr) * 24.0;
             var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            viewport3.tw.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, value, null, 500.0);
-            viewport3.tw.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, value2, null, 500.0);
+            viewport3.tw.createMs(viewport3.realX, value, 500.0);
+            viewport3.tw.createMs(viewport3.realY, value2, 500.0);
             var cd2: Cooldown = viewport3.cd;
             cd2.setF("linearMovement", 0.5 * viewport3.cd.baseFps, true, null);
             viewport3.goTo(value, value2, true);

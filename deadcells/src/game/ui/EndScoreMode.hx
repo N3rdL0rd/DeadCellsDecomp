@@ -122,11 +122,7 @@ class EndScoreMode extends Process {
         setY(fb, fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())));
     }, 0, null);
         this.cm.__add(function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-        }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null, 300.0);
-        _tween.end(() -> this.cm.signal(null));
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 300.0).end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -134,7 +130,7 @@ class EndScoreMode extends Process {
         }, 1000, null);
         if (this.stepBonus != null) {
             this.cm.__add(function() {
-        (this.tw.create_(function(): Dynamic { return this.stepBonus.flow.alpha; }, function(_setV: Dynamic): Void { this.stepBonus.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
+        (this.tw.createMs(this.stepBonus.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
             this.cm.__add(function(): Void {
             }, 0, "");
@@ -142,14 +138,14 @@ class EndScoreMode extends Process {
             }, 300, null);
         }
         this.cm.__add(function() {
-        (this.tw.create_(function(): Dynamic { return this.stepChrono.flow.alpha; }, function(_setV: Dynamic): Void { this.stepChrono.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
+        (this.tw.createMs(this.stepChrono.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function() {
-        (this.tw.create_(function(): Dynamic { return this.stepTotal.flow.alpha; }, function(_setV: Dynamic): Void { this.stepTotal.flow.alpha = cast(_setV, Float); }, null, 1.0, null, 300.0)).end(() -> this.cm.signal(null));
+        (this.tw.createMs(this.stepTotal.flow.alpha, 1.0, 300.0)).end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -161,7 +157,7 @@ class EndScoreMode extends Process {
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function() {
-        (this.tw.create_(function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, null, 1.0, null, 200.0)).end(() -> this.cm.signal(null));
+        (this.tw.createMs(this.sendText.alpha, 1.0, 200.0)).end(() -> this.cm.signal(null));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -184,31 +180,30 @@ class EndScoreMode extends Process {
         this.saveScoreSuccess = null;
         this.fControlLabel.alpha = 0.0;
         tool.ServerApi.saveScore(Main.ME.dailyParam, pr.Game.ME.scoring.exploScore.get(), pr.Game.ME.scoring.exploScore.bug, Math.round(pr.Game.ME.data.gameTimeS), this.scoreState, function(r: tool.Result) {
-        var _tween: Tween;
         switch (r) {
         case Error(s):
             this.saveScoreSuccess = false;
             this.sendText.set_text(Lang.t.get("Échec de l'envoi du score : ::reason::",{ _reason: s }));
             this.sendText.set_textColor(15081242);
-            _tween = this.tw.create_(function(): Dynamic { return this.sendText.alpha; },function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+            this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
         case Data(enumParam73):
             var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
             this.saveScoreSuccess = true;
             this.sendText.set_text(Lang.t.get("Score envoyé avec succés !",null));
             this.sendText.set_textColor(1632035);
             this.setControlLabel(false);
-            _tween = this.tw.create_(function(): Dynamic { return this.sendText.alpha; },function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+            this.tw.createMs(this.sendText.alpha, 0>1.0, 200.0);
             this.showRank(sr);
         }
         this.onResize();
         this.controller.manualLock = false;
-        _tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,200.0);
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 200.0);
     });
     }
 
     public function growTotalScore(scoreAdded: Int): Void {
         var nt: Int = this.totalScore + scoreAdded;
-        var tween = this.tw.create_(function(): Dynamic { return this.totalScore; }, function(_setV: Dynamic): Void { this.totalScore = cast(_setV, Int); }, null, nt, null, 200);
+        var tween = this.tw.createMs(this.totalScore, nt, 200);
         tween.onUpdate = function(): Void {
             this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
         };
@@ -290,22 +285,17 @@ class EndScoreMode extends Process {
                     }
                 }
             }
-            var _tween: Tween;
             if (t1 != null) {
                 var rankText1: Text;
                 rankText1 = Assets.makeText(t1, null, false, this.fb);
-                var tw2: Tweenie;
-                tw2 = this.tw;
 
-                _tween = tw2.create_(function(): Dynamic { return rankText1.alpha; },function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+                this.tw.createMs(rankText1.alpha, 0>1.0, 200.0);
             }
             if (t2 != null) {
                 var rankText1: Text;
                 rankText1 = Assets.makeText(t2, null, true, this.fb);
-                var tw3: Tweenie;
-                tw3 = this.tw;
 
-                _tween = tw3.create_(function(): Dynamic { return rankText1.alpha; },function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+                this.tw.createMs(rankText1.alpha, 0>1.0, 200.0);
             }
         }
     }

@@ -1246,16 +1246,8 @@ class HauntedArmor extends en.Mob {
             return;
         }
         var fadeTime: Float = 0.1;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.spr.color.w;
-        }, function(_setV: Dynamic): Void {
-            this.spr.color.w = cast(_setV, Float);
-        }, null, 1.0, TType.TLinear, fadeTime * 1000.0);
-        _tween = this.tw.create_(function(): Dynamic {
-            return this.fakeStatue.color.w;
-        }, function(_setV: Dynamic): Void {
-            this.fakeStatue.color.w = cast(_setV, Float);
-        }, null, 0.0, TType.TLinear, fadeTime * 2.0 * 1000.0);
+        this.tw.createS(this.spr.color.w, 1.0, TType.TLinear, fadeTime);
+        this.tw.createS(this.fakeStatue.color.w, 0.0, TType.TLinear, fadeTime * 2.0);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_HauntedArmor_Awake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.delayer.addS(null, () -> this.endAwake(), fadeTime);
     }

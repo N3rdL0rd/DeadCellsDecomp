@@ -127,9 +127,7 @@ class Mirror extends en.Interactive {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                var _tween: Tween;
-                _tween = tw2.create_(function(): Dynamic { return this.mobSprite.alpha; },function(_setV: Dynamic): Void { this.mobSprite.alpha = cast(_setV, Float); },cast 0,1.0, null,cast 1000);
-                _tween.onEnd = function() {
+                tw2.createMs(this.mobSprite.alpha, 0>1.0, 1000).onEnd = function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;

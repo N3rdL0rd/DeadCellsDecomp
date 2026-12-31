@@ -755,7 +755,7 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200), 0, null);
         this._level.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        this.tw.create_(function():Dynamic { return this.hideSpr.alpha; }, function(_setV:Dynamic) { this.hideSpr.alpha = cast(_setV, Float); }, null, 0.0, null, 400.0);
+        this.tw.createMs(this.hideSpr.alpha, 0.0, 400.0);
     }, 0, null);
         this._level.cm.__add(function(): Void {
         }, 200, null);

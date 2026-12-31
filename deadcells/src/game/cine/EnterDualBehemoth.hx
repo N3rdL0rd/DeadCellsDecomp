@@ -147,14 +147,8 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(hero, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var fn5: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
-        fn5 = fn3;
-        tw2.create_(fn2, fn5, null, 0.8, null, 300.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 0.8, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function() {
         var fn4: Room;
@@ -203,14 +197,8 @@ class EnterDualBehemoth extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var fn5: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var fn2: (Void -> Float) = (fn == null ? null : () -> cast(fn(), Float));
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
-        fn5 = fn3;
-        tw2.create_(fn2, fn5, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.spr.get_anim().play("behemothRise", null, null).play("behemothWalkIdleB", 1, true);
@@ -223,13 +211,7 @@ class EnterDualBehemoth extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var roomAt: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
-        var fn6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
-        fn = fn6;
-        var _tween: Tween = tw2.create_(fn4,fn,null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -271,14 +253,7 @@ class EnterDualBehemoth extends GameCinematic {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = game.tw;
-        var roomAt: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn4: (Void -> Float) = (roomAt == null ? null : () -> cast(roomAt(), Float));
-        var fn6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
-        fn = fn6;
-        var _tween: Tween = tw2.create_(fn4,fn,null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {
         HUD.ME.show(null);

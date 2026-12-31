@@ -30,10 +30,7 @@ class SideDoor extends en.inter.Exit {
 
     public override function close(delayMs: Int = 600, offsetMs: Int = 0): Void {
         this.lockFactor = 1.0;
-        var _tween = this.tw.create_(function():Dynamic { return this.fxLockFactor; },
-            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TElasticEnd, delayMs);
-        _tween.delayMs(offsetMs);
+        this.tw.createMs(this.fxLockFactor, offsetMs|this.lockFactor, TType.TElasticEnd, delayMs);
     }
 
     public override function initGfx(): Void {

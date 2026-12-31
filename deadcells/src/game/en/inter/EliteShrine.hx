@@ -190,9 +190,8 @@ class EliteShrine extends en.Interactive {
         super.removeAllLights(false);
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprAdd.alpha; }, function(_setV: Dynamic): Void { this.sprAdd.alpha = cast(_setV, Float); }, null, 0.0, TType.TZigZag, 1600.0);
+        var _tween: Tween = this.tw.createMs(this.sprAdd.alpha, 0.0, TType.TZigZag, 1600.0);
         var t: Tween = _tween;
         _tween.onEnd = function() {
         if (this.sprAdd != null) {

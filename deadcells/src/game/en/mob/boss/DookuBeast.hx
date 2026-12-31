@@ -2476,7 +2476,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 alertSmoke.alpha = 0.0;
                 this._level.scroller.addChildAt(alertSmoke, Const.DP_FOREGROUND_FX);
                 var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_( function(): Dynamic { return alertSmoke.alpha; }, function(_setV: Dynamic): Void { alertSmoke.alpha = cast(_setV, Float); }, cast 0, 1.0,null, 9.0 * this.get_diffReduc() * 1000.0);
+                var _tween: Tween = tw2.createS(alertSmoke.alpha, 0>1.0, 9.0 * this.get_diffReduc());
                 _tween.onEnd=function():Tween{
                     var tw2: Tweenie = this.tw;
                     var _tween: Tween = tw2.create_(function(): Dynamic { return alertSmoke.y; },function(offsetY: Dynamic) {
@@ -3740,11 +3740,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.dookuGiantMagmaBallExplosion(this.sbDookuFx, this.lvlDisp.emitterSpot.x, this.lvlDisp.emitterSpot.y);
         if (Main.ME.options.lightFlashes) {
-            var _tween: Tween = this.tw.create_(function(): Dynamic {
-                return this.flashBangMask.spr.alpha;
-            },function(_setV: Dynamic): Void {
-                this.flashBangMask.spr.alpha = cast(_setV, Float);
-            },this.flashBangMask.spr.alpha,0.0, null,800.0);
+            this.tw.createMs(this.flashBangMask.spr.alpha, this.flashBangMask.spr.alpha>0.0, 800.0);
         }
         if (this.alertGradients.length > 0) {
             for (ag in this.alertGradients) {
@@ -4385,11 +4381,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
         powers[0] = value;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return blinkPow[0];
-        },function(_setV: Dynamic): Void {
-            blinkPow[0] = _setV;
-        },null,0.0, null,cast(t, Float) * 1000.0);
+        var _tween: Tween = this.tw.createS(blinkPow[0], 0.0, cast(t, Float));
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

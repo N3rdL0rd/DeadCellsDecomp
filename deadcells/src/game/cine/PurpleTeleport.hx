@@ -53,16 +53,14 @@ class PurpleTeleport extends GameCinematic {
         hero.spr.blendMode = h2d.BlendMode.Add;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 1000.0);
+        this.tw.createMs(hero.sprAlpha, 0.0, 1000.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 1300, null);
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1000);
+        this.tw.createMs(this.mask.alpha, 0>1.0, 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

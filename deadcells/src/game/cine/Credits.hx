@@ -572,9 +572,7 @@ class Credits extends GameCinematic {
 
     public function stop(): Void {
         this.fg.set_visible(true);
-        var tw2: Tweenie = Main.ME.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fg.alpha; },function(_setV: Dynamic): Void { this.fg.alpha = cast(_setV, Float); },cast 1,0.0, null,Credits.FADE_TIME * 1000.0);
-        _tween.end(this.fg.remove);
+        Main.ME.tw.createS(this.fg.alpha, 1>0.0, Credits.FADE_TIME).end(this.fg.remove);
         Audio.ME.stopMusic(Credits.FADE_TIME);
         this.giveAchievements();
         this.destroyed = true;
@@ -605,14 +603,11 @@ class Credits extends GameCinematic {
         }
         this.cont.addChild(s);
         this.activeSections.push(s);
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return s.alpha; },function(_setV: Dynamic): Void { s.alpha = cast(_setV, Float); },cast 0,1.0, null,Credits.FADE_TIME * 1000.0);
+        this.tw.createS(s.alpha, 0>1.0, Credits.FADE_TIME);
         this.delayer.addS(null, function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return s.alpha; },function(this_: Dynamic): Void { s.alpha = cast(this_, Float); },cast 1,0.0, null,Credits.FADE_TIME * 1000.0);
-        _tween.end(function() {
+        this.tw.createS(s.alpha, 1>0.0, Credits.FADE_TIME).end(function() {
         if (!this.nextFadeSection()) {
             var kind2: EndRunKind = this.kind;
             if (kind2 != EndRunKind.DookuKilled) {

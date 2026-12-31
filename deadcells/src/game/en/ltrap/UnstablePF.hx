@@ -123,8 +123,8 @@ class UnstablePF extends en.LevelTrap {
                 });
             case 1:
                 this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
-                _tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; },function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+                this.tw.createMs(this.sprOffsetY, 0.0, TType.TElasticEnd, 300.0);
+                this.tw.createMs(this.spr.alpha, 0>1.0, 200.0);
                 this.visible = true;
                 this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crystal_trap_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             case 2:

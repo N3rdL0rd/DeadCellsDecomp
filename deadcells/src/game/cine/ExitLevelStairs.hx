@@ -28,21 +28,18 @@ class ExitLevelStairs extends GameCinematic {
         var _tween: Tween = tw2.create_(function(): Dynamic { return (hero.sprScaleX + hero.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { hero.sprScaleX = hero.sprScaleY = cast(this_, Float); }, null, 0.8, TType.TLinear, 1300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.yr; }, function(this_: Dynamic): Void { hero.yr = cast(this_, Float); }, null, 0.0, TType.TLinear, 1300.0);
+        this.tw.createMs(hero.yr, 0.0, TType.TLinear, 1300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.xr; }, function(this_: Dynamic): Void { hero.xr = cast(this_, Float); }, null, hero.xr + 1.3, TType.TLinear, 1300.0);
+        this.tw.createMs(hero.xr, hero.xr + 1.3, TType.TLinear, 1300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, null, cast 1000);
+        this.tw.createMs(hero.sprAlpha, 1>0.0, 1000);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 1300, null);

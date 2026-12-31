@@ -48,11 +48,8 @@ class EnterRoomMedusa extends GameCinematic {
         }, 500, null);
         this.cm.__add(function() {
         var viewport: Viewport = medusa._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
-        (viewport).set_zoom(cast(me, Float));
-        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(medusa, false);
@@ -82,11 +79,8 @@ class EnterRoomMedusa extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var viewport: Viewport = medusa._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
-        (viewport).set_zoom(cast(me, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         medusa.unlockAi();

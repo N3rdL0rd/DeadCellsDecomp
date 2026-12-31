@@ -219,13 +219,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var fn2: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn3: (Void -> Float) = fn2;
-        var fn5: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
-        fn = fn5;
-        var _tween: Tween = tw2.create_(fn3,fn,null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -233,14 +227,7 @@ class StartCollectorFight extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function() {
-        var getCdObject: ((Float) -> Void);
-        var tw2: Tweenie = pr.Game.ME.tw;
-        var fn3: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn5: (Void -> Float) = fn3;
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); };
-        getCdObject = fn;
-        var _tween: Tween = tw2.create_(fn5,getCdObject,null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 600, null);
@@ -262,14 +249,8 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var fn6: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var getCdObject: (Void -> Float) = fn;
-        var fn4: ((Dynamic) -> Void) = function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); };
-        fn6 = fn4;
-        tw2.create_(getCdObject, fn6, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -445,13 +426,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var fn2: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn3: (Void -> Float) = fn2;
-        var fn5: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
-        fn = fn5;
-        var _tween: Tween = tw2.create_(fn3,fn,null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -459,14 +434,7 @@ class StartCollectorFight extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function() {
-        var getCdObject: ((Float) -> Void);
-        var tw2: Tweenie = pr.Game.ME.tw;
-        var fn3: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var fn5: (Void -> Float) = fn3;
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); };
-        getCdObject = fn;
-        var _tween: Tween = tw2.create_(fn5,getCdObject,null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 600, null);
@@ -480,14 +448,8 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var fn6: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var getCdObject: (Void -> Float) = fn;
-        var fn4: ((Dynamic) -> Void) = function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); };
-        fn6 = fn4;
-        tw2.create_(getCdObject, fn6, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);

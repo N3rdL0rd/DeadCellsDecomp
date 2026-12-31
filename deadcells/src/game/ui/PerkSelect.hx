@@ -165,7 +165,6 @@ class PerkSelect extends Process {
             var fn2: (Void -> Float);
             var fn3: ((Dynamic) -> Void);
             var n5: ((Float) -> Void);
-            var _tween: Tween;
             if (view.controller != null) {
                 var arg0Controller: tool.Controller.ControllerAccess = view.controller;
                 flag = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -207,10 +206,7 @@ class PerkSelect extends Process {
                 var bounds = view.boxScroller;
                 var base = bounds.hei;
                 var padding = bounds.padV * bounds.get_pixelScale();
-                var tween = manager.create_(function(): Dynamic { return view.sliderScroller.y; }, function(_setV: Dynamic) {
-                    var marker = view.sliderScroller;
-                    marker.y = cast(_setV, Float);
-                }, null, from + (base + Std.int(padding) * 2) * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height)), null, 200.0);
+                manager.createMs(view.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height)), 200.0);
             }
         };
         this.perkFlow = new h2d.Flow(this.perkMask);
@@ -436,18 +432,11 @@ class PerkSelect extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fbMain3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return view.fbMain.y; }, function(_setV: Dynamic) {
-            var arg0FbMain: FlowBox = view.fbMain;
-            arg0FbMain.y = cast(_setV, Float);
-        }, null, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
+        this.tw.createMs(view.fbMain.y, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
             var fn4: (Void -> Float);
             var fn5: ((Float) -> Void);
-            var arg0Tw: Tweenie = view.tw;
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return view.fCount.alpha; }, function(_setV: Dynamic): Void { view.fCount.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
-            var arg0Tw2: Tweenie = view.tw;
-            _tween = arg0Tw2.create_(function(): Dynamic { return view.fControlLabel.alpha; }, function(_setV: Dynamic): Void { view.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+            view.tw.createMs(view.fCount.alpha, 1.0, 100.0);
+            view.tw.createMs(view.fControlLabel.alpha, 1.0, 100.0);
         };
     }
 
@@ -3057,7 +3046,6 @@ class PerkSelect extends Process {
         var pixelScale2:Float = this.get_pixelScale();
         selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
         var newY: Float = this.perkFlow.y;
-        var _tween: Tween;
         if (scroll) {
             var value: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox3: UIBox = this.perks[this.curPerkId].fb.box;
@@ -3095,10 +3083,7 @@ class PerkSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-                _tween = tw2.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
-        var arg0PerkFlow: h2d.Flow = this.perkFlow;
-        arg0PerkFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
+                tw2.createS(this.perkFlow.y, newY, TType.TEaseOut, cast(v02, Float));
             }
             var tw3: Tweenie = this.tw;
             var v03_2: Null<Float>;
@@ -3114,7 +3099,7 @@ class PerkSelect extends Process {
                 v03_2 = cast 0;
             }
 
-            _tween = tw3.create_(function(): Dynamic { return this.gt.alpha; },function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); },null,(newY < 0.0 ? 1.0 : 0.0), null,cast(v03_2, Float) * 1000.0);
+            tw3.createS(this.gt.alpha, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float));
             var tw4: Tweenie = this.tw;
             var value4: Float = newY + this.perkFlow.get_outerHeight();
             var value5: Float = (this.perkMask.height < value4 ? 1.0 : 0.0);
@@ -3131,7 +3116,7 @@ class PerkSelect extends Process {
                 v04_2 = cast 0;
             }
 
-            _tween = tw4.create_(function(): Dynamic { return this.gb.alpha; },function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); },null,value5, null,cast(v04_2, Float) * 1000.0);
+            tw4.createS(this.gb.alpha, value5, cast(v04_2, Float));
         } else {
             var value6: Float = newY + this.perks[this.curPerkId].fb.y;
             var fbBox5: UIBox = this.perks[this.curPerkId].fb.box;
@@ -3151,10 +3136,7 @@ class PerkSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-                _tween = tw5.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
-        var arg0PerkFlow: h2d.Flow = this.perkFlow;
-        arg0PerkFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
+                tw5.createS(this.perkFlow.y, newY, TType.TEaseOut, cast(v05, Float));
             } else {
                 var value8: Float;
                 value8 = newY + this.perks[this.curPerkId].fb.y;
@@ -3169,10 +3151,7 @@ class PerkSelect extends Process {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
 
-                    _tween = tw6.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
-        var arg0PerkFlow: h2d.Flow = this.perkFlow;
-        arg0PerkFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v06, Float) * 1000.0);
+                    tw6.createS(this.perkFlow.y, newY, TType.TEaseOut, cast(v06, Float));
                 }
             }
         }
@@ -3182,10 +3161,7 @@ class PerkSelect extends Process {
         var hei: Int = boxScroller.hei;
         var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-        _tween = tw7.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.perkFlow.get_outerHeight() - this.perkMask.height)), null,200.0);
+        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -4491,14 +4467,11 @@ class PerkSelect extends Process {
                         if (isPressed4) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
 
-                            this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                            this.tw.createMs(this.fCount.alpha, 0.0, 100.0);
 
-                            this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                            this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                            this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(alpha: Dynamic) {
-        var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.y = cast(alpha, Float);
-    }, null, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                            this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();
                             }

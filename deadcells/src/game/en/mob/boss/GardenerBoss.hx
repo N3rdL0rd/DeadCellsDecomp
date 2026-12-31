@@ -2631,16 +2631,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.mushesSide.push(mush);
         mush.sprScaleX = 0.0;
         mush.sprScaleY = 0.0;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return mush.sprScaleX;
-        }, function(_setV: Dynamic): Void {
-            mush.sprScaleX = cast(_setV, Float);
-        }, null, 1.0 * roomSide, TType.TElasticEnd, 400.0);
-        _tween = this.tw.create_(function(): Dynamic {
-            return mush.sprScaleY;
-        }, function(_setV: Dynamic): Void {
-            mush.sprScaleY = cast(_setV, Float);
-        }, null, 1.0, TType.TElasticEnd, 400.0);
+        this.tw.createMs(mush.sprScaleX, 1.0 * roomSide, TType.TElasticEnd, 400.0);
+        this.tw.createMs(mush.sprScaleY, 1.0, TType.TElasticEnd, 400.0);
         this.nbHoe++;
         if (this.leftCarn == false) {
             this.leftCarn = true;
@@ -2675,26 +2667,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function attackOnLigaments(): Void {
         var gameHero: en.Hero = this._level.game.hero;
         var side: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        var _tween: Tween;
         if (side == -1) {
             var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var n: Int = Std.int(value - 15.0);
-            var tEaseOut: TType = TType.TEaseOut;
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.tw_roomLeftPointX;
-            }, function(_setV: Dynamic): Void {
-                this.tw_roomLeftPointX = cast(_setV, Int);
-            }, null, n, tEaseOut, 300.0);
+            this.tw.createMs(this.tw_roomLeftPointX, n, TType.TEaseOut, 300.0);
             var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var value3: Float = value2 - this.hei / 4.0;
             var value4: Int = Std.int(value3);
-            var tEaseOut2: TType = TType.TEaseOut;
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.tw_roomTopLeftPointY;
-            }, function(_setV: Dynamic): Void {
-                this.tw_roomTopLeftPointY = cast(_setV, Int);
-            }, null, value4, tEaseOut2, 300.0);
-            _tween.end(function(): Void {
+            this.tw.createMs(this.tw_roomTopLeftPointY, value4, TType.TEaseOut, 300.0).end(function(): Void {
             });
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
@@ -2704,22 +2684,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var value5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var n2: Int = Std.int(value5 + 15.0);
-            var tEaseOut3: TType = TType.TEaseOut;
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.tw_roomRightPointX;
-            }, function(_setV: Dynamic): Void {
-                this.tw_roomRightPointX = cast(_setV, Int);
-            }, null, n2, tEaseOut3, 300.0);
+            this.tw.createMs(this.tw_roomRightPointX, n2, TType.TEaseOut, 300.0);
             var value6: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var value7: Float = value6 - this.hei / 4.0;
             var value8: Int = Std.int(value7);
-            var tEaseOut4: TType = TType.TEaseOut;
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.tw_roomTopRightPointY;
-            }, function(_setV: Dynamic): Void {
-                this.tw_roomTopRightPointY = cast(_setV, Int);
-            }, null, value8, tEaseOut4, 300.0);
-            _tween.end(function(): Void {
+            this.tw.createMs(this.tw_roomTopRightPointY, value8, TType.TEaseOut, 300.0).end(function(): Void {
             });
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
@@ -2737,39 +2706,18 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2.unset("addLigament");
         var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var n: Int = Std.int(value - 15.0);
-        var tEaseOut: TType = TType.TEaseOut;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.tw_roomLeftPointX;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomLeftPointX = cast(_setV, Int);
-        }, null, n, tEaseOut, 200.0);
+        this.tw.createMs(this.tw_roomLeftPointX, n, TType.TEaseOut, 200.0);
         var value2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var n2: Int = Std.int(value2 + 15.0);
-        var tEaseOut2: TType = TType.TEaseOut;
-        _tween = this.tw.create_(function(): Dynamic {
-            return this.tw_roomRightPointX;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomRightPointX = cast(_setV, Int);
-        }, null, n2, tEaseOut2, 200.0);
+        this.tw.createMs(this.tw_roomRightPointX, n2, TType.TEaseOut, 200.0);
         var value3: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var value4: Float = value3 - this.hei / 4.0;
         var value5: Int = Std.int(value4);
-        var tEaseOut3: TType = TType.TEaseOut;
-        _tween = this.tw.create_(function(): Dynamic {
-            return this.tw_roomTopLeftPointY;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomTopLeftPointY = cast(_setV, Int);
-        }, null, value5, tEaseOut3, 200.0);
+        this.tw.createMs(this.tw_roomTopLeftPointY, value5, TType.TEaseOut, 200.0);
         var value6: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var value7: Float = value6 - this.hei / 4.0;
         var value8: Int = Std.int(value7);
-        var tEaseOut4: TType = TType.TEaseOut;
-        _tween = this.tw.create_(function(): Dynamic {
-            return this.tw_roomTopRightPointY;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomTopRightPointY = cast(_setV, Int);
-        }, null, value8, tEaseOut4, 200.0);
-        _tween.end(() -> this.removeLigament_exe());
+        this.tw.createMs(this.tw_roomTopRightPointY, value8, TType.TEaseOut, 200.0).end(() -> this.removeLigament_exe());
     }
 
     public function removeLigament_exe(): Void {
@@ -2855,26 +2803,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.tw_roomTopLeftPointY = Std.int(value3 - this.hei);
         var value4: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         this.tw_roomTopRightPointY = Std.int(value4 - this.hei);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.tw_roomLeftPointX;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomLeftPointX = cast(_setV, Int);
-        }, null, this.roomLeftPointX, TType.TEaseOut, 400.0);
-        this.tw.create_(function(): Dynamic {
-            return this.tw_roomRightPointX;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomRightPointX = cast(_setV, Int);
-        }, null, this.roomRightPointX, TType.TEaseOut, 400.0);
-        this.tw.create_(function(): Dynamic {
-            return this.tw_roomTopLeftPointY;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomTopLeftPointY = cast(_setV, Int);
-        }, null, this.roomTopPointY, TType.TEaseOut, 400.0);
-        this.tw.create_(function(): Dynamic {
-            return this.tw_roomTopRightPointY;
-        }, function(_setV: Dynamic): Void {
-            this.tw_roomTopRightPointY = cast(_setV, Int);
-        }, null, this.roomTopPointY, TType.TEaseOut, 400.0);
+        this.tw.createMs(this.tw_roomLeftPointX, this.roomLeftPointX, TType.TEaseOut, 400.0);
+        this.tw.createMs(this.tw_roomRightPointX, this.roomRightPointX, TType.TEaseOut, 400.0);
+        this.tw.createMs(this.tw_roomTopLeftPointY, this.roomTopPointY, TType.TEaseOut, 400.0);
+        this.tw.createMs(this.tw_roomTopRightPointY, this.roomTopPointY, TType.TEaseOut, 400.0);
         if (this.ligamentsLeft1 == null) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             if (assetsGameElements.pages.length > 1) {
@@ -3290,22 +3222,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function toggleVisibility(zoom: Bool = true): Void {
         if (!zoom) {
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic {
-                return viewport2.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport2.set_zoom(cast(obj, Float));
-            }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+            viewport2.tw.createMs(viewport2.zoom, 1.0, 500.0).update(viewport2.updateSizes);
             this.extraOffsetY = 0;
         } else {
             var viewport3: Viewport = this._level.viewport;
             var defaultZoom: Float = this.defaultZoom;
-            var tw3: Tweenie = viewport3.tw;
-            tw3.create_(function(): Dynamic {
-                return viewport3.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport3.set_zoom(cast(obj, Float));
-            }, null, defaultZoom, null, 500.0).update(viewport3.updateSizes);
+            viewport3.tw.createMs(viewport3.zoom, defaultZoom, 500.0).update(viewport3.updateSizes);
             this.extraOffsetY = 100;
         }
     }
@@ -3539,16 +3461,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e.sprScaleX = 0.0;
             e.sprScaleY = 0.0;
         }
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return e.sprScaleX;
-        }, function(_setV: Dynamic): Void {
-            e.sprScaleX = cast(_setV, Float);
-        }, null, 1.0, TType.TElasticEnd, 400.0);
-        _tween = this.tw.create_(function(): Dynamic {
-            return e.sprScaleY;
-        }, function(_setV: Dynamic): Void {
-            e.sprScaleY = cast(_setV, Float);
-        }, null, 1.0, TType.TElasticEnd, 400.0);
+        this.tw.createMs(e.sprScaleX, 1.0, TType.TElasticEnd, 400.0);
+        this.tw.createMs(e.sprScaleY, 1.0, TType.TElasticEnd, 400.0);
         this._level.fx.chargeSemiCircle(e.cx, e.cy, 1.0, 1.0, 11218261);
     }
 

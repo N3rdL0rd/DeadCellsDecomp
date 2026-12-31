@@ -1065,9 +1065,9 @@ class LifeBar extends h2d.Object {
                 flag = false;
             }
             if (!flag) {
-                var _tween: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beFull.a; },function(_setV: Dynamic): Void { this.beFull.a = cast(_setV, Float); },1,0.0, null,500.0);
-                var _tween2: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beLeft.a; },function(_setV: Dynamic): Void { this.beLeft.a = cast(_setV, Float); },1,0.0, null,500.0);
-                var _tween3: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.beRight.a; },function(_setV: Dynamic): Void { this.beRight.a = cast(_setV, Float); },1,0.0, null,500.0);
+                HUD.ME.tw.createMs(this.beFull.a, 1>0.0, 500.0);
+                HUD.ME.tw.createMs(this.beLeft.a, 1>0.0, 500.0);
+                HUD.ME.tw.createMs(this.beRight.a, 1>0.0, 500.0);
             }
         } else {
             this.beLeft.a = this.beRight.a = this.beFull.a = 1.0;
@@ -1089,8 +1089,7 @@ class LifeBar extends h2d.Object {
             this.stateFade = 1.0;
             return;
         }
-        var tw2: Tweenie = HUD.ME.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.stateFade; },function(_setV: Dynamic): Void { this.stateFade = cast(_setV, Float); },0.0,1.0, null,cast 1000);
+        var _tween: Tween = HUD.ME.tw.createMs(this.stateFade, 0.0>1.0, 1000);
         var t: Tween = _tween;
         _tween.onUpdate = function() {
         this.updateSize();

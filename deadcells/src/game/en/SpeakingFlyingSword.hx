@@ -68,8 +68,8 @@ class SpeakingFlyingSword extends Entity {
         this.cachedPositionX = startX;
         this.cachedPositionY = (this.cy + this.yr) * 24.0 + 24.0;
         this.anchorPositionX = targetX;
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.cachedPositionX; }, function(_setV: Dynamic): Void { this.cachedPositionX = cast(_setV, Float); }, null, targetX, TType.TLinear, 500.0);
-        this.tw.create_(function(): Dynamic { return this.cachedPositionY; }, function(_setV: Dynamic): Void { this.cachedPositionY = cast(_setV, Float); }, null, targetY, TType.TLinear, 500.0);
+        var _tween: Tween = this.tw.createMs(this.cachedPositionX, targetX, TType.TLinear, 500.0);
+        this.tw.createMs(this.cachedPositionY, targetY, TType.TLinear, 500.0);
         _tween.onEnd = function(): Void { this.moveState = false; };
         var play: AnimManager = this.spr.get_anim().play("atkC", null, null);
         if (!play.destroyed && play.stack.length > 0) {

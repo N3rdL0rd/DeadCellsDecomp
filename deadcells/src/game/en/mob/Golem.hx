@@ -172,11 +172,7 @@ class Golem extends en.Mob {
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("dashing");
-            this.tw.create_(function(): Dynamic {
-                return this.fxPunch.alpha;
-            }, function(alpha: Dynamic): Void {
-                this.fxPunch.alpha = cast(alpha, Float);
-            }, null, 0.0, null, 100.0);
+            this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
         }
     }
 
@@ -205,15 +201,13 @@ class Golem extends en.Mob {
                 this.cd.unset("dashing");
                 var cdInst: tool.Cooldown.ToolCdInst;
 
-                this.tw.create_(function(): Dynamic { return this2.fxPunch.alpha; }, function(alpha: Dynamic): Void {
-                    this2.fxPunch.alpha = cast(alpha, Float);
-                }, null, 0.0, null, 100.0);
+                this.tw.createMs(this2.fxPunch.alpha, 0.0, 100.0);
                 this.cancelVelocities();
             };
                 var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
                 this.lockAiS(((get4 == null ? 0.0 : get4.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fxPunch.alpha; },function(atk_in: Dynamic): Void { this.fxPunch.alpha = cast(atk_in, Float); },null,1.0, null,100.0);
+                this.tw.createMs(this.fxPunch.alpha, 1.0, 100.0);
                 var reset: tool.Team.TeamIterator;
                 if (this._team == null) {
                     reset = null;
@@ -481,7 +475,7 @@ class Golem extends en.Mob {
                                     this.lockAiS(lockAfter);
                                     this.cd.unset("dashing");
 
-                                    this.tw.create_(function(): Dynamic { return this3.fxPunch.alpha; }, function(this2: Dynamic): Void { this3.fxPunch.alpha = cast(this2, Float); }, null, 0.0, null, 100.0);
+                                    this.tw.createMs(this3.fxPunch.alpha, 0.0, 100.0);
                                 }
                             }
                         }
@@ -965,10 +959,8 @@ class Golem extends en.Mob {
                             var cd3: tool.Cooldown;
                             cd3 = this.cd;
                             cd3.unset("dashing");
-                            var tw2: Tweenie;
-                            tw2 = this.tw;
 
-                            tw2.create_(function(): Dynamic { return this.fxPunch.alpha; }, function(alpha: Dynamic): Void { this.fxPunch.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                            this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
                         }
                     }
                 }
@@ -1056,11 +1048,7 @@ class Golem extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
             super.lockAiS(super.getOldSkillInfos("megaPunch").lockAiAfter);
             this.cd.unset("dashing");
-            this.tw.create_(function(): Dynamic {
-                return this.fxPunch.alpha;
-            }, function(alpha: Dynamic): Void {
-                this.fxPunch.alpha = cast(alpha, Float);
-            }, null, 0.0, null, 100.0);
+            this.tw.createMs(this.fxPunch.alpha, 0.0, 100.0);
         }
     }
 

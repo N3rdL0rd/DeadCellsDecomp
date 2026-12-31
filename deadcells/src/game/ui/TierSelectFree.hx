@@ -318,10 +318,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowUp.x; }, function(_setV: Dynamic) {
-        var arg0ArrowUp: HSprite = this.arrowUp;
-        arg0ArrowUp.x = cast(_setV, Float);
-    }, null, value, TType.TEaseOut, cast(v02, Float) * 1000.0);
+            tw2.createS(this.arrowUp.x, value, TType.TEaseOut, cast(v02, Float));
             var tw3: Tweenie = this.tw;
             var value2: Float = this.selection.width / 2.0;
             layoutKey = "ts_speedCursor";
@@ -330,10 +327,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = tw3.create_(function(): Dynamic { return this.arrowDown.x; }, function(_setV: Dynamic) {
-        var arg0ArrowDown: HSprite = this.arrowDown;
-        arg0ArrowDown.x = cast(_setV, Float);
-    }, null, value2, TType.TEaseOut, cast(v03, Float) * 1000.0);
+            tw3.createS(this.arrowDown.x, value2, TType.TEaseOut, cast(v03, Float));
             var tw4: Tweenie = this.tw;
             var selectionHeight: Int = this.selection.height;
             layoutKey = "ts_speedCursor";
@@ -342,11 +336,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            var tEaseOut: TType = TType.TEaseOut;
-            _tween = tw4.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
-        var arg0ArrowDown: HSprite = this.arrowDown;
-        arg0ArrowDown.y = cast(_setV, Float);
-    }, null, selectionHeight, tEaseOut, cast(v04, Float) * 1000.0);
+            tw4.createS(this.arrowDown.y, selectionHeight, TType.TEaseOut, cast(v04, Float));
         }
         this.updateArrowsVisuals();
     }
@@ -361,22 +351,16 @@ class TierSelectFree extends TierSelect {
         var curSelectionY: Float = this.selection.y;
         var selection: h2d.ScaleGrid = this.selection;
         selection.y += offset;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
-        var arg0Selection: h2d.ScaleGrid = this.selection;
-        arg0Selection.y = cast(_setV, Float);
-    }, null, curSelectionY, TType.TEaseOut, movementTime * 1000.0);
+        this.tw.createS(this.selection.y, curSelectionY, TType.TEaseOut, movementTime);
         var arrowToChange: HSprite = this.arrowUpOn;
         if (delta < 0) {
             arrowToChange = this.arrowDownOn;
         }
         arrowToChange.alpha = 1.0;
         this.selectionAlphaOverride = cast 1;
-        var tw3: Tweenie = this.tw;
 
-        _tween = tw3.create_(function(): Dynamic { return arrowToChange.alpha; }, function(_setV: Dynamic): Void { arrowToChange.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, movementTime * 1.5 * 1000.0);
-        _tween.onEnd = function() {
+        this.tw.createS(arrowToChange.alpha, 0.0, TType.TEaseIn, movementTime * 1.5).onEnd = function() {
         this.selectionAlphaOverride = null;
         this.selectionBlinkTime = 0.0;
     };
@@ -560,8 +544,8 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.resume();
         }
         var ts: ui.TierSelect = this;
-        var tween: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fControlLabel.alpha; }, function(_setV: Dynamic): Void { ts.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
-        var tween2: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fb.y; }, function(_setV: Dynamic): Void { var fb2: FlowBox = ts.fb; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -578,11 +562,8 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.resume();
         }
         var ts: ui.TierSelect = this;
-        var tween: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fControlLabel.alpha; }, function(_setV: Dynamic): Void { ts.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
-        var tween2: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fb.y; }, function(_setV: Dynamic): Void {
-            var fb2: ui.FlowBox = ts.fb;
-            fb2.y = cast(_setV, Float);
-        }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        this.tw.createMs(ts.fControlLabel.alpha, 0.0, 100.0);
+        var tween2: libs.misc.Tween = this.tw.createMs(ts.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();

@@ -5812,8 +5812,7 @@ class Fx extends Process {
         return;
     };
     _onTick();
-    var _tween: Tween = this.tw.create_(function(): Dynamic { return v; },function(_setV: Dynamic): Void { v = cast(_setV, Float); },null,1.0, null,durationS * 1000.0);
-    _tween.onUpdate = function() {
+    this.tw.createS(v, 1.0, durationS).onUpdate = function() {
         if (Sys.time() - t[0] >= tickS) {
             _onTick();
         }
@@ -6026,21 +6025,8 @@ class Fx extends Process {
         }
         var mask: { var proc: Process; var spr: HSprite; } = this.createMask(color, add);
         if (fadeInS > 0.0) {
-            var _tween: Tween = this.tw.create_(function():Dynamic {
-                return mask.spr.alpha;
-            }, (_setV:Dynamic) -> {
-                mask.spr.alpha = cast(_setV, Float);
-                return;
-            }, cast 0, alpha, TType.TEaseOut, fadeInS * 1000.0);
-            _tween.end(function() {
-                var fadeTween: Tween = this.tw.create_(function():Dynamic {
-                    return mask.spr.alpha;
-                }, (_setV:Dynamic) -> {
-                    mask.spr.alpha = cast(_setV, Float);
-                    return;
-                }, null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
-                fadeTween.delayMs(durationS * 1000.0);
-                fadeTween.end(function() {
+            this.tw.createS(mask.spr.alpha, 0>alpha, TType.TEaseOut, fadeInS).end(function() {
+                this.tw.createS(mask.spr.alpha, durationS * 1000.0|0.0, TType.TEaseIn, fadeOutS).end(function() {
         mask.proc.destroyed = true;
         var maskSpr: HSprite = mask.spr;
         if (maskSpr != null && maskSpr.parent != null) {
@@ -6051,14 +6037,7 @@ class Fx extends Process {
             });
         } else {
             mask.spr.alpha = alpha;
-            var _tween: Tween = this.tw.create_(function():Dynamic {
-                return mask.spr.alpha;
-            }, (_setV:Dynamic) -> {
-                mask.spr.alpha = cast(_setV, Float);
-                return;
-            }, null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
-            _tween.delayMs(durationS * 1000.0);
-            _tween.end(function() {
+            this.tw.createS(mask.spr.alpha, durationS * 1000.0|0.0, TType.TEaseIn, fadeOutS).end(function() {
         mask.proc.destroyed = true;
         var maskSpr: HSprite = mask.spr;
         if (maskSpr != null && maskSpr.parent != null) {
@@ -50517,18 +50496,11 @@ class Fx extends Process {
             var sin: ((Float) -> Float);
             var alphaLerpVal: Float = (Math.sin(t * frequency) + 1.0) / 2.0;
             e.alpha = minAlpha + (maxAlpha - minAlpha) * alphaLerpVal;
-            var _tween: Tween;
             if (t < openedTime) {
                 var isOpening2: Bool = isOpening;
                 if (!isOpening2) {
                     isOpening = true;
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
-                    _tween = tw2.create_(function():Dynamic {
-                        return e.scaleX;
-                    }, function(_setV:Dynamic):Void {
-                        e.scaleX = cast(_setV, Float);
-                    }, null, targetScaleX, TType.TEase, openDur * 1000.0);
+                    this.tw.createS(e.scaleX, targetScaleX, TType.TEase, openDur);
                 }
             } else {
                 if (t < stayedTime) {
@@ -50666,13 +50638,7 @@ class Fx extends Process {
                     isClosing2 = isClosing;
                     if (!isClosing2) {
                         isClosing = true;
-                        var tw3: Tweenie;
-                        tw3 = this.tw;
-                        _tween = tw3.create_(function():Dynamic {
-                            return e.scaleX;
-                        }, function(_setV:Dynamic):Void {
-                            e.scaleX = cast(_setV, Float);
-                        }, null, 0.0, TType.TEase, closeDur * 1000.0);
+                        this.tw.createS(e.scaleX, 0.0, TType.TEase, closeDur);
                     }
                 }
             }

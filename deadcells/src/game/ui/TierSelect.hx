@@ -2422,7 +2422,7 @@ class TierInfo {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
 
-            var _tween: Tween = tw.create_(function(): Dynamic { return cast this.wrapper.alpha; }, function(_setV: Dynamic) { this.wrapper.alpha = cast(_setV, Float); }, null, wrapperAlpha, null, cast(v02, Float) * 1000.0);
+            tw.createS(this.wrapper.alpha, wrapperAlpha, cast(v02, Float));
         }
     }
 }
@@ -2989,12 +2989,8 @@ class TierSelect extends Process {
         fb3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
 
@@ -3082,10 +3078,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.x; }, function(_setV: Dynamic) {
-        var arg0Selection: h2d.ScaleGrid = this.selection;
-        arg0Selection.x = cast(_setV, Float);
-    }, null, value, TType.TEaseOut, cast(v02, Float) * 1000.0);
+            tw2.createS(this.selection.x, value, TType.TEaseOut, cast(v02, Float));
             var tw3: Tweenie = this.tw;
             var value2: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
             layoutKey = "ts_speedCursor";
@@ -3094,10 +3087,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = tw3.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
-        var arg0Selection: h2d.ScaleGrid = this.selection;
-        arg0Selection.y = cast(_setV, Float);
-    }, null, value2, TType.TEaseOut, cast(v03, Float) * 1000.0);
+            tw3.createS(this.selection.y, value2, TType.TEaseOut, cast(v03, Float));
             var tw4: Tweenie = this.tw;
             var wid3: Int = this.tiers[this.curTierId].wid;
             var n3: Int = Std.int(this.get_pixelScale() * 7.0);
@@ -3109,7 +3099,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = tw4.create_(function(): Dynamic { return this.selection.width; }, function(_setV: Dynamic): Void { this.selection.set_width(cast(_setV, Int)); }, null, value3, TType.TEaseOut, cast(v04, Float) * 1000.0);
+            tw4.createS(this.selection.width, value3, TType.TEaseOut, cast(v04, Float));
             var tw5: Tweenie = this.tw;
             var hei3: Int = this.tiers[this.curTierId].hei;
             var n4: Int = Std.int(this.get_pixelScale() * 8.0);
@@ -3121,7 +3111,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
 
-            _tween = tw5.create_(function(): Dynamic { return this.selection.height; }, function(_setV: Dynamic): Void { this.selection.set_height(cast(_setV, Int)); }, null, value4, TType.TEaseOut, cast(v05, Float) * 1000.0);
+            tw5.createS(this.selection.height, value4, TType.TEaseOut, cast(v05, Float));
         }
         for (tier in this.tiers) {
             tier.setSelected(this.tw, this.tiers[this.curTierId] == tier, instant);
@@ -3178,8 +3168,8 @@ class TierSelect extends Process {
             pr.Game.ME.hud.hideBuffs();
             pr.Game.ME.resume();
         }
-        var tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
-        var tween2: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic): Void { var fb2: ui.FlowBox = this.fb; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
+        var tween2: Tween = this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();

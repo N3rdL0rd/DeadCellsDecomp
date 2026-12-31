@@ -171,7 +171,7 @@ class BridgeLever extends en.Interactive {
     }, 0, null);
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 0.7, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 0.7, 500.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
@@ -230,7 +230,7 @@ class BridgeLever extends en.Interactive {
         gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }

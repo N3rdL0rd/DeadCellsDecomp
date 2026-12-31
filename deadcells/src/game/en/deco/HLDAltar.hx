@@ -75,15 +75,14 @@ class HLDAltar extends en.Deco {
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
-        var _tween: Tween;
         if (k == "startOffToOn") {
-            _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
+            this.tw.createS(this.glow.alpha, this.force, TType.TEaseIn, this.transitionTime);
             this.cd.setS("startOnToOff", this.transitionTime + this.onTime, false);
         } else if (k == "startOnToOff") {
-            _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
+            this.tw.createS(this.glow.alpha, 0.0, TType.TEaseIn, this.transitionTime);
             this.cd.setS("startOffToOn", this.transitionTime + this.offTime, false);
         } else if (k == "fadePulse") {
-            _tween = this.tw.create_(function(): Dynamic { return this.force; }, function(_setV: Dynamic): Void { this.force = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 15000);
+            this.tw.createMs(this.force, 0.0, TType.TEaseIn, 15000);
             this.playSound = false;
         }
     }

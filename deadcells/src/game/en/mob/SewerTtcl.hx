@@ -140,26 +140,17 @@ class SewerTtcl extends en.Mob {
     public static var __eclids: Array<Int> = [42996, 32068, 38538];
 
     public function set_isInGround(v: Bool): Bool {
-        var _tween: Tween;
         if (v) {
             this.radius = 0.0;
             this.hei = this.radius;
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.sprScaleY;
-            },function(_setV: Dynamic): Void {
-                this.sprScaleY = cast(_setV, Float);
-            },null,0.0, null,50.0);
+            this.tw.createMs(this.sprScaleY, 0.0, 50.0);
             super.removeAllAffects(23);
             super.removeAllAffects(8);
             super.removeAllAffects(15);
             super.setAffectS(5, 99999.0);
             super.removeAllAffects(88);
         } else {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.sprScaleY;
-            },function(_setV: Dynamic): Void {
-                this.sprScaleY = cast(_setV, Float);
-            },null,0.75, null,50.0);
+            this.tw.createMs(this.sprScaleY, 0.75, 50.0);
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
             super.setAffectResist(23, 0.0);
@@ -584,18 +575,14 @@ class SewerTtcl extends en.Mob {
                 fxSweep3.scaleX = this.dir;
                 if (!this.fxSweepVisible) {
                     this.fxSweepVisible = true;
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
 
-                    tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.5, null, 200.0);
+                    this.tw.createMs(this.fxSweep.alpha, 0.5, 200.0);
                 }
             } else {
                 if (this.fxSweepVisible) {
                     this.fxSweepVisible = false;
-                    var tw3: Tweenie;
-                    tw3 = this.tw;
 
-                    tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0);
+                    this.tw.createMs(this.fxSweep.alpha, 0.0, 200.0);
                 }
             }
         }

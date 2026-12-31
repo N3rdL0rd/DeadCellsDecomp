@@ -192,7 +192,7 @@ class Spikes extends en.LevelTrap {
         if (instant) {
             this.sprScaleY = 0.25;
         } else {
-            var _tween: Tween = this.tw.create_(function():Dynamic { return this.sprScaleY; }, function(_setV:Dynamic):Void { this.sprScaleY = cast(_setV, Float); }, null, 0.25, TType.TBurnOut, 100.0);
+            this.tw.createMs(this.sprScaleY, 0.25, TType.TBurnOut, 100.0);
         }
         this.inGround = true;
     }
@@ -201,8 +201,7 @@ class Spikes extends en.LevelTrap {
         if (instant) {
             this.sprScaleY = 1.0;
         } else {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 50.0);
+            this.tw.createMs(this.sprScaleY, 1.0, TType.TElasticEnd, 50.0);
         }
         this.inGround = false;
         var viewport: Viewport = this._level.viewport;

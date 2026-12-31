@@ -159,12 +159,8 @@ class ReplaceSingleItem extends Process {
         fb2.y -= stageHei;
         this.fControlLabel.alpha = 0.0;
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
 
@@ -181,14 +177,9 @@ class ReplaceSingleItem extends Process {
 
         var value2: Null<Float> = (n : Float);
         var value3: Int = Std.int(value);
-        var tLinear: TType = TType.TLinear;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowLeft.y; }, function(_setV: Dynamic) {
-        var arg0ArrowLeft: HSprite = this.arrowLeft;
-        arg0ArrowLeft.y = cast(_setV, Float);
-    }, value2, n2 + value3, tLinear, ReplaceSingleItem.tArrow * 1000.0);
-        var tw3: Tweenie = this.tw;
+        tw2.createS(this.arrowLeft.y, value2>n2 + value3, TType.TLinear, ReplaceSingleItem.tArrow);
 
-        _tween = tw3.create_(function(): Dynamic { return this.arrowLeft.alpha; }, function(_setV: Dynamic): Void { this.arrowLeft.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, ReplaceSingleItem.tArrow * 1000.0);
+        this.tw.createS(this.arrowLeft.alpha, 0>1.0, TType.TLinear, ReplaceSingleItem.tArrow);
     }
 
     public function onValidate(): Void {
@@ -210,11 +201,8 @@ class ReplaceSingleItem extends Process {
         pr.Game.ME.hero.onEquipedItemsChange();
         this.cd.setS("lock", 0.3, true, null);
         SynergyUIHandler.resetIncludedAndExcluded();
-        this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
-        this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(cd2, Float);
-    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+        this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
+        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -495,12 +483,9 @@ class ReplaceSingleItem extends Process {
                     this.cd.setS("lock", 0.3, true, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 
-                    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                    this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                    this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(alpha, Float);
-    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                    this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

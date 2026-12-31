@@ -32,24 +32,15 @@ class PopText extends Process {
         var pixelScale: Float = this.get_pixelScale();
         var value: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
         var toX: Float = textX + Std.int(pixelScale * value);
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.text.x; },function(_setV: Dynamic) {
-        var arg0Text: Text = this.text;
-        arg0Text.x = cast(_setV, Float);
-    },null,toX, null,200.0);
+        tw2.createMs(this.text.x, toX, 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
         var value2: Float = (25 + Std.random(11)) * this.get_pixelScale();
         var toY: Float = textY - Std.int(value2);
 
-        _tween = tw3.create_(function(): Dynamic { return this.text.y; },function(_setV: Dynamic) {
-        var arg0Text: Text = this.text;
-        arg0Text.y = cast(_setV, Float);
-    },null,toY, null,200.0);
-        var tw4: Tweenie = this.tw;
+        tw3.createMs(this.text.y, toY, 200.0);
 
-        _tween = tw4.create_(function(): Dynamic { return this.text.alpha; }, function(_setV: Dynamic): Void { this.text.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 500);
-        _tween.delayMs(1200 + str.length * 50);
-        _tween.end(this.destroy);
+        this.tw.createMs(this.text.alpha, 1200 + str.length * 50|1>0.0, 500).end(this.destroy);
         if (this.level.isBlur) {
             super.blur();
         }

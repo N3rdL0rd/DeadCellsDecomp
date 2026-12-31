@@ -14,9 +14,8 @@ class CursedTreasureOpening extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);
@@ -75,9 +74,8 @@ class CursedTreasureOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 900, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return chest.chainFall; }, function(this_: Dynamic): Void { chest.chainFall = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, 550.0);
+        this.tw.createMs(chest.chainFall, 0>1.0, TType.TEaseIn, 550.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.4);
@@ -89,9 +87,8 @@ class CursedTreasureOpening extends GameCinematic {
         }, 1000, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
 
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithStateAnims();

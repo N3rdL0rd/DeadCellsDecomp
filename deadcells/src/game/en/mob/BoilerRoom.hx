@@ -605,8 +605,7 @@ class BoilerRoom extends en.Mob {
             this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0;
             var cd: Float = inf.charge * cast(inf.props.delay, Float);
             this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(atk: Dynamic): Void { this.animPositionY = cast(atk, Float); }, null, this.bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+            this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
@@ -628,8 +627,7 @@ class BoilerRoom extends en.Mob {
                 var this2: en.mob.BoilerRoom = this;
                 this2.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(r: Dynamic): Void { this.animPositionY = cast(r, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
@@ -646,8 +644,7 @@ class BoilerRoom extends en.Mob {
             this.hasCCTarget = false;
             atk.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(this_: Dynamic): Void { this.animPositionY = cast(this_, Float); }, null, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
@@ -1149,8 +1146,7 @@ class BoilerRoom extends en.Mob {
             this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0;
             var cd: Float = inf.charge * cast(inf.props.delay, Float);
             this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(inf: Dynamic): Void { this.animPositionY = cast(inf, Float); }, null, this.bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+            this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
@@ -1173,8 +1169,7 @@ class BoilerRoom extends en.Mob {
                 var value33: Float = cast(inf.props.height, Float) * 24.0;
                 this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + value33);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(r: Dynamic): Void { this.animPositionY = cast(r, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
@@ -1191,8 +1186,7 @@ class BoilerRoom extends en.Mob {
             this.hasCCTarget = false;
             atk2.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(atk: Dynamic): Void { this.animPositionY = cast(atk, Float); }, null, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
@@ -1254,13 +1248,11 @@ class BoilerRoom extends en.Mob {
             var cd: Float = inf2.charge * cast(inf2.props.delay, Float);
             this.bodyChargePositionX = (this.cx + this.xr) * 24.0 - this.dir * 48;
             this.animPositionX = (this.cx + this.xr) * 24.0;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionX; }, function(inf: Dynamic): Void { this.animPositionX = cast(inf, Float); }, null, this.bodyChargePositionX, TType.TBurnOut, cd * 1000.0);
+            this.tw.createS(this.animPositionX, this.bodyChargePositionX, TType.TBurnOut, cd);
             this.bodyAnimatedX = true;
             this.bodyChargePositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 24.0;
             this.animPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.animPositionY; }, function(inf: Dynamic): Void { this.animPositionY = cast(inf, Float); }, null, this.bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+            this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
@@ -1289,13 +1281,10 @@ class BoilerRoom extends en.Mob {
                 this.animPositionY = this.get_targetSprPosY();
                 var cd: Float = inf2.charge - inf2.charge * cast(inf2.props.stayDuration, Float);
                 this.bodyHitPositionX = (this.cx + this.xr) * 24.0 + this.dir * (inf2.radius * 0.75) * 24.0;
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionX; }, function(inf: Dynamic): Void { this.animPositionX = cast(inf, Float); }, null, this.bodyHitPositionX, TType.TElasticBoth, cd * 1000.0);
-                var tweenie: Tween = _tween;
+                var tweenie: Tween = this.tw.createS(this.animPositionX, this.bodyHitPositionX, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
                 this.bodyHitPositionY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var tw3: Tweenie = this.tw;
-                _tween = tw3.create_(function(): Dynamic { return this.animPositionY; }, function(inf: Dynamic): Void { this.animPositionY = cast(inf, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
                 if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
@@ -1324,12 +1313,10 @@ class BoilerRoom extends en.Mob {
             if (hasColl) {
                 this._level.fx.wood(this.get_targetSprPosX(), this.get_targetSprPosY(), 100, null);
             }
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionX; }, function(atk: Dynamic): Void { this.animPositionX = cast(atk, Float); }, null, (this.cx + this.xr) * 24.0, TType.TElasticBoth, 300.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionX, (this.cx + this.xr) * 24.0, TType.TElasticBoth, 300.0);
             var tweenieX: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedX = false; };
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.animPositionY; }, function(atk: Dynamic): Void { this.animPositionY = cast(atk, Float); }, null, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
+            _tween = this.tw.createMs(this.animPositionY, (this.cy + this.yr) * 24.0 - this.hei * 0.5, TType.TElasticBoth, 300.0);
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };

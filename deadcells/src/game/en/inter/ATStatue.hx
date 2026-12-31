@@ -299,7 +299,7 @@ class ATStatue extends Entity {
             200;
             this._level.viewport.shakeS(0.0, 0.5, 0.3);
             this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null);
-            this.tw.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },null,0.0, null,200.0);
+            this.tw.createMs(this.sprAlpha, 0.0, 200.0);
         });
         this._level.cm.__add(function() {
         this.isReleased = true;

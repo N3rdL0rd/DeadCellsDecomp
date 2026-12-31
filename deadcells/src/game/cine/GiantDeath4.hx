@@ -435,22 +435,10 @@ class GiantDeath4 extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossHeadFx.alpha; };
-        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossHeadFx.alpha = cast(_setV, Float); };
-        fn2 = fn;
-        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,200.0);
+        this.tw.createMs(this.bossHeadFx.alpha, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossJawsFx.alpha; };
-        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossJawsFx.alpha = cast(_setV, Float); };
-        fn2 = fn;
-        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,200.0);
+        this.tw.createMs(this.bossJawsFx.alpha, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
@@ -458,37 +446,13 @@ class GiantDeath4 extends GameCinematic {
         arg0Cd.setF("chargeExplosion", 1.5 * this.cd.baseFps, true, null);
     }, 0, null);
         this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.alpha; };
-        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic): Void { this.bossGlobalFx.alpha = cast(_setV, Float); };
-        fn2 = fn;
-        var _tween: Tween = arg0Tw.create_(boss,fn2,null,1.0, null,1500.0);
+        this.tw.createMs(this.bossGlobalFx.alpha, 1.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.scaleX; };
-        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
-        arg0BossGlobalFx.scaleX = cast(_setV, Float);
-        };
-        fn2 = fn;
-        var _tween: Tween = arg0Tw.create_(boss,fn2,null,4.0, null,1500.0);
+        this.tw.createMs(this.bossGlobalFx.scaleX, 4.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var fn2: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var boss3: (Void -> Dynamic) = function(): Dynamic { return this.bossGlobalFx.scaleY; };
-        var boss: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
-        var fn: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
-        arg0BossGlobalFx.scaleY = cast(_setV, Float);
-        };
-        fn2 = fn;
-        var _tween: Tween = arg0Tw.create_(boss,fn2,null,4.0, null,1500.0);
+        this.tw.createMs(this.bossGlobalFx.scaleY, 4.0, 1500.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

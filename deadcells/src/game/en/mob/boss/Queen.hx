@@ -6672,7 +6672,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 loadDuration = 1.0;
                 super.lockAiS(loadDuration);
                 var hoverRatio: Float = 0.0;
-                this.tw.create_(function(): Dynamic { return hoverRatio; }, function(v: Dynamic): Void { hoverRatio = cast(v, Float); }, null, 1.0, TType.TEaseOut, loadDuration * 1000.0).onUpdate = function(): Void {
+                this.tw.createS(hoverRatio, 1.0, TType.TEaseOut, loadDuration).onUpdate = function(): Void {
                     if (this.life <= 0 || this.destroyed) {
                         this.tw.terminate_(function(): Dynamic { return hoverRatio; }, function(v: Dynamic): Void { hoverRatio = cast(v, Float); }, false);
                     } else {
@@ -9478,52 +9478,19 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setHeadPosition(direction: en.mob.boss.HeadPosition, duration: Float): Void {
-        var _tween: Tween;
         switch (direction) {
             case Normal:
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetX;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetX = cast(_setV, Float);
-                },null,0.0, null,duration * 1000.0);
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetY;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetY = cast(_setV, Float);
-                },null,0.0, null,duration * 1000.0);
+                this.tw.createS(this.eyeOffsetX, 0.0, duration);
+                this.tw.createS(this.eyeOffsetY, 0.0, duration);
             case LookingUpRight:
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetX;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetX = cast(_setV, Float);
-                },null,3.0, null,duration * 1000.0);
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetY;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetY = cast(_setV, Float);
-                },null,-2.0, null,duration * 1000.0);
+                this.tw.createS(this.eyeOffsetX, 3.0, duration);
+                this.tw.createS(this.eyeOffsetY, -2.0, duration);
             case LookingUpLeft:
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetX;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetX = cast(_setV, Float);
-                },null,-3.0, null,duration * 1000.0);
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetY;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetY = cast(_setV, Float);
-                },null,-3.0, null,duration * 1000.0);
+                this.tw.createS(this.eyeOffsetX, -3.0, duration);
+                this.tw.createS(this.eyeOffsetY, -3.0, duration);
             case LookingDownLeft:
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetX;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetX = cast(_setV, Float);
-                },null,-2.5, null,duration * 1000.0);
-                _tween = this.tw.create_(function(): Dynamic {
-                    return this.eyeOffsetY;
-                },function(_setV: Dynamic): Void {
-                    this.eyeOffsetY = cast(_setV, Float);
-                },null,2.5, null,duration * 1000.0);
+                this.tw.createS(this.eyeOffsetX, -2.5, duration);
+                this.tw.createS(this.eyeOffsetY, 2.5, duration);
         }
     }
 

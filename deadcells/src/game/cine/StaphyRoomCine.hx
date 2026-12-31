@@ -221,21 +221,21 @@ class StaphyRoomCine extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
+        this.tw.createMs(heart.scaleX, 0>1.0, TType.TEaseOut, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
+        this.tw.createMs(heart.scaleY, 0>1.0, TType.TEaseOut, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.y; }, function(_setV: Dynamic): Void { heart.y = cast(_setV, Float); }, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
+        this.tw.createMs(heart.y, heart.y>heart.y - 20.0, TType.TEaseOut, 800.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
+        this.tw.createMs(heart.scaleX, 1.0>0.0, TType.TEaseIn, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
+        this.tw.createMs(heart.scaleY, 1.0>0.0, TType.TEaseIn, 100.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);

@@ -96,13 +96,11 @@ class LogoSplashscreen extends Process {
 
     public function displaySecondLogo(): Void {
         var tweenDuration = 0.5;
-        var _tween = this.tw.create_(function(): Dynamic return this.logoMT.alpha,
-            function(value: Dynamic): Void { this.logoMT.alpha = cast(value, Float); }, cast 1, 0.0, TType.TEaseOut, 500.0);
+        var _tween = this.tw.createMs(this.logoMT.alpha, 1>0.0, TType.TEaseOut, 500.0);
         this.tween = _tween.end(function(): Void {
         this.onResize();
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.logoEvilEmpire.alpha; }, function(this_: Dynamic): Void { this.logoEvilEmpire.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
+        var _tween: Tween = this.tw.createMs(this.logoEvilEmpire.alpha, 0>1.0, TType.TEaseIn, 500.0);
         this.tween = _tween.end(function() {
         this.secondLogo = true;
         this.delayer.addS(null, function() {

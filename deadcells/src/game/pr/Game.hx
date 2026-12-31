@@ -2142,8 +2142,7 @@ class Game extends Process implements hxbit.Serializable {
             flag2 = false;
         }
         if (flag2) {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return self.curLevel.scroller.glitchAmount; }, function(_setV: Dynamic): Void { self.curLevel.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
+            this.tw.createMs(self.curLevel.scroller.glitchAmount, 0>1.0, TType.TLoop, 1500.0);
         }
         if (this.hero != null) {
             if (this.hero.hasSkin(null, "KatanaZero")) {
@@ -2154,9 +2153,7 @@ class Game extends Process implements hxbit.Serializable {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
                 }
                 getCdObject.cb=function(): Tween {
-                    var arg0Tw: Tweenie = self.tw;
-                    var _tween: Tween = arg0Tw.create_(function(): Dynamic { return self.curLevel.scroller.vhsHShift; }, function(_setV: Dynamic): Void { self.curLevel.scroller.vhsHShift = cast(_setV, Float); }, 0.8, 0.0, null, 350.0);
-                    return _tween;
+                    return self.tw.createMs(self.curLevel.scroller.vhsHShift, 0.8>0.0, 350.0);
                 };
             }
             this.hero.activeSkillsManager.resetPetItems();

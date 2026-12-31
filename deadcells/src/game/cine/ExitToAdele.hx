@@ -110,7 +110,7 @@ class ExitToAdele extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
+        this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "fadeToBlack");

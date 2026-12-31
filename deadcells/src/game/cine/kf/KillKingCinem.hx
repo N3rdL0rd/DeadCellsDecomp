@@ -26,12 +26,9 @@ class KillKingCinem extends KeyframesCinematic {
         this.root.addChildAt(this.endMask, 999);
         this.onResize();
         Audio.ME.stopMusic(1.0);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
-        _tween.end(function(): Void {
-        var tw2: Tweenie = this.tw;
+        this.tw.createMs(this.endMask.alpha, 0>1.0, 1000.0).end(function(): Void {
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; },function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); },cast 1,0.0, null,500.0);
+        this.tw.createMs(this.endMask.alpha, 1>0.0, 500.0);
         var me: Audio = Audio.ME;
         var get2: hxd.res.Sound = tool.MusicManager.get("ending_cutscene", null);
         this.music = me.playUIEvent(get2, null);
@@ -57,12 +54,7 @@ class KillKingCinem extends KeyframesCinematic {
             this.music.stop();
         }
         this.endMask.set_visible(true);
-        var _tween: Tween = Main.ME.tw.create_(function(): Dynamic {
-            return this.endMask.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.endMask.alpha = cast(_setV, Float);
-        }, cast 0, 1.0, null, 1500.0);
-        _tween.end(function() {
+        Main.ME.tw.createMs(this.endMask.alpha, 0>1.0, 1500.0).end(function() {
         this.destroyed = true;
         var c: Credits = new Credits(EndRunKind.KingKilled);
         c.onDisposeCb = function() {
@@ -71,7 +63,7 @@ class KillKingCinem extends KeyframesCinematic {
     });
     }
 
-    public override function next(): Void { super.next(); var fxPool: ParticlePool = this.fxPool; var busyList_DontKillEarly: HParticleList = fxPool.busyList_DontKillEarly; while (!busyList_DontKillEarly.isEmpty()) { var p: HParticle = busyList_DontKillEarly.first().p; if (p.onKill != null) { p.onKill(); } p.reset(null, null); p.visible = false; fxPool.free(p); } var busyList_Killable: HParticleList = fxPool.busyList_Killable; while (!busyList_Killable.isEmpty()) { var p2: HParticle = busyList_Killable.first().p; if (p2.onKill != null) { p2.onKill(); } p2.reset(null, null); p2.visible = false; fxPool.free(p2); } switch (this.cur) { case 0: var s: Null<Float> = null; for (i in 0...50) this.blurryDust(s); case 1: var s2: Null<Float> = cast 2; for (i in 0...50) this.blurryDust(s2); super.setZoom(1.08); super.zoomTo(1.0, 2.0, TType.TLinear); case 2: super.setZoom(1.05); super.zoomTo(1.0, 2.0, TType.TEaseOut); this.delayer.addS(null, () -> this.risingRocksClose(), 2.7); this.delayer.addS(null, function() { var _tween: Tween = this.tw.create_(function(): Dynamic { return this.shake; }, function(_setV: Dynamic): Void { this.shake = cast(_setV, Float); }, null, 0.85, null, cast 3000); }, 2.1); case 3: this.shake = 0.5; this.risingRocksFar(); this.delayer.addS(null, function() { this.cd.setS("stopRocks", 0.2, true, null); this.shake = 0.0; }, 3.55); } }
+    public override function next(): Void { super.next(); var fxPool: ParticlePool = this.fxPool; var busyList_DontKillEarly: HParticleList = fxPool.busyList_DontKillEarly; while (!busyList_DontKillEarly.isEmpty()) { var p: HParticle = busyList_DontKillEarly.first().p; if (p.onKill != null) { p.onKill(); } p.reset(null, null); p.visible = false; fxPool.free(p); } var busyList_Killable: HParticleList = fxPool.busyList_Killable; while (!busyList_Killable.isEmpty()) { var p2: HParticle = busyList_Killable.first().p; if (p2.onKill != null) { p2.onKill(); } p2.reset(null, null); p2.visible = false; fxPool.free(p2); } switch (this.cur) { case 0: var s: Null<Float> = null; for (i in 0...50) this.blurryDust(s); case 1: var s2: Null<Float> = cast 2; for (i in 0...50) this.blurryDust(s2); super.setZoom(1.08); super.zoomTo(1.0, 2.0, TType.TLinear); case 2: super.setZoom(1.05); super.zoomTo(1.0, 2.0, TType.TEaseOut); this.delayer.addS(null, () -> this.risingRocksClose(), 2.7); this.delayer.addS(null, function() { this.tw.createMs(this.shake, 0.85, 3000); }, 2.1); case 3: this.shake = 0.5; this.risingRocksFar(); this.delayer.addS(null, function() { this.cd.setS("stopRocks", 0.2, true, null); this.shake = 0.0; }, 3.55); } }
 
     public function _rock(p: HParticle): Void {
         p.dr *= 1.0 + Math.random() * 0.010000000000000009;

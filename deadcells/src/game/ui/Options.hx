@@ -1782,10 +1782,7 @@ class Options extends OptionsBase {
                 var arg0BoxScroller: UIBox = this.boxScroller;
                 var hei: Int = arg0BoxScroller.hei;
                 var value6: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
-                var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
-                    var arg0SliderScroller: HSprite = this.sliderScroller;
-                    arg0SliderScroller.y = cast(_setV, Float);
-                }, null, boxScrollerY + (hei + Std.int(value6) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), null, 200.0);
+                arg0Tw.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value6) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
                 this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
             } else {
                 this.sliderScroller.set_visible(this.boxScroller.set_visible(true));

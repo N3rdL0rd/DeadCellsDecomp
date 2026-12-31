@@ -313,11 +313,11 @@ class BossRushTierHotel extends Entity {
                 spr = this.brutalitySprite;
                 glow = this.brutalityGlow;
         }
-        var tween: Tween = this.tw.create_(function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 1000);
+        var tween: Tween = this.tw.createMs(spr.alpha, 0.0, TType.TEaseIn, 1000);
         tween.onEnd = function(): Void { spr.set_visible(false); };
-        this.tw.create_(function(): Dynamic { return glow.loColor.x; }, function(_setV: Dynamic): Void { glow.loColor.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        this.tw.create_(function(): Dynamic { return glow.loColor.y; }, function(_setV: Dynamic): Void { glow.loColor.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        this.tw.create_(function(): Dynamic { return glow.loColor.z; }, function(_setV: Dynamic): Void { glow.loColor.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        this.tw.createMs(glow.loColor.x, 1.0, TType.TBurnIn, 500.0);
+        this.tw.createMs(glow.loColor.y, 1.0, TType.TBurnIn, 500.0);
+        this.tw.createMs(glow.loColor.z, 1.0, TType.TBurnIn, 500.0);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

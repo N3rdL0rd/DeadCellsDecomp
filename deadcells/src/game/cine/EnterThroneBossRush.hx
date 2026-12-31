@@ -68,14 +68,8 @@ class EnterThroneBossRush extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-        var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var fn2: (Void -> Float) = fn;
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
-        fn4 = fn3;
-        tw2.create_(fn2, fn4, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         if (this.throne == null) {
             this.cm.__add(function(): Void {
@@ -110,14 +104,8 @@ class EnterThroneBossRush extends GameCinematic {
         this.boss.lookAt(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var fn2: (Void -> Float) = fn;
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
-        fn4 = fn3;
-        tw2.create_(fn2, fn4, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((this.boss.playZone.left + this.boss.playZone.wid * 0.5) * 24.0, this.boss.playZone.walkY * 24 - 30, null);
@@ -153,14 +141,8 @@ class EnterThroneBossRush extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 620, null);
         this.cm.__add(function(): Void {
-        var fn4: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return curLevelViewport.zoom; };
-        var fn2: (Void -> Float) = fn;
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void { curLevelViewport.set_zoom(cast(me, Float)); };
-        fn4 = fn3;
-        tw2.create_(fn2, fn4, null, 1.2, null, 100.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.2, 100.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
@@ -244,13 +226,7 @@ class EnterThroneBossRush extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var value2: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var value3: (Void -> Float) = value2;
-        var fn5: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
-        fn = fn5;
-        var _tween: Tween = tw2.create_(value3, fn, null, 1.0, null, 200.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 200.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
@@ -272,14 +248,7 @@ class EnterThroneBossRush extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1400, null);
         this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var tw2: Tweenie = game.tw;
-        var value2: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
-        var value3: (Void -> Float) = value2;
-        var fn5: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
-        fn = fn5;
-        var _tween: Tween = tw2.create_(value3, fn, null, 0.0, null, 600.0);
-        _tween.end(nameBossTxt.remove);
+        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -294,16 +263,8 @@ class EnterThroneBossRush extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
-        var fn4: ((Float) -> Void);
         var viewport: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        var fn: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
-        var fn2: (Void -> Float) = fn;
-        var fn3: ((Dynamic) -> Void) = function(me: Dynamic): Void {
-        (viewport).set_zoom(cast(me, Float));
-        };
-        fn4 = fn3;
-        tw2.create_(fn2, fn4, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.setReady();

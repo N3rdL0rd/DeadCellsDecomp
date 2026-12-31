@@ -76,13 +76,10 @@ class AlucardCoffin extends Entity {
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var value: Float = this.cy + this.yr;
         arg0Glow_wireframe.y = value * 24.0;
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.glow_wireframe.alpha; },function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); },cast 0,1.0, null,1500.0);
-        var arg0Tw2: Tweenie = this.tw;
+        this.tw.createMs(this.glow_wireframe.alpha, 0>1.0, 1500.0);
 
-        _tween = arg0Tw2.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },cast 1,0.0, null,cast 1000);
-        _tween.onEnd = function() {
+        this.tw.createMs(this.sprAlpha, 1>0.0, 1000).onEnd = function() {
         this.set_sprAlpha(0.0);
         this.flash();
         };
@@ -122,16 +119,12 @@ class AlucardCoffin extends Entity {
         var glowSDR: GlowKey = new GlowKey(glowColorsData);
         (cast this.glow.addShader(glowSDR) : GlowKey);
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.glow.alpha; },function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); },cast 0,1.0, null,700.0);
-        _tween.onEnd = () -> this.disappear();
+        this.tw.createMs(this.glow.alpha, 0>1.0, 700.0).onEnd = () -> this.disappear();
     }
 
     public function disappear(): Void {
-        var _tween: Tween = this.tw.create_(function():Dynamic { return this.glow.alpha; }, function(_setV:Dynamic):Void { this.glow.alpha = cast(_setV, Float); }, 1, 0.0, null, 700.0);
-        _tween.onEnd = function() {
-        var _tween2: Tween = this.tw.create_(function():Dynamic { return this.glow_wireframe.alpha; },function(_setV:Dynamic):Void { this.glow_wireframe.alpha = cast(_setV, Float); },1,0.0, null,1000.0);
-        _tween2.onEnd = () -> this.destroy();
+        this.tw.createMs(this.glow.alpha, 1>0.0, 700.0).onEnd = function() {
+        this.tw.createMs(this.glow_wireframe.alpha, 1>0.0, 1000.0).onEnd = () -> this.destroy();
     };
     }
 

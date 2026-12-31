@@ -189,37 +189,23 @@ class UpdatePopUp extends Process {
         var fb3: FlowBox = this.fb;
         setBoxY(fb3, fb3.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    },null,this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), null,200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var leftCorner: HSprite = this.leftCorner;
         setSprY(leftCorner, leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
 
-        _tween = this.tw.create_(function(): Dynamic { return this.leftCorner.y; },function(_setV: Dynamic) {
-        var arg0LeftCorner: HSprite = this.leftCorner;
-        arg0LeftCorner.y = cast(_setV, Float);
-    },null,this.leftCorner.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), null,200.0);
+        this.tw.createMs(this.leftCorner.y, this.leftCorner.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerTop: HSprite = this.rightCornerTop;
         setSprY(rightCornerTop, rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
 
-        _tween = this.tw.create_(function(): Dynamic { return this.rightCornerTop.y; },function(_setV: Dynamic) {
-        var arg0RightCornerTop: HSprite = this.rightCornerTop;
-        arg0RightCornerTop.y = cast(_setV, Float);
-    },null,this.rightCornerTop.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), null,200.0);
+        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerBot: HSprite = this.rightCornerBot;
         setSprY(rightCornerBot, rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
 
-        _tween = this.tw.create_(function(): Dynamic { return this.rightCornerBot.y; },function(_setV: Dynamic) {
-        var arg0RightCornerBot: HSprite = this.rightCornerBot;
-        arg0RightCornerBot.y = cast(_setV, Float);
-    },null,this.rightCornerBot.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), null,200.0);
+        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         for (spr in this.rightMidSprites) {
             setSprY(spr, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
 
-            _tween = this.tw.create_(function(): Dynamic { return spr.y; },function(_setV: Dynamic) {
-        spr.y = cast(_setV, Float);
-    },null,spr.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), null,200.0);
+            this.tw.createMs(spr.y, spr.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         }
     }
 
@@ -834,13 +820,13 @@ class UpdatePopUp extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.blackBG.alpha; },function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); },null,0.0, null,200.0);
-        _tween = this.tw.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic): Void { var f: FlowBox = this.fb; f.y = cast(_setV, Float); },null,this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
-        _tween = this.tw.create_(function(): Dynamic { return this.leftCorner.y; },function(_setV: Dynamic): Void { var f: HSprite = this.leftCorner; f.y = cast(_setV, Float); },null,this.leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
-        _tween = this.tw.create_(function(): Dynamic { return this.rightCornerTop.y; },function(_setV: Dynamic): Void { var f: HSprite = this.rightCornerTop; f.y = cast(_setV, Float); },null,this.rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
-        _tween = this.tw.create_(function(): Dynamic { return this.rightCornerBot.y; },function(_setV: Dynamic): Void { var f: HSprite = this.rightCornerBot; f.y = cast(_setV, Float); },null,this.rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
+        this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.tw.createMs(this.leftCorner.y, this.leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.tw.createMs(this.rightCornerTop.y, this.rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.tw.createMs(this.rightCornerBot.y, this.rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         for (spr in this.rightMidSprites) {
-            _tween = this.tw.create_(function(): Dynamic { return spr.y; },function(_setV: Dynamic): Void { var f: HSprite = spr; f.y = cast(_setV, Float); },null,spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
+            this.tw.createMs(spr.y, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         }
         this.cd.setS("destroy", 0.2, true, this.destroy);
     }

@@ -148,8 +148,7 @@ class FakeHeroDeath extends GameCinematic {
         if (lostBody) {
             this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
+        this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
@@ -159,8 +158,7 @@ class FakeHeroDeath extends GameCinematic {
         } else {
             this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         Boot.ME.slowMo(0.8, 0.25, true, false);
@@ -231,14 +229,12 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 1.0, 500.0);
     }, 0, null);
             if (this.queen != null && !this.queen.destroyed) {
                 this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
+        this.tw.createMs(this.queen.sprAlpha, 0.0, 700);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -257,13 +253,11 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 0.0, null, 200.0);
+        this.tw.createMs(this.mask.alpha, 0.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 1.0, null, 200.0);
+        this.tw.createMs(this.queen.sprAlpha, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -679,9 +673,9 @@ class FakeHeroDeath extends GameCinematic {
         }
         return;
     };
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
-        _tween.onEnd = () -> this.tw.create_(function(): Dynamic { return this.recoverY; }, function(_setV: Dynamic): Void { this.recoverY = cast(_setV, Float); }, targetHeight, targetY, TType.TEase, this.moveTimeS * 0.5 * 1000.0).onEnd = endingFn;
-        _tween = this.tw.create_(function(): Dynamic { return this.recoverX; }, function(_setV: Dynamic): Void { this.recoverX = cast(_setV, Float); }, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
+        var _tween: Tween = this.tw.createS(this.recoverY, startY>targetHeight, TType.TEase, this.moveTimeS * 0.5);
+        _tween.onEnd = () -> this.tw.createS(this.recoverY, targetHeight>targetY, TType.TEase, this.moveTimeS * 0.5).onEnd = endingFn;
+        _tween = this.tw.createS(this.recoverX, startX>targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0));
         var twPosX: Tween = _tween;
         _tween.onUpdateT = (remainingRatio) -> this.queen.fxChargeHand(remainingRatio, this.moveTimeS * (this.lostBody ? 0.5 : 1.0));
         _tween.onEnd = endingFn;
@@ -713,11 +707,9 @@ class FakeHeroDeath extends GameCinematic {
                 collisions[cx + homCy2 * wid3] = c;
             }
         }
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.hom.yr; },function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); },null,1.0, null,cast 2000);
+        this.tw.createMs(this.hom.yr, 1.0, 2000);
         super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
-        var tw3: Tweenie = this.tw;
-        _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
+        this.tw.createMs(this.hom.bodyScale, 0.1>0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var value: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;

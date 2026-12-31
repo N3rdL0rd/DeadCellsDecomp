@@ -47,7 +47,7 @@ class DebugPopUp extends Window {
             this.close();
         }
     };
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.ctrap.alpha; }, function(_setV: Dynamic): Void { this.ctrap.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 300);
+        this.tw.createMs(this.ctrap.alpha, 0>1.0, 300);
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.25;
         var centerFactorY: Null<Float> = 0.5;
@@ -193,10 +193,7 @@ class DebugPopUp extends Window {
         var win: Wrapper = this.win;
         var x: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5 - (b.xMax - b.xMin) * 0.5);
         win.x = x;
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.win.y; },function(_setV: Dynamic) {
-        var win2: Wrapper = this.win;
-        win2.y = cast(_setV, Float);
-    },null,(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, null,cast 150);
+        this.tw.createMs(this.win.y, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, 150);
     }
 
     public function getFirstInteractive(): WindowElement {

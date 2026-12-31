@@ -426,12 +426,7 @@ class Main extends Process {
             }
             this.showLoading(col, dispData);
             var delay: Float = 0.3;
-            var _tween: Tween = this.tw.create_(function(): Dynamic {
-                return this.mask.alpha;
-            }, function(_setV: Dynamic): Void {
-                this.mask.alpha = cast(_setV, Float);
-            }, cast 0, 1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float) * 1000.0);
-            _tween.end(function() {
+            this.tw.createS(this.mask.alpha, 0>1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float)).end(function() {
                 this.curProcess.destroyed = true;
                 this.curProcess = null;
                 this.delayer.addF(null, function() {
@@ -443,12 +438,7 @@ class Main extends Process {
                     if (this.curProcess != null) {
                         this.hideLoading();
                         var delay: Float = cast 1;
-                        var _tween2: Tween = this.tw.create_(function(): Dynamic {
-                            return this.mask.alpha;
-                        }, function(_setV2: Dynamic): Void {
-                            this.mask.alpha = cast(_setV2, Float);
-                        }, null, 0.0, TType.TEaseOut, delay * 1000.0);
-                        _tween2.end(function() {
+                        this.tw.createS(this.mask.alpha, 0.0, TType.TEaseOut, delay).end(function() {
                             this.mask.set_visible(false);
                         });
                     }
@@ -501,12 +491,7 @@ class Main extends Process {
         this.mask.set_visible(true);
         this.showLoading(col, dispData);
         var delay: Float = cast 1;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.mask.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.mask.alpha = cast(_setV, Float);
-        }, cast 0, 1.0, TType.TEaseIn, delay * multFade * 1000.0);
-        _tween.end(function() {
+        this.tw.createS(this.mask.alpha, 0>1.0, TType.TEaseIn, delay * multFade).end(function() {
         if (onEnd != null) {
             onEnd();
         }
@@ -517,12 +502,7 @@ class Main extends Process {
         this.mask.set_visible(true);
         this.hideLoading();
         var delay: Float = cast 1;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.mask.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.mask.alpha = cast(_setV, Float);
-        }, cast 1, 0.0, TType.TEaseOut, delay * multFade * 1000.0);
-        _tween.end(function() {
+        this.tw.createS(this.mask.alpha, 1>0.0, TType.TEaseOut, delay * multFade).end(function() {
             this.mask.set_visible(false);
         });
     }

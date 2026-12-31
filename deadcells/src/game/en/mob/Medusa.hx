@@ -821,11 +821,7 @@ class Medusa extends en.mob.Boss {
         this.spr.get_anim().play("PetrificationToIdle", null, null);
         var _tween: Tween;
         if (this.lookDarkness != null) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.lookDarkness.alpha;
-            }, function(_setV: Dynamic): Void {
-                this.lookDarkness.alpha = cast(_setV, Float);
-            }, 0.5, 0.0, TType.TEaseIn, 300.0);
+            _tween = this.tw.createMs(this.lookDarkness.alpha, 0.5>0.0, TType.TEaseIn, 300.0);
             var darknessReduce: Tween = _tween;
             _tween.onEnd = function() {
         if (this.lookDarkness != null) {
@@ -838,11 +834,7 @@ class Medusa extends en.mob.Boss {
     };
         }
         if (this.sightCone != null) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.sightCone.alpha;
-            }, function(_setV: Dynamic): Void {
-                this.sightCone.alpha = cast(_setV, Float);
-            }, 4.0, 0.0, TType.TEaseIn, 300.0);
+            _tween = this.tw.createMs(this.sightCone.alpha, 4.0>0.0, TType.TEaseIn, 300.0);
             var sightConeReduce: Tween = _tween;
             _tween.onUpdate = this.updateSightCone;
             _tween.onEnd = function() {

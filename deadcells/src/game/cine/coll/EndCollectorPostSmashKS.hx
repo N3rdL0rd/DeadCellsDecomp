@@ -44,7 +44,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(_setV: Dynamic): Void { curLevelViewport.set_zoom(cast(_setV, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1000).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -127,7 +127,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var _tween: Tween = ((this).tw).create_(function(): Dynamic { return (this).endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 2000);
+        this.tw.createMs(this.endMask.alpha, 1.0, 2000);
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {

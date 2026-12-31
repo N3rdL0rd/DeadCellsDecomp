@@ -119,8 +119,7 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public function cineShake(): Void {
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cineRotation; }, function(_setV: Dynamic): Void { this.cineRotation = cast(_setV, Float); }, null, 0.03, TType.TShakeBoth, cast 1000);
+        this.tw.createMs(this.cineRotation, 0.03, TType.TShakeBoth, 1000);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("cineRotation", this.cd.baseFps, false);
     }

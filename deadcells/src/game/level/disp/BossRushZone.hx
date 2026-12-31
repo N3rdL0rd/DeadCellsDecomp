@@ -441,8 +441,7 @@ class BossRushZone extends BiomeDisp {
                 flag2 = false;
             }
             if (flag2) {
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return g.hbe.rotation; }, function(_setV: Dynamic): Void { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
+                this.tw.createMs(g.hbe.rotation, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
             }
         }
     }

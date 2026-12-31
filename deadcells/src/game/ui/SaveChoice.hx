@@ -192,10 +192,7 @@ class SaveChoice extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
 
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic): Void {
-                var arg0SliderScroller: HSprite = this.sliderScroller;
-                arg0SliderScroller.x = cast(_setV, Float);
-            }, null, boxScrollerX2 + n3 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), TType.TEaseOut, cast(v02, Float) * 1000.0);
+            arg0Tw.createS(this.sliderScroller.x, boxScrollerX2 + n3 * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), TType.TEaseOut, cast(v02, Float));
         }
     };
         this.curSaveId = 0;
@@ -205,16 +202,10 @@ class SaveChoice extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.y = y2 - customStageHeight;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function(): Void {
-        var arg0Tw: Tweenie = this.tw;
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void {
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
 
@@ -280,11 +271,7 @@ class SaveChoice extends Process {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
 
-                var _tween: Tween;
-                _tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.x = cast(_setV, Float);
-    }, null, boxScrollerX2 + n2 * (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)), TType.TEaseOut, cast(v02, Float) * 1000.0);
+                tw2.createS(this.sliderScroller.x, boxScrollerX2 + n2 * (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)), TType.TEaseOut, cast(v02, Float));
                 var tw3: Tweenie;
                 tw3 = this.tw;
                 var v03: Null<Float>;
@@ -294,10 +281,7 @@ class SaveChoice extends Process {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
 
-                _tween = tw3.create_(function(): Dynamic { return this.fSave.x; }, function(_setV: Dynamic) {
-        var arg0FSave: h2d.Flow = this.fSave;
-        arg0FSave.x = cast(_setV, Float);
-    }, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
+                tw3.createS(this.fSave.x, newX, TType.TEaseOut, cast(v03, Float));
             }
         } else {
             var fSave3: h2d.Flow = this.fSave;
@@ -418,13 +402,8 @@ class SaveChoice extends Process {
             }
             this.fControlLabel.reflow();
         } else {
-            var tw2: Tweenie = this.tw;
-            tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
-            var tw3: Tweenie = this.tw;
-            tw3.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic): Void {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(alpha, Float);
-    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+            this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
+            this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
             if (this.controller != null) {
                 this.controller.dispose();
             }

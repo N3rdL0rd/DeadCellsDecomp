@@ -32,11 +32,7 @@ class DookuRock extends en.Bullet {
 
     public override function init(): Void {
         super.init();
-        this.tw.create_(
-            function(): Dynamic { return this.sprAlpha; },
-            function(value: Dynamic): Void { this.set_sprAlpha(cast(value, Float)); },
-            cast 0, 1.0, null, 250.0
-        );
+        this.tw.createMs(this.sprAlpha, 0>1.0, 250.0);
     }
 
     public override function initGfx(): Void {

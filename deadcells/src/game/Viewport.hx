@@ -280,21 +280,12 @@ class Viewport extends Process implements hxbit.Serializable {
             return;
         }
         xPow = (xPow < 0.0 ? 0.0 : (xPow > 1.0 ? 1.0 : xPow));
-        var _tween: Tween;
         if (this.shakeX < xPow) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.shakeX;
-            }, function(_setV: Dynamic): Void {
-                this.shakeX = cast(_setV, Float);
-            }, xPow, 0.0, null, d * 1000.0);
+            this.tw.createS(this.shakeX, xPow>0.0, d);
         }
         yPow = (yPow < 0.0 ? 0.0 : (yPow > 1.0 ? 1.0 : yPow));
         if (this.shakeY < yPow) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.shakeY;
-            }, function(_setV: Dynamic): Void {
-                this.shakeY = cast(_setV, Float);
-            }, yPow, 0.0, null, d * 1000.0);
+            this.tw.createS(this.shakeY, yPow>0.0, d);
         }
     }
 
@@ -303,21 +294,12 @@ class Viewport extends Process implements hxbit.Serializable {
             return;
         }
         xPow = (xPow < 0.0 ? 0.0 : (xPow > 1.0 ? 1.0 : xPow));
-        var _tween: Tween;
         if (this.shakeX < xPow) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.shakeX;
-            }, function(_setV: Dynamic): Void {
-                this.shakeX = cast(_setV, Float);
-            }, cast 0, xPow, null, d * 1000.0);
+            this.tw.createS(this.shakeX, 0>xPow, d);
         }
         yPow = (yPow < 0.0 ? 0.0 : (yPow > 1.0 ? 1.0 : yPow));
         if (this.shakeY < yPow) {
-            _tween = this.tw.create_(function(): Dynamic {
-                return this.shakeY;
-            }, function(_setV: Dynamic): Void {
-                this.shakeY = cast(_setV, Float);
-            }, cast 0, yPow, null, d * 1000.0);
+            this.tw.createS(this.shakeY, 0>yPow, d);
         }
     }
 
@@ -343,12 +325,7 @@ class Viewport extends Process implements hxbit.Serializable {
         }, false);
         this.set_zoom(from);
         this.updateSizes();
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.zoom;
-        }, function(_setV: Dynamic): Void {
-            this.set_zoom(cast(_setV, Float));
-        }, null, to, null, sec * 1000.0);
-        _tween.update(this.updateSizes);
+        this.tw.createS(this.zoom, to, sec).update(this.updateSizes);
     }
 
     public function updateSizes(): Void {
@@ -536,19 +513,14 @@ class Viewport extends Process implements hxbit.Serializable {
         this.goTo(x, y, null);
         var cd2: Cooldown = this.cd;
         cd2.setF("strictFocus", this.cd.baseFps, true, null);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.bmpFocus.alpha; },function(_setV: Dynamic): Void { this.bmpFocus.alpha = cast(_setV, Float); },cast 0,alpha, null,200.0);
+        this.tw.createMs(this.bmpFocus.alpha, 0>alpha, 200.0);
     }
 
     public function closeFocus(): Void {
         if (this.bmpFocus == null) {
             return;
         }
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.bmpFocus.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.bmpFocus.alpha = cast(_setV, Float);
-        }, null, 0.0, null, 200.0);
+        this.tw.createMs(this.bmpFocus.alpha, 0.0, 200.0);
     }
 
     public override function update(): Void {

@@ -468,14 +468,12 @@ class Demon extends en.Mob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var _tween: Tween;
-                _tween = gameTw2.create_(function(): Dynamic { return this.hoverSprYOffset; }, function(_setV: Dynamic): Void { this.hoverSprYOffset = cast(_setV, Float); }, null, 5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
-                _tween.onEnd = function() {
+                gameTw2.createS(this.hoverSprYOffset, 5.0, TType.TEase, cast(this._infos.props.speed, Float)).onEnd = function() {
         var gameTw: Tweenie = this._level.game.tw;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        gameTw.create_(function(): Dynamic { return this.hoverSprYOffset; }, function(_setV: Dynamic): Void { this.hoverSprYOffset = cast(_setV, Float); }, null, -5.0, TType.TEase, cast(this._infos.props.speed, Float) * 1000.0);
+        gameTw.createS(this.hoverSprYOffset, -5.0, TType.TEase, cast(this._infos.props.speed, Float));
     };
             }
             var spr3: HSprite = this.spr;

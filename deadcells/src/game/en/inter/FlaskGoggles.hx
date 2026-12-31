@@ -295,8 +295,7 @@ class FlaskGoggles extends en.Interactive {
         }
         this._level.viewport.showFocus(value3, value4 + 36.0, 0.5);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.4, null, 200.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.4, 200.0).update(viewport.updateSizes);
         this.ui = new FlaskGogglesUI();
     }
 
@@ -309,8 +308,7 @@ class FlaskGoggles extends en.Interactive {
         this._level.viewport.track(this._level.game.hero, null);
         this._level.viewport.closeFocus();
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         if (this.ui != null) {
             this.ui.destroyed = true;
         }

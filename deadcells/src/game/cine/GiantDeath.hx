@@ -528,7 +528,7 @@ class GiantDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
     };
     }

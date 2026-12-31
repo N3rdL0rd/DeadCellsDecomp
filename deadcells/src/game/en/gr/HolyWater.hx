@@ -61,9 +61,8 @@ class HolyRain extends Entity {
             var parent2: Entity = this.parent;
             var parent3: Entity = this.parent;
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - 192.0);
-            var tw2: Tweenie = this._level.tw;
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this._level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this._level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 1000.0);
+            this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, TType.TEaseIn, 1000.0);
         }
         var thunderSoundsDeck: Array<hxd.res.Sound> = [hxd.Res.sfx.env.cliff_thunder1, hxd.Res.sfx.env.cliff_thunder2, hxd.Res.sfx.env.cliff_thunder3, hxd.Res.sfx.env.cliff_thunder4];
         var sound: hxd.res.Sound = thunderSoundsDeck[Std.random(thunderSoundsDeck.length - 1 + 1)];

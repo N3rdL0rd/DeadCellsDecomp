@@ -267,42 +267,22 @@ class Audio extends Process {
     }
 
     public function fadeTimeDistortEffect(tgt: Float, time: Float = 0.25): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.timeEffectMix;
-        }, function(_setV: Dynamic): Void {
-            this.timeEffectMix = cast(_setV, Float);
-        }, null, tgt, null, time * 1000.0);
+        this.tw.createS(this.timeEffectMix, tgt, time);
     }
 
     public function fadeModalEffect(tgt: Float, time: Float = 0.25): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.modalEffectMix;
-        }, function(_setV: Dynamic): Void {
-            this.modalEffectMix = cast(_setV, Float);
-        }, null, tgt, null, time * 1000.0);
+        this.tw.createS(this.modalEffectMix, tgt, time);
     }
 
     public function overrideMusicVolume(tgt: Float, time: Float = 0.25): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.musicVolumeOverride;
-        }, function(_setV: Dynamic): Void {
-            this.musicVolumeOverride = cast(_setV, Float);
-        }, null, tgt, null, time * 1000.0);
+        this.tw.createS(this.musicVolumeOverride, tgt, time);
     }
 
     public function playJingle(snd: hxd.res.Sound, musicWaitTime: Float = 1.0, musicOutTime: Float = 0.25, musicInTime: Float = 4.0): hxd.snd.Channel {
         var chan: hxd.snd.Channel = snd.play(null, null, this.jingleChanGroup, null);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.jingleEffectMix;
-        }, function(v: Dynamic): Void {
-            this.jingleEffectMix = cast(v, Float);
-        }, null, 1.0, null, musicOutTime * 1000.0);
+        this.tw.createS(this.jingleEffectMix, 1.0, musicOutTime);
         this.delayer.addS(null, function() {
-            this.tw.create_(function(): Dynamic {
-                return this.jingleEffectMix;
-            }, function(v: Dynamic): Void {
-                this.jingleEffectMix = cast(v, Float);
-            }, null, 0.0, null, musicInTime * 1000.0);
+            this.tw.createS(this.jingleEffectMix, 0.0, musicInTime);
         }, musicWaitTime);
         return chan;
     }

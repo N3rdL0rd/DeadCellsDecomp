@@ -94,12 +94,8 @@ class GiantEscape extends GameCinematic {
             pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
         });
         this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.head.y; }, function(_setV: Dynamic) {
-        var arg0Head: HSprite = this.head;
-        arg0Head.y = cast(_setV, Float);
-        }, null, this.headTargetY, null, 2000.0);
+        this.tw.createMs(this.head.y, this.headTargetY, 2000.0);
     }, 0, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;

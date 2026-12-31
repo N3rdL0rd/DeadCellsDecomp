@@ -381,10 +381,7 @@ class PurpleBridge extends en.Interactive {
             var tw2: Tweenie;
             tw2 = this.tw;
 
-            var _tween: Tween;
-            _tween = tw2.create_(function(): Dynamic { return spr.rotation; }, function(_setV: Dynamic) {
-        spr.rotation = cast(_setV, Float);
-    }, null, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
+            tw2.createMs(spr.rotation, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;
         }
         var cd2: tool.Cooldown = this.cd;
@@ -394,11 +391,7 @@ class PurpleBridge extends en.Interactive {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "bridgeMoveStart") {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.bridgeSpr.rotation; }, function(_setV: Dynamic): Void {
-                var spr: HSprite = this.bridgeSpr;
-                spr.rotation = cast(_setV, Float);
-            }, null, (this.isBridgeUp ? Math.PI / 2.0 : 0.0), TType.TEaseIn, 2000.0);
+            var _tween: Tween = this.tw.createMs(this.bridgeSpr.rotation, (this.isBridgeUp ? Math.PI / 2.0 : 0.0), TType.TEaseIn, 2000.0);
             _tween.onEnd = function() {
                 this._level.viewport.shakeS(0.0, 3.0, 0.6);
                 var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;

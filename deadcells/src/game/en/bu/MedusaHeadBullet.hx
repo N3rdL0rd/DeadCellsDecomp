@@ -585,11 +585,7 @@ class MedusaHeadBullet extends en.Bullet {
     public function tweenDisappear(): Void {
         var vec3: h3d.Vector = new h3d.Vector(1.0, 1.0, 1.0, 1.0);
         this.spr.blendMode = h2d.BlendMode.Add;
-        var tween = this.tw.create_(
-            function(): Dynamic { return vec3.w; },
-            function(value: Dynamic): Void { vec3.w = cast(value, Float); },
-            null, 0.0, null, this.DEATH_FX_DISAPPEAR_TWEEN_DURATION * 1000.0
-        );
+        var tween = this.tw.createS(vec3.w, 0.0, this.DEATH_FX_DISAPPEAR_TWEEN_DURATION);
         tween.onUpdate = () -> {
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = vec3.w;

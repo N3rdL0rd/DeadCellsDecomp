@@ -50,11 +50,7 @@ class SoulOrb extends Entity {
             this.startY = this._level.game.hero.get_headY() + 18.0;
             this.setPosPixel(this.startX, this.startY);
             super.updateLastSprPos();
-            var _tween: Tween = this.tw.create_(function(): Dynamic {
-                return this.initPosRatio;
-            }, function(_setV: Dynamic): Void {
-                this.initPosRatio = cast(_setV, Float);
-            }, null, 1.0, TType.TEase, 1500.0);
+            var _tween: Tween = this.tw.createMs(this.initPosRatio, 1.0, TType.TEase, 1500.0);
             var initTw: Tween = _tween;
             _tween.onEnd = function() {
         this.initPos = false;
@@ -122,11 +118,7 @@ class SoulOrb extends Entity {
     }
 
     public function startSpiral(duration: Float): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.curDist;
-        }, function(_setV: Dynamic): Void {
-            this.curDist = cast(_setV, Float);
-        }, null, 0.0, TType.TElasticEnd, duration * 1000.0);
+        this.tw.createS(this.curDist, 0.0, TType.TElasticEnd, duration);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

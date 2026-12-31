@@ -167,11 +167,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
                 lastFxCircle.parent.removeChild(lastFxCircle);
             }
         } else {
-            this.owner._level.tw.create_(function(): Dynamic {
-                return this.lastFxCircle.alpha;
-            }, function(value: Dynamic): Void {
-                this.lastFxCircle.alpha = cast(value, Float);
-            }, null, 0.0, null, 250.0).end(function() {
+            this.owner._level.tw.createMs(this.lastFxCircle.alpha, 0.0, 250.0).end(function() {
                 var circle = this.lastFxCircle;
                 if (circle != null && circle.parent != null) {
                     circle.parent.removeChild(circle);

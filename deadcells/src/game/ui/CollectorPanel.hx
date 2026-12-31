@@ -140,16 +140,10 @@ class CollectorPanel extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic) {
-        var arg0MainFlow: FlowBox = this.mainFlow;
-        arg0MainFlow.y = cast(_setV, Float);
-    }, null, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-        var arg0Tw: Tweenie = this.tw;
+        this.tw.createMs(this.mainFlow.y, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
         this.toHighlight = [];
         for (b in pr.Game.ME.hero.blueprints) {
@@ -728,7 +722,7 @@ class CollectorPanel extends Process {
             finalizeBorder(p);
             p.set_delayS(d);
         }
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return e.content.alpha; },function(_setV: Dynamic): Void { e.content.alpha = cast(_setV, Float); },cast 0,1.0, null,d * 1000.0);
+        this.tw.createS(e.content.alpha, 0>1.0, d);
         return d + 0.75;
     }
 
@@ -825,26 +819,14 @@ class CollectorPanel extends Process {
             this.root.addChildAt(icon, 10);
             icon.x = from.x;
             icon.y = from.y;
-            var tw2: Tweenie = this.tw;
 
-            var _tween: Tween = tw2.create_(function(): Dynamic { return icon.scaleX; },function(_setV: Dynamic) {
-        icon.scaleX = cast(_setV, Float);
-    },null,icon.scaleX * 0.5, null,100.0);
-            var tw3: Tweenie = this.tw;
+            var _tween: Tween = this.tw.createMs(icon.scaleX, icon.scaleX * 0.5, 100.0);
 
-            _tween = tw3.create_(function(): Dynamic { return icon.scaleY; },function(_setV: Dynamic) {
-        icon.scaleY = cast(_setV, Float);
-    },null,icon.scaleY * 0.5, null,100.0);
-            var tw4: Tweenie = this.tw;
+            this.tw.createMs(icon.scaleY, icon.scaleY * 0.5, 100.0);
 
-            _tween = tw4.create_(function(): Dynamic { return icon.x; },function(_setV: Dynamic) {
-        icon.x = cast(_setV, Float);
-    },null,tx, null,100.0);
-            var tw5: Tweenie = this.tw;
+            this.tw.createMs(icon.x, tx, 100.0);
 
-            _tween = tw5.create_(function(): Dynamic { return icon.y; },function(_setV: Dynamic) {
-        icon.y = cast(_setV, Float);
-    },null,to.y, null,100.0);
+            _tween = this.tw.createMs(icon.y, to.y, 100.0);
             var tween: Tween = _tween;
             if (done) {
                 this.controller.manualLock = true;
@@ -1078,11 +1060,8 @@ class CollectorPanel extends Process {
         this.controller.dispose();
     }
     this.controller = null;
-    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,0.0, null,100.0);
-    this.mainFlowTween = this.tw.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic): Void {
-        var arg0MainFlow: FlowBox = this.mainFlow;
-        arg0MainFlow.y = cast(_setV, Float);
-    }, null, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+    this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
+    this.mainFlowTween = this.tw.createMs(this.mainFlow.y, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
     this.mainFlowTween.onEnd = function() {
         this.mainFlowTween = null;
         this.destroyed = true;
@@ -1643,10 +1622,7 @@ class MetaList extends h2d.Flow {
                 arg0ListFlow4.y = minY;
             }
 
-            var _tween: Tween = CollectorPanel.ME.tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-        },null,this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)), null,200.0);
+            CollectorPanel.ME.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var bs: UIBox = this.boxScroller; bs.hei + Std.int(bs.padV * bs.get_pixelScale()) * 2; }) * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -1859,7 +1835,6 @@ class MetaList extends h2d.Flow {
             entry18 = entry7;
         }
         selCursor2.set_height(Std.int((entry18.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
-        var _tween: Tween;
         if (scroll) {
             var entry19: ListEntry;
             if (this.entries.length == 0) {
@@ -1903,10 +1878,7 @@ class MetaList extends h2d.Flow {
                     throw "Castle - GUI : there is no float value for " + rtGui4510;
                 }
 
-                _tween = tw2.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
-        var arg0ListFlow: h2d.Flow = this.listFlow;
-        arg0ListFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
+                tw2.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v02, Float));
             }
         } else {
             var entry21: ListEntry;
@@ -1935,10 +1907,7 @@ class MetaList extends h2d.Flow {
                     throw "Castle - GUI : there is no float value for " + rtGui6114;
                 }
 
-                _tween = tw3.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
-        var arg0ListFlow: h2d.Flow = this.listFlow;
-        arg0ListFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v03, Float) * 1000.0);
+                tw3.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v03, Float));
             } else {
                 if (newY + ptY < 0.0 && newY < 0.0) {
                     newY = -ptY;
@@ -1951,10 +1920,7 @@ class MetaList extends h2d.Flow {
                         throw "Castle - GUI : there is no float value for " + rtGui6984;
                     }
 
-                    _tween = tw4.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
-        var arg0ListFlow: h2d.Flow = this.listFlow;
-        arg0ListFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v04, Float) * 1000.0);
+                    tw4.createS(this.listFlow.y, newY, TType.TEaseOut, cast(v04, Float));
                 }
             }
         }
@@ -1964,10 +1930,7 @@ class MetaList extends h2d.Flow {
         var hei: Int = boxScroller.hei;
         var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-        _tween = tw5.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), null,200.0);
+        tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
         if (callback != null) {
             callback();
         }

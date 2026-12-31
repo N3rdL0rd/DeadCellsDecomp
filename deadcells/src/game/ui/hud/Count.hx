@@ -68,18 +68,12 @@ class Count extends h2d.Flow {
         }
         if (this.hideWhen0) {
             if (animated) {
-                var _tween: Tween;
                 if (this.value > 0 && v == 0) {
-                    var tw2: Tweenie;
-                    tw2 = HUD.ME.tw;
-                    _tween = tw2.create_(function(): Dynamic { return this.alpha; }, function(_setV: Dynamic): Void { this.alpha = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 250.0);
-                    _tween.end(function(): Void { this.set_visible(false); });
+                    HUD.ME.tw.createMs(this.alpha, 1>0.0, TType.TEaseIn, 250.0).end(function(): Void { this.set_visible(false); });
                 }
                 if (this.value == 0 && v > 0) {
                     super.set_visible(true);
-                    var tw3: Tweenie;
-                    tw3 = HUD.ME.tw;
-                    _tween = tw3.create_(function(): Dynamic { return this.alpha; }, function(_setV: Dynamic): Void { this.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 250.0);
+                    HUD.ME.tw.createMs(this.alpha, 0>1.0, TType.TEaseOut, 250.0);
                 }
             } else {
                 this.alpha = (v == 0 ? 0.0 : 1.0);

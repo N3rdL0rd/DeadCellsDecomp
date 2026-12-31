@@ -609,24 +609,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var managerAfterImageAmazon3: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon3.x = x;
         managerAfterImageAmazon3.y = y;
-        var managerTw: Tweenie = this.manager.tw;
-        var _tween: Tween = managerTw.create_(function(): Dynamic {
-            return this.manager.afterImageAmazon.alpha;
-        }, function(_setV: Dynamic): Void {
-            this.manager.afterImageAmazon.alpha = cast(_setV, Float);
-        }, null, 0.0, TType.TLinear, 200.0);
-        var managerTw2: Tweenie = this.manager.tw;
+        this.manager.tw.createMs(this.manager.afterImageAmazon.alpha, 0.0, TType.TLinear, 200.0);
 
-        _tween = managerTw2.create_(function(): Dynamic { return this.manager.afterImageAmazon.x; }, function(_setV: Dynamic) {
-        var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon.x = cast(_setV, Float);
-    }, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
-        var managerTw3: Tweenie = this.manager.tw;
+        this.manager.tw.createMs(this.manager.afterImageAmazon.x, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
 
-        _tween = managerTw3.create_(function(): Dynamic { return this.manager.afterImageAmazon.y; }, function(_setV: Dynamic) {
-        var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon.y = cast(_setV, Float);
-    }, null, this.manager.afterImageAmazon.y + 60.0, TType.TEaseOut, 200.0);
+        this.manager.tw.createMs(this.manager.afterImageAmazon.y, this.manager.afterImageAmazon.y + 60.0, TType.TEaseOut, 200.0);
     }
 
     public function findTPSpotBehindHero(closeCombatServant: Bool = false): Bool {
@@ -912,12 +899,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         this.didTriggerDoor = true;
         this.manager.openedDoors = true;
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
         var cd4: tool.Cooldown = this.cd;
         cd4.unset("behindDoor");
         super.interruptSkills();

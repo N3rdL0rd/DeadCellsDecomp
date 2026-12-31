@@ -112,9 +112,7 @@ class CollectorAddDoor extends en.Deco {
 
     public function open(cb: (Void -> Void)): Void {
         this.isOpen = true;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.offY; },function(_setV: Dynamic): Void { this.offY = cast(_setV, Float); },null,75.0, null,500.0);
-        _tween.onEnd = () -> {
+        this.tw.createMs(this.offY, 75.0, 500.0).onEnd = () -> {
         cb();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("close", this.cd.baseFps, false);
@@ -124,9 +122,8 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public function close(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.offY; },function(_setV: Dynamic): Void { this.offY = cast(_setV, Float); },null,0.0, null,500.0);
+        this.tw.createMs(this.offY, 0.0, 500.0);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_collector_door_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

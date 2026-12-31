@@ -142,8 +142,7 @@ class Blobby extends en.Mob {
         atk.canUseOn = (e) -> Std.is(e, en.Hero);
         atk.dynOnChargeStart = function():Void {
             this.setAffectS(5, inf.charge + inf.lockAiAfter);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(atk: Dynamic): Void { this.sprScaleY = cast(atk, Float); }, null, 0.0, TType.TElasticStart, inf.charge * 1000.0);
+            var _tween: Tween = this.tw.createS(this.sprScaleY, 0.0, TType.TElasticStart, inf.charge);
             var fn: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
             var fn2: (Void -> Void);
             fn2 = fn;
@@ -742,8 +741,7 @@ class Blobby extends en.Mob {
                 this._infos = get3;
             }
             fx2.dirtExplosion(value20 * 24.0, value21 * 24.0, 3.0, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(atk: Dynamic): Void { this.sprScaleY = cast(atk, Float); }, null, 1.0, TType.TElasticEnd, inf.lockAiAfter * 1000.0);
+            var _tween: Tween = this.tw.createS(this.sprScaleY, 1.0, TType.TElasticEnd, inf.lockAiAfter);
             var fn4: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
             var fn3: (Void -> Void);
             fn3 = fn4;

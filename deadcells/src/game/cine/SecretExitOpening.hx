@@ -20,8 +20,7 @@ class SecretExitOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);
@@ -47,8 +46,7 @@ class SecretExitOpening extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var fn2: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_((function():Dynamic { return lever.runeScale; }:Void->Dynamic), (function(v:Dynamic):Void { lever.runeScale = cast(v, Float); }:Dynamic->Void), 1.2, 2.0, null, cast 600);
+        this.tw.createMs(lever.runeScale, 1.2>2.0, 600);
         }, 0, null);
         var i: Int = 0;
         while (i < 20) {
@@ -178,8 +176,7 @@ class SecretExitOpening extends GameCinematic {
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);

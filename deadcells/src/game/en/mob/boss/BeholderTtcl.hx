@@ -113,7 +113,7 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
-                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                    this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     var n: Int;
@@ -182,7 +182,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(5);
                     }
                     this.isStrokeAttk = false;
-                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                    this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     this.radius = 0.0;
                     this.hei = this.radius;
                     super.unlockAi();
@@ -318,7 +318,7 @@ class BeholderTtcl extends en.Mob {
                 this.radius = 0.0;
                 this.hei = this.radius;
 
-                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                 var sweepInf = super.getOldSkillInfos("sweep");
                 for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                     entitiesByCla.sweepAtk.startCooldown(sweepInf.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -343,7 +343,7 @@ class BeholderTtcl extends en.Mob {
                 }
                 this.isStrokeAttk = false;
 
-                this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                 this.radius = 0.0;
                 this.hei = this.radius;
                 super.unlockAi();
@@ -485,8 +485,7 @@ class BeholderTtcl extends en.Mob {
                 this.removeAllAffects(5);
             }
             this.isStrokeAttk = true;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; },function(this__in: Dynamic): Void { this.sprScaleY = cast(this__in, Float); },null,1.0, null,50.0);
+            this.tw.createMs(this.sprScaleY, 1.0, 50.0);
             var lockAiAfter2: Float = inf.lockAiAfter;
             this.lockAiS(lockAiAfter2 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) + 0.5);
             this.hei = this.heiC * 24;
@@ -525,11 +524,7 @@ class BeholderTtcl extends en.Mob {
                 this.removeAllAffects(5);
             }
             this.isStrokeAttk = false;
-            this.tw.create_(function(): Dynamic {
-                return this.sprScaleY;
-            }, function(sprScaleY: Dynamic): Void {
-                this.sprScaleY = cast(sprScaleY, Float);
-            }, null, 0.0, null, 50.0);
+            this.tw.createMs(this.sprScaleY, 0.0, 50.0);
             this.radius = 0.0;
             this.hei = this.radius;
             this.unlockAi();
@@ -717,10 +712,8 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
 
-                    tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                    this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     for (entitiesByCla in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
@@ -755,11 +748,7 @@ class BeholderTtcl extends en.Mob {
             }
             this.hei = this.heiC * 24;
             this.radius = this.hei * 0.25;
-            var _tween: Tween = this.tw.create_(function(): Dynamic {
-                return this.sprScaleY;
-            },function(_setV: Dynamic): Void {
-                this.sprScaleY = cast(_setV, Float);
-            },null,1.0, null,50.0);
+            this.tw.createMs(this.sprScaleY, 1.0, 50.0);
             this.spr.get_anim().play("groundTentacleDash" + this.idLevel, null, null).loop(null);
             var dir: Int = ((this.sweepBeginX < this.sweepEndX ? 1 : -1) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {
@@ -789,10 +778,8 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
-                    var tw4: Tweenie;
-                    tw4 = this.tw;
 
-                    tw4.create_(function(): Dynamic { return this.sprScaleY; }, function(sprScaleY: Dynamic): Void { this.sprScaleY = cast(sprScaleY, Float); }, null, 0.0, null, 50.0);
+                    this.tw.createMs(this.sprScaleY, 0.0, 50.0);
                     var oldSkillInfos2: Rows.MobSkillRow;
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
                     for (entitiesByCla2 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
@@ -1130,18 +1117,14 @@ class BeholderTtcl extends en.Mob {
             fxSweep3.scaleX = this.dir;
             if (!this.fxSweepVisible) {
                 this.fxSweepVisible = true;
-                var tw2: Tweenie;
-                tw2 = this.tw;
 
-                tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.5, null, 200.0);
+                this.tw.createMs(this.fxSweep.alpha, 0.5, 200.0);
             }
         } else {
             if (this.fxSweepVisible) {
                 this.fxSweepVisible = false;
-                var tw3: Tweenie;
-                tw3 = this.tw;
 
-                tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(alpha: Dynamic): Void { this.fxSweep.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0);
+                this.tw.createMs(this.fxSweep.alpha, 0.0, 200.0);
             }
         }
     }

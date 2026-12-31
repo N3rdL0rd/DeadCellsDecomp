@@ -36,16 +36,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
         this.onResize();
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 150.0);
+        this.tw.createMs(this.root.alpha, 0>1.0, 150.0);
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
         var value: Float = this.get_pixelScale() * 20.0;
 
-        _tween = tw3.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    },fbY + Std.int(value),this.fb.y, null,150.0);
+        tw3.createMs(this.fb.y, fbY + Std.int(value)>this.fb.y, 150.0);
     }
 
     public override function onDispose(): Void {
@@ -77,7 +73,6 @@ class ToolTipBossRune extends Pkg_ui_Process {
     }
 
     public function updateDetails(add: Null<Bool>): Void {
-        var _tween: Tween;
         if (this.fb != null) {
             if (this.oldFb != null) {
                 var oldFb2: FlowBox;
@@ -88,14 +83,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             }
             this.oldFb = this.fb;
             if (add != null) {
-                var sbrTw: Tweenie;
-                sbrTw = this.sbr.tw;
 
-                _tween = sbrTw.create_(function(): Dynamic { return this.oldFb.x; }, function(_setV: Dynamic) {
-        var arg0OldFb: FlowBox = this.oldFb;
-        arg0OldFb.x = cast(_setV, Float);
-    }, null, this.oldFb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), null, 200.0);
-                _tween.onEnd = this.oldFb.remove;
+                this.sbr.tw.createMs(this.oldFb.x, this.oldFb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), 200.0).onEnd = this.oldFb.remove;
             } else {
                 var oldFb3: FlowBox;
                 oldFb3 = this.oldFb;
@@ -420,12 +409,8 @@ class ToolTipBossRune extends Pkg_ui_Process {
             var x2: Float = fb5.x;
             var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             fb5.x = x2 - customStageWidth2 * (cast(add, Bool) ? 1 : -1);
-            var sbrTw2: Tweenie = this.sbr.tw;
 
-            _tween = sbrTw2.create_(function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.x = cast(_setV, Float);
-    }, null, this.fb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), null, 200.0);
+            this.sbr.tw.createMs(this.fb.x, this.fb.x + (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (cast(add, Bool) ? 1 : -1), 200.0);
         }
     }
 
@@ -582,8 +567,7 @@ class SwitchBossRune extends en.Interactive {
         this.needToDropStick = true;
         this.needToDropValidate = false;
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.25, null, 200.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.25, 200.0).update(viewport.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
         HUD.ME.hide(null);
         this._level.game.hero.spr.get_anim().play("remain", null, null).loop(null);
@@ -596,7 +580,7 @@ class SwitchBossRune extends en.Interactive {
     public function close(): Void {
         this.isActivated = false;
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(pr.Game.ME.hero, null);
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
@@ -649,24 +633,15 @@ class SwitchBossRune extends en.Interactive {
                 var duration: Int;
                 duration = 1;
                 c.root.set_visible(true);
-                var cTw: Tweenie;
-                cTw = c.tw;
-                var t = cTw.create_(function(): Dynamic { return c.root.x; }, function(_setV: Dynamic) {
-        var cRoot: h2d.Layers = c.root;
-        cRoot.x = cast(_setV, Float);
-    }, null, -(i * (c.wid + this.offSetX)) - (c.wid >> 1) + (max * (c.wid : Int) + (max > 0 ? max - 1 : 0) * this.offSetX) * 0.5, TType.TBurnIn, (duration * 1000 : Float));
+                var t = c.tw.createMs(c.root.x, -(i * (c.wid + this.offSetX)) - (c.wid >> 1) + (max * (c.wid : Int) + (max > 0 ? max - 1 : 0) * this.offSetX) * 0.5, TType.TBurnIn, (duration * 1000 : Float));
                 if (add && i == max - 1) {
                     t.onUpdate = function(): Void { this._level.fx.spoutCellBoss(this.cellsContainer.x + c.root.x, this.cellsContainer.y + c.root.y, c.wid >> 1, -1); };
                     var data: { var baseScale: Float; var speedY: Float; var varY: Float; };
                     data = this.dataCells[i];
-                    var cTw2: Tweenie;
-                    cTw2 = c.tw;
 
-                    var _tween = cTw2.create_(function(): Dynamic { return data.speedY; }, function(_setV: Dynamic): Void { data.speedY = cast(_setV, Float); }, cast 6, 10.0, TType.TBurnIn, (duration * 1000 : Float));
-                    var cTw3: Tweenie;
-                    cTw3 = c.tw;
+                    c.tw.createMs(data.speedY, 6>10.0, TType.TBurnIn, (duration * 1000 : Float));
 
-                    var _tween = cTw3.create_(function(): Dynamic { return data.varY; }, function(_setV: Dynamic): Void { data.varY = cast(_setV, Float); }, cast 5, 1.0, null, (duration * 1000 : Float));
+                    c.tw.createMs(data.varY, 5>1.0, (duration * 1000 : Float));
                 }
                 this.tweensBack[i] = t;
             } else {
@@ -677,13 +652,8 @@ class SwitchBossRune extends en.Interactive {
                         }
                     }
                 }
-                var cTw4: Tweenie;
-                cTw4 = c.tw;
 
-                var t = cTw4.create_(function(): Dynamic { return c.root.x; }, function(_setV: Dynamic) {
-        var cRoot: h2d.Layers = c.root;
-        cRoot.x = cast(_setV, Float);
-    }, null, this.backX, TType.TBurnOut, 200.0);
+                var t = c.tw.createMs(c.root.x, this.backX, TType.TBurnOut, 200.0);
                 if (!add && i == max) {
                     t.onUpdate = function(): Void { this._level.fx.spoutCellBoss(this.cellsContainer.x + c.root.x, this.cellsContainer.y + c.root.y, c.wid >> 1, 1); };
                 }
@@ -696,10 +666,8 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public function updateLight(): Void {
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.lightOn.globalAlpha; },function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); },null,((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), null,300.0);
-        var tw3: Tweenie = this.tw;
-        tw3.create_(function(): Dynamic { return this.lightOff.globalAlpha; },function(_setV: Dynamic): Void { this.lightOff.globalAlpha = cast(_setV, Float); },null,((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), null,300.0);
+        this.tw.createMs(this.lightOn.globalAlpha, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), 300.0);
+        this.tw.createMs(this.lightOff.globalAlpha, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), 300.0);
     }
 
     public function lock(): Void {
@@ -936,9 +904,8 @@ class SwitchBossRune extends en.Interactive {
         }
         if (flag) {
             var summary2: SummaryBossRuneEffect = this.summary;
-            var parentProcessTw: Tweenie = summary2.parentProcess.tw;
 
-            parentProcessTw.create_(function(): Dynamic { return summary2.alpha; }, function(alpha: Dynamic): Void { summary2.alpha = cast(alpha, Float); }, null, 0.0, null, 200.0).onEnd = summary2.destroy;
+            summary2.parentProcess.tw.createMs(summary2.alpha, 0.0, 200.0).onEnd = summary2.destroy;
             this.summary = null;
         }
         if (this.summary != null) {

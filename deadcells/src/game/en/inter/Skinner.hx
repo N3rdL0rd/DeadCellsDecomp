@@ -32,8 +32,7 @@ class Skinner extends en.Interactive {
 
     public function onCloseUI(): Void {
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         var gc: GameCinematic = new GameCinematic();
@@ -52,13 +51,13 @@ class Skinner extends en.Interactive {
         HUD.ME.hide(null);
         by.lockControlsS(1.0);
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(realX: Dynamic): Void { viewport.set_zoom(cast(realX, Float)); }, null, 1.25, null, 200.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.25, 200.0).update(viewport.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0);
         var viewport2: Viewport = this._level.viewport;
         var value: Float = (this.cx + this.xr) * 24.0;
         var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
-        viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(realX: Dynamic): Void { viewport2.realX = cast(realX, Float); }, null, value, null, 500.0);
-        viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(realX: Dynamic): Void { viewport2.realY = cast(realX, Float); }, null, value2, null, 500.0);
+        viewport2.tw.createMs(viewport2.realX, value, 500.0);
+        viewport2.tw.createMs(viewport2.realY, value2, 500.0);
         viewport2.cd.setS("linearMovement", 0.5, true, null);
         viewport2.goTo(value, value2, true);
         var gc: GameCinematic = new GameCinematic();

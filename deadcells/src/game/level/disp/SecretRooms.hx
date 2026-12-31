@@ -389,7 +389,6 @@ class SecretRooms extends BiomeDisp {
         var fn2: (Void -> Float);
         var fn3: ((Dynamic) -> Void);
         var fn4: ((Float) -> Void);
-        var _tween: Tween;
         super.updateBiomeFx();
         for (i in 0...this.gears.length) {
             g = this.gears[i];
@@ -420,8 +419,7 @@ class SecretRooms extends BiomeDisp {
                 flag2 = false;
             }
             if (flag2) {
-                tw2 = this.tw;
-                _tween = tw2.create_(function():Dynamic { return g.hbe.rotation; }, function(_setV:Dynamic) { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
+                this.tw.createMs(g.hbe.rotation, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
             }
         }
     }

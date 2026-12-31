@@ -64,20 +64,14 @@ class VoteWindowManager extends Process {
                     var windowBox: UIBox = v.window.box;
                     n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
                     get4 = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
-                        var vWindow: FlowBox = v.window;
-                        vWindow.x = cast(_setV, Float);
-                    }, (customStageWidth : Float), n, TType.TElasticEnd, (get4 == null ? 0.0 : get4.frames) / v.cd.baseFps * 1000.0);
+                    tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, (get4 == null ? 0.0 : get4.frames) / v.cd.baseFps);
                 } else {
                     var tw3: Tweenie = this.tw;
                     var windowBox2: UIBox = v.window.box;
                     var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
                     var pixelScale: Int = Std.int(this.get_pixelScale());
                     var get5: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    var _tween2: Tween = tw3.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
-                        var vWindow: FlowBox = v.window;
-                        vWindow.x = cast(_setV, Float);
-                    }, (-n2 : Float), pixelScale, TType.TElasticEnd, (get5 == null ? 0.0 : get5.frames) / v.cd.baseFps * 1000.0);
+                    tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, (get5 == null ? 0.0 : get5.frames) / v.cd.baseFps);
                 }
                 var vWindow2: FlowBox = v.window;
                 vWindow2.y = Std.int(y);
@@ -93,11 +87,7 @@ class VoteWindowManager extends Process {
                         pixelScale2 = Std.int(this.get_pixelScale());
                     }
                     vWindow3.x = pixelScale2;
-                    var tw4: Tweenie = this.tw;
-                    var _tween3: Tween = tw4.create_(function(): Dynamic { return v.window.y; }, function(_setV: Dynamic): Void {
-                        var vWindow: FlowBox = v.window;
-                        vWindow.y = cast(_setV, Float);
-                    }, null, Std.int(y), TType.TEaseIn, 200.0);
+                    this.tw.createMs(v.window.y, Std.int(y), TType.TEaseIn, 200.0);
                 } else {
                     var vWindow4: FlowBox = v.window;
                     vWindow4.y = Std.int(y);
@@ -125,10 +115,7 @@ class VoteWindowManager extends Process {
             pixelScale = Std.int(this.get_pixelScale());
         }
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return cast this.root.y; }, function(_setV: Dynamic) {
-            var arg0Root: h2d.Layers = this.root;
-            arg0Root.y = cast(_setV, Float);
-        }, null, pixelScale, TType.TEaseIn, 300.0);
+        tw2.createMs(this.root.y, pixelScale, TType.TEaseIn, 300.0);
         this.onVoteChange();
     }
 }

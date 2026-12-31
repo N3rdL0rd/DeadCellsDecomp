@@ -128,11 +128,7 @@ class KeyframesCinematic extends GameCinematic {
     }
 
     public function zoomTo(z: Float, sec: Float, tween: TType): Void {
-        this.tw.create_(function(): Dynamic {
-            return this.zoom;
-        }, function(_setV: Dynamic): Void {
-            this.zoom = cast(_setV, Float);
-        }, null, z, tween, sec * 1000.0).onUpdate = this.onResize;
+        this.tw.createS(this.zoom, z, tween, sec).onUpdate = this.onResize;
     }
 
     public override function onResize(): Void {

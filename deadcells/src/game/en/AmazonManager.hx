@@ -349,8 +349,7 @@ class AmazonManager extends Entity {
             tool.log.LogUtils.logInformation("Killed all amazons", cast { fileName: "src/en/AmazonManager.hx", lineNumber: 328, className: "en.AmazonManager", methodName: "fixedUpdate" });
             this.openedDoors = true;
             var viewport: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport.tw;
-            tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
             HUD.ME.hideBossBar();
             var hero: en.Hero = this._level.game.hero;
             var roomAt=hero._level==null?null:(hero._level==null?null:hero._level.map).getRoomAt(hero.cx,hero.cy);

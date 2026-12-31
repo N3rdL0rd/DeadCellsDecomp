@@ -1243,12 +1243,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_shout, null, null, null);
         if (!this._level.game.hasCinematic()) {
             var viewport: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport.tw;
-            tw2.create_(function(): Dynamic {
-                return viewport.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport.set_zoom(cast(obj, Float));
-            }, null, 1.1, null, 1500.0).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, 1.1, 1500.0).update(viewport.updateSizes);
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("screamBump", 0.5 * this.cd.baseFps, false);
         }
@@ -1274,10 +1269,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!this._level.game.hasCinematic()) {
                     var viewport: Viewport;
                     viewport = this._level.viewport;
-                    var tw2: Tweenie;
-                    tw2 = viewport.tw;
 
-                    tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+                    viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
                 }
         }
     }
@@ -1477,11 +1470,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var powers = new hl.NativeArray<Null<Float>>(1);
         powers[0] = pow;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return blinkPow[0];
-        },function(_setV: Dynamic): Void {
-            blinkPow[0] = _setV;
-        },null,0.0, null,cast(t, Float) * 1000.0);
+        var _tween: Tween = this.tw.createS(blinkPow[0], 0.0, cast(t, Float));
         var tween: Tween = _tween;
         _tween.onUpdate = () -> {
         if (this.destroyed) {

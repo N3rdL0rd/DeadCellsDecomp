@@ -129,8 +129,7 @@ class DefaultPause extends Pause {
                 var controller: (Void -> Float);
                 var fn2: ((Float) -> Void);
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                var arg0Tw: Tweenie = this.tw;
-                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(alpha: Dynamic): Void { this.root.alpha = cast(alpha, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }
@@ -2594,8 +2593,7 @@ class DefaultPause extends Pause {
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         this.locked = false;
         this.onResize();
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, 100.0);
+        this.tw.createMs(this.root.alpha, 0>1.0, TType.TBurnIn, 100.0);
     }
 
     public function reflowPerks(): Void {
@@ -3647,16 +3645,8 @@ class DefaultPause extends Pause {
                         var weaLeft4: NewItemDesc = this.weaLeft;
                         this.weaLeft = this.weaRight;
                         this.weaRight = weaLeft4;
-                        var tw3: Tweenie = this.tw;
-                        this.tw1 = tw3.create_(function(): Dynamic { return this.weaLeft.x; }, function(x3: Dynamic) {
-                            var arg0WeaLeft: NewItemDesc = this.weaLeft;
-                            arg0WeaLeft.x = cast(x3, Float);
-                        }, null, weaLeftX, null, 200.0);
-                        var tw4: Tweenie = this.tw;
-                        this.tw2 = tw4.create_(function(): Dynamic { return this.weaRight.x; }, function(x3: Dynamic) {
-                            var arg0WeaRight: NewItemDesc = this.weaRight;
-                            arg0WeaRight.x = cast(x3, Float);
-                        }, null, weaRightX, null, 200.0);
+                        this.tw1 = this.tw.createMs(this.weaLeft.x, weaLeftX, 200.0);
+                        this.tw2 = this.tw.createMs(this.weaRight.x, weaRightX, 200.0);
                         pr.Game.ME.hero.inventory.swapWeapons();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
                         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_weapon, null);
@@ -3672,16 +3662,8 @@ class DefaultPause extends Pause {
                         var skillLeft4: NewItemDesc = this.skillLeft;
                         this.skillLeft = this.skillRight;
                         this.skillRight = skillLeft4;
-                        var tw5: Tweenie = this.tw;
-                        this.tw1 = tw5.create_(function(): Dynamic { return this.skillLeft.x; }, function(x3: Dynamic) {
-                            var arg0SkillLeft: NewItemDesc = this.skillLeft;
-                            arg0SkillLeft.x = cast(x3, Float);
-                        }, null, skillLeftX, null, 200.0);
-                        var tw6: Tweenie = this.tw;
-                        this.tw2 = tw6.create_(function(): Dynamic { return this.skillRight.x; }, function(x3: Dynamic) {
-                            var arg0SkillRight: NewItemDesc = this.skillRight;
-                            arg0SkillRight.x = cast(x3, Float);
-                        }, null, skillRightX, null, 200.0);
+                        this.tw1 = this.tw.createMs(this.skillLeft.x, skillLeftX, 200.0);
+                        this.tw2 = this.tw.createMs(this.skillRight.x, skillRightX, 200.0);
                         pr.Game.ME.hero.inventory.swapSkills();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
                         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_active, null);
@@ -3703,8 +3685,7 @@ class DefaultPause extends Pause {
             }
             if (this.shouldClose) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                var tw7: Tweenie = this.tw;
-                tw7.create_(function(): Dynamic { return this.root.alpha; }, function(x3: Dynamic): Void { this.root.alpha = cast(x3, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }

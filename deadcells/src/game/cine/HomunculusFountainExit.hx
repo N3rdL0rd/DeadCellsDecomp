@@ -32,7 +32,7 @@ class HomunculusFountainExit extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, baseY, null);
@@ -63,7 +63,7 @@ class HomunculusFountainExit extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 800, null);
         this.cm.__add(function(): Void {
-        this.tw.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, null, 0.15, null, cast 3000);
+        this.tw.createMs(this.hom.bodyScale, 0.15, 3000);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.homMoveY(baseY - 39.599999999999994, 3000.0);
@@ -231,7 +231,7 @@ class HomunculusFountainExit extends GameCinematic {
     public function startSfxLoop(fadeOutS: Float): Void {
         var e: Event = pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move_loop, 0.06, null, null);
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return e.volume; },function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); },null,0.0, null,fadeOutS * 1000.0);
+        this.tw.createS(e.volume, 0.0, fadeOutS);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {
@@ -239,8 +239,7 @@ class HomunculusFountainExit extends GameCinematic {
         var bytes: hl.Bytes = new hl.Bytes(8);
         bytes.setF64(0 << 3, (hom3.cy + hom3.yr) * 24.0);
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hy[0]; },function(_setV: Dynamic): Void { hy[0] = cast(_setV, Float); },null,y, null,ms);
+        var _tween: Tween = this.tw.createMs(hy[0], y, ms);
         var t: Tween = _tween;
         _tween.onUpdate = () -> {
         var hom2: en.Homunculus = this.hom;

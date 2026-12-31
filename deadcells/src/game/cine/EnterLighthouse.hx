@@ -67,16 +67,14 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
 
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.2, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 150, null);
         this.cm.__add(function() {
         var viewport: Viewport = hero._level.viewport;
 
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(lustre, false);
@@ -103,32 +101,17 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 260, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr: HSprite = lustre.spr;
-        spr.rotation = cast(x_cap, Float);
-    }, null, -0.7, TType.TBurnIn, 700.0);
-        x[0] = _tween;
+        x[0] = this.tw.createMs(lustre.spr.rotation, -0.7, TType.TBurnIn, 700.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         x[0].onEnd = function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr: HSprite = lustre.spr;
-        spr.rotation = cast(x_cap, Float);
-        }, null, 0.3, TType.TBurnIn, 1100.0);
-        x[0] = _tween;
+        x[0] = this.tw.createMs(lustre.spr.rotation, 0.3, TType.TBurnIn, 1100.0);
         x[0].onEnd = function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr: HSprite = lustre.spr;
-        spr.rotation = cast(x_cap, Float);
-        }, null, -0.15, TType.TBurnIn, 700.0);
-        x[0] = _tween;
+        x[0] = this.tw.createMs(lustre.spr.rotation, -0.15, TType.TBurnIn, 700.0);
         x[0].onEnd = function() {
         lustre.enableAllPhysics();
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
-        var spr: HSprite = lustre.spr;
-        spr.rotation = cast(x_cap, Float);
-        }, null, -0.4, TType.TLinear, 1800.0);
+        this.tw.createMs(lustre.spr.rotation, -0.4, TType.TLinear, 1800.0);
         };
         };
     };
@@ -156,14 +139,14 @@ class EnterLighthouse extends GameCinematic {
         this.servanteSurvival.lookAt(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
         this.cd.setS("fire", 5.0, true, null);
     }, 0, null);
         this.cm.__add(function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
+        this.tw.createMs(this.manager.fireAmbientChannel.volume, 1.0, 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 2500, null);
@@ -176,14 +159,12 @@ class EnterLighthouse extends GameCinematic {
         this.manager.fireStarted = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-        (game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
+        (game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
         }, 0, null);
         this.cm.__add(function() {
         var viewport: Viewport = hero._level.viewport;
 
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.lookAt(this.servanteSurvival);

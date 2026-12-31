@@ -38,9 +38,8 @@ class EnterDeathArena extends GameCinematic {
         hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return deathChain.dy; }, function(this_: Dynamic): Void { deathChain.dy = cast(this_, Float); }, 0.5, 0.5, null, 500.0);
+        this.tw.createMs(deathChain.dy, 0.5>0.5, 500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);

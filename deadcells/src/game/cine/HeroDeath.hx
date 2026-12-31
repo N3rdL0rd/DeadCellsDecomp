@@ -41,9 +41,8 @@ class HeroDeath extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
+        this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
@@ -52,9 +51,8 @@ class HeroDeath extends HeroDeathBase {
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         Boot.ME.slowMo(0.8, 0.25, true, false);
@@ -84,15 +82,13 @@ class HeroDeath extends HeroDeathBase {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 1.0, 500.0);
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.attacker.sprAlpha; }, function(_setV: Dynamic): Void { this.attacker.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
+        this.tw.createMs(this.attacker.sprAlpha, 0.0, 700);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -158,11 +154,9 @@ class HeroDeath extends HeroDeathBase {
                 map3.collisions[cx + this.hom.cy * map3.wid] = c;
             }
         }
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.hom.yr; },function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); },null,1.0, null,cast 2000);
+        this.tw.createMs(this.hom.yr, 1.0, 2000);
         super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
-        var tw3: Tweenie = this.tw;
-        _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
+        this.tw.createMs(this.hom.bodyScale, 0.1>0.8, TType.TEaseIn, 1100.0);
         this.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var value: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;

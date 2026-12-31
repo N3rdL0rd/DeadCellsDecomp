@@ -1915,8 +1915,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(rpZoom: Dynamic): Void { viewport.set_zoom(cast(rpZoom, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
             gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
             gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);

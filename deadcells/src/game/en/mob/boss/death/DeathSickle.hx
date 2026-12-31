@@ -53,11 +53,7 @@ class DeathSickle extends Entity {
             super.set_sprAlpha(0.0);
             var tw = this.tw;
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("appearing"));
-            var _tween: Tween = tw.create_(function(): Dynamic {
-                return this.sprAlpha;
-            }, function(_setV: Dynamic): Void {
-                this.set_sprAlpha(cast(_setV, Float));
-            }, null, 1.0, TType.TEaseOut, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 1000.0);
+            tw.createS(this.sprAlpha, 1.0, TType.TEaseOut, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
         }
     }
 

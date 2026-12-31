@@ -95,16 +95,10 @@ class ModalPopUp extends Process {
     }
 
     public function close(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
-        var arg0Root: h2d.Layers = this.root;
-        arg0Root.y = cast(_setV, Float);
-    }, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
-        var tw3: Tweenie = this.tw;
+        this.tw.createMs(this.root.y, this.root.y + 50.0, TType.TEaseIn, 300.0);
 
-        _tween = tw3.create_(function(): Dynamic { return this.root.alpha; },function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); },null,0.0, null,300.0);
-        _tween.end(function() {
+        this.tw.createMs(this.root.alpha, 0.0, 300.0).end(function() {
         this.onClose();
         this.destroyed = true;
     });
@@ -159,11 +153,7 @@ class ModalPopUp extends Process {
         }
         if (!this.root.visible) {
             this.root.set_visible(true);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic): Void {
-                var arg0Root: h2d.Layers = this.root;
-                arg0Root.y = cast(_setV, Float);
-            }, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float), this.root.y, TType.TElasticEnd, 200.0);
+            this.tw.createMs(this.root.y, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float)>this.root.y, TType.TElasticEnd, 200.0);
         }
         if (!this.cd.has("lock") && (this.controller.isPressed(14) || this.controller.isPressed(16))) {
             this.close();

@@ -204,8 +204,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 2000, null);
                 this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -231,9 +230,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
-        _tween.end(nameBossTxt.remove);
+        this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -325,8 +322,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 500, null);
             this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
@@ -346,9 +342,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
             this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
-        _tween.end(nameBossTxt.remove);
+        this.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "anim");

@@ -78,9 +78,8 @@ class ArmoryButton extends en.Interactive {
         var from: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
         var to: Float = from - 192.0;
         var t: Float = 0.0;
-        var itemTw: Tweenie = item.tw;
 
-        var _tween: Tween = itemTw.create_(function(): Dynamic { return t; }, function(_setV: Dynamic): Void { t = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, 700.0);
+        var _tween: Tween = item.tw.createMs(t, 1.0, TType.TEaseOut, 700.0);
         var tw: Tween = _tween;
         _tween.onUpdate = () -> item.setPosPixel((item.cx + item.xr) * 24.0, from + (to - from) * t);
         _tween.onEnd = () -> item.destroy();

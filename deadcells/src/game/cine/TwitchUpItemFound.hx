@@ -41,20 +41,12 @@ class TwitchUpItemFound extends GameCinematic {
     }, 0, null);
         if (!fromShrine) {
             this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.x = cast(this_, Float);
-    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
+        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
         }, 0, null);
             this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.y = cast(ih_cap, Float);
-    }, null, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
+        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
         }, 0, null);
         }
         this.cm.__add(function(): Void {

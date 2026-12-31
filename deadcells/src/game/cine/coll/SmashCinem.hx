@@ -69,8 +69,7 @@ class SmashCinem extends KeyframesCinematic {
         this.kickSfxDeck.shuffle();
         this.onResize();
         super.next();
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.startMask.alpha; }, function(_setV: Dynamic): Void { this.startMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 300.0);
+        this.tw.createMs(this.startMask.alpha, 1>0.0, 300.0);
         this.delayer.addS("newText", function() {
         var text: String = (this.texts.length > 0 ? this.texts.shift() : Lang.t.get("...",null));
         this.setText(text);
@@ -135,7 +134,6 @@ class SmashCinem extends KeyframesCinematic {
         var n: Int;
         var n2: Int;
         var value: ((Float) -> Void);
-        var _tween: Tween;
         var flag2: Bool;
         var value2: Float;
         var cdInst2: CdInst;
@@ -225,8 +223,7 @@ class SmashCinem extends KeyframesCinematic {
             }
             if (this.waitForActionFrame.length == 1) {
                 this.isEnding = true;
-                _tween = Main.ME.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0);
-                _tween.end(function() {
+                Main.ME.tw.createMs(this.endMask.alpha, 0>1.0, 200.0).end(function() {
         this.destroyed = true;
         this.endCb();
     });
@@ -237,7 +234,7 @@ class SmashCinem extends KeyframesCinematic {
                     this.delayer.cancelById("newText");
                     pr.Game.ME.curLevel.lAudio.playEvent(this.kickSfxDeck.pop(), null, null, null);
                     this.setText(null);
-                    _tween = this.tw.create_(function(): Dynamic { return this.startMask.alpha; }, function(_setV: Dynamic): Void { this.startMask.alpha = cast(_setV, Float); }, 0.35, 0.0, null, 100.0);
+                    this.tw.createMs(this.startMask.alpha, 0.35>0.0, 100.0);
                     var controller: tool.Controller.ControllerAccess = pr.Game.ME.controller;
                     if (controller.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && controller.parent.gc != null) {
                         controller.parent.gc.rumble(1.0, 0.1);
@@ -251,7 +248,7 @@ class SmashCinem extends KeyframesCinematic {
                     }
                     var kickCd = this.cd;
                     kickCd.setF("lock", 0.2 * this.cd.baseFps, true, null);
-                    _tween = this.tw.create_(function(): Dynamic { return this.shake; }, function(_setV: Dynamic): Void { this.shake = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
+                    this.tw.createMs(this.shake, 1>0.0, 500.0);
                 }
             }
         }

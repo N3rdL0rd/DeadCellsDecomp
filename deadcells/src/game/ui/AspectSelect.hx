@@ -120,7 +120,6 @@ class AspectSelect extends Process {
             var fn3: (Void -> Float);
             var fn4: ((Dynamic) -> Void);
             var fn5: ((Float) -> Void);
-            var _tween: Tween;
             if (this.controller != null) {
                 var arg0Controller: tool.Controller.ControllerAccess = this.controller;
                 hSprite = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
@@ -179,10 +178,7 @@ class AspectSelect extends Process {
                 var bounds = this.boxScroller;
                 var base = bounds.hei;
                 var padding = bounds.padV * bounds.get_pixelScale();
-                var tween = manager.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
-                    var marker = this.sliderScroller;
-                    marker.y = cast(_setV, Float);
-                }, null, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), null, 200.0);
+                manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
             }
         };
         this.aspectFlow = new h2d.Flow(this.aspectMask);
@@ -294,14 +290,8 @@ class AspectSelect extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fbMain3.y -= customStageHeight;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbMain.y; }, function(_setV: Dynamic) {
-            var arg0FbMain: FlowBox = this.fbMain;
-            arg0FbMain.y = cast(_setV, Float);
-        }, null, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) : Int), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-            var arg0Tw: Tweenie = this.tw;
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+        this.tw.createMs(this.fbMain.y, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) : Int), TType.TBurnIn, 150.0).onEnd = function() {
+            this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
         };
     }
 
@@ -2659,7 +2649,6 @@ class AspectSelect extends Process {
         var pixelScale2:Float = this.get_pixelScale();
         selection2.set_height(Std.int(rtSpanpixelScale2 / pixelScale2));
         var newY: Float = this.aspectFlow.y;
-        var _tween: Tween;
         if (scroll) {
             var value: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox3: UIBox = this.aspects[this.curAspectId].fb.box;
@@ -2697,10 +2686,7 @@ class AspectSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-                _tween = tw2.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
-        var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
+                tw2.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v02, Float));
             }
             var tw3: Tweenie = this.tw;
             var v03_2: Null<Float>;
@@ -2716,7 +2702,7 @@ class AspectSelect extends Process {
                 v03_2 = cast 0;
             }
 
-            _tween = tw3.create_(function(): Dynamic { return this.gt.alpha; },function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); },null,(newY < 0.0 ? 1.0 : 0.0), null,cast(v03_2, Float) * 1000.0);
+            tw3.createS(this.gt.alpha, (newY < 0.0 ? 1.0 : 0.0), cast(v03_2, Float));
             var tw4: Tweenie = this.tw;
             var value4: Float = newY + this.aspectFlow.get_outerHeight();
             var value5: Float = (this.aspectMask.height < value4 ? 1.0 : 0.0);
@@ -2733,7 +2719,7 @@ class AspectSelect extends Process {
                 v04_2 = cast 0;
             }
 
-            _tween = tw4.create_(function(): Dynamic { return this.gb.alpha; },function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); },null,value5, null,cast(v04_2, Float) * 1000.0);
+            tw4.createS(this.gb.alpha, value5, cast(v04_2, Float));
         } else {
             var value6: Float = newY + this.aspects[this.curAspectId].fb.y;
             var fbBox5: UIBox = this.aspects[this.curAspectId].fb.box;
@@ -2753,10 +2739,7 @@ class AspectSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-                _tween = tw5.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
-        var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
+                tw5.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v05, Float));
             } else {
                 var value8: Float;
                 value8 = newY + this.aspects[this.curAspectId].fb.y;
@@ -2771,10 +2754,7 @@ class AspectSelect extends Process {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
 
-                    _tween = tw6.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
-        var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v06, Float) * 1000.0);
+                    tw6.createS(this.aspectFlow.y, newY, TType.TEaseOut, cast(v06, Float));
                 }
             }
         }
@@ -2784,10 +2764,7 @@ class AspectSelect extends Process {
         var hei: Int = boxScroller.hei;
         var value9: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-        _tween = tw7.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), null,200.0);
+        tw7.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value9) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
     }
 
     public function onValidate(): Void {
@@ -3165,12 +3142,9 @@ class AspectSelect extends Process {
                         (cast this.source : en.inter.npc.AspectMaster).selectedAspectId = this.selectedAspectId;
                     }
 
-                    this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                    this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                    this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(alpha: Dynamic) {
-        var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.y = cast(alpha, Float);
-    }, null, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                    this.tw.createMs(this.fbMain.y, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();
                     }

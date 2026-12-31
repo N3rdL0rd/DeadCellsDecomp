@@ -19,9 +19,8 @@ class KillDookuBeastCinem extends KeyframesCinematic {
         this.root.addChildAt(this.endMask, 999);
         Audio.ME.keyFrameCineMute = true;
         this.onResize();
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
-        _tween.end(function() {
-        this.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
+        this.tw.createMs(this.endMask.alpha, 0>1.0, 1000.0).end(function() {
+        this.tw.createMs(this.endMask.alpha, 1>0.0, 500.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("Purple_Ending", null), null);
         var audio: Audio = Audio.ME;
         var snd: hxd.res.Sound = hxd.Res.sfx.env.purpleDLC_endingCine;

@@ -747,9 +747,8 @@ class TitleScreen extends Pkg_ui_Process {
         this.done = true;
         var scale: Float = this.sizeFactorX;
         var d: Int = 2000;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sizeFactorX; }, function(_setV: Dynamic): Void { this.sizeFactorX = cast(_setV, Float); }, scale, scale * 1.1, TType.TEaseOut, (d : Float));
+        var _tween: Tween = this.tw.createMs(this.sizeFactorX, scale>scale * 1.1, TType.TEaseOut, (d : Float));
         _tween.update(function(): Void {
         var customStageWidth: Int;
         var bg: HSprite;
@@ -945,13 +944,11 @@ class TitleScreen extends Pkg_ui_Process {
         mask.posChanged = true;
         @:bypassAccessor mask.y = this.wrapper.y;
         mask.blendMode = h2d.BlendMode.Add;
-        var tw5: Tweenie = this.tw;
 
-        _tween = tw5.create_(function(): Dynamic { return mask.alpha; },function(_setV: Dynamic): Void { mask.alpha = cast(_setV, Float); },0.7,0.0, null,(d : Float));
+        _tween = this.tw.createMs(mask.alpha, 0.7>0.0, (d : Float));
         d = 600;
-        var tw6: Tweenie = this.tw;
 
-        tw6.create_(function(): Dynamic { return this.logo.alpha; },function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
+        this.tw.createMs(this.logo.alpha, 0.0, (d : Float));
         if (this.news != null) {
             var tw7: Tweenie = this.tw;
 
@@ -969,28 +966,22 @@ class TitleScreen extends Pkg_ui_Process {
     },null,0.0, null,(d : Float));
         }
         if (this.updateBtn != null) {
-            var tw8: Tweenie = this.tw;
 
-            _tween = tw8.create_(function(): Dynamic { return this.updateBtn.alpha; },function(_setV: Dynamic): Void { this.updateBtn.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
+            this.tw.createMs(this.updateBtn.alpha, 0.0, (d : Float));
         }
-        var tw9: Tweenie = this.tw;
 
-        _tween = tw9.create_(function(): Dynamic { return this.selection.alpha; },function(_setV: Dynamic): Void { this.selection.alpha = cast(_setV, Float); },null,0.0, null,d * 0.5);
+        this.tw.createMs(this.selection.alpha, 0.0, d * 0.5);
         for (e in this.menuItems) {
-            var tw10: Tweenie;
-            tw10 = this.tw;
 
-            _tween = tw10.create_(function(): Dynamic { return e.t.alpha; },function(_setV: Dynamic): Void { e.t.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
+            this.tw.createMs(e.t.alpha, 0.0, (d : Float));
         }
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(false);
         }
-        var tw11: Tweenie = this.tw;
 
-        _tween = tw11.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
-        var tw12: Tweenie = this.tw;
+        this.tw.createMs(this.fControlLabel.alpha, 0.0, (d : Float));
 
-        _tween = tw12.create_(function(): Dynamic { return this.help.alpha; },function(_setV: Dynamic): Void { this.help.alpha = cast(_setV, Float); },null,0.0, null,(d : Float));
+        this.tw.createMs(this.help.alpha, 0.0, (d : Float));
         this.delayer.addS("end", cb, 0.3);
         this.controller.manualLock = true;
         Audio.ME.stopMusic(2.0);

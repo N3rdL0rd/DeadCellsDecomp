@@ -2736,18 +2736,10 @@ class Collector extends en.mob.Boss {
         ringPortal.y = (this.cy - 4) * 24;
         this.ringPortal.set_visible(true);
         this._level.fx.collectorPortalStart(this.ringPortal.x, this.ringPortal.y, 8450041, 16301458);
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.ringPortal.scaleX; },function(_setV: Dynamic) {
-        var arg0RingPortal: HSprite = this.ringPortal;
-        arg0RingPortal.scaleX = cast(_setV, Float);
-    },cast 0,1.0, null,200.0);
-        var tw3: Tweenie = this.tw;
+        this.tw.createMs(this.ringPortal.scaleX, 0>1.0, 200.0);
 
-        _tween = tw3.create_(function(): Dynamic { return this.ringPortal.scaleY; },function(_setV: Dynamic) {
-        var arg0RingPortal: HSprite = this.ringPortal;
-        arg0RingPortal.scaleY = cast(_setV, Float);
-    },cast 0,1.0, null,200.0);
+        this.tw.createMs(this.ringPortal.scaleY, 0>1.0, 200.0);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("popSpikeBall", 0.2 * this.cd.baseFps, false);
     }
@@ -2765,11 +2757,7 @@ class Collector extends en.mob.Boss {
         csb.init();
         csb.setPosPixel(this.ringPortal.x, this.ringPortal.y + 25.0);
         csb.spr.alpha = 0.0;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return csb.sprAlpha;
-        },function(_setV: Dynamic): Void {
-            csb.set_sprAlpha(cast(_setV, Float));
-        },cast 0,1.0, null,200.0);
+        this.tw.createMs(csb.sprAlpha, 0>1.0, 200.0);
         this._level.fx.collectorPortalEnd(this.ringPortal.x, this.ringPortal.y, 8450041);
         this.ringPortal.set_visible(false);
         var numSB: Int = (cast this._level.entitiesByClass.get(40219) : Array<en.mob.boss.collector.CollectorSpikeBall>).length;
@@ -2813,11 +2801,7 @@ class Collector extends en.mob.Boss {
         super.setAffectS(63, 3.0);
         this.spr.get_anim().stopWithStateAnims();
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 1.0, null, cast 1000).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 1000).update(viewport.updateSizes);
         if (interrupt) {
             var value: Null<Float> = cast 1;
             if (value == null) {
@@ -3435,8 +3419,7 @@ class Collector extends en.mob.Boss {
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
-                            var tw2: Tweenie = this.tw;
-                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
+                            this.tw.createMs(m.sprAlpha, 0>1.0, 250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3485,8 +3468,7 @@ class Collector extends en.mob.Boss {
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
-                            var tw2: Tweenie = this.tw;
-                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
+                            this.tw.createMs(m.sprAlpha, 0>1.0, 250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3535,8 +3517,7 @@ class Collector extends en.mob.Boss {
                             var m: en.Mob = en.Mob.create(mob, level2, cx2, cy2, Cdb.getMobTier(id2, user.br_numActivated()));
                             m.spr.alpha = m.set_sprAlpha(0.0);
                             m.lockAiS(1.0);
-                            var tw2: Tweenie = this.tw;
-                            var _tween: Tween = tw2.create_(function(): Dynamic { return m.sprAlpha; },function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); },cast 0,1.0, null,250.0);
+                            this.tw.createMs(m.sprAlpha, 0>1.0, 250.0);
                             this.unlockAi();
                         });
                         break;
@@ -3568,12 +3549,7 @@ class Collector extends en.mob.Boss {
         super.lockAiS(1.0);
         this.isSafe = false;
         var viewport: Viewport = this._level.viewport;
-        var tween: Tween = viewport.tw.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0);
-        tween.update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         this.cameraTrackingDisabled = false;
         this.numAtkBeforePause = 0;
         if (this.phase == 4) {

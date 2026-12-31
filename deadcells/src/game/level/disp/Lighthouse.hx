@@ -723,7 +723,6 @@ class Lighthouse extends DynamicBiomeDisp {
             return min + Math.random() * (max - min);
         }
         var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
-        var _tween: Tween;
         if (this.flameFxArray.length <= this.fireMaxEntities) {
             var randomPick1: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
@@ -777,7 +776,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 animManager.stack[animManager.stack.length - 1].speed = rnd2;
             }
             fx1.a = 0.0;
-            _tween = this.tw.create_(function(): Dynamic { return fx1.a; }, function(_setV: Dynamic): Void { fx1.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            this.tw.createMs(fx1.a, 1.0, TType.TEaseIn, 250.0);
             this.flameFxArray.push({ hbe: fx1, baseScale: fx1.scaleY });
             var randomPick3: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
@@ -831,7 +830,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 animManager2.stack[animManager2.stack.length - 1].speed = rnd3;
             }
             fx3.a = 0.0;
-            _tween = this.tw.create_(function(): Dynamic { return fx3.a; }, function(_setV: Dynamic): Void { fx3.a = cast(_setV, Float); }, null, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
+            this.tw.createMs(fx3.a, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
             this.flameFxArray2.push({ hbe: fx3, baseScale: fx1.scaleY });
             var randomPick2: String = switch (Std.random(3)) {
                 case 0: "fxLHFireSmall/fxLHFireSmall";
@@ -885,7 +884,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 animManager3.stack[animManager3.stack.length - 1].speed = rnd4;
             }
             fx2.a = 0.0;
-            _tween = this.tw2.create_(function(): Dynamic { return fx2.a; }, function(_setV: Dynamic): Void { fx2.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            this.tw2.createMs(fx2.a, 1.0, TType.TEaseIn, 250.0);
             this.flameFxBackArray.push({ hbe: fx2, baseScale: fx2.scaleY });
         } else {
             this.incFlamePool++;
@@ -894,19 +893,19 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFxHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxHbe.y = cy * 24 - 12.0;
             fireFx.hbe.a = 0.0;
-            _tween = this.tw.create_(function(): Dynamic { return fireFx.hbe.a; }, function(_setV: Dynamic): Void { fireFx.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            this.tw.createMs(fireFx.hbe.a, 1.0, TType.TEaseIn, 250.0);
             var fireFx2: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxArray2[this.incFlamePool];
             var fireFx2Hbe: HSpriteBE = fireFx2.hbe;
             fireFx2Hbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFx2Hbe.y = cy * 24 - 12.0;
             fireFx2.hbe.a = 0.0;
-            _tween = this.tw.create_(function(): Dynamic { return fireFx2.hbe.a; }, function(_setV: Dynamic): Void { fireFx2.hbe.a = cast(_setV, Float); }, null, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
+            this.tw.createMs(fireFx2.hbe.a, rnd(0.3, 0.6), TType.TEaseIn, 250.0);
             var fireFxBack: { var baseScale: Float; var hbe: HSpriteBE; } = this.flameFxBackArray[this.incFlamePool];
             var fireFxBackHbe: HSpriteBE = fireFxBack.hbe;
             fireFxBackHbe.x = cx * 24 + rnd(-12.0, 12.0);
             fireFxBackHbe.y = cy * 24 - 120;
             fireFxBack.hbe.a = 0.0;
-            _tween = this.tw2.create_(function(): Dynamic { return fireFxBack.hbe.a; }, function(_setV: Dynamic): Void { fireFxBack.hbe.a = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 250.0);
+            this.tw2.createMs(fireFxBack.hbe.a, 1.0, TType.TEaseIn, 250.0);
             if (this.incFlamePool >= this.flameFxArray.length - 1) {
                 this.incFlamePool = 0;
             }
@@ -951,13 +950,11 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         this.smogGradientStarted = true;
         this.smogGradientSB.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0), TType.TEaseIn, 1500.0);
+        this.tw.createMs(this.smogGradientSB.alpha, this.smogGradientMaxAlpha * (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0), TType.TEaseIn, 1500.0);
         this.smogGradientFrontSB.alpha = 0.0;
-        var tw3: Tweenie = this.tw;
 
-        _tween = tw3.create_(function(): Dynamic { return this.smogGradientFrontSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientFrontSB.alpha = cast(_setV, Float); }, null, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
+        this.tw.createMs(this.smogGradientFrontSB.alpha, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
     }
 
     public function setSmogGradientBossFightMode(inBossFight: Bool): Void {
@@ -965,17 +962,12 @@ class Lighthouse extends DynamicBiomeDisp {
             return;
         }
         this.manager.smogGradientInBossFightMode = inBossFight;
-        var _tween: Tween;
         if (inBossFight) {
-            var tw2: Tweenie = this.tw;
-            _tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth * this.smogGradiengBossRoomScale, TType.TEaseIn, 1500.0);
+            this.tw.createMs(this.smogGradientSB.alpha, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
+            this.tw.createMs(this.smogGradient.scaleX, this.smogGradientHeight / this.smogGradientImageWidth * this.smogGradiengBossRoomScale, TType.TEaseIn, 1500.0);
         } else {
-            var tw4: Tweenie = this.tw;
-            _tween = tw4.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
-            var tw5: Tweenie = this.tw;
-            _tween = tw5.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth, TType.TEaseIn, 1500.0);
+            this.tw.createMs(this.smogGradientSB.alpha, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
+            this.tw.createMs(this.smogGradient.scaleX, this.smogGradientHeight / this.smogGradientImageWidth, TType.TEaseIn, 1500.0);
         }
     }
 
@@ -2280,8 +2272,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
 
-                    var _tween: Tween;
-                    _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
+                    levelTw.createMs(e.rotation, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
                 var i: Int;
                 i = 0;

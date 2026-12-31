@@ -1209,7 +1209,6 @@ class LoreManager implements hxbit.Serializable {
         var h: en.Hero = pr.Game.ME.hero;
 
         var fn: ((Float) -> Void);
-        var _tween: Tween;
         var bp: en.loot.Blueprint;
         var altar: en.deco.HLDAltar;
         switch (id) {
@@ -1316,9 +1315,8 @@ class LoreManager implements hxbit.Serializable {
                 }
                 this.get_fx().customMask(15715583, cast(value3, Float), 0.04, cast(value4, Float), cast(value4, Float) * 1.5, null);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
-                var gcTw: Tweenie = this.gc.tw;
 
-                _tween = gcTw.create_(function(): Dynamic { return glows[1].alpha; },function(_setV: Dynamic): Void { glows[1].alpha = cast(_setV, Float); },null,0.0, null,cast 1000);
+                this.gc.tw.createMs(glows[1].alpha, 0.0, 1000);
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 2.5, "SkulLightPurple");
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 3.5, "SkulLightPurple");
                 h.curse(1, null, true);
@@ -1423,7 +1421,7 @@ class LoreManager implements hxbit.Serializable {
                     altar.playSound = false;
                     altar.startPulse(1.0, 1.0, 0.0, hxd.Res.sfx.cine.rtc_collector_potion_loop, 15.0, 1.8);
 
-                    _tween = this.gc.tw.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
+                    this.gc.tw.createMs(this.level.scroller.glitchAmount, 0>1.0, TType.TLoop, 1500.0);
                     var value5: Null<Float>;
                     value5 = 0.4;
                     var value6: Null<Float>;

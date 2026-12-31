@@ -142,8 +142,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.setCollisionState(true);
         this.setOpenSprites();
         this.plantStretch = 0.75;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 100.0);
+        this.tw.createMs(this.plantStretch, 1.0, TType.TElasticEnd, 100.0);
     }
 
     public function close(): Void {
@@ -923,14 +922,12 @@ class CarnivorousPlant extends en.LevelTrap {
         var previousStretch: Float = this.plantStretch;
         var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.33, null, null);
         this.plantStretch = 1.5;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 100.0);
+        var _tween: Tween = this.tw.createMs(this.plantStretch, 1.0, TType.TElasticEnd, 100.0);
         var fn3: (Void -> Tween) = function(): Tween {
         var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("open"));
-        var _tween = arg0Tw.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.2, TType.TEase, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 1000.0);
-            return _tween;
+        return arg0Tw.createS(this.plantStretch, 1.2, TType.TEase, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
     };
         fn = fn3;
         _tween.end(fn);
@@ -1068,8 +1065,7 @@ class CarnivorousPlant extends en.LevelTrap {
             flag = false;
         }
         if (flag && !this.cd.has("delayClosing") && !this.cd.hasSetS("close", 0.5, false)) {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 0.75, TType.TEaseOut, 500.0);
+            this.tw.createMs(this.plantStretch, 0.75, TType.TEaseOut, 500.0);
             this.announced = false;
         }
         var flag2: Bool;
@@ -1111,8 +1107,7 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         e.setAffectS(45, 0.45);
         this.bumpAnimRatio = 1.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.bumpAnimRatio; }, function(_setV: Dynamic): Void { this.bumpAnimRatio = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 700.0);
+        this.tw.createMs(this.bumpAnimRatio, 0.0, TType.TEaseOut, 700.0);
         this._level.lAudio.playEventOn(hxd.Res.sfx.inter.garden_plant_bounce, this, 1.0, null, null);
     }
 

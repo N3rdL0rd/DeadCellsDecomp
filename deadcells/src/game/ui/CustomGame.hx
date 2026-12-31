@@ -3252,9 +3252,7 @@ class CustomGame extends Process {
         fl.scaleY = customStageHeight;
         this.root.addChildAt(fl, 999);
         fl.alpha = 0.1;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return fl.alpha; },function(_setV: Dynamic): Void { fl.alpha = cast(_setV, Float); },null,0.0, null,500.0);
-        _tween.onEnd = function() {
+        this.tw.createMs(fl.alpha, 0.0, 500.0).onEnd = function() {
         if (fl != null && fl.parent != null) {
             fl.parent.removeChild(fl);
         }
@@ -3356,19 +3354,13 @@ class CustomGame extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var wid: Int = boxScroller2.wid;
         var value: Float = boxScroller2.padH * boxScroller2.get_pixelScale();
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.x = cast(_setV, Float);
-    },null,boxScrollerX + (wid + Std.int(value) * 2 >> 1), null,200.0);
+        tw2.createMs(this.sliderScroller.x, boxScrollerX + (wid + Std.int(value) * 2 >> 1), 200.0);
         var tw3: Tweenie = this.tw;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
         var n: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
         var value2: Float = -(this.mainFlow.y / (this.mainFlow.get_outerHeight() - this.mask.height));
-        _tween = tw3.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + n * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), null,200.0);
+        tw3.createMs(this.sliderScroller.y, boxScrollerY + n * (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2)), 200.0);
         this.fControlLabel.reflow();
         if (this.waitingForSeed) {
             this.selection.set_visible(this.selectionSG.set_visible(false));

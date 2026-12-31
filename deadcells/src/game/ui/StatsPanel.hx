@@ -154,12 +154,10 @@ class StatsPanel extends Process {
             var n2: Float;
             var centerFactorY2: Float;
             var gbColor: Float;
-            var tw2: Int;
             var fn: (Void -> Dynamic);
             var fn2: (Void -> Float);
             var fn3: ((Dynamic) -> Void);
             var customStageWidth: ((Float) -> Void);
-            var _tween: Tween;
             var outerHeight: Int = this.fContent.get_outerHeight();
             if (this.contentMask.height < outerHeight) {
                 var sprite: HSprite;
@@ -212,10 +210,7 @@ class StatsPanel extends Process {
                     var bounds = this.boxScroller;
                     var base = bounds.hei;
                     var padding = bounds.padV * bounds.get_pixelScale();
-                    var tween = manager.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
-                        var marker = this.sliderScroller;
-                        marker.y = cast(_setV, Float);
-                    }, null, from + (base + Std.int(padding) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), null, 200.0);
+                    manager.createMs(this.sliderScroller.y, from + (base + Std.int(padding) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
                 }
             }
         };
@@ -490,14 +485,8 @@ class StatsPanel extends Process {
         var customStageHeight3: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.y = y2 - customStageHeight3;
         this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-            var arg0Fb: FlowBox = this.fb;
-            arg0Fb.y = cast(_setV, Float);
-        }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-            var arg0Tw: Tweenie = this.tw;
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
+            this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
         };
     }
 
@@ -7508,10 +7497,7 @@ class StatsPanel extends Process {
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
         this.gb.alpha = ((this.fContent.y + this.fContent.get_outerHeight()) > this.contentMask.height ? 1.0 : 0.0);
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), null,200.0);
+        this.tw.createMs(this.sliderScroller.y, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
     }
 
     public override function onResize(): Void {
@@ -7740,12 +7726,9 @@ class StatsPanel extends Process {
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
-                this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(alpha, Float);
-    }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

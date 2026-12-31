@@ -60,12 +60,7 @@ class ExitLevelBarque extends GameCinematic {
     }
 
     public function goToDx(targetDx: Float, inTimeS: Float): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.commonDx;
-        }, function(_setV: Dynamic): Void {
-            this.commonDx = cast(_setV, Float);
-        }, this.commonDx, targetDx, TType.TEaseIn, inTimeS * 1000.0);
-        _tween.onUpdate = function(): Float {
+        this.tw.createS(this.commonDx, this.commonDx>targetDx, TType.TEaseIn, inTimeS).onUpdate = function(): Float {
             this.hero.dx = this.commonDx;
             return this.barque.dx = this.commonDx;
         };

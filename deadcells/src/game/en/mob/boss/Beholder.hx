@@ -912,7 +912,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }
 
-    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.has("spikesShoot")) { this.cd.unset("spikesShoot"); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.has("megaSpikesShoot")) { this.cd.unset("megaSpikesShoot"); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, this.defaultZoom, null, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd.unset("shock"); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
+    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.has("spikesShoot")) { this.cd.unset("spikesShoot"); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.has("megaSpikesShoot")) { this.cd.unset("megaSpikesShoot"); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.createMs(viewport.zoom, this.defaultZoom, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd.unset("shock"); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
 
     public override function set_sprAlpha(v: Float): Float {
         if (this.cont != null) {
@@ -1057,8 +1057,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             eye2.y = 0.0;
             this._level.viewport.goTo(this.initialX, this.initialY, null);
             var viewport: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport.tw;
-            tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 0.5, null, 500.0).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, 0.5, 500.0).update(viewport.updateSizes);
             this.isAttacking = true;
             var eye3: HSprite = this.eye;
                     eye3.set(null, null, 2);
@@ -1391,12 +1390,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.viewport.track(this._level.game.hero, null);
             var viewport: Viewport = this._level.viewport;
             var defaultZoom: Float = this.defaultZoom;
-            var tw2: Tweenie = viewport.tw;
-            tw2.create_(function(): Dynamic {
-                return viewport.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport.set_zoom(cast(obj, Float));
-            }, null, defaultZoom, null, 500.0).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, defaultZoom, 500.0).update(viewport.updateSizes);
         } else {
             var cPoints: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
             var beholder = this;
@@ -1657,12 +1651,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             en.loot.Ammo.dropFromEntity(this, null, null);
             this.setAffectS(5, 99999.0);
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic {
-                return viewport2.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport2.set_zoom(cast(obj, Float));
-            }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+            viewport2.tw.createMs(viewport2.zoom, 1.0, 500.0).update(viewport2.updateSizes);
         } else {
             if (this.bossLevel != 1) {
                 super.lockAiS(2.0);
@@ -1672,12 +1661,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             super.removeAllAffects(5);
             var viewport3: Viewport = this._level.viewport;
             var defaultZoom: Float = this.defaultZoom;
-            var tw3: Tweenie = viewport3.tw;
-            tw3.create_(function(): Dynamic {
-                return viewport3.zoom;
-            }, function(obj: Dynamic): Void {
-                viewport3.set_zoom(cast(obj, Float));
-            }, null, defaultZoom, null, 500.0).update(viewport3.updateSizes);
+            viewport3.tw.createMs(viewport3.zoom, defaultZoom, 500.0).update(viewport3.updateSizes);
         }
         this.hasEntityTouchChecks = !this.bHidden;
         this.setPlatformsState(this.bHidden);
@@ -1739,11 +1723,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hasSpikesOut = false;
         this.isAttacking = false;
         this.lastSkillUsed = null;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.radius;
-        },function(_setV: Dynamic): Void {
-            this.radius = cast(_setV, Float);
-        },null,24.0 * this.radiusC, null,200.0);
+        this.tw.createMs(this.radius, 24.0 * this.radiusC, 200.0);
         if (this.bossLevel != 1) {
             this._level.viewport.track(this, null);
             this._level.game.hero.setAffectS(5, 1.1);
@@ -2530,8 +2510,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.isZoomed = true;
                     var viewport2: Viewport = this._level.viewport;
                     var defaultZoom: Float = this.defaultZoom;
-                    var tw2: Tweenie = viewport2.tw;
-                    tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(obj: Dynamic): Void { viewport2.set_zoom(cast(obj, Float)); }, null, defaultZoom, null, cast 2000).update(viewport2.updateSizes);
+                    viewport2.tw.createMs(viewport2.zoom, defaultZoom, 2000).update(viewport2.updateSizes);
                 }
             } else {
                 var gameHero2: en.Hero = this._level.game.hero;
@@ -2553,8 +2532,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (value26 > 20.0 && cast(this.isZoomed, Bool)) {
                     this.isZoomed = false;
                     var viewport3: Viewport = this._level.viewport;
-                    var tw3: Tweenie = viewport3.tw;
-                    tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(obj: Dynamic): Void { viewport3.set_zoom(cast(obj, Float)); }, null, 0.5, null, cast 2000).update(viewport3.updateSizes);
+                    viewport3.tw.createMs(viewport3.zoom, 0.5, 2000).update(viewport3.updateSizes);
                 }
             }
         }

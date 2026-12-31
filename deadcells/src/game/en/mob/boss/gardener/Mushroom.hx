@@ -363,12 +363,9 @@ class Mushroom extends en.Interactive {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                var _tween: Tween;
-                _tween = tw2.create_(function(): Dynamic { return this.sprScaleX; }, function(_setV: Dynamic): Void { this.sprScaleX = cast(_setV, Float); }, null, 1.0 * this.sideOfTheRoom, TType.TElasticEnd, 400.0);
-                var tw3: Tweenie;
-                tw3 = this.tw;
+                tw2.createMs(this.sprScaleX, 1.0 * this.sideOfTheRoom, TType.TElasticEnd, 400.0);
 
-                _tween = tw3.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 400.0);
+                this.tw.createMs(this.sprScaleY, 1.0, TType.TElasticEnd, 400.0);
             }
             this._level.game.hero.setAffectS(80, 1.0);
             var heroCd: tool.Cooldown = this._level.game.hero.cd;

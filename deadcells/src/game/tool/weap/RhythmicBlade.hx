@@ -249,11 +249,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFxY = this.beatFx.y;
         this.beatFxAlpha = 1.0;
         var target: Float = this.beatFx.y + (cast -24);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.beatFxY; }, function(_setV: Dynamic): Void { this.beatFxY = cast(_setV, Float); }, null, target, TType.TBurnIn, 500.0);
-        _tween.end(this.resetBeatFx);
-        var tw3: Tweenie = this.tw;
-        _tween = tw3.create_(function(): Dynamic { return this.beatFxAlpha; }, function(_setV: Dynamic): Void { this.beatFxAlpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, 500.0);
+        this.tw.createMs(this.beatFxY, target, TType.TBurnIn, 500.0).end(this.resetBeatFx);
+        this.tw.createMs(this.beatFxAlpha, 0.0, TType.TBurnOut, 500.0);
     }
 
     public function resetBeatFx(): Void {

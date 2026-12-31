@@ -139,8 +139,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1000).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -245,15 +244,13 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
         var fn2: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.rayOfLight.alpha; }, function(_setV: Dynamic): Void { (this).rayOfLight.alpha = cast(_setV, Float); }, null, 0.75, null, cast 1000);
+        pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.75, 1000);
         }, 350, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
         var fn2: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { (this).blackBg.alpha = cast(_setV, Float); }, null, 1.0, null, cast 1000);
+        pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 1.0, 1000);
         }, 350, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -343,13 +340,11 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.rayOfLight.alpha; }, function(_setV: Dynamic): Void { this.rayOfLight.alpha = cast(_setV, Float); }, null, 0.0, null, 300.0);
+        pr.Game.ME.curLevel.tw.createMs(this.rayOfLight.alpha, 0.0, 300.0);
     }, 0, null);
         this.cm.__add(function() {
         var fn2: ((Float) -> Void);
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { this.blackBg.alpha = cast(_setV, Float); }, null, 0.0, null, 300.0);
+        pr.Game.ME.curLevel.tw.createMs(this.blackBg.alpha, 0.0, 300.0);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hom.say(Lang.t.get("...Et bien quoi ??? Ça ne marche pas ?!",null), null, null, null);
@@ -370,7 +365,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__addParallel(function(): Void {
         var customSlowSpeed: ((Float) -> Void);
         var arg0Tw: Tweenie = (this).tw;
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 3000);
+        arg0Tw.createMs(this.endMask.alpha, 1.0, 3000);
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {

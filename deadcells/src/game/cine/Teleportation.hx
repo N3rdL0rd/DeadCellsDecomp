@@ -33,18 +33,15 @@ class Teleportation extends GameCinematic {
             curLevelViewport2.set_zoom(1.1);
             curLevelViewport2.updateSizes();
         } else {
-            var tw3: Tweenie = curLevelViewport2.tw;
-            tw3.create_(function(): Dynamic { return curLevelViewport2.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport2.set_zoom(cast(chromaticAberration, Float)); }, null, 1.1, null, ds * 1000.0).update(curLevelViewport2.updateSizes);
+            curLevelViewport2.tw.createS(curLevelViewport2.zoom, 1.1, ds).update(curLevelViewport2.updateSizes);
         }
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
+        pr.Game.ME.curLevel.tw.createS(pr.Game.ME.curLevel.scroller.chromaticAberration, 0>4.0, ds + 0.4);
         Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
         var cd3: Cooldown = this.cd;
         cd3.setF("preMove", df, true, () -> {
             hero.visible = false;
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            var tw2: Tweenie = curLevelViewport.tw;
-            tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport.set_zoom(cast(chromaticAberration, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
+            curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.7, 400.0).update(curLevelViewport.updateSizes);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
             this.cd.setS("move", 0.2, true, this.move);
@@ -141,7 +138,7 @@ class Teleportation extends GameCinematic {
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, false);
-        var _tween: Tween = pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; },function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); },cast 4,0.0, null,600.0);
+        pr.Game.ME.curLevel.tw.createMs(pr.Game.ME.curLevel.scroller.chromaticAberration, 4>0.0, 600.0);
         HUD.ME.show(null);
     }
 

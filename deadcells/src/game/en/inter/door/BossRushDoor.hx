@@ -295,14 +295,13 @@ class BossRushDoor extends en.Interactive {
         }
         if (this.bossRushType == "custom") {
             var viewport: Viewport = this._level.viewport;
-            var tw: Tweenie = viewport.tw;
-            tw.create_(function(): Dynamic { return viewport.zoom; }, function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); }, null, 1.25, null, 250.0).update(viewport.updateSizes);
+            viewport.tw.createMs(viewport.zoom, 1.25, 250.0).update(viewport.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport2: Viewport = this._level.viewport;
             var value2: Float = (this.cx + this.xr) * 24.0;
             var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, value2, null, 500.0);
-            viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, value3, null, 500.0);
+            viewport2.tw.createMs(viewport2.realX, value2, 500.0);
+            viewport2.tw.createMs(viewport2.realY, value3, 500.0);
             viewport2.cd.setS("linearMovement", 0.5, true, null);
             viewport2.goTo(value2, value3, true);
             this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
@@ -369,21 +368,13 @@ class BossRushDoor extends en.Interactive {
         }
         this.locked = false;
         this.lockFactor = 0.0;
-        this.tw.create_(
-            function(): Dynamic { return this.fxLockFactor; },
-            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TLinear, (delayMs : Float)
-        );
+        this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, (delayMs : Float));
     }
 
     public function close(delayMs: Int = 1200): Void {
         this.locked = true;
         this.lockFactor = 1.0;
-        this.tw.create_(
-            function(): Dynamic { return this.fxLockFactor; },
-            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TElasticEnd, (delayMs : Float)
-        );
+        this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TElasticEnd, (delayMs : Float));
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_fence_close, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
     }
 
@@ -405,11 +396,7 @@ class BossRushDoor extends en.Interactive {
     public function onBossSelectorUIClose(): Void {
         this.isCustomBossRushUIOpen = false;
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(
-            function(): Dynamic { return viewport.zoom; },
-            function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); },
-            null, 1.0, null, 500.0
-        ).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(this._level.game.hero, null);
         this._level.game.hud.show(null);

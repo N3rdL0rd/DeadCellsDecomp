@@ -414,10 +414,8 @@ class EtheralDoor extends en.inter.Door {
             }
         }
         this.openFactor = 1.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, cast 150);
-        _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
+        this.tw.createMs(this.fxOpenFactor, 0>1.0, TType.TBurnIn, 150).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         super.applyPermanentlyOpen();
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_etheral_door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.updateDoorSkin();
@@ -426,9 +424,8 @@ class EtheralDoor extends en.inter.Door {
             this.onDirChange(dir2);
         }
         @:bypassAccessor this.dir = dir2;
-        var tw3: Tweenie = this.tw;
 
-        _tween = tw3.create_(function(): Dynamic { return this.opacity; }, function(_setV: Dynamic): Void { this.opacity = cast(_setV, Float); }, null, 0.0, TType.TEase, 250.0);
+        this.tw.createMs(this.opacity, 0.0, TType.TEase, 250.0);
         this.delayer.addS(null, this.destroy, 0.3);
         active.onDie();
         for (queen in (cast this._level.entitiesByClass.get(53828) : Array<en.mob.boss.Queen>)) {

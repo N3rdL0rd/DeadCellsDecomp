@@ -340,11 +340,9 @@ class FatZombie extends en.Mob {
             this.setAffectS(5, cast(duration, Float));
             this.setAffectS(4, cast(duration, Float));
             var tweens: Array<Tween> = this.tweens;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.jumpX; }, function(rtValue: Dynamic): Void { this.jumpX = cast(rtValue, Float); }, null, destX, TType.TLinear, cast(duration, Float) * 1000.0);
+            var _tween: Tween = this.tw.createS(this.jumpX, destX, TType.TLinear, cast(duration, Float));
             tweens.push(_tween);
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.jumpY; }, function(rtValue: Dynamic): Void { this.jumpY = cast(rtValue, Float); }, null, peakY, TType.TBurnIn, cast(duration, Float) / 2.0 * 1000.0);
+            _tween = this.tw.createS(this.jumpY, peakY, TType.TBurnIn, cast(duration, Float) / 2.0);
             var jumpYtw: Tween = _tween;
             this.tweens.push(_tween);
             return _tween.onEnd = function(): (Void -> Void) {
@@ -378,8 +376,7 @@ class FatZombie extends en.Mob {
                 }
                 this._level.fx.attackAnnounceFree(landCX * 24, (landCY + 1) * 24, null);
                 atk.playReleaseSfx(null, null);
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.jumpY; }, function(rtValue: Dynamic): Void { this.jumpY = cast(rtValue, Float); }, null, landCY * 24, TType.TBurnOut, cast(duration, Float) / 2.0 * 1000.0);
+                var _tween: Tween = this.tw.createS(this.jumpY, landCY * 24, TType.TBurnOut, cast(duration, Float) / 2.0);
                 var landtw: Tween = _tween;
                 this.tweens.push(_tween);
                 return _tween.onEnd = function(): Void {

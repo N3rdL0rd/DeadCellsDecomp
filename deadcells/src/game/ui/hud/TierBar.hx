@@ -124,9 +124,7 @@ class Tier extends h2d.Object {
             var bytes: hl.Bytes = new hl.Bytes(8);
             bytes.setF64(0 << 3, this.scaleFrom);
             var curScale: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
-            var tw2: Tweenie = HUD.ME.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return curScale[0]; }, function(_setV: Dynamic): Void { curScale[0] = cast(_setV, Float); }, this.scaleFrom, scaleTo, TType.TLoop, cast 333);
-            this.t = _tween;
+            this.t = HUD.ME.tw.createMs(curScale[0], this.scaleFrom>scaleTo, TType.TLoop, 333);
             this.t.onUpdate = () -> {
                 var text: Text = this.text;
                 text.scaleX = curScale[0];

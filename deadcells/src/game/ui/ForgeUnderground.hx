@@ -161,19 +161,12 @@ class ForgeUnderground extends Process {
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.y -= customStageHeight;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-        var arg0Tw: Tweenie = this.tw;
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function() {
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fCount.alpha; },function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); },null,1.0, null,100.0);
-        var arg0Tw2: Tweenie = this.tw;
+        this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
-        _tween = arg0Tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
 
@@ -228,10 +221,7 @@ class ForgeUnderground extends Process {
             var arg0BoxScroller2: UIBox = this.boxScroller;
             var hei: Int = arg0BoxScroller2.hei;
             var value3: Float = arg0BoxScroller2.padV * arg0BoxScroller2.get_pixelScale();
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-        }, null, boxScrollerY2 + (hei + Std.int(value3) * 2) * -(this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), null, 200.0);
+            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY2 + (hei + Std.int(value3) * 2) * -(this.choicesFlow.y / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
         }
     };
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
@@ -781,7 +771,6 @@ class ForgeUnderground extends Process {
             this.choices[this.currentIdx].onSelect();
             var newY: Float = this.choicesFlow.y;
             var ptY: Float = this.choicesFlow.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null)).y;
-            var _tween: Tween;
             if (scroll) {
                 var fBox3: UIBox = this.choices[this.currentIdx].f.box;
                 var value: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2);
@@ -809,10 +798,7 @@ class ForgeUnderground extends Process {
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + layoutKey;
                     }
-                    _tween = tw2.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
-        var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
-        arg0ChoicesFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
+                    tw2.createS(this.choicesFlow.y, newY, TType.TEaseOut, cast(v02, Float));
                 }
             } else {
                 var fBox5: UIBox = this.choices[this.currentIdx].f.box;
@@ -827,10 +813,7 @@ class ForgeUnderground extends Process {
                     if (v03 == null) {
                         throw "Castle - GUI : there is no float value for " + layoutKey2;
                     }
-                    _tween = tw3.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
-        var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
-        arg0ChoicesFlow.y = cast(_setV, Float);
-    }, null, targetY, TType.TEaseOut, cast(v03, Float) * 1000.0);
+                    tw3.createS(this.choicesFlow.y, targetY, TType.TEaseOut, cast(v03, Float));
                 } else {
                     if (newY + ptY < 0.0 && newY < 0.0) {
                         var targetY2: Float = -ptY;
@@ -841,10 +824,7 @@ class ForgeUnderground extends Process {
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + layoutKey3;
                         }
-                        _tween = tw4.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
-        var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
-        arg0ChoicesFlow.y = cast(_setV, Float);
-    }, null, targetY2, TType.TEaseOut, cast(v04, Float) * 1000.0);
+                        tw4.createS(this.choicesFlow.y, targetY2, TType.TEaseOut, cast(v04, Float));
                     }
                 }
             }
@@ -853,10 +833,7 @@ class ForgeUnderground extends Process {
             var boxScroller: UIBox = this.boxScroller;
             var hei: Int = boxScroller.hei;
             var value3: Float = boxScroller.padV * boxScroller.get_pixelScale();
-            _tween = tw5.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), null,200.0);
+            tw5.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value3) * 2) * -(newY / (this.choicesFlow.get_outerHeight() - this.choiceMask.height)), 200.0);
         }
     }
 
@@ -1352,14 +1329,11 @@ class ForgeUnderground extends Process {
             if (isPressed2) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
-                this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                this.tw.createMs(this.fCount.alpha, 0.0, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(alpha, Float);
-    }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

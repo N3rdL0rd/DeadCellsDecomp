@@ -46,16 +46,12 @@ class IntroduceAmazonTactic extends GameCinematic {
             });
             this.cm.__add(function() {
         var viewport: Viewport = this.servante._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.3, null, 300.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
@@ -80,10 +76,8 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.hero.lookAt(this.servante);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var tw2: Tweenie = game.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; },function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); },null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
@@ -113,11 +107,8 @@ class IntroduceAmazonTactic extends GameCinematic {
     }, 0, null);
             this.cm.__add(function() {
         var viewport: Viewport = this.hero._level.viewport;
-        var tw2: Tweenie = viewport.tw;
 
-        tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void {
-        (viewport).set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.hero.hasGravity = true;

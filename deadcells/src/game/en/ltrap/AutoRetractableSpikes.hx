@@ -32,8 +32,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         if (instant) {
             this.sprScaleY = 1.0;
         } else {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 50.0);
+            this.tw.createMs(this.sprScaleY, 1.0, TType.TElasticEnd, 50.0);
         }
         this.inGround = false;
         var cd2: tool.Cooldown = this.cd;

@@ -202,17 +202,9 @@ class ConditionalZDoor extends en.inter.ZDoor {
         this.isOpen = true;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.hsDarkDoor.set_visible(true);
-        var _tween: Tween = this.tw.create_(function():Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
-        var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.scaleX = cast(_setV, Float);
-    }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
-        _tween.end(function() {
-        var arg0Tw: Tweenie = this.tw;
+        this.tw.createMs(this.hsDoor.scaleX, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0).end(function() {
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
-        var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.scaleX = cast(_setV, Float);
-        }, null, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
+        this.tw.createMs(this.hsDoor.scaleX, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
     });
     }
 

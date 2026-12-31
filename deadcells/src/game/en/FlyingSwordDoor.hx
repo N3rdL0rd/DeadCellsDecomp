@@ -92,12 +92,10 @@ class FlyingSwordDoor extends Entity {
             var offset2: Float = cast(offset, Float);
             offset = -offset2;
         }
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cachedPosition; }, function(_setV: Dynamic): Void { this.cachedPosition = cast(_setV, Float); }, null, this.cachedPosition + cast(offset, Float), TType.TLinear, cast 3000);
+        var _tween: Tween = this.tw.createMs(this.cachedPosition, this.cachedPosition + cast(offset, Float), TType.TLinear, 3000);
         var tweenie: Tween = _tween;
         var targetAng: Float = (this.animDir == -1 ? -2.8 : 2.8);
-        var tw3: Tweenie = this.tw;
-        var _tween1: Tween = tw3.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, targetAng, TType.TLinear, cast 3000);
+        this.tw.createMs(this.ang, targetAng, TType.TLinear, 3000);
         _tween.onEnd = () -> { this.moveState = false; return; };
     }
 

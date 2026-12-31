@@ -43,18 +43,12 @@ class RockDoor extends en.inter.Exit {
 
     public function open(delayMs: Int = 600): Void {
         this.lockFactor = 0.0;
-        this.tw.create_(function():Dynamic { return this.fxLockFactor; },
-            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TLinear, delayMs);
+        this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, delayMs);
     }
 
     public override function close(delayMs: Int = 1200, offsetMs: Int = 0): Void {
         this.lockFactor = 1.0;
-        var _tween = this.tw.create_(function():Dynamic { return this.fxLockFactor; },
-            function(value:Dynamic):Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TElasticEnd, delayMs);
-        _tween.delayMs(offsetMs);
-        _tween.start(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_rock, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null); });
+        this.tw.createMs(this.fxLockFactor, offsetMs|this.lockFactor, TType.TElasticEnd, delayMs).start(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_rock, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null); });
     }
 
     public override function initGfx(): Void {

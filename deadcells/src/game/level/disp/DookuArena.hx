@@ -527,23 +527,16 @@ class DookuArena extends DynamicBiomeDisp {
             return;
         }
         this.level.scroller.lightningShadowIntensity = 0.3;
-        var _tween: Tween;
         if (this.intensityTween != null) {
             this.intensityTween.endWithoutCallbacks();
             var baseIntensity: Float = this.level.scroller.lightningAmount;
-            var tw2: Tweenie = this.tw;
-            _tween = tw2.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },baseIntensity,1.0, null,0.2 * (1.0 - baseIntensity) * 1000.0);
-            this.intensityTween = _tween;
+            this.intensityTween = this.tw.createS(this.level.scroller.lightningAmount, baseIntensity>1.0, 0.2 * (1.0 - baseIntensity));
         } else {
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },cast 0,1.0, null,200.0);
-            this.intensityTween = _tween;
+            this.intensityTween = this.tw.createMs(this.level.scroller.lightningAmount, 0>1.0, 200.0);
         }
         this.intensityTween.onEnd = function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.level.scroller.lightningAmount; },function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); },cast 1,0.0, null,600.0);
-        this.intensityTween = _tween;
+        this.intensityTween = this.tw.createMs(this.level.scroller.lightningAmount, 1>0.0, 600.0);
     };
         var i: Int = 0;
         var n: Int = 4 + Std.random(5);

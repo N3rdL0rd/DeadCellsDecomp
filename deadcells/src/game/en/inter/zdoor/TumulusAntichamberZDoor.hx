@@ -62,7 +62,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public function close(delayMs: Null<Int> = 2000): Void {
         this.state = 2;
         this.lockFactor = 1.0;
-        var openTw: Tween = this.tw.create_(function(): Dynamic { return this.fxLockFactor; }, function(v: Dynamic): Void { this.fxLockFactor = cast(v, Float); }, null, this.lockFactor, TType.TLinear, delayMs != null ? (cast(delayMs, Int) : Float) : null);
+        this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, delayMs != null ? (cast(delayMs, Int) : Float) : null);
         if (cast(delayMs, Int) > 0) {
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
@@ -284,11 +284,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
 
     public function open(delayMs: Null<Float> = 2000.0): Void {
         this.lockFactor = 0.0;
-        var tween = this.tw.create_(
-            function(): Dynamic { return this.fxLockFactor; },
-            function(value: Dynamic): Void { this.fxLockFactor = cast(value, Float); },
-            null, this.lockFactor, TType.TLinear, delayMs
-        );
+        var tween = this.tw.createMs(this.fxLockFactor, this.lockFactor, TType.TLinear, delayMs);
         tween.onEnd = function(): Void { this.state = 1; };
         if (cast(delayMs, Float) > 0.0) {
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.tumulus_statue_door_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

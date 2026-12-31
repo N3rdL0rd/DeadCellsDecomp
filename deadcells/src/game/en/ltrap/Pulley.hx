@@ -557,8 +557,7 @@ class Pulley extends en.LevelTrap {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "triggerCD") {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, this.endingAng, TType.TBurnIn, 100.0);
+            var _tween: Tween = this.tw.createMs(this.ang, this.endingAng, TType.TBurnIn, 100.0);
             var tween: Tween = _tween;
             _tween.onUpdateT = function(t: Float) {
         if (this.triggered && t > 0.7) {

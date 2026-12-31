@@ -516,7 +516,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var viewport: Viewport = hero._level.viewport;
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(_setV: Dynamic): Void { viewport.set_zoom(cast(_setV, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;

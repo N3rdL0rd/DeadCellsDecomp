@@ -137,14 +137,10 @@ class ForgeLegendary extends Process {
         fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
-        _tween.onEnd = function() {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fCount.alpha; },function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fb.y, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function() {
+        this.tw.createMs(this.fCount.alpha, 1.0, 100.0);
 
-        _tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; },function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); },null,1.0, null,100.0);
+        this.tw.createMs(this.fControlLabel.alpha, 1.0, 100.0);
     };
     }
 
@@ -423,22 +419,10 @@ class ForgeLegendary extends Process {
             this.root.addChildAt(icon, 10);
             icon.x = from.x;
             icon.y = from.y;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
-        icon.scaleX = cast(_setV, Float);
-    }, null, icon.scaleX * 0.75, null, 100.0);
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
-        icon.scaleY = cast(_setV, Float);
-    }, null, icon.scaleY * 0.75, null, 100.0);
-            var tw4: Tweenie = this.tw;
-            _tween = tw4.create_(function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
-        icon.x = cast(_setV, Float);
-    }, null, tx, null, 100.0);
-            var tw5: Tweenie = this.tw;
-            _tween = tw5.create_(function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
-        icon.y = cast(_setV, Float);
-    }, null, to.y, null, 100.0);
+            var _tween: Tween = this.tw.createMs(icon.scaleX, icon.scaleX * 0.75, 100.0);
+            this.tw.createMs(icon.scaleY, icon.scaleY * 0.75, 100.0);
+            this.tw.createMs(icon.x, tx, 100.0);
+            _tween = this.tw.createMs(icon.y, to.y, 100.0);
             var tween: Tween = _tween;
             _tween.onEnd = () -> {
         var this2: ForgeLegendary;
@@ -807,14 +791,11 @@ class ForgeLegendary extends Process {
             if (isPressed) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
-                this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                this.tw.createMs(this.fCount.alpha, 0.0, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
+                this.tw.createMs(this.fControlLabel.alpha, 0.0, 100.0);
 
-                this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(alpha, Float);
-    }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.fb.y, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();
                 }

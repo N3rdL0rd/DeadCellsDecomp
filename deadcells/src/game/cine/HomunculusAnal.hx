@@ -115,13 +115,11 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.xr; }, function(this_: Dynamic): Void { hom.xr = cast(this_, Float); }, null, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
+        this.tw.createMs(hom.xr, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.rotation; }, function(this_: Dynamic): Void { hom.rotation = cast(this_, Float); }, null, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
+        this.tw.createMs(hom.rotation, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
@@ -163,9 +161,7 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.bodyScale; }, function(this_: Dynamic): Void { hom.bodyScale = cast(this_, Float); }, null, 0.0, TType.TEaseIn, 1500.0);
-        _tween.updateT(function(this_: Float) {
+        this.tw.createMs(hom.bodyScale, 0.0, TType.TEaseIn, 1500.0).updateT(function(this_: Float) {
         var cdInst3: CdInst;
         var cdInst4: CdInst;
         var value4: Float = 0.03 * Math.sin(this.ftime * (0.5 - this_ * 0.3));

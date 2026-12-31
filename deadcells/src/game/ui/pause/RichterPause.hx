@@ -103,8 +103,7 @@ class RichterPause extends Pause {
                 var fn: (Void -> Float);
                 var cd2: ((Float) -> Void);
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                var arg0Tw: Tweenie = this.tw;
-                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(alpha: Dynamic): Void { this.root.alpha = cast(alpha, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }
@@ -533,8 +532,7 @@ class RichterPause extends Pause {
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_character_sheet, null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         this.onResize();
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, 100.0);
+        this.tw.createMs(this.root.alpha, 0>1.0, TType.TBurnIn, 100.0);
     }
 
     public override function onLeavingOptionsMenu(): Void {
@@ -1034,8 +1032,7 @@ class RichterPause extends Pause {
                 }
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                    var tw2: Tweenie = this.tw;
-                    tw2.create_(function(): Dynamic { return this.root.alpha; }, function(alpha: Dynamic): Void { this.root.alpha = cast(alpha, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                    this.tw.createMs(this.root.alpha, 1>0.0, 100.0).onEnd = function(): Void { this.destroyed = true; };
                     if (this.controller != null) {
                         this.controller.dispose();
                     }

@@ -72,7 +72,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.create({
             this._level.viewport.track(this, null);
             this.setPosCase(hero.cx - 2, hero.cy, null, null);
-            this.tw.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 100.0).end(() -> gc.cm.signal("twAlpha"));
+            this.tw.createMs(this.sprAlpha, 1.0, 100.0).end(() -> gc.cm.signal("twAlpha"));
             end("twAlpha");
             this.say(Lang.t.get("BOUH !",null), 12589080, null, null);
             this._level.fx.attackAnnounce(hero);
@@ -91,9 +91,8 @@ class ChallengeGuy extends en.inter.Npc {
             this._level.fx.attackAnnounce(hero);
         });
         gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
 
-            tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function(): Void {
@@ -102,9 +101,8 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> this.setPosCase(hero.cx + 7, hero.cy, null, null), 0, null);
         gc.cm.__add(() -> this.lookAt(hero), 0, null);
         gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
 
-            tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function() {}, 1500, null);
@@ -118,9 +116,8 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
 
-            tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function(): Void {
@@ -129,8 +126,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> this.setPosCase(hero.cx - 4, hero.cy, null, null), 0, null);
         gc.cm.__add(() -> this.lookAt(hero), 0, null);
         gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
-            tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function() {}, 1000, null);
@@ -143,9 +139,8 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null); }, 0, null);
         gc.cm.__add(() -> this.say(Lang.t.get("Bonne chance... NYAH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
         gc.cm.__add(function(): Void {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, 500.0);
+        this.tw.createMs(this.sprAlpha, 0.0, 500.0);
     }, 0, null);
         gc.cm.__add(function() {}, 2500, null);
         gc.cm.__add(() -> this.onComplete(), 0, null);
@@ -160,8 +155,7 @@ class ChallengeGuy extends en.inter.Npc {
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
         var user: User = (this._level == null ? null : this._level.game.user);
         user.story.incNpcProgress(this.npcId);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprAlpha; },function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); },null,0.0, null,300.0);
+        this.tw.createMs(this.sprAlpha, 0.0, 300.0);
         var user2: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(user2.story.getNpcProgress(this.npcId), Int);
         super.closeAllSays();

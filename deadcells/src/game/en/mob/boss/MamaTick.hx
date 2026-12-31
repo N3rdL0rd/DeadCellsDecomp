@@ -101,12 +101,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         skl.playReleaseSfx(null, null, (null : Null<Bool>), (null : Null<Float>), null);
         this._level.viewport.minZoom = 0.9;
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 0.9, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 0.9, 500.0).update(viewport.updateSizes);
     }
 
     public override function init(): Void {
@@ -554,20 +549,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function breathIn(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.breathRatio;
-        }, function(_setV: Dynamic): Void {
-            this.breathRatio = cast(_setV, Float);
-        }, null, -1.0, TType.TEase, cast 2000);
+        var _tween: Tween = this.tw.createMs(this.breathRatio, -1.0, TType.TEase, 2000);
         this.breathTween = _tween.end(this.breathOut);
     }
 
     public function breathOut(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.breathRatio;
-        }, function(_setV: Dynamic): Void {
-            this.breathRatio = cast(_setV, Float);
-        }, null, 1.0, TType.TEase, cast 2000);
+        var _tween: Tween = this.tw.createMs(this.breathRatio, 1.0, TType.TEase, 2000);
         this.breathTween = _tween.end(this.breathIn);
     }
 
@@ -635,7 +622,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2.setF("craycrayEyes", 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
         this.delayer.addS(null, function(): Tween {
-            return this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 410.0, TType.TElasticEnd, 400.0);
+            return this.tw.createMs(this.sprOffsetY, 410.0, TType.TElasticEnd, 400.0);
         }, 0.1);
         this.delayer.addS(null, function() {
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
@@ -655,7 +642,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return this.eyeSocketSpr.set_visible(true);
         }, blinkT + 0.1);
         this.delayer.addS(null, function() {
-            this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 610.0, TType.TElasticStart, 500.0);
+            this.tw.createMs(this.sprOffsetY, 610.0, TType.TElasticStart, 500.0);
             this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
         }, 1.3);
         this.delayer.addS(null, function(): Event {
@@ -1336,8 +1323,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
-                var _tween: Tween;
-                _tween = tw2.create_(function(): Dynamic { return this.breathRatio; }, function(_setV: Dynamic): Void { this.breathRatio = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 200.0);
+                tw2.createMs(this.breathRatio, 1.0, TType.TEaseIn, 200.0);
             }
         }
     }
@@ -1384,7 +1370,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
             powers[0] = pow;
             var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return blinkPow[0]; },function(_setV: Dynamic): Void { blinkPow[0] = _setV; },null,0.0, null,cast(t, Float) * 1000.0);
+            var _tween: Tween = this.tw.createS(blinkPow[0], 0.0, cast(t, Float));
             var tween: Tween = _tween;
             _tween.onUpdate = () -> {
         if (this.destroyed) {
@@ -1427,8 +1413,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             arm.stopAnnounce();
         }
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 610.0, (t == this.changePosInf.charge ? TType.TElasticStart : TType.TEaseOut), t * 1000.0);
+        this.tw.createS(this.sprOffsetY, 610.0, (t == this.changePosInf.charge ? TType.TElasticStart : TType.TEaseOut), t);
         super.cleanDOT();
         super.removeAllAffects(94);
         this.cancelDelayers();
@@ -1443,11 +1428,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(t);
         this.hasEntityTouchChecks = true;
         super.set_targetable(true);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.sprOffsetY;
-        }, function(_setV: Dynamic): Void {
-            this.sprOffsetY = cast(_setV, Float);
-        }, null, target, (target == 410.0 ? TType.TElasticEnd : TType.TEaseOut), t * 1000.0);
+        var _tween: Tween = this.tw.createS(this.sprOffsetY, target, (target == 410.0 ? TType.TElasticEnd : TType.TEaseOut), t);
         var fn: (Void -> Bool) = function(): Bool {
         this.removeAllAffects(5);
         this.cameraTrackingDisabled = false;
@@ -1699,9 +1680,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null);
         var offset: Float = 0.2;
         var width: Int = 10;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return offset; }, function(_setV: Dynamic): Void { offset = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
-        _tween.update(() -> {
+        this.tw.createS(offset, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3).update(() -> {
         var cd3: Bool;
         if (this.cd.hasSetF("changeSideFx", 0.2 * this.cd.baseFps, false)) {
             return;
@@ -2279,10 +2258,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var mouthSpr4: HSprite = this.mouthSpr;
                 mouthSpr4.y = 200.0;
 
-                this.tw.create_(function(): Dynamic { return this.mouthSpr.y; }, function(this_: Dynamic) {
-                var mouthSpr2: HSprite = this.mouthSpr;
-                mouthSpr2.y = cast(this_, Float);
-            }, null, 24.0, TType.TElasticEnd, this.spitInf.charge * 1000.0);
+                this.tw.createS(this.mouthSpr.y, 24.0, TType.TElasticEnd, this.spitInf.charge);
                 atk.playChargeSfx(null, null);
         };
         atk.dynOnExecute = function(y: Float): Void {
@@ -2297,13 +2273,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.mouthSpr.setFrame(1);
                 this.delayer.addS(null, function() {
                 this.mouthSpr.setFrame(0);
-                var tw2: Tweenie = this.tw;
 
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.mouthSpr.y; }, function(y: Dynamic) {
-                var mouthSpr2: HSprite = this.mouthSpr;
-                mouthSpr2.y = cast(y, Float);
-                }, null, 200.0, TType.TElasticStart, this.spitInf.charge * 1000.0);
-                _tween.end(function(): Void { this.mouthSpr.set_visible(false); });
+                this.tw.createS(this.mouthSpr.y, 200.0, TType.TElasticStart, this.spitInf.charge).end(function(): Void { this.mouthSpr.set_visible(false); });
             }, cast(this.spitInf.props.delay, Float) * (cast(count, Int) + 1));
         };
     }
@@ -2398,19 +2369,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk.dynOnChargeComplete = function():Void {
             this.delayer.addS(null, function() {
-                var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftArm.rx; }, function(v: Dynamic): Void { this.leftArm.rx=cast(v,Float); }, null, originalX[0], TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
-                var tw3: Tweenie = this.tw;
-                _tween = tw3.create_(function(): Dynamic { return this.leftArm.ry; }, function(v: Dynamic): Void { this.leftArm.ry=cast(v,Float); }, null, originalY[0], TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
+                this.tw.createS(this.leftArm.rx, (originalX[0]), TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5);
+                this.tw.createS(this.leftArm.ry, (originalY[0]), TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5);
                 this.leftArm.anim.state.setAnimationByName(0, "idle", true);
             }, this.diagoSlashInf.lockAiAfter * 0.5);
         };
         atk.dynOnInterrupt = function(ratio:Float):Void {
             this.onInterrupt();
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftArm.rx; }, function(v: Dynamic): Void { this.leftArm.rx=cast(v,Float); }, null, originalX[0], TType.TEaseOut, 200.0);
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.leftArm.ry; }, function(v: Dynamic): Void { this.leftArm.ry=cast(v,Float); }, null, originalY[0], TType.TEaseOut, 200.0);
+            this.tw.createMs(this.leftArm.rx, (originalX[0]), TType.TEaseOut, 200.0);
+            this.tw.createMs(this.leftArm.ry, (originalY[0]), TType.TEaseOut, 200.0);
         };
     }
 
@@ -2454,11 +2421,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.isEmerged = true;
         this.cancelDelayers();
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.sprOffsetY;
-        }, function(_setV: Dynamic): Void {
-            this.sprOffsetY = cast(_setV, Float);
-        }, null, 410.0, TType.TElasticEnd, 400.0);
+        this.tw.createMs(this.sprOffsetY, 410.0, TType.TElasticEnd, 400.0);
         this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.1);
         super.removeAllAffects(5);
     }
@@ -2471,12 +2434,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.isEmerged = false;
         this.cancelDelayers();
         this._level.game.data.maxKillCount = -99999;
-        var _tween: Tween = this.tw.create_(function(): Dynamic {
-            return this.sprOffsetY;
-        }, function(_setV: Dynamic): Void {
-            this.sprOffsetY = cast(_setV, Float);
-        }, null, 610.0, TType.TElasticStart, 500.0);
-        _tween.end(function() {
+        this.tw.createMs(this.sprOffsetY, 610.0, TType.TElasticStart, 500.0).end(function() {
         this.destroy();
         this._level.game.user.story.setNpcProgress(NpcId.TickPriest, 0);
         if (!this._level.game.user.itemMeta.hasRevealedItem("TickSacrifice") && !this._level.game.user.itemMeta.hasUnlockedItem("TickSacrifice")) {

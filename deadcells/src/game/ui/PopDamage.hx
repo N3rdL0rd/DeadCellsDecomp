@@ -62,17 +62,10 @@ class PopDamage extends Process {
         };
         this.doMovement(e, ad);
         var tMul:Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.has("recentDmgPop") ? 0.6 : 1.0));
-        var _tween:Tween;
         if (Std.is(e, en.Hero)) {
-            var tw2:Tweenie = this.tw;
-            _tween = tw2.create_(function():Dynamic { return this.flow.alpha; },function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); },cast 1,0.0, null,tMul * 600.0);
-            _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 1000 : 600));
-            _tween.end(this.destroy);
+            this.tw.createMs(this.flow.alpha, tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 1000 : 600)|1>0.0, tMul * 600.0).end(this.destroy);
         } else {
-            var tw3:Tweenie = this.tw;
-            _tween = tw3.create_(function():Dynamic { return this.flow.alpha; },function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); },cast 1,0.0, null,tMul * 450.0);
-            _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 700 : 350));
-            _tween.end(this.destroy);
+            this.tw.createMs(this.flow.alpha, tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 700 : 350)|1>0.0, tMul * 450.0).end(this.destroy);
         }
         if (e._level.isBlur) {
             super.blur();
@@ -93,23 +86,11 @@ class PopDamage extends Process {
         var n2: Int = Std.random(2) * 2 - 1;
         var value: Float = random * n2 * this.get_pixelScale();
         var value2: Int = Std.int(value);
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.flow.x; }, function(_setV: Dynamic) {
-        var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.x = cast(_setV, Float);
-    }, null, n + value2, TType.TEaseOut, cast 120);
+        tw2.createMs(this.flow.x, n + value2, TType.TEaseOut, 120);
         var tw4: Tweenie = this.tw;
         var n3: Int = Std.int(this.get_pixelScale() * 5.0);
-        _tween = tw4.create_(function(): Dynamic { return this.flow.y; }, function(_setV: Dynamic) {
-        var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.y = cast(_setV, Float);
-    }, null, -n3, TType.TEaseOut, cast 100);
-        _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
-        var tw3: Tweenie = this.tw;
-        _tween = tw3.create_(function(): Dynamic { return this.flow.scaleY; }, function(_setV: Dynamic) {
-        var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.scaleY = cast(_setV, Float);
-    }, cast 1, 1.5, TType.TLinear, cast 50);
-        _tween.chainMs(1.0, null, cast 100);
+        tw4.createMs(this.flow.y, -n3, TType.TEaseOut, 100).chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
+        this.tw.createMs(this.flow.scaleY, 1>1.5, TType.TLinear, 50).chainMs(1.0, null, cast 100);
     }
 
     public override function onResize(): Void {

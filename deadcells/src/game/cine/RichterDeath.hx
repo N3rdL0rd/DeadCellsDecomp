@@ -35,21 +35,18 @@ class RichterDeath extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 0>1.0, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.wrapper.alpha; }, function(_setV: Dynamic): Void { this.wrapper.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1300.0);
+        this.tw.createMs(this.wrapper.alpha, 0>1.0, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.titleMask.alpha; }, function(_setV: Dynamic): Void { this.titleMask.alpha = cast(_setV, Float); }, cast 0, 0.5, null, 1300.0);
+        this.tw.createMs(this.titleMask.alpha, 0>0.5, 1300.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
@@ -77,21 +74,18 @@ class RichterDeath extends HeroDeathBase {
         pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
     }, 0, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 500.0);
+        this.tw.createMs(this.mask.alpha, 0>1.0, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 500, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.wrapper.alpha; }, function(_setV: Dynamic): Void { this.wrapper.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1300.0);
+        this.tw.createMs(this.wrapper.alpha, 0>1.0, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.titleMask.alpha; }, function(_setV: Dynamic): Void { this.titleMask.alpha = cast(_setV, Float); }, cast 0, 0.5, null, 1300.0);
+        this.tw.createMs(this.titleMask.alpha, 0>0.5, 1300.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
@@ -103,9 +97,8 @@ class RichterDeath extends HeroDeathBase {
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        var arg0Tw: Tweenie = this.tw;
 
-        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.attacker.sprAlpha; }, function(_setV: Dynamic): Void { this.attacker.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
+        this.tw.createMs(this.attacker.sprAlpha, 0.0, 700);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

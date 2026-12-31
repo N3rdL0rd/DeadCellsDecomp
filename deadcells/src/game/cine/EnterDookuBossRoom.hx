@@ -158,9 +158,7 @@ class EnterDookuBossRoom {
         this.boss.visible = true;
         this.boss.spr.set_visible(true);
         if (this.nameBossTxt != null) {
-            var tw2: Tweenie = pr.Game.ME.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.nameBossTxt.alpha; },function(_setV: Dynamic): Void { this.nameBossTxt.alpha = cast(_setV, Float); },null,0.0, null,600.0);
-            _tween.end(this.nameBossTxt.remove);
+            pr.Game.ME.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
         }
         if (!this.fakeDooku.destroyed) {
             this.fakeDooku.destroy();
@@ -211,8 +209,7 @@ class EnterDookuBossRoom {
         this.boss.setNemesisTarget(this.h);
         this.boss.unlockAi();
         var viewport: Viewport = this.boss._level.viewport;
-        var tw3: Tweenie = viewport.tw;
-        tw3.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
         var bossCd: tool.Cooldown = this.boss.cd;
         bossCd.setF("taunt", 5.0 * this.boss.cd.baseFps, false);
         var bossCd2: tool.Cooldown = this.boss.cd;

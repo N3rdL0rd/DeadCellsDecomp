@@ -674,7 +674,7 @@ class CursedChest extends en.Interactive {
                     cd2.setF("dropContent", 0.15 * this.cd.baseFps, false);
                 } else {
                     viewport = this._level.viewport;
-                    viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+                    viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
                     this.isFocused = false;
                 }
             case "gag":
@@ -1834,8 +1834,7 @@ class CursedChest extends en.Interactive {
         }
         if (flag18 && !this.isFocused && !this.isOpen) {
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(obj: Dynamic): Void { viewport2.set_zoom(cast(obj, Float)); }, null, 1.25, null, 500.0).update(viewport2.updateSizes);
+            viewport2.tw.createMs(viewport2.zoom, 1.25, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;
@@ -2274,10 +2273,8 @@ class CursedChest extends en.Interactive {
             if (flag35 && this.isFocused) {
                 var viewport3: Viewport;
                 viewport3 = this._level.viewport;
-                var tw3: Tweenie;
-                tw3 = viewport3.tw;
 
-                tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(obj: Dynamic): Void { viewport3.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
+                viewport3.tw.createMs(viewport3.zoom, 1.0, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
         }

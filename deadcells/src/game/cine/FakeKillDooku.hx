@@ -87,8 +87,7 @@ class SpawnTheBeast extends Entity {
         });
         gc.cm.__add(function() {
         var fn: ((Float) -> Void);
-        var tw2: Tweenie = this._level.tw;
-        var _tween:Tween = tw2.create_(function():Dynamic { return this.mask.alpha; }, function(_setV:Dynamic) { this.mask.alpha = cast(_setV, Float); }, (1:Float), 0.0, null, (1000:Float));
+        this._level.tw.createMs(this.mask.alpha, 1>0.0, 1000);
     }, 0, null);
         gc.cm.__add(function() {
         var cdInst2: CdInst;
@@ -196,10 +195,7 @@ class SpawnTheBeast extends Entity {
         gc.cm.__add(function() {
         var fn3: ((Float) -> Void);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function():Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
-        (viewport).set_zoom(cast(me, Float));
-        }, null, 0.76, null, 150.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 0.76, 150.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
         var rtBatchDir = -1;
@@ -224,8 +220,7 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function(): Void {
         var fn2: ((Float) -> Void);
-        var tw2: Tweenie = this._level.tw;
-        var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 300.0);
+        this._level.tw.createMs(nameBossTxt.alpha, 1.0, 300.0);
         }, 0, null);
         var boss5: en.mob.boss.DookuBeast = this.boss;
         if (boss5._infos == null) {
@@ -359,9 +354,7 @@ class SpawnTheBeast extends Entity {
         }
         gc.cm.__add(function(): Void {
         var fn2: ((Float) -> Void);
-        var tw2: Tweenie = this._level.tw;
-        var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
-        _tween.end(nameBossTxt.remove);
+        this._level.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
         }, 0, null);
         gc.cm.__add(function(): Void {
         this._level.viewport.track(hero, false);
@@ -442,12 +435,10 @@ class FakeKillDooku extends GameCinematic {
             }
             var skipCine: Bool = false;
             var tw2: Tweenie;
-            var _tween: Tween;
             if (instant) {
                 HUD.ME.hide(null);
-                tw2 = this.tw;
 
-                _tween = tw2.create_(function(): Dynamic { return spawnCine.mask.alpha; },function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); },cast 0,1.0, null,cast 0);
+                this.tw.createMs(spawnCine.mask.alpha, 0>1.0, 0);
                 spawnCine.spawn(hero, this);
             } else {
                 this.cm.create({
@@ -488,9 +479,8 @@ class FakeKillDooku extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1500, null);
                 this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return spawnCine.mask.alpha; },function(this_: Dynamic): Void { spawnCine.mask.alpha = cast(this_, Float); },cast 0,1.0, null,cast 1000);
+        this.tw.createMs(spawnCine.mask.alpha, 0>1.0, 1000);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2500, null);

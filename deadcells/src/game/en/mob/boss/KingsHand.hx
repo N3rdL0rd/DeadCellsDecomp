@@ -1825,14 +1825,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void {
         }, 100, null);
         gc.cm.__add(function() {
-        var fn: ((Float) -> Void);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        var user: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
-        var user3: (Void -> Float) = user;
-        var fn2: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport.set_zoom(cast(rpZoom, Float)); };
-        fn = fn2;
-        tw2.create_(user3, fn, null, 1.4, null, cast 3000).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.4, 3000).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 1); }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathCharge((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0, 3.0); }, 0, null);
@@ -1848,14 +1842,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gameHero2.bump((gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * 0.7, 0.0, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var fn: ((Float) -> Void);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        var user: (Void -> Dynamic) = function(): Dynamic { return viewport.zoom; };
-        var user3: (Void -> Float) = user;
-        var fn2: ((Dynamic) -> Void) = function(rpZoom: Dynamic): Void { viewport.set_zoom(cast(rpZoom, Float)); };
-        fn = fn2;
-        tw2.create_(user3, fn, null, 1.0, null, 60.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 60.0).update(viewport.updateSizes);
     }, 0, null);
         gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.cine.king_shield_off, null, null, null); }, 0, null);
         gc.cm.__add(function(): Void { Boot.ME.slowMo(1.3, 0.6, true, null); }, 0, null);

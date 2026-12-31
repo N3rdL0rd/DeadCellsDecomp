@@ -48,9 +48,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
 
     public function target(duration: Float): Void {
         super.setAsNotAStablePos(true);
-        this.targetTween = this.tw.create_(function(): Dynamic { return this.brightLerp; }, function(value: Dynamic): Void {
-            this.brightLerp = cast(value, Float);
-        }, (0 : Float), 0.8, null, duration * 0.9 * 1000.0);
+        this.targetTween = this.tw.createS(this.brightLerp, 0>0.8, duration * 0.9);
     }
 
     public function killPf(overrideRespawnTime: Null<Float>, variance: Int = 2, force: Bool = false): Void {

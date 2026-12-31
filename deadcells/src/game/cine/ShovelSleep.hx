@@ -65,9 +65,8 @@ class ShovelSleep extends GameCinematic {
         hero._level.scroller.croppingRatio = 0.2;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero._level.scroller.croppingRatio; }, function(this_: Dynamic): Void { hero._level.scroller.croppingRatio = cast(this_, Float); }, 0.2, 1.0, TType.TEaseOut, 3500.0);
+        this.tw.createMs(hero._level.scroller.croppingRatio, 0.2>1.0, TType.TEaseOut, 3500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 3500, null);
@@ -107,9 +106,8 @@ class ShovelSleep extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 900, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return hero._level.scroller.croppingRatio; }, function(this_: Dynamic): Void { hero._level.scroller.croppingRatio = cast(this_, Float); }, null, 0.0, null, cast 2000);
+        this.tw.createMs(hero._level.scroller.croppingRatio, 0.0, 2000);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 2200, null);

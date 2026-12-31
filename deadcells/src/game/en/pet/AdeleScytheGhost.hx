@@ -456,7 +456,7 @@ class AdeleScytheGhost extends en.Mob {
         this.frict = 0.3;
         this.hasGravity = false;
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 0.0, null, this.teleportInf.charge * 1000.0);
+            this.tw.createS(this.spr.alpha, 0.0, this.teleportInf.charge);
         }
         this.interruptSkills();
         this.teleport.prepare(null);
@@ -480,7 +480,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         this.teleport.playChargeSfx(null, null);
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 0.0, null, this.teleportInf.charge * 1000.0);
+            this.tw.createS(this.spr.alpha, 0.0, this.teleportInf.charge);
         }
     };
         this.teleport.dynOnChargeComplete = function() {
@@ -505,7 +505,7 @@ class AdeleScytheGhost extends en.Mob {
         this.teleport.playReleaseSfx(null, null);
         this.lookAt(this.parent);
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
-            var _tween: Tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 1.0, null, this.teleportInf.charge * 1000.0);
+            this.tw.createS(this.spr.alpha, 1.0, this.teleportInf.charge);
         }
         this.cd.unset("noCharge");
         this.cd.unset("noCharge");

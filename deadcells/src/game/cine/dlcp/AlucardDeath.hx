@@ -54,20 +54,12 @@ class AlucardDeath extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
 
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.x; }, function(basePosX_cap: Dynamic) {
-        var spr: HSprite = npc.spr;
-        spr.x = cast(basePosX_cap, Float);
-    }, basePosX, (npc.cx + npc.xr) * 24.0, TType.TBurnIn, cast 2000);
+        pr.Game.ME.curLevel.tw.createMs(npc.spr.x, basePosX>(npc.cx + npc.xr) * 24.0, TType.TBurnIn, 2000);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
 
-        var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.y; }, function(basePosY_cap: Dynamic) {
-        var spr: HSprite = npc.spr;
-        spr.y = cast(basePosY_cap, Float);
-    }, basePosY, (npc.cy + npc.yr) * 24.0, TType.TBurnIn, cast 2000);
+        pr.Game.ME.curLevel.tw.createMs(npc.spr.y, basePosY>(npc.cy + npc.yr) * 24.0, TType.TBurnIn, 2000);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 2000, null);

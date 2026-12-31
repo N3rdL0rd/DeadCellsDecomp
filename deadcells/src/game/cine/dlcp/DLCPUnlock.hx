@@ -78,7 +78,7 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_batsIntro, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, cast 1, 0.3, TType.TBurnIn, 300.0);
+        pr.Game.ME.curLevel.tw.createMs(pr.Game.ME.curLevel.scroller.lightFactor, 1>0.3, TType.TBurnIn, 300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -93,7 +93,7 @@ class DLCPUnlock extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, 0.3, 1.0, TType.TBurnIn, 300.0);
+        pr.Game.ME.curLevel.tw.createMs(pr.Game.ME.curLevel.scroller.lightFactor, 0.3>1.0, TType.TBurnIn, 300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         var me: pr.Game = pr.Game.ME;

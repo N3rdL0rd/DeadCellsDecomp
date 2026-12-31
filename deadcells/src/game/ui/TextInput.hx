@@ -153,11 +153,7 @@ class TextInput extends Process {
         var y2: Float = fb2.y;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.y = y2 + customStageHeight;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.y = cast(_setV, Float);
-    },null,this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
+        this.tw.createMs(this.fb.y, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
     }
 
     public function validate(): Void {
@@ -221,11 +217,8 @@ class TextInput extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        this.tw.create_(function(): Dynamic { return this.blackBG.alpha; },function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); },null,0.0, null,200.0);
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; },function(_setV: Dynamic): Void {
-            var fb: FlowBox = this.fb;
-            fb.y = cast(_setV, Float);
-        },null,this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
+        this.tw.createMs(this.blackBG.alpha, 0.0, 200.0);
+        this.tw.createMs(this.fb.y, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         this.cd.setS("destroy", 0.2, true, this.destroy);
     }
 

@@ -3258,8 +3258,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var powers = new hl.NativeArray<Null<Float>>(1);
         powers[0] = pow;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return blinkPow[0]; },function(_setV: Dynamic): Void { blinkPow[0] = _setV; },null,0.0, null,cast(t, Float) * 1000.0);
+        var _tween: Tween = this.tw.createS(blinkPow[0], 0.0, cast(t, Float));
         var tween: Tween = _tween;
         _tween.onUpdate = function() {
             if (this.destroyed) {

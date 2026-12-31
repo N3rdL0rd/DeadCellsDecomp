@@ -185,7 +185,6 @@ class OptionsBase extends Process {
         var oldSection: OptionsSection = this.curSection;
         this.curSection = s;
         var comingFromChild: Bool = this.curSection == this.mainSection || this.curSection == OptionsSection.S_Sound && (oldSection == OptionsSection.S_Music || oldSection == OptionsSection.S_SfxVol || oldSection == OptionsSection.S_SfxAdv) || oldSection == OptionsSection.S_KeyboardRebind || oldSection == OptionsSection.S_GamepadRebind;
-        var _tween: Tween;
         if (isNewSection) {
             var oldFlow: h2d.Flow = this.mainFlow;
             var oldWidgets: Array<Pkg_ui_OptionsBase_OptionWidget> = cast this.widgets.copy();
@@ -196,11 +195,7 @@ class OptionsBase extends Process {
                     ow.interactive.onMove = function(e: hxd.Event): Void {};
                 }
             }
-            var tw2: Tweenie = this.tw;
-            _tween = tw2.create_(function(): Dynamic { return oldFlow.x; }, function(_setV: Dynamic) {
-        oldFlow.x = cast(_setV, Float);
-    }, null, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
-            _tween.onEnd = () -> {
+            this.tw.createMs(oldFlow.x, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0).onEnd = () -> {
         var ow: Pkg_ui_OptionsBase_OptionWidget;
         if (oldFlow != null && oldFlow.parent != null) {
             oldFlow.parent.removeChild(oldFlow);
@@ -239,11 +234,7 @@ class OptionsBase extends Process {
                 customStageWidth = hxd.Window.getInstance().get_width();
             }
             mainFlow3.x = customStageWidth * (comingFromChild ? -1 : 1);
-            var tw3: Tweenie = this.tw;
-            _tween = tw3.create_(function(): Dynamic { return this.mainFlow.x; }, function(_setV: Dynamic) {
-        var arg0MainFlow: h2d.Flow = this.mainFlow;
-        arg0MainFlow.x = cast(_setV, Float);
-    }, null, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
+            this.tw.createMs(this.mainFlow.x, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
         }
         this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.mainFlow.set_isVertical(true);
@@ -437,7 +428,6 @@ class OptionsBase extends Process {
             var newY: Float = f.y;
             var oldY: Float = f.y;
             var value: Float = newY + this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight();
-            var _tween: Tween;
             if (this.cbmpScroller.height * 0.75 < value && -(f.get_outerHeight() - this.cbmpScroller.height) < newY) {
                 var newY2: Float;
                 newY2 = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
@@ -446,12 +436,8 @@ class OptionsBase extends Process {
                     newY2 = -(f.get_outerHeight() - this.cbmpScroller.height);
                     newY = newY2;
                 }
-                var tw2: Tweenie;
-                tw2 = this.tw;
 
-                _tween = tw2.create_(function(): Dynamic { return f.y; },function(_setV: Dynamic) {
-        f.y = cast(_setV, Float);
-    },null,newY2, null,200.0);
+                this.tw.createMs(f.y, newY2, 200.0);
                 this.updateSelectionPos(true, prevWid);
             } else {
                 if (newY + this.widgets[this.curWidgetId].y < this.cbmpScroller.height * 0.25 && newY < 0.0) {
@@ -462,12 +448,8 @@ class OptionsBase extends Process {
                         value3 = 0.0;
                         newY = 0.0;
                     }
-                    var tw3: Tweenie;
-                    tw3 = this.tw;
 
-                    _tween = tw3.create_(function(): Dynamic { return f.y; },function(_setV: Dynamic) {
-        f.y = cast(_setV, Float);
-    },null,value3, null,200.0);
+                    this.tw.createMs(f.y, value3, 200.0);
                     this.updateSelectionPos(true, prevWid);
                 } else {
                     this.updateSelectionPos(true, prevWid);
@@ -479,10 +461,7 @@ class OptionsBase extends Process {
             var hei: Int = boxScroller.hei;
             var value4: Float = boxScroller.padV * boxScroller.get_pixelScale();
 
-            _tween = tw4.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-    },null,boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), null,200.0);
+            tw4.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(f.get_outerHeight() > this.cbmpScroller.height));
         } else {
             this.updateSelectionPos(true, prevWid);
@@ -706,10 +685,7 @@ class OptionsBase extends Process {
             var hei: Int = arg0BoxScroller.hei;
             var value4: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
 
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; },function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.y = cast(_setV, Float);
-        },null,boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), null,200.0);
+            arg0Tw.createMs(this.sliderScroller.y, boxScrollerY + (hei + Std.int(value4) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
         } else {
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));

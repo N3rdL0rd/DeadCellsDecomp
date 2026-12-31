@@ -1017,8 +1017,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.scroller.addChildAt(this.ultiDarkness, Const.DP_ROOM_MAIN);
             this._level.scroller.under(this.ultiDarkness);
             var viewport4: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport4.tw;
-            tw2.create_(function(): Dynamic { return viewport4.zoom; }, function(v1: Dynamic): Void { viewport4.set_zoom(cast(v1, Float)); }, null, 1.2, null, 3000.0).update(viewport4.updateSizes);
+            viewport4.tw.createMs(viewport4.zoom, 1.2, 3000.0).update(viewport4.updateSizes);
             HUD.ME.hide(null);
             return;
         };
@@ -1091,16 +1090,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
             this._level.viewport.shakeS(2.0, 2.0, 0.3);
             var viewport2: Viewport = this._level.viewport;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(obj: Dynamic): Void { viewport2.set_zoom(cast(obj, Float)); }, null, 1.0, null, 300.0).update(viewport2.updateSizes);
+            viewport2.tw.createMs(viewport2.zoom, 1.0, 300.0).update(viewport2.updateSizes);
             Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-            var tw3: Tweenie = this._level.tw;
-            var _tween: Tween = tw3.create_(function(): Dynamic {
-                return this._level.scroller.lightningAmount;
-            },function(_setV: Dynamic): Void {
-                this._level.scroller.lightningAmount = cast(_setV, Float);
-            },cast 1,0.0, null,600.0);
+            this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, 600.0);
             HUD.ME.show(null);
             for (pet in (cast this._level.entitiesByClass.get(48197) : Array<en.Pet>)) {
                 pet.depop();
@@ -1855,11 +1848,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, 0, null);
     gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
-        viewport.tw.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 0.85, null, 4000.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 0.85, 4000.0).update(viewport.updateSizes);
     }, 0, null);
     gc.cm.__add(function() {
     }, 4000, null);
@@ -1872,11 +1861,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0 + 96.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 192.0);
     }, 0, null);
     gc.cm.__add(function() {
-        var _tween: Tween = this._level.tw.create_(function(): Dynamic {
-            return this._level.scroller.lightningAmount;
-        }, function(_setV: Dynamic): Void {
-            this._level.scroller.lightningAmount = cast(_setV, Float);
-        }, cast 1, 0.0, TType.TEaseIn, 1000.0);
+        this._level.tw.createMs(this._level.scroller.lightningAmount, 1>0.0, TType.TEaseIn, 1000.0);
     }, 0, null);
     gc.cm.__add(function() {
         this.kill();
@@ -1898,12 +1883,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
         var viewport: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport.tw;
-        tw2.create_(function(): Dynamic {
-            return viewport.zoom;
-        }, function(obj: Dynamic): Void {
-            viewport.set_zoom(cast(obj, Float));
-        }, null, 1.0, null, 4000.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 4000.0).update(viewport.updateSizes);
         this._level.game.delayer.addS(null, function() {
         if (this._level.viewport.tracked != this._level.game.hero) {
             this._level.viewport.track(this._level.game.hero, null);

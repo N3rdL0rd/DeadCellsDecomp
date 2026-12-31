@@ -426,9 +426,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1);
         });
         gc.cm.__add(function(): Void {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(rpValue: Dynamic): Void { this.spr.alpha = cast(rpValue, Float); }, cast 1, 0.0, null, 800.0);
-            _tween.end(() -> gc.cm.signal("next2"));
+            this.tw.createMs(this.spr.alpha, 1>0.0, 800.0).end(() -> gc.cm.signal("next2"));
         }, 0, null);
         gc.cm.__add(function(): Void {
         }, 0, "next2");
@@ -787,8 +785,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                             b.ignoreWalls = true;
                             var baseDx: Float = b.dx;
-                            var _tween:Tween=this.tw.create_(function():Dynamic{return b.dx;}, function(_setV:Dynamic):Void{b.dx=cast(_setV,Float);},baseDx,cast(this.bossRushModifiers.enabled ? this.bossRushModifiers.magmaBallSpeed : ((inf1.props.max:Null<Float>)),Float)*(baseDx>0?1:baseDx<0?-1:0),null,cast(inf1.props.duration,Float)*1000.0);
-                            b.speedTween = _tween;
+                            b.speedTween = this.tw.createS(b.dx, baseDx>(cast(this.bossRushModifiers.enabled ? this.bossRushModifiers.magmaBallSpeed : ((inf1.props.max:Null<Float>)),Float)*(baseDx>0?1:baseDx<0?-1:0)), cast(inf1.props.duration,Float));
                         }
                     }
                 }, delay);
@@ -891,8 +888,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         atk3.dynOnChargeStart = function(): Void {
             atk3.playChargeSfx(null, null);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 1, 0.0, null, inf3.charge * atk3.chargeMul * 1000.0);
+            this.tw.createS(this.spr.alpha, 1>0.0, inf3.charge * atk3.chargeMul);
             this.setAffectS(5, inf3.charge * atk3.chargeMul + 1.0);
             var play: AnimManager = this.spr.get_anim().play("atkSoulDrainLoad", null, null);
             if (!play.destroyed && play.stack.length > 0) {
@@ -901,10 +897,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bump(cast(inf3.props.bump, Float) * this.dir, 0.0, true);
         };
         atk3.dynOnExecute = function(inf: Float): Void {
-            var tw2: Tweenie = this.tw;
-            var fn2: (Void -> Dynamic) = function(): Dynamic { return this.spr.alpha; };
-            var fn: (Void -> Float) = fn2;
-            var _tween: Tween = tw2.create_(fn,function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); },cast 0,1.0, null,cast(inf3.props.duration, Float) * atk3.chargeMul * 1000.0);
+            this.tw.createS(this.spr.alpha, 0>1.0, cast(inf3.props.duration, Float) * atk3.chargeMul);
             this.spr.get_anim().stopWithStateAnims();
             this.setPosCase(this.tcx, this.tcy, null, null);
             atk3.playReleaseSfx(null, null);
@@ -933,8 +926,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk4.playChargeSfx(null, null);
             this.spr.get_anim().play("tpLoad", null, null).play("tpLoop", 1, true);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, inf4.charge, null);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 1, 0.0, null, inf4.charge * 1000.0);
+            this.tw.createS(this.spr.alpha, 1>0.0, inf4.charge);
             this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuTp", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk4.getCastSpeed());
         };
         atk4.dynOnExecute = (inf) -> {
@@ -1134,9 +1126,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var dir: Int = this.dir;
             var castSpeed: Float = atk8.getCastSpeed();
             this.grabAtkFx = fx2.playDookuAnim(sbDookuFx, "fxAtkSoulDrain", dir7 * 24.0, value13 * 24.0, dir, true, 1000, 1.0, castSpeed);
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.grabAtkFx.a; }, function(atk: Dynamic): Void { this.grabAtkFx.a = cast(atk, Float); }, cast 0, 1.0, null, 500.0);
-            this.grabFxAlpha = _tween;
+            this.grabFxAlpha = this.tw.createMs(this.grabAtkFx.a, 0>1.0, 500.0);
             ticksDone = 0;
             return 0;
         };
@@ -1210,9 +1200,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 atk8.interrupt();
                 return;
             }
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.grabAtkFx.a; }, function(inf: Dynamic): Void { this.grabAtkFx.a = cast(inf, Float); }, cast 1, 0.0, null, 300.0);
-            this.grabFxAlpha = _tween;
+            this.grabFxAlpha = this.tw.createMs(this.grabAtkFx.a, 1>0.0, 300.0);
             this.grabFxAlpha.onEnd = function(): Void { this.grabAtkFx.kill(); };
             atk8.playReleaseSfx(null, null);
             this.grabbedHero.unlockControls();

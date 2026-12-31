@@ -43,7 +43,6 @@ class LogManager extends Process {
         var fn2: (Void -> Float);
         var fn3: ((Dynamic) -> Void);
         var fn4: ((Float) -> Void);
-        var _tween: Tween;
         var e2: h2d.Flow;
         var y: Float;
         var scaleX: Float;
@@ -71,8 +70,7 @@ class LogManager extends Process {
             if (lastText != null) {
                 if (Std.downcast(lastText, Text).text == str) {
                     this.content[0].t = super.secToFrames(timeDisplay);
-                    tw2 = this.tw;
-                    _tween = tw2.create_(function(): Dynamic { return this.content[0].e.alpha; }, function(rtV: Dynamic): Void { this.content[0].e.alpha = cast(rtV, Float); }, 0.2, 1.0, TType.TEaseOut, 200.0);
+                    this.tw.createMs(this.content[0].e.alpha, 0.2>1.0, TType.TEaseOut, 200.0);
                     return;
                 }
             }
@@ -259,8 +257,7 @@ class LogManager extends Process {
             } else {
                 scaleX = scaleX2 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 scaleX2 = scaleX;
-                tw3 = this.tw;
-                tw3.create_(function(): Dynamic { return e.e.y; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.y = cast(rtV, Float); }, null, Std.int(scaleX), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(scaleX), TType.TEaseIn, 300.0);
             }
             tw4 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -269,14 +266,12 @@ class LogManager extends Process {
                 customStageWidth = hxd.Window.getInstance().get_width();
             }
             value = customStageWidth - e.e.get_outerWidth();
-            tw4.create_(function(): Dynamic { return e.e.x; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.x = cast(rtV, Float); }, null, Std.int(value) >> 1, TType.TEaseOut, 400.0);
-            tw5 = this.tw;
-            tw5.create_(function(): Dynamic { return e.e.alpha; }, function(rtV: Dynamic): Void { e.e.alpha = cast(rtV, Float); }, null, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw4.createMs(e.e.x, (Std.int(value) >> 1), TType.TEaseOut, 400.0);
+            this.tw.createMs(e.e.alpha, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n6++;
         }
-        var tw6: Tweenie = this.tw;
 
-        tw6.create_(function(): Dynamic { return fb.alpha; }, function(alpha: Dynamic): Void { fb.alpha = cast(alpha, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         rtFlow.set_visible(!rtHide);
     }
@@ -477,29 +472,20 @@ class LogManager extends Process {
             } else {
                 n3 = value6 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value6 = n3;
-                var tw2: Tweenie = this.tw;
 
-                tw2.create_(function(): Dynamic { return e.e.y; }, function(y: Dynamic): Void {
-                    var eE: h2d.Flow = e.e;
-                    eE.y = cast(y, Float);
-                }, null, Std.int(n3), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(n3), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie = this.tw;
             var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value8: Float = customStageWidth2 - e.e.get_outerWidth();
 
-            tw3.create_(function(): Dynamic { return e.e.x; }, function(y: Dynamic): Void {
-                var eE: h2d.Flow = e.e;
-                eE.x = cast(y, Float);
-            }, null, Std.int(value8) >> 1, TType.TEaseOut, 400.0);
-            var tw4: Tweenie = this.tw;
+            tw3.createMs(e.e.x, (Std.int(value8) >> 1), TType.TEaseOut, 400.0);
 
-            tw4.create_(function(): Dynamic { return e.e.alpha; }, function(y: Dynamic): Void { e.e.alpha = cast(y, Float); }, null, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            this.tw.createMs(e.e.alpha, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n7++;
         }
-        var tw5: Tweenie = this.tw;
 
-        tw5.create_(function(): Dynamic { return fb.alpha; }, function(y: Dynamic): Void { fb.alpha = cast(y, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var hideUi: Bool = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         target.set_visible(!hideUi);
     }
@@ -532,20 +518,13 @@ class LogManager extends Process {
         u.x = x2;
         var y3: Float = -Std.int(u.get_textHeight() * u.scaleY) * 0.75 - Std.int(t.get_textHeight() * t.scaleY) * 0.5;
         u.y = y3;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return f.scaleX; }, function(_setV: Dynamic) {
-        f.scaleX = cast(_setV, Float);
-    }, 3.0 + Math.random() * -1.0, 1.0, TType.TElasticEnd, 200.0);
-        _tween.update(function() {
+        this.tw.createMs(f.scaleX, 3.0 + Math.random() * -1.0>1.0, TType.TElasticEnd, 200.0).update(function() {
         var fScaleX: Float = f.scaleX;
         f.scaleY = fScaleX;
     });
-        var tw3: Tweenie = this.tw;
 
-        _tween = tw3.create_(function(): Dynamic { return f.rotation; }, function(_setV: Dynamic) {
-        f.rotation = cast(_setV, Float);
-    }, null, f.rotation + Math.random() * 0.05 * (Std.random(2) * 2 - 1), TType.TEaseOut, (1.5 + Math.random() * 0.5) * 1000.0);
+        this.tw.createS(f.rotation, f.rotation + Math.random() * 0.05 * (Std.random(2) * 2 - 1), TType.TEaseOut, 1.5 + Math.random() * 0.5);
         var taunts: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.taunts;
         var secToFrames: Float = super.secToFrames(3.0);
         taunts.push({ e: f, t: secToFrames });
@@ -721,13 +700,8 @@ class LogManager extends Process {
                 var value8: Float;
                 value8 = value6 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value6 = value8;
-                var tw2: Tweenie;
-                tw2 = this.tw;
 
-                tw2.create_(function(): Dynamic { return e.e.y; }, function(y: Dynamic): Void {
-                    var eE: h2d.Flow = e.e;
-                    eE.y = cast(y, Float);
-                }, null, Std.int(value8), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(value8), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie;
             tw3 = this.tw;
@@ -735,19 +709,13 @@ class LogManager extends Process {
             var value9: Float;
             value9 = customStageWidth - e.e.get_outerWidth();
 
-            tw3.create_(function(): Dynamic { return e.e.x; }, function(y: Dynamic): Void {
-                var eE: h2d.Flow = e.e;
-                eE.x = cast(y, Float);
-            }, null, Std.int(value9) >> 1, TType.TEaseOut, 400.0);
-            var tw4: Tweenie;
-            tw4 = this.tw;
+            tw3.createMs(e.e.x, (Std.int(value9) >> 1), TType.TEaseOut, 400.0);
 
-            tw4.create_(function(): Dynamic { return e.e.alpha; }, function(y: Dynamic): Void { e.e.alpha = cast(y, Float); }, null, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            this.tw.createMs(e.e.alpha, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n6++;
         }
-        var tw5: Tweenie = this.tw;
 
-        tw5.create_(function(): Dynamic { return fb.alpha; }, function(y: Dynamic): Void { fb.alpha = cast(y, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var hideUi: Bool = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         target.set_visible(!hideUi);
     }
@@ -932,28 +900,19 @@ class LogManager extends Process {
             } else {
                 var value8: Float = value6 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value6 = value8;
-                var tw2: Tweenie = this.tw;
 
-                tw2.create_(function(): Dynamic { return e.e.y; }, function(y: Dynamic): Void {
-                    var eE: h2d.Flow = e.e;
-                    eE.y = cast(y, Float);
-                }, null, Std.int(value8), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(value8), TType.TEaseIn, 300.0);
             }
             var tw3: Tweenie = this.tw;
             var value9: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - e.e.get_outerWidth();
 
-            tw3.create_(function(): Dynamic { return e.e.x; }, function(y: Dynamic): Void {
-                var eE: h2d.Flow = e.e;
-                eE.x = cast(y, Float);
-            }, null, Std.int(value9) >> 1, TType.TEaseOut, 400.0);
-            var tw4: Tweenie = this.tw;
+            tw3.createMs(e.e.x, (Std.int(value9) >> 1), TType.TEaseOut, 400.0);
 
-            tw4.create_(function(): Dynamic { return e.e.alpha; }, function(y: Dynamic): Void { e.e.alpha = cast(y, Float); }, null, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            this.tw.createMs(e.e.alpha, (n6 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n6++;
         }
-        var tw5: Tweenie = this.tw;
 
-        tw5.create_(function(): Dynamic { return fb.alpha; }, function(y: Dynamic): Void { fb.alpha = cast(y, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var hideUi: Bool = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         target.set_visible(!hideUi);
     }
@@ -1201,8 +1160,7 @@ class LogManager extends Process {
             } else {
                 value = value4 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value4 = value;
-                tw2 = this.tw;
-                tw2.create_(function(): Dynamic { return e.e.y; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.y = cast(rtV, Float); }, null, Std.int(value), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(value), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1211,13 +1169,11 @@ class LogManager extends Process {
                 customStageWidth3 = hxd.Window.getInstance().get_width();
             }
             value2 = customStageWidth3 - e.e.get_outerWidth();
-            tw3.create_(function(): Dynamic { return e.e.x; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.x = cast(rtV, Float); }, null, Std.int(value2) >> 1, TType.TEaseOut, 400.0);
-            tw4 = this.tw;
-            tw4.create_(function(): Dynamic { return e.e.alpha; }, function(rtV: Dynamic): Void { e.e.alpha = cast(rtV, Float); }, null, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw3.createMs(e.e.x, (Std.int(value2) >> 1), TType.TEaseOut, 400.0);
+            this.tw.createMs(e.e.alpha, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n7++;
         }
-        var tw5: Tweenie = this.tw;
-        tw5.create_(function(): Dynamic { return fb2.alpha; }, function(rtV: Dynamic): Void { fb2.alpha = cast(rtV, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb2.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         fb2.set_visible(!rtHide);
         return;
@@ -1461,8 +1417,7 @@ class LogManager extends Process {
             } else {
                 value = value3 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value3 = value;
-                tw2 = this.tw;
-                tw2.create_(function(): Dynamic { return e.e.y; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.y = cast(rtV, Float); }, null, Std.int(value), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(value), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1471,14 +1426,12 @@ class LogManager extends Process {
                 customStageWidth = hxd.Window.getInstance().get_width();
             }
             value2 = customStageWidth - e.e.get_outerWidth();
-            tw3.create_(function(): Dynamic { return e.e.x; }, function(rtV: Dynamic): Void { var rtTile = e.e; rtTile.x = cast(rtV, Float); }, null, Std.int(value2) >> 1, TType.TEaseOut, 400.0);
-            tw4 = this.tw;
-            tw4.create_(function(): Dynamic { return e.e.alpha; }, function(rtV: Dynamic): Void { e.e.alpha = cast(rtV, Float); }, null, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw3.createMs(e.e.x, (Std.int(value2) >> 1), TType.TEaseOut, 400.0);
+            this.tw.createMs(e.e.alpha, (n7 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n7++;
         }
-        var tw5: Tweenie = this.tw;
 
-        tw5.create_(function(): Dynamic { return fb.alpha; }, function(rtV: Dynamic): Void { fb.alpha = cast(rtV, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         rtFlow.set_visible(!rtHide);
     }
@@ -1699,21 +1652,15 @@ class LogManager extends Process {
             } else {
                 var value5: Float = value4 - (e.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 value4 = value5;
-                this.tw.create_(function(): Dynamic { return e.e.y; }, function(y: Dynamic): Void {
-                    var eE: h2d.Flow = e.e;
-                    eE.y = cast(y, Float);
-                }, null, Std.int(value5), TType.TEaseIn, 300.0);
+                this.tw.createMs(e.e.y, Std.int(value5), TType.TEaseIn, 300.0);
             }
 
-            this.tw.create_(function(): Dynamic { return e.e.x; }, function(y: Dynamic): Void {
-                var eE: h2d.Flow = e.e;
-                eE.x = cast(y, Float);
-            }, null, Std.int((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - e.e.get_outerWidth())) >> 1, TType.TEaseOut, 400.0);
+            this.tw.createMs(e.e.x, (Std.int((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - e.e.get_outerWidth())) >> 1), TType.TEaseOut, 400.0);
 
-            this.tw.create_(function(): Dynamic { return e.e.alpha; }, function(y: Dynamic): Void { e.e.alpha = cast(y, Float); }, null, (n4 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            this.tw.createMs(e.e.alpha, (n4 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             n4++;
         }
-        this.tw.create_(function(): Dynamic { return fb.alpha; }, function(y: Dynamic): Void { fb.alpha = cast(y, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        this.tw.createMs(fb.alpha, 0>1.0, TType.TEaseOut, 200.0);
         var hideUi: Bool = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
         target.set_visible(!hideUi);
     }

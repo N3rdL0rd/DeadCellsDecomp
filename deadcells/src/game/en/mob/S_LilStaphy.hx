@@ -335,8 +335,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.bodyChargePositionY = this.get_headY() + this.hei * 0.75;
             var cd: Float = this.teleJumpInf.charge;
             this.animPositionY = this.get_headY();
-            var arg0Tw: Tweenie = this.tw;
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.animPositionY; }, function(_setV: Dynamic): Void { this.animPositionY = cast(_setV, Float); }, null, this.bodyChargePositionY, TType.TBurnOut, cd * 1000.0);
+            this.tw.createS(this.animPositionY, this.bodyChargePositionY, TType.TBurnOut, cd);
             this.bodyAnimatedY = true;
         };
         this.teleJump.dynOnExecute = function(ratio: Float) {
@@ -365,8 +364,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 this.tpTo(this.tJumpTarget);
             }
             this.bodyEndPositionY = this.get_headY();
-            var arg0Tw: Tweenie = this.tw;
-            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.animPositionY; }, function(_setV: Dynamic): Void { this.animPositionY = cast(_setV, Float); }, null, this.bodyEndPositionY, TType.TElasticStart, 100.0);
+            var _tween: Tween = this.tw.createMs(this.animPositionY, this.bodyEndPositionY, TType.TElasticStart, 100.0);
             var tweenie: Tween = _tween;
             _tween.onEnd = function():Void {this.bodyAnimatedY = false;};
             var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
@@ -2494,11 +2492,7 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         super.onCooldownEnd(k, subIndex);
         if (k == "evolving") {
-            var _tween: Tween = this.tw.create_(function(): Dynamic {
-                return this.hei;
-            }, function(_setV: Dynamic): Void {
-                this.hei = cast(_setV, Float);
-            }, null, this.grownUpHeight, TType.TElasticEnd, 100.0);
+            this.tw.createMs(this.hei, this.grownUpHeight, TType.TElasticEnd, 100.0);
         }
     }
 

@@ -141,7 +141,7 @@ class Duelist extends en.Mob {
             this.cancelVelocities();
             this.backDashX = (this.cx + this.xr) * 24.0;
 
-            this.tw.create_(function(): Dynamic { return this.backDashX; }, function(_setV: Dynamic): Void { this.backDashX = cast(_setV, Float); }, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
+            this.tw.createS(this.backDashX, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float));
             this.disableRepellingForS(cast(this.backDashInf.props.duration, Float), true);
             this.setAffectS(5, cast(this.backDashInf.props.duration, Float));
             this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + dx, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 2654423);

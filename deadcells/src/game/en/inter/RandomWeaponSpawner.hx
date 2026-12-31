@@ -174,7 +174,7 @@ class RandomWeaponSpawner extends Entity {
                 var from: Int = spawnedItem.cy * 24;
                 var to: Int = this.cy * 24;
                 var t: Float = 0.0;
-                var tw: Tween = spawnedItem.tw.create_(function(): Dynamic { return t; }, function(v: Dynamic): Void { t = cast(v, Float); }, null, 1.0, TType.TEaseOut, 700.0);
+                var tw: Tween = spawnedItem.tw.createMs(t, 1.0, TType.TEaseOut, 700.0);
                 tw.onUpdate = function(): Void {
                     spawnedItem.setPosPixel((spawnedItem.cx + spawnedItem.xr) * 24.0, (from : Float) + ((to : Float) - (from : Float)) * t);
                 };

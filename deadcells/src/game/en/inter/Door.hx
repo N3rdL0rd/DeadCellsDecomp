@@ -652,9 +652,9 @@ class Door extends en.Interactive {
         @:bypassAccessor this.dir = dir;
         this.openFactor = cast(finalRatio, Float);
         if (cast(finalRatio, Float) < 1.0) {
-            this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
+            this.tw.createMs(this.fxOpenFactor, 0>this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
         } else {
-            this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
+            this.tw.createMs(this.fxOpenFactor, 0>this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
         }
         this.cd.setS("keepOpen", 2.0, false);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -662,9 +662,7 @@ class Door extends en.Interactive {
 
     public function close(delayMs: Int = 400): Void {
         this.openFactor = 0.0;
-        this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(value: Dynamic): Void {
-            this.fxOpenFactor = cast(value, Float);
-        }, null, this.openFactor, TType.TLinear, (delayMs : Float));
+        this.tw.createMs(this.fxOpenFactor, this.openFactor, TType.TLinear, (delayMs : Float));
         this.set_closed(true);
         var entitys: Array<Entity> = cast this._level.entitiesByClass.get(30318);
         this.bumpOutOfTheDoor(entitys);
@@ -718,11 +716,8 @@ class Door extends en.Interactive {
         this.set_closed(false);
         this._level.viewport.bumpDir(this.dir, null);
         this.openFactor = 1.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, cast 200);
-        _tween.delayMs(50.0);
-        _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
+        this.tw.createMs(this.fxOpenFactor, 50.0|0>1.0, TType.TLinear, 200).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
@@ -747,10 +742,7 @@ class Door extends en.Interactive {
         this.set_closed(false);
         this._level.viewport.bumpDir(dir, null);
         this.openFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, cast 200);
-        _tween.delayMs(50.0);
-        _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(cast(finalFactor, Float), TType.TEaseOut, cast 1500);
+        this.tw.createMs(this.fxOpenFactor, 50.0|0>1.0, TType.TLinear, 200).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(cast(finalFactor, Float), TType.TEaseOut, cast 1500);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
@@ -767,10 +759,8 @@ class Door extends en.Interactive {
         this.set_closed(true);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 230);
-        _tween.end(() -> {
+        this.tw.createMs(this.fxOpenFactor, 0.0, TType.TEaseIn, 230).end(() -> {
         this._level.lAudio.playEventOn(hxd.Res.sfx.inter.door_close, this, 0.75, null, null);
         this._level.viewport.shakeS(0.7, 0.4, 1.5);
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 14332798, null);
@@ -809,8 +799,7 @@ class Door extends en.Interactive {
         }
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
         this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 25, this.lastHitDir);
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+        this.tw.createMs(this.fxOpenFactor, 0.08 + Math.random() * 0.039999999999999994>0.0, TType.TLinear, 150.0);
         var carrier2: Entity;
         if (a.carrier != null) {
             carrier2 = a.carrier;
@@ -834,8 +823,7 @@ class Door extends en.Interactive {
         }
         @:bypassAccessor this.dir = dirSourceToTarget;
         if (this.life > 0) {
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+            this.tw.createMs(this.fxOpenFactor, 0.08 + Math.random() * 0.039999999999999994>0.0, TType.TLinear, 150.0);
         }
         if (!this._breakable && (!this.locked || (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) && this.tryToUnlock((cast a.source : en.Hero)))) {
             this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
@@ -872,9 +860,7 @@ class Door extends en.Interactive {
         this.broken = true;
         this.set_closed(false);
         this.openFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function():Dynamic { return this.fxOpenFactor; }, function(v:Dynamic):Void { this.fxOpenFactor = cast(v,Float);}, cast 0, 1.0, TType.TBurnIn, cast 150);
-        _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
+        this.tw.createMs(this.fxOpenFactor, 0>1.0, TType.TBurnIn, 150).end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         this.applyPermanentlyOpen();
         if (Main.ME.options.assistMode.modeAuto && pr.Game.ME.hero != null) {
             var dir: Int = (pr.Game.ME.hero.dir >= 0 ? 1 : -1);

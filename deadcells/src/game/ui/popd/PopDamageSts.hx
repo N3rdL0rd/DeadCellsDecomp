@@ -18,8 +18,7 @@ class PopDamageSts extends PopDamage {
         this.dy = 0.0;
         super(e, ad, dmgIdx, big, customFont);
         var lerpC:ColorLerpText = (cast this.text.addShader(new ColorLerpText(big ? 16711680 : this.text.textColor, 16777215, null)) : ColorLerpText);
-        var tw2:Tweenie = e._level.tw;
-        var _tween:Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos; }, function(_setV:Dynamic):Void { lerpC.lerpPos = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
+        e._level.tw.createMs(lerpC.lerpPos, 0>1.0, 400.0);
         this.dy = 2.9 + Math.random() * 0.6000000000000001;
         var dirSourceToTarget:Int = ad.dirSourceToTarget();
         this.dx = dirSourceToTarget * (1.1 + Math.random() * 1.1);
@@ -41,10 +40,7 @@ class PopDamageSts extends PopDamage {
         var n2: Int = Std.random(2) * 2 - 1;
         var drift: Float = random * n2;
         var scaledDrift = this.get_pixelScale() * drift;
-        tw2.create_(function(): Dynamic { return this.flow.x; }, function(value: Dynamic): Void {
-            var flow = this.flow;
-            flow.x = cast(value, Float);
-        }, null, n + Std.int(scaledDrift), TType.TEaseOut, (120 : Float));
+        tw2.createMs(this.flow.x, n + Std.int(scaledDrift), TType.TEaseOut, 120);
     }
 
     public override function postUpdate(): Void {

@@ -77,9 +77,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             this.cm.__add(function() {
         var viewport: Viewport = this.boss._level.viewport;
 
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
-        viewport.set_zoom(cast(me, Float));
-    }, null, 1.3, null, 300.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
     }, 0, null);
             if (skipCine) {
                 for (e in bossDoors) {
@@ -115,7 +113,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); },null,1.0, null,400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1500, null);
@@ -146,8 +144,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var _tween: Tween = game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; },function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); },null,0.0, null,600.0);
-        _tween.end(nameBossTxt.remove);
+        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -161,9 +158,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             this.cm.__add(function() {
         var viewport: Viewport = this.boss._level.viewport;
 
-        viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(me: Dynamic): Void {
-        viewport.set_zoom(cast(me, Float));
-    }, null, 1.0, null, 500.0).update(viewport.updateSizes);
+        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.destroyed = true;

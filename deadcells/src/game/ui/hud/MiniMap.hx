@@ -1470,16 +1470,9 @@ class MiniMap extends Process {
                 this.worldMapStruct.changeSelection(null);
             }
             if (this.worldMapVpX != this.prevWorldMapVpX || this.worldMapVpY != this.prevWorldMapVpY) {
-                var _tween: Tween = this.tw.create_(function(): Dynamic { return this.worldMap.x; }, function(_setV: Dynamic): Void {
-        var arg0WorldMap: h2d.Layers = this.worldMap;
-        arg0WorldMap.x = cast(_setV, Float);
-    }, null, (Std.int((-this.worldMapVpX))), TType.TEase, 100.0);
+                this.tw.createMs(this.worldMap.x, (Std.int((-this.worldMapVpX))), TType.TEase, 100.0);
                 n = Std.int((this.worldMapMask.height * 0.5 - this.worldMapVpY));
-                tEase = TType.TEase;
-                _tween = this.tw.create_(function(): Dynamic { return this.worldMap.y; }, function(_setV: Dynamic): Void {
-        var arg0WorldMap: h2d.Layers = this.worldMap;
-        arg0WorldMap.y = cast(_setV, Float);
-    }, null, n, tEase, 100.0);
+                this.tw.createMs(this.worldMap.y, n, TType.TEase, 100.0);
                 this.prevWorldMapVpX = this.worldMapVpX;
                 this.prevWorldMapVpY = this.worldMapVpY;
             }

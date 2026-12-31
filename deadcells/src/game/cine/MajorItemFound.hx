@@ -42,21 +42,12 @@ class MajorItemFound extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.x = cast(this_, Float);
-    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
-        _tween.end(this.cm.signal.bind((null : Dynamic)));
+        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, 1200.0).end(this.cm.signal.bind((null : Dynamic)));
         }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.y = cast(this_, Float);
-    }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
+        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, 800.0);
         }, 0, null);
         this.cm.__add(function() {
         var getCdObject: CdInst;
@@ -98,13 +89,8 @@ class MajorItemFound extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.x = cast(this_, Float);
-    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
-        _tween.end(this.cm.signal.bind((null : Dynamic)));
+        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0).end(this.cm.signal.bind((null : Dynamic)));
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -130,20 +116,12 @@ class MajorItemFound extends GameCinematic {
         hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.x = cast(this_, Float);
-    }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
+        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 20>(hero.cx + hero.xr) * 24.0, 300.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
-        var icon: Icon = this.icon;
-        icon.y = cast(this_, Float);
-    }, null, hero.get_headY() - 20.0, null, 450.0);
+        this.tw.createMs(this.icon.y, hero.get_headY() - 20.0, 450.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 600, null);

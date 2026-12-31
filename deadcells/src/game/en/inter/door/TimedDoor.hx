@@ -250,8 +250,7 @@ class TimedDoor extends en.inter.Door {
                     var tw2: Tweenie;
                     tw2 = this.tw;
 
-                    var _tween: Tween;
-                    _tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.1, 0.0, TType.TLinear, cast 200);
+                    tw2.createMs(this.fxOpenFactor, 0.1>0.0, TType.TLinear, 200);
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
                 }

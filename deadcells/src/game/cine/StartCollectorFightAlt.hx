@@ -158,22 +158,15 @@ class StartCollectorFightAlt extends GameCinematic {
         c.y = moved7127;
         }, 0, null);
                     this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 1.0, null, 200.0);
-        _tween.end(function(): Void {
+        this.tw.createMs(c.cellScale, 1.0, 200.0).end(function(): Void {
         pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
         var boss2: en.mob.boss.Collector = this.boss;
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(c_cap: Dynamic): Void {
-        c.x = cast(c_cap, Float);
-        }, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, null, (0.1 + Math.random() * 0.1) * 1000.0);
+        this.tw.createS(c.x, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, 0.1 + Math.random() * 0.1);
         var boss3: en.mob.boss.Collector = this.boss;
 
-        _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(c_cap: Dynamic): Void {
-        c.y = cast(c_cap, Float);
-        }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, null, (0.1 + Math.random() * 0.1) * 1000.0);
-        _tween.end(function(): Void {
+        this.tw.createS(c.y, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, 0.1 + Math.random() * 0.1).end(function(): Void {
         });
-        _tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 0.0, null, 200.0);
-        _tween.end(function() {
+        this.tw.createMs(c.cellScale, 0.0, 200.0).end(function() {
         if (c != null && c.parent != null) {
             c.parent.removeChild(c);
         }
@@ -389,7 +382,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -397,7 +390,7 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
+        (pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 600, null);
@@ -420,7 +413,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -591,7 +584,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -599,7 +592,7 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
+        (pr.Game.ME.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 600, null);
@@ -614,7 +607,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(obj: Dynamic): Void { curLevelViewport.set_zoom(cast(obj, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);

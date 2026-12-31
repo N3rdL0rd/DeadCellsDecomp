@@ -27,7 +27,7 @@ class BeholderDeath extends GameCinematic {
         super();
         this.b = b;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;
@@ -208,7 +208,7 @@ class BeholderDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -221,7 +221,7 @@ class BeholderDeath extends GameCinematic {
         this.bodyPartExplosion();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(value: Dynamic): Void { curLevelViewport.set_zoom(cast(value, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
         return;
     };
@@ -252,54 +252,22 @@ class BeholderDeath extends GameCinematic {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
-        var tw3: Tweenie = this.tw;
 
-        _tween = tw3.create_(function(): Dynamic { return this.b.cont.scaleX; }, function(_setV: Dynamic) {
-        var bCont: h2d.Layers = this.b.cont;
-        bCont.scaleX = cast(_setV, Float);
-    }, null, 2.5, TType.TBurnOut, 200.0);
-        var tw4: Tweenie = this.tw;
+        this.tw.createMs(this.b.cont.scaleX, 2.5, TType.TBurnOut, 200.0);
 
-        _tween = tw4.create_(function(): Dynamic { return this.b.cont.scaleY; }, function(_setV: Dynamic) {
-        var bCont: h2d.Layers = this.b.cont;
-        bCont.scaleY = cast(_setV, Float);
-    }, null, 2.5, TType.TBurnOut, 200.0);
-        var tw5: Tweenie = this.tw;
+        this.tw.createMs(this.b.cont.scaleY, 2.5, TType.TBurnOut, 200.0);
 
-        _tween = tw5.create_(function(): Dynamic { return this.b.contEye.x; }, function(_setV: Dynamic) {
-        var bContEye: h2d.Object = this.b.contEye;
-        bContEye.x = cast(_setV, Float);
-    }, null, 20.0, TType.TBurnOut, 200.0);
-        var tw6: Tweenie = this.tw;
+        this.tw.createMs(this.b.contEye.x, 20.0, TType.TBurnOut, 200.0);
 
-        _tween = tw6.create_(function(): Dynamic { return this.b.contEye.y; }, function(_setV: Dynamic) {
-        var bContEye: h2d.Object = this.b.contEye;
-        bContEye.y = cast(_setV, Float);
-    }, null, -20.0, TType.TBurnOut, 200.0);
-        var tw7: Tweenie = this.tw;
+        this.tw.createMs(this.b.contEye.y, -20.0, TType.TBurnOut, 200.0);
 
-        _tween = tw7.create_(function(): Dynamic { return this.b.eye.x; }, function(_setV: Dynamic) {
-        var bEye: HSprite = this.b.eye;
-        bEye.x = cast(_setV, Float);
-    }, null, 10.0, TType.TBurnOut, 200.0);
-        var tw8: Tweenie = this.tw;
+        this.tw.createMs(this.b.eye.x, 10.0, TType.TBurnOut, 200.0);
 
-        _tween = tw8.create_(function(): Dynamic { return this.b.eye.y; }, function(_setV: Dynamic) {
-        var bEye: HSprite = this.b.eye;
-        bEye.y = cast(_setV, Float);
-    }, null, -10.0, TType.TBurnOut, 200.0);
-        var tw9: Tweenie = this.tw;
+        this.tw.createMs(this.b.eye.y, -10.0, TType.TBurnOut, 200.0);
 
-        _tween = tw9.create_(function(): Dynamic { return this.b.contMandible.scaleX; }, function(_setV: Dynamic) {
-        var bContMandible: h2d.Layers = this.b.contMandible;
-        bContMandible.scaleX = cast(_setV, Float);
-    }, null, 2.0, TType.TBurnOut, 200.0);
-        var tw10: Tweenie = this.tw;
+        this.tw.createMs(this.b.contMandible.scaleX, 2.0, TType.TBurnOut, 200.0);
 
-        _tween = tw10.create_(function(): Dynamic { return this.b.contMandible.scaleY; }, function(_setV: Dynamic) {
-        var bContMandible: h2d.Layers = this.b.contMandible;
-        bContMandible.scaleY = cast(_setV, Float);
-    }, null, 2.0, TType.TBurnOut, 200.0);
+        this.tw.createMs(this.b.contMandible.scaleY, 2.0, TType.TBurnOut, 200.0);
         this.b.hei = this.b.radius * 2.0;
         Splatter.explosion(this.b);
         this.explode = true;
