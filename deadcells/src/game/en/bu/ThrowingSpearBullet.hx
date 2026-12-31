@@ -68,9 +68,7 @@ class ThrowingSpearBullet extends en.Bullet {
         a.onManualPickUp = () -> {
         var fx2: Fx = this._level.fx;
         fx2.pickUpSpear((a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0), (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0), a.spr.rotation + 3.14, 40.0, 5728667);
-        var audioRecv = a._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound), (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
+        a._level.lAudio.playEventAt(hxd.Res.sfx.inter.pick_spear, (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
         return;
     };
         a.doCustomUpdate = () -> {
@@ -159,8 +157,7 @@ class ThrowingSpearBullet extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         var spr: HSprite = this.spr;
                 spr.set(null, "throwingSpear");
         var s: GlowKey = new GlowKey(null);

@@ -47,8 +47,7 @@ class ItemAltar extends en.Interactive {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "steleWeapon", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "steleWeapon", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         super.createConfLight("ItemAltar").offY = -5.0;
@@ -824,9 +823,7 @@ class ItemAltar extends en.Interactive {
         }
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                var audioRecv1 = this._level.lAudio;
-                var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 var _createMoney: ((Int) -> Void);
                 _createMoney = (v) -> {
@@ -863,9 +860,7 @@ class ItemAltar extends en.Interactive {
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_key, 0.5, null, null);
                 }
                 by.pickItem(this, this.item, null);
             }
@@ -967,15 +962,13 @@ class ItemAltar extends en.Interactive {
         offPivot3.isUndefined = false;
         this.off = hSprite;
         this._level.scroller.addChildAt(this.off, this.curLayer);
-        var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/gameElements_n.png", hxd.res.Image); }) : hxd.res.Image)));
+        var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         (cast this.off.addShader(offNrmShader) : NormalMap);
         this.off.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.off, "MainProps");
         if (!isPicked) {
             this._level.fx.itemAltarDisabled(super.get_headX(), super.get_headY(), 16711680);
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playUIEvent((cast loader.loadCache("sfx/gpfeedback/daily_itemdisappear.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_itemdisappear, null);
         } else {
             if (!this.item.hasTag("TierUpgrade")) {
                 this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 33023);

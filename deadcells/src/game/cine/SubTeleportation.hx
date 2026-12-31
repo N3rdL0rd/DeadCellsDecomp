@@ -47,9 +47,7 @@ class SubTeleportation extends GameCinematic {
             end;
         });
         this.cm.__add(function(): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);

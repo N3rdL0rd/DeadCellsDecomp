@@ -105,9 +105,7 @@ class BloodFountain extends en.Interactive {
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = 0.1;
             }
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.addAmbientPoint((cast loader.loadCache("sfx/env/blood_fountain_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
+            this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         }
         this.bloodFlow.set_visible(this.visible && this.bloodFlowActive);
     }

@@ -153,8 +153,7 @@ class ShopMimic extends en.Mob {
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
         var get2: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ShopMimic0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var skin: String;
         var enumIndex: Int = Type.enumIndex(this.merchantType);
@@ -1233,9 +1232,7 @@ class ShopMimic extends en.Mob {
             }
             this.hookObj.launch(a, ang);
             this.lockAiS(2.0);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_hookshot, null, null, null);
         };
         this.hookObj.onRetractComplete = function(hooked: Bool) {
             this.unlockAi();
@@ -2533,7 +2530,7 @@ class ShopMimic extends en.Mob {
         }
         this._level.fx.customMask(151588, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         Boot.ME.slowMo(0.8, 0.3, true, true);
-        var jingle: hxd.snd.Channel = Audio.ME.playJingle((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_elite_win.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        var jingle: hxd.snd.Channel = Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.jingle_elite_win);
         Audio.ME.stopOverrideMusic(jingle.duration);
         this._level.fx.heavyMobDeath(this, 6785688);
         this.dropBlueprint();

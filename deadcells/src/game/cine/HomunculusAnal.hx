@@ -90,9 +90,7 @@ class HomunculusAnal extends GameCinematic {
         hom.hasGravity = true;
     }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         var cdInst2: CdInst;
@@ -126,9 +124,7 @@ class HomunculusAnal extends GameCinematic {
         var _tween: Tween = tw2.create_(function(): Dynamic { return hom.rotation; }, function(this_: Dynamic): Void { hom.rotation = cast(this_, Float); }, null, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -425,7 +421,7 @@ class HomunculusAnal extends GameCinematic {
         play.onEnd(this.cm.signal.bind("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_alive.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null); }, 400, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_alive, 1.0, 1.0, null); }, 400, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");

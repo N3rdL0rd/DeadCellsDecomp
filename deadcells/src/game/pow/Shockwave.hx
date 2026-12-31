@@ -808,8 +808,6 @@ class Shockwave extends Power {
             }
         }
         FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 826611, 48.0, 0.8, null, null);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_denialwave.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_denialwave, null, null, null);
     }
 }

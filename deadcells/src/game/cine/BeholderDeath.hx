@@ -56,9 +56,7 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.ghostA = true;
@@ -128,9 +126,7 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.ghostB = true;
@@ -160,9 +156,7 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_beholder_flashdeath.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.ghostC = true;
@@ -191,9 +185,7 @@ class BeholderDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.bodyPartExplosion();

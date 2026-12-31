@@ -49,7 +49,7 @@ class Sewer extends BiomeDisp {
         }
         if (old) {
             var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            nativeArray[0] = cast { inner: 13466880, outer: (5515264 : Null<Int>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+            nativeArray[0] = cast { inner: 13466880, outer: (5515264 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             this.groupMainProps.addShader(new GlowKey(colorsData));
         }
@@ -294,11 +294,11 @@ class Sewer extends BiomeDisp {
         super.addHoleBackground(r, xmin, xmax, ymin, ymax);
         var ar: Array<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>;
         if (this.old) {
-            var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewersOld/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var archeSmallFg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile2, fg: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewersOld/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), greenGlow: true };
-            var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewersOld/archeSmallBg_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var archeSmallFg2: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile3, fg: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewersOld/archeSmallFg_1.png", hxd.res.Image); }) : hxd.res.Image).toTile(), greenGlow: false };
-            var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewersOld/archeSmallBg_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+            var toTile2: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_0.toTile();
+            var archeSmallFg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile2, fg: hxd.Res.scroller.sewersOld.archeSmallFg_0.toTile(), greenGlow: true };
+            var toTile3: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_1.toTile();
+            var archeSmallFg2: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile3, fg: hxd.Res.scroller.sewersOld.archeSmallFg_1.toTile(), greenGlow: false };
+            var toTile4: h2d.Tile = hxd.Res.scroller.sewersOld.archeSmallBg_2.toTile();
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             var nativeArray: hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }> = new hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>(3);
             nativeArray[0] = archeSmallFg;
@@ -306,11 +306,11 @@ class Sewer extends BiomeDisp {
             nativeArray[2] = cast { bg: toTile4, fg: (cast loader.loadCache("scroller/sewersOld/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image).toTile(), greenGlow: false };
             ar = cast hl.types.ArrayObj.alloc(nativeArray);
         } else {
-            var toTile5: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var archeSmallFg3: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile5, fg: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), greenGlow: true };
-            var toTile6: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/archeSmallBg_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var archeSmallFg4: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile6, fg: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/archeSmallFg_1.png", hxd.res.Image); }) : hxd.res.Image).toTile(), greenGlow: false };
-            var toTile7: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/archeSmallBg_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+            var toTile5: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_0.toTile();
+            var archeSmallFg3: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile5, fg: hxd.Res.scroller.sewers.archeSmallFg_0.toTile(), greenGlow: true };
+            var toTile6: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_1.toTile();
+            var archeSmallFg4: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = { bg: toTile6, fg: hxd.Res.scroller.sewers.archeSmallFg_1.toTile(), greenGlow: false };
+            var toTile7: h2d.Tile = hxd.Res.scroller.sewers.archeSmallBg_2.toTile();
             var loader2: hxd.res.Loader = hxd.Res.get_loader();
             var nativeArray2: hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }> = new hl.NativeArray<{ var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; }>(3);
             nativeArray2[0] = archeSmallFg3;
@@ -321,7 +321,7 @@ class Sewer extends BiomeDisp {
         var bg: { var bg: h2d.Tile; var fg: h2d.Tile; var greenGlow: Bool; } = this.rng.arrayPick(cast ar);
         super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.bg, 0.9, cast 1, (null : Null<Float>), null);
         super.addBgScroller(xmin, xmax, ymin, ymax + 1, bg.fg, 0.95, cast 1, (null : Null<Float>), null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/sewers/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.98, cast 1, (null : Null<Float>), null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.sewers.fog.toTile(), 0.98, cast 1, (null : Null<Float>), null);
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         if (!this.old) {

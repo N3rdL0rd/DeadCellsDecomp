@@ -45,8 +45,7 @@ class DookuInteractionsManager extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
         super.setColorMap("DookuHumanoid", "default", null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
         this.spr.blendMode = h2d.BlendMode.Alpha;
@@ -55,14 +54,14 @@ class DookuInteractionsManager extends Entity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_ghost8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_ghost8);
         this.speechSfxDeck.shuffle();
     }
 

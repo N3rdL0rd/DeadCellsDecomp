@@ -636,7 +636,7 @@ class DynamicBiomeDisp extends BiomeDisp {
             this.camFog.endFill();
             this.camFog.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.camFog, Const.DP_FOREGROUND_FX);
-            var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
             t.set_wrap(h3d.mat.Data.Wrap.Repeat);
             this.camFogShader = new CamFog(t);
             (cast this.camFog.addShader(this.camFogShader) : CamFog);

@@ -36,14 +36,14 @@ class Architect extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_architect8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_architect8);
         this.speechSfxDeck.shuffle();
     }
 

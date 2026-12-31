@@ -28,8 +28,7 @@ class BackShield extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/goat.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/goat_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.goat_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -326,9 +325,7 @@ class BackShield extends en.Mob {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 16777215, null);
             }
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 var value: Null<Float>;
                 value = 0.1;

@@ -221,9 +221,7 @@ class BubbleShieldPower extends Power {
         }
         this.repelGrenadeArea = new tool.Area(cast(itemData3.props.width, Float) * 24.0, null);
         this.repelGrenadeArea.setRelativePos(this.owner, 0.0, 0.0);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_cocoon_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_cocoon_use, null, null, null);
         this.parriedSomething = false;
     }
 

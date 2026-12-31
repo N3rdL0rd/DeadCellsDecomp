@@ -20,9 +20,7 @@ class TeleportationRoR extends GameCinematic {
         hero.lockControlsS(2.5);
         hero.cancelVelocities();
         pr.Game.ME.curLevel.fx.teleporterStart(from, 16022016, 53492);
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
         this.cd._setF(788529152, (ds - 0.1) * this.cd.baseFps, true, function() {
             pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 96.0, 1, 1.5, null, null);
         });
@@ -58,9 +56,7 @@ class TeleportationRoR extends GameCinematic {
     }
 
     public function end(): Void {
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use2, null);
         this.hero.visible = true;
         var cd2: Cooldown = this.cd;
         var value: Float = 0.2 * this.cd.baseFps;

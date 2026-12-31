@@ -27,7 +27,7 @@ class Merman extends en.mob.Archer {
     }
 
     public override function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Merman0_n.png", hxd.res.Image); }) : hxd.res.Image));
+        return ImageExtender.toNormalMap(hxd.Res.atlas.Merman0_n);
     }
 
     public override function get_shootX(): Float {

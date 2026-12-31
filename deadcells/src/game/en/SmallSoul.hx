@@ -68,7 +68,7 @@ class SmallSoul extends Entity {
         var offColor2: Int = (b ? cast(offColor, Int) : color);
         this.sideColor = offColor2;
         super.setGlowColor(color, this.sideColor, null, null);
-        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var glowShader: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
         glowShader.animationMap = tex;
     }

@@ -774,9 +774,7 @@ class BankEntrance extends en.Interactive {
         if (flag3) {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(914358272, 99999.0 * this.cd.baseFps, false);
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
+            Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom2, cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
         var value4: Float;
@@ -1508,9 +1506,7 @@ class BankEntrance extends en.Interactive {
         this.chestOpenTop.alpha = 1.0;
         var spr: HSprite = this.spr;
         spr.set(null, "U28Bank/chestBankOpenBottom");
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.minimapTracking();
     }
 

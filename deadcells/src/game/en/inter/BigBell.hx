@@ -74,11 +74,11 @@ class BigBell extends en.Interactive {
     public function ring(fromHit: Bool, volume: Null<Float> = 1.0): Void {
         var bellId: Int = this.bellId;
         var snd: hxd.res.Sound = switch (bellId) {
-            case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell8.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell6.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 3: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/clock_bell8.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            case 0: hxd.Res.sfx.inter.clock_bell8;
+            case 1: hxd.Res.sfx.inter.clock_bell6;
+            case 2: hxd.Res.sfx.inter.clock_bell2;
+            case 3: hxd.Res.sfx.inter.clock_bell3;
+            default: hxd.Res.sfx.inter.clock_bell8;
         }
         this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, volume, cast 1, null);
         this._level.fx.bellSoundWave((this.cx + 0.5) * 24.0, (this.cy + 0.5) * 24.0, this.fxRadius, this.fxSpeed);

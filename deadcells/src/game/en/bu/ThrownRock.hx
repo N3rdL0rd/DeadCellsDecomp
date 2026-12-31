@@ -25,8 +25,7 @@ class ThrownRock extends en.Bullet {
 
     public override function playBlockSound(): Void {
         var lAudio: LevelAudio = this._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEventAt(loader.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.rock_impact1, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
@@ -50,8 +49,7 @@ class ThrownRock extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.sprScaleX = this.sprScaleY = 1.0;
         var spr: HSprite = this.spr;
                 spr.set(null, "groundPart1");

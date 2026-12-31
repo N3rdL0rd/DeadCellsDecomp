@@ -26,7 +26,7 @@ class SecretRooms extends BiomeDisp {
 
     public function new(p: pr.Level, m: LevelMap) {
         super(p, m, null);
-        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.gears = ([] : Array<{ var delay: Float; var hbe: HSpriteBE; }>);
         var nativeArray: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
@@ -337,9 +337,9 @@ class SecretRooms extends BiomeDisp {
                 decoGrid[n] = varrmw | 16;
             }
         }
-        var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.75, cast 1, (null:Null<Float>), null);
-        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.85, cast 1, (null:Null<Float>), null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/secretRooms/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.9, cast 1, (null:Null<Float>), null);
+        var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.secretRooms.archeSmallBg_0.toTile(), 0.75, cast 1, (null:Null<Float>), null);
+        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.secretRooms.archeSmallFg_0.toTile(), 0.85, cast 1, (null:Null<Float>), null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.secretRooms.fog.toTile(), 0.9, cast 1, (null:Null<Float>), null);
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);

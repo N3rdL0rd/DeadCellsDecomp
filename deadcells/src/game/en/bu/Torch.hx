@@ -34,8 +34,7 @@ class Torch extends en.Bullet {
     public override function init(): Void {
         super.init();
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var loop: Event = la.playEventOn((cast loader.loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var loop: Event = la.playEventOn(hxd.Res.sfx.weapon.weapon_throwtorch_loop, this, null, null, null);
         var fadeOutTime: Null<Float> = null;
         loop.holdWhile(this.isAlive, true, fadeOutTime, null);
     }
@@ -125,9 +124,7 @@ class Torch extends en.Bullet {
                 this._level.fx.fireWatered(this);
             } else {
                 this._level.fx.fireSparks((this.lastStablePt.cx + 0.5) * 24.0, (this.lastStablePt.cy + 0.5) * 24.0);
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_throwtorch_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.lastStablePt.cx + 0.5) * 24.0, (this.lastStablePt.cy + 0.5) * 24.0, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_hit, (this.lastStablePt.cx + 0.5) * 24.0, (this.lastStablePt.cy + 0.5) * 24.0, null, null, null);
             }
             var weaponItem: tool.InventItem = this.weaponItem;
             var inf: Rows.ItemRow2 = (cast weaponItem.getItemData());

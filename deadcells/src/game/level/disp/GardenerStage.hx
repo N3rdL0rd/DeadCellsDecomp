@@ -104,7 +104,7 @@ class GardenerStage extends Cliff {
     public override function addWater(): Void {
         var _capturedThis: level.disp.GardenerStage = this;
         var w: light.Water = new light.Water(null);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         w.shader.normal = t;
         var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();

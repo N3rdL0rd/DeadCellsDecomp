@@ -540,9 +540,7 @@ class BossSelector extends GridSelector {
             this.updateItemBackground(this.getSectionIndex(i), i - this.sections[this.getSectionIndex(i)].firstIndex, cast(this.getSelectedState(i), Int), false);
         }
         this.updateOrderList();
-        var audio: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loader.loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.fx_bossrush_statue, null);
     }
 
     public override function postUpdate(): Void {
@@ -629,7 +627,7 @@ class BossSelector extends GridSelector {
         var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
         super.onValidate();
         if (super.getEntryAt(this.curX, this.curY).isLocked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
         if (super.getEntryAt(this.curX, this.curY) != null) {
@@ -650,7 +648,7 @@ class BossSelector extends GridSelector {
                 }
             }
         }
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/fx_bossrush_statue.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.fx_bossrush_statue, null);
     }
 
     public function confirm(): Void {
@@ -667,7 +665,7 @@ class BossSelector extends GridSelector {
             }
         }
         if (choosedBosses.length == 0) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
         new Confirmation(this, Lang.t.get("U34_CONFIRM_BR_CUSTOM",null), function(): Void {

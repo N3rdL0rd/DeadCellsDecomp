@@ -26,8 +26,7 @@ class Scorpio extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/spitter_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.spitter_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -266,9 +265,7 @@ class Scorpio extends en.Mob {
             play.stack[play.stack.length - 1].speed = speed;
         }
         this._level.fx.risingMob((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.revealDurationS, 14305573, 1501552);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_rising.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rising, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
     }
 
     public override function postUpdate(): Void {

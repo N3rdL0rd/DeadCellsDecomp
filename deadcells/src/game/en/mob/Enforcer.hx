@@ -38,8 +38,7 @@ class Enforcer extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Enforcer0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Enforcer0_n));
         this.spr.get_anim().registerStateAnim("stunSHIELD", 110, null, function(): Bool {
         if (this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15) {
             return this.shielded;
@@ -1277,9 +1276,7 @@ class Enforcer extends en.Mob {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
             if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
-                var audioTmp = this._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_enforcer_shield_break.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_enforcer_shield_break, this, null, null, null);
                 var value: Null<Float>;
                 value = 0.1;
                 if (value == null) {

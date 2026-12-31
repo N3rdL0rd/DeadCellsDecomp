@@ -548,7 +548,7 @@ class SwitchBossRune extends en.Interactive {
             this.dataCells.push({ varY: cast 1, speedY: cast 10, baseScale: this.cells[i].root.scaleX });
             i++;
         }
-        this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bosscells_pipeloop.wav", hxd.res.Sound); }) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5);
+        this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.bosscells_pipeloop, super.get_headX(), super.get_headY(), 0.5);
         this.lightOn = super.createConfLight("BossRuneAltarOn");
         this.lightOff = super.createConfLight("BossRuneAltarOff");
         this.updateLight();
@@ -752,9 +752,7 @@ class SwitchBossRune extends en.Interactive {
                 isDown = true;
             }
             if (isDown && !this.needToDropStick && (this._level == null ? null : this._level.game.user).br_numActivated() < (this._level == null ? null : this._level.game.user).br_numGot()) {
-                var audioRecv2 = Audio.ME;
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.bosscells_select, 0.5);
                 var user: User = (this._level == null ? null : this._level.game.user);
                 user.br_enableOne();
                 if (this.ttbr != null) {
@@ -808,9 +806,7 @@ class SwitchBossRune extends en.Interactive {
                     }
                     var br_numActivated = user2.br_numActivated();
                     if (br_numActivated > 0) {
-                        var audioRecv = Audio.ME;
-                        var loader: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.inter.bosscells_select, 0.5);
                         var user3: User;
                         if (this._level == null) {
                             user3 = null;

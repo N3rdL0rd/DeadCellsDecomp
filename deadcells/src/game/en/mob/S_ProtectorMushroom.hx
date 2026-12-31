@@ -40,18 +40,17 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     @:generated public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.enm.enm_sidekick_worm_die;
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.active.active_mushroom_use;
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get3: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Hardypet0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n));
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.fastCheck.exists(73400320)) {
@@ -1112,7 +1111,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                 }
             }
-            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var flag: Bool;
             if (this._level != null) {
                 var rpGen: Null<Int> = null;

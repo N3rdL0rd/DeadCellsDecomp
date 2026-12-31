@@ -24,9 +24,7 @@ class EnemyGrenadeWorm extends en.Grenade {
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         if (playSound) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventOn((cast loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.env.arrow_block, this, null, null, null);
         }
         var hero: en.Hero = pr.Game.ME.hero;
         var existings: Int = 0;

@@ -29,22 +29,21 @@ class MessengerTtcl extends Entity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword8);
         this.speechSfxDeck.shuffle();
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/FishermanTentacle.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/FishermanTentacle0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FishermanTentacle0_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 

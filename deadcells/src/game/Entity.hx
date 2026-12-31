@@ -849,7 +849,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             if (this.glitchShader == null) {
                 var noiseTex: h3d.mat.Texture;
-                noiseTex = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                noiseTex = hxd.Res.rgbNoise.toTexture();
                 noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 var spr: HSprite;
@@ -923,7 +923,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             if (this.intengibleShader == null) {
                 var noiseTex: h3d.mat.Texture;
-                noiseTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("shaderBlackWhitex1000.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                noiseTex = hxd.Res.shaderBlackWhitex1000.toTexture();
                 noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 if (forS != null) {
@@ -1643,30 +1643,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        var audioTmp1 = this.speechSfxDeck;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.push((cast loaderTmp1.loadCache("sfx/npc/npc_speech_knight1.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp2 = this.speechSfxDeck;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.push((cast loaderTmp2.loadCache("sfx/npc/npc_speech_knight2.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp3 = this.speechSfxDeck;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.push((cast loaderTmp3.loadCache("sfx/npc/npc_speech_knight3.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp4 = this.speechSfxDeck;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.push((cast loaderTmp4.loadCache("sfx/npc/npc_speech_knight4.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp5 = this.speechSfxDeck;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.push((cast loaderTmp5.loadCache("sfx/npc/npc_speech_knight5.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp6 = this.speechSfxDeck;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.push((cast loaderTmp6.loadCache("sfx/npc/npc_speech_knight6.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp7 = this.speechSfxDeck;
-        var loaderTmp7 = hxd.Res.get_loader();
-        audioTmp7.push((cast loaderTmp7.loadCache("sfx/npc/npc_speech_knight7.wav", hxd.res.Sound) : hxd.res.Sound));
-        var audioTmp8 = this.speechSfxDeck;
-        var loaderTmp8 = hxd.Res.get_loader();
-        audioTmp8.push((cast loaderTmp8.loadCache("sfx/npc/npc_speech_knight8.wav", hxd.res.Sound) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_knight8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -2384,8 +2368,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 case 111, 113:
                     this._level.fx.singleUseBuffApplied((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir);
                     var lAudio = this._level.lAudio;
-                    var loader = hxd.Res.get_loader();
-                    lAudio.playEventAt((cast loader.loadCache("sfx/env/hit_singleBuff.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    lAudio.playEventAt(hxd.Res.sfx.env.hit_singleBuff, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
         }
     }
@@ -2438,9 +2421,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         if (x == 103 && !isActive) {
-            var audioTmp = Audio.ME;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playJingle((cast loaderTmp.loadCache("sfx/gpfeedback/daily_endbonus.wav", hxd.res.Sound) : hxd.res.Sound));
+            Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.daily_endbonus);
         }
         if (x == 125) {
             this.updateBonusLife();

@@ -59,14 +59,14 @@ class SewerCreature extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_gollum8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_gollum8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -115,7 +115,7 @@ class SewerCreature extends en.inter.Npc {
         this.wall.blendMode = h2d.BlendMode.None;
         this._level.scroller.addChildAt(this.wall, Const.DP_ROOM_BACK);
         (cast this.wall.addShader(new DefLighted(0.85)) : DefLighted);
-        var nrmShaderWall: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/gollum_n.png", hxd.res.Image); }) : hxd.res.Image)));
+        var nrmShaderWall: NormalMap = new NormalMap(ImageExtender.toNormalMap(hxd.Res.atlas.gollum_n));
         (cast this.wall.addShader(nrmShaderWall) : NormalMap);
     }
 

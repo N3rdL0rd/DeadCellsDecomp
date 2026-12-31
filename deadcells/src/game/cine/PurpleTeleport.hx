@@ -25,9 +25,7 @@ class PurpleTeleport extends GameCinematic {
             end;
         });
         this.cm.__add(function(): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/env/reverse_room_use_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_1, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();

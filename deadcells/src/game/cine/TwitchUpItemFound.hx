@@ -218,9 +218,7 @@ class TwitchUpItemFound extends GameCinematic {
         log.twitch(str, null, null, item2);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);

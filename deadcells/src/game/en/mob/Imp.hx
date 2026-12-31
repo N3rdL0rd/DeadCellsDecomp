@@ -36,8 +36,7 @@ class Imp extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Imp0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n));
         this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling());
         this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);

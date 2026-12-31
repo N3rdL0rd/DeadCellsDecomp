@@ -204,9 +204,7 @@ class GenericCell extends en.Loot {
         super.destroy();
         if (!this._level.cd.fastCheck.exists(130023424)) {
             this._level.cd._setF(130023424, 0.1 * this._level.cd.baseFps, true, null);
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/absorb.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.inter.absorb, null);
         }
     }
 

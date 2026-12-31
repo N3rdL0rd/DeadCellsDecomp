@@ -73,8 +73,7 @@ class BibleBullet extends en.Bullet {
         this._level.scroller.addChildAt(this.pageSb, Const.DP_FOREGROUND);
         var get2: SpriteLib = Assets.lib.get("atlas/bibleRigged.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bibleRigged0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.bibleRigged0_n));
         this.spr.get_anim().play("idle", null, null).loop(null);
     }
 

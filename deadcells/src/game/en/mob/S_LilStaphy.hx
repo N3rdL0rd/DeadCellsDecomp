@@ -44,8 +44,7 @@ class S_LilStaphy extends en.pet.PetMob {
         this.t = 0.0;
         super.setAffectS(5, 99999.0);
         var au = this._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        au.playEventOn((cast loader.loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        au.playEventOn(hxd.Res.sfx.active.active_staphy_use, this, null, null, null);
         this.pawGroundOffset = 6;
         this.superbite = false;
         this.canBePet = true;
@@ -179,11 +178,11 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.enm.enm_sidekick_worm_die;
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_staphy_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.active.active_staphy_use;
     }
 
     public override function init(): Void {
@@ -196,9 +195,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var grownUpHeight: Float = (this.get_isGrownUp() ? this.grownUpHeight : this.hei);
         this.hei = grownUpHeight;
         this.initPaws(this.get_isGrownUp());
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_staphy_summon.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_staphy_summon, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public function initPaws(withClaw: Bool): Void {
@@ -212,7 +209,7 @@ class S_LilStaphy extends en.pet.PetMob {
         var stepAng: Float = angRange / ((this.get_isGrownUp() ? 8 : 4) + 1);
         var offset: Float = (Math.PI - angRange) / 2.0;
         for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
-            this.paws[i] = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/staphy_n.png", hxd.res.Image); }) : hxd.res.Image)));
+            this.paws[i] = new en.mob.AnimatedPaw(this, Assets.lib.get("atlas/staphy.atlas"), ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
             this.paws[i].set_segmentLength((this.get_isGrownUp() ? 12 : 8));
             var mode: en.mob.PawMode = en.mob.PawMode.Ground;
             if (this._infos == null) {
@@ -244,8 +241,7 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/staphy.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/staphy_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -2683,9 +2679,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         var radius: Int = 15;
         this._level.fx.dispShockWave(super.get_headX(), super.get_headY(), radius * 24, null, null);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_staphy_evolve.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_staphy_evolve, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this._level.viewport.shakeS(0.5, 0.5, 0.2);
         var o: tool.Team.TeamIterator;
         if (this._team == null) {

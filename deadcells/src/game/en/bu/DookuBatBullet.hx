@@ -36,7 +36,7 @@ class DookuBatBullet extends en.Bullet {
         this.ignoreWalls = true;
         this.maxDist = 600.0;
         this.radius = 7.199999999999999;
-        this.hitSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.hitSound = hxd.Res.sfx.enm.enm_zmb_dmg;
         this.colLayer = 16;
     }
 

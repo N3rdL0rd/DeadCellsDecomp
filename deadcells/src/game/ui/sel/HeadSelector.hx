@@ -137,7 +137,7 @@ class HeadSelector extends GridSelector {
         this.heroSpr.get_anim().genSpeed = 0.5;
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
         (cast this.heroSpr.addShader(new DirLighted()) : DirLighted);
-        var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroSkins0_n.png", hxd.res.Image); }) : hxd.res.Image));
+        var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap(hxd.Res.atlas.heroSkins0_n);
         normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
         var normalShader: NormalMap = new NormalMap(normalMap);
         (cast this.heroSpr.addShader(normalShader) : NormalMap);

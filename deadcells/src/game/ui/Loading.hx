@@ -107,7 +107,7 @@ class Loading extends h2d.Layers {
         var color: Null<Int> = (level.props.loadingColor == null ? 0 : level.props.loadingColor);
         var tile: h2d.Tile = Assets.getLevelBanner(level);
         if (tile == null && level.group == 1) {
-            var image: hxd.res.Image = (level.dlc == "Purple" ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/CollectorPurple.png", hxd.res.Image); }) : hxd.res.Image) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/Collector.png", hxd.res.Image); }) : hxd.res.Image));
+            var image: hxd.res.Image = (level.dlc == "Purple" ? hxd.Res.textures.loadingScreens.CollectorPurple : hxd.Res.textures.loadingScreens.Collector);
             tile = image.toTile().sub(0, 0, 640, 180);
             color = 531499;
         }

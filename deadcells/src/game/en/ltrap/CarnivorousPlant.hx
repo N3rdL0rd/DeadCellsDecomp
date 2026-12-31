@@ -919,9 +919,7 @@ class CarnivorousPlant extends en.LevelTrap {
             }
         }
         this.cd._setS(201326592, 1.25, false);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventOn((cast loader.loadCache("sfx/inter/garden_plant_bite.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.inter.garden_plant_bite, this, 1.0, null, null);
         var previousStretch: Float = this.plantStretch;
         var p: HParticle = this._level.fx.playEnmAnim("fxPlanteCarnivore", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.33, null, null);
         this.plantStretch = 1.5;
@@ -1115,9 +1113,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.bumpAnimRatio = 1.0;
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.bumpAnimRatio; }, function(_setV: Dynamic): Void { this.bumpAnimRatio = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 700.0);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventOn((cast loader.loadCache("sfx/inter/garden_plant_bounce.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.inter.garden_plant_bounce, this, 1.0, null, null);
     }
 
     public override function kill(): Void {

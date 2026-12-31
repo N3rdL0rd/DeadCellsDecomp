@@ -262,15 +262,9 @@ class CureMachine extends en.Interactive {
         }
         @:bypassAccessor hole.y = value4 + 295.0 - this.hei;
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
-        var audioRecv2 = this._level.lAudio;
-        var loader2: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv2.playEventOn((cast loader2.loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (null : Null<(hxd.snd.Channel) -> Void>));
-        var audioRecv1 = this._level.lAudio;
-        var loader1: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv1.playEventOn((cast loader1.loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank ? 1 : 0) - chan.volume) * 0.1); });
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventOn((cast loader.loadCache("sfx/cine/rtc_collector_machine_loop3.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1 ? 1 : 0) - chan.volume) * 0.1); });
+        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop1, this, null, null, null).holdWhile(this.isAlive, true, (null : Null<(hxd.snd.Channel) -> Void>));
+        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop2, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank ? 1 : 0) - chan.volume) * 0.1); });
+        this._level.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_collector_machine_loop3, this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1 ? 1 : 0) - chan.volume) * 0.1); });
         var userStory: tool.StoryManager = this._level.game.user.story;
         var counter: Null<Int>;
         if (userStory.counters.exists("collectorMet")) {

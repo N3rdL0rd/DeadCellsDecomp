@@ -63,8 +63,7 @@ class DookuMagmaBall extends en.Bullet {
             super.removeAllLights(true);
             super.createLight(8388608, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             var la: level.LevelAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            la.playEventAt((cast loader.loadCache("sfx/enm/purpleDLC_dookuBeast_phaseAttack_hit.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
+            la.playEventAt(hxd.Res.sfx.enm.purpleDLC_dookuBeast_phaseAttack_hit, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
         }
     }
 

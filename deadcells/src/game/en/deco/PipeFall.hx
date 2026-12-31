@@ -40,7 +40,7 @@ class PipeFall extends en.Deco {
         super.initSprite(slib, "pipeFront", value, value2, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var tileWater: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("pipeFrontWater.png", hxd.res.Image); }) : hxd.res.Image).toTile().clone();
+        var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         this.widWater = tileWater.width;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = levelMap.biome.water;

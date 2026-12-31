@@ -30,9 +30,7 @@ class MajorItemFound extends GameCinematic {
             end("walk");
         });
         this.cm.__add(function(): Void {
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playJingle((cast loaderTmp.loadCache("sfx/inter/pick_meta.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0);
+        Audio.ME.playJingle(hxd.Res.sfx.inter.pick_meta, 4.0, 1.0, 4.0);
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = hero.spr.get_anim().play("what", null, null);

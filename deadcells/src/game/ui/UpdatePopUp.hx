@@ -54,7 +54,7 @@ class UpdatePopUp extends Process {
         this.closing = false;
         super(Main.ME);
         this.from = from;
-        this.validSfx = ((validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx));
+        this.validSfx = ((validSfx == null ? hxd.Res.sfx.ui.menu_select : validSfx));
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("updatePopUp", true);
         if (from != null) {

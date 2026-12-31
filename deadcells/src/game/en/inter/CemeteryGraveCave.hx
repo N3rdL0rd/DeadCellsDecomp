@@ -69,7 +69,7 @@ class CemeteryGraveCave extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        nativeArray[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+        nativeArray[0] = cast { inner: 1713446, outer: (cast 16711680 : Null<Int>), power: (cast 0.0 : Null<Float>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         this.glow = new GlowKey(colorsData);
         (cast this.spr.addShader(this.glow) : GlowKey);
@@ -221,7 +221,7 @@ class CemeteryGraveCave extends en.Interactive {
                     end;
                 }
             });
-            gc.cm.__add(function(): Void {         var audioRecv = Audio.ME;        var loader: hxd.res.Loader = hxd.Res.get_loader();audioRecv.playJingle((cast loader.loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0); }, 0, null);
+            gc.cm.__add(function(): Void {         Audio.ME.playJingle(hxd.Res.sfx.cine.insert_cavern_key, 4.0, 1.0, 4.0); }, 0, null);
             gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND); }, 0, null);

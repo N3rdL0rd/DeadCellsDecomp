@@ -41,8 +41,7 @@ class Sickle extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1969225728, 2.5 * this.cd.baseFps, false);
         var get3: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener_Sickle_Bullet0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/Gardener_Sickle_Bullet_tracks.json"));
         this.spr.get_anim().play("spin", null, null).loop(null);
         super.set_easeSpritePos(true);

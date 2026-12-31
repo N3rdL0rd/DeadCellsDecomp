@@ -28,8 +28,7 @@ class ClusterGrenader extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/grenadierCluster_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.grenadierCluster_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -764,9 +763,7 @@ class ClusterGrenader extends en.Mob {
             }
             if (r >= value14 && g.cy < e2.cy) {
                 e2.kill();
-                var audioTmp = this._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, null, null, null);
             }
         }
     }

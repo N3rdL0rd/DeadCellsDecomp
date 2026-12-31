@@ -34,7 +34,7 @@ class Archer extends en.Mob {
     }
 
     public function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/skeletonArcher_n.png", hxd.res.Image); }) : hxd.res.Image));
+        return ImageExtender.toNormalMap(hxd.Res.atlas.skeletonArcher_n);
     }
 
     public function getPivotY(): Float {

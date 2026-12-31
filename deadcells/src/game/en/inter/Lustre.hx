@@ -13,7 +13,7 @@ class Lustre extends en.Interactive {
     @:s public var hasBeenActivated: Bool = false;
     public var sb: HSpriteBatch;
     public var lights: Array<HSpriteBE>;
-    public var explodeSound: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
+    public var explodeSound: hxd.res.Sound = hxd.Res.sfx.env.lighthouse_chandelier_fall;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);

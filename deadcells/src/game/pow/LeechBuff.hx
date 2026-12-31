@@ -28,9 +28,7 @@ class LeechBuff extends PassivePower {
         (cast this.owner : en.Hero).lockControlsS(d + 0.1);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(257949696, d * this.cd.baseFps, false);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

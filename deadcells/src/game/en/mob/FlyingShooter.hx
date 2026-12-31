@@ -43,8 +43,7 @@ class FlyingShooter extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/eyeFly.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/eyeFly_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.eyeFly_n));
         super.setDepth(Const.DP_FOREGROUND);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }

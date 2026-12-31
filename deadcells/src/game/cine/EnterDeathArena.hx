@@ -17,14 +17,10 @@ class EnterDeathArena extends GameCinematic {
         var sfxChainLoop: Bool = true;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_DeathChain_Release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Release, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound) : hxd.res.Sound), deathChain, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, deathChain, null, null, null);
     }, 0, null);
         this.cm.__add(function() {
         var deathChainSpr: HSprite = deathChain.spr;

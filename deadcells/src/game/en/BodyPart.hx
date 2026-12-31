@@ -253,9 +253,7 @@ class BodyPart extends Entity {
         if (k == en.BodyPart.cadaverExp) {
             var inf: Rows.AffixRow = Data.affix.byId.get("DeathExplosion");
             this._level.fx.cadaverExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, 5846119);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/env/death_impact1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.death_impact1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
             for (e in this._level.teamMob.members) {
                 var flag: Bool;
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {

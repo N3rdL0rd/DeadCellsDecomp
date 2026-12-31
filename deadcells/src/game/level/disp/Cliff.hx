@@ -133,7 +133,7 @@ class Cliff extends DynamicBiomeDisp {
         this.rainLayerSb.hasRotationScale = true;
         this.level.scroller.addChildAt(this.rainLayer, Const.DP_ROOM_WALLS);
         this.level.scroller.under(this.rainLayer);
-        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var scale: Null<Float> = this.lmap.infos.props.glowTextureScale;
         colorsData = ([{ inner: cast(this.lmap.infos.props.propsOuterGlow, Int), outer: this.lmap.infos.props.propsOuterGlow, animationTextureMask: glowAnimationMask, animationSpeed: this.lmap.infos.props.glowTextureSpeed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.ladderGlowShader = new GlowKey(colorsData);
@@ -164,7 +164,7 @@ class Cliff extends DynamicBiomeDisp {
         var lightningParallaxes: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }> = ([] : Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>);
         lightningParallaxes[3] = (null : Dynamic);
         this.lightningParallaxes = lightningParallaxes;
-        this.thunderSoundsDeck = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        this.thunderSoundsDeck = [hxd.Res.sfx.env.cliff_thunder1, hxd.Res.sfx.env.cliff_thunder2, hxd.Res.sfx.env.cliff_thunder3, hxd.Res.sfx.env.cliff_thunder4];
         if (this.lmap.id == "T_Castle") {
             this.waterLayer = Const.DP_FOREGROUND_FX;
             var levelMap: LevelMap = this.level.map;
@@ -532,7 +532,7 @@ class Cliff extends DynamicBiomeDisp {
                             var glassY: Int = (zone.roof ? 67 : 67);
                             var glassWid: Int = 64;
                             var glassHei: Int = 103;
-                            scene.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_big_cuve_bubble.wav", hxd.res.Sound); }) : hxd.res.Sound), cxmid, cymid, 0.5);
+                            scene.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.cliff_big_cuve_bubble, cxmid, cymid, 0.5);
                             e.onUpdate = () -> {
                                 var flag3: Bool;
                                 var cd2: Cooldown = scene.cd;
@@ -771,7 +771,7 @@ class Cliff extends DynamicBiomeDisp {
                         var glassY: Float = dimensions[1];
                         var glassWid: Float = dimensions[2] - dimensions[0];
                         var glassHei: Float = dimensions[3] - dimensions[1];
-                        self.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_small_cuve_bubble.wav", hxd.res.Sound); }) : hxd.res.Sound), xmid, ymid, 0.3);
+                        self.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.cliff_small_cuve_bubble, xmid, ymid, 0.3);
                         e.onUpdate = () -> {
                             var flag3: Bool;
                             var cd2: Cooldown = self.cd;
@@ -933,7 +933,7 @@ class Cliff extends DynamicBiomeDisp {
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast spriteFabric.addShader(shaderNorm) : NormalMap);
         var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        nativeArray[0] = cast { inner: 12278476, outer: (6036618 : Null<Int>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+        nativeArray[0] = cast { inner: 12278476, outer: (6036618 : Null<Int>), animationTextureMask: hxd.Res.rgbCloud.toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
         var glow: GlowKey = new GlowKey(colorsData);
         (cast spriteFabric.addShader(glow) : GlowKey);
@@ -1308,39 +1308,39 @@ class Cliff extends DynamicBiomeDisp {
             var lightPy: Float = (ymin + ymax) / 2.0 * 24.0;
             this.addDecoLight(lightPx, lightPy, "CliffScroller");
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller9")) {
-                var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile2: h2d.Tile = hxd.Res.scroller.cliff.scrollerBg_0.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile2, 1.0, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller8")) {
-                var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile3: h2d.Tile = hxd.Res.scroller.cliff.glow2.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile3, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller7")) {
-                var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile4: h2d.Tile = hxd.Res.scroller.cliff.godray_2.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile4, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller6")) {
-                var toTile5: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer2_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile5: h2d.Tile = hxd.Res.scroller.cliff.scrollerLayer2_0.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile5, 0.99, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller5")) {
-                var toTile6: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile6: h2d.Tile = hxd.Res.scroller.cliff.godray_1.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile6, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller4")) {
-                var toTile7: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile7: h2d.Tile = hxd.Res.scroller.cliff.godray_0.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile7, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller3")) {
-                var toTile8: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile8: h2d.Tile = hxd.Res.scroller.cliff.glow1.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile8, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller2")) {
-                var toTile9: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer1_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile9: h2d.Tile = hxd.Res.scroller.cliff.scrollerLayer1_0.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile9, 0.98, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller1")) {
-                var toTile10: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                var toTile10: h2d.Tile = hxd.Res.scroller.cliff.glow0.toTile();
                 this.addBgScroller(xmin, xmax, ymin, ymax, toTile10, 1.0, null, true, null, h2d.BlendMode.Add);
             }
         }, null, null, null);
@@ -2447,7 +2447,7 @@ class Cliff extends DynamicBiomeDisp {
     public function addWater(): Void {
         var _capturedThis: level.disp.Cliff = this;
         var w: light.Water = new light.Water(null);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         w.shader.normal = t;
         var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();

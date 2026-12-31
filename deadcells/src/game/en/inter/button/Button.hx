@@ -76,9 +76,7 @@ class Button extends en.Interactive {
             this.onActivationFail(by);
             return;
         }
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/temple_switch.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.setActivated();
         this._level.fx.activateATSwitch(this, this.activationFxColor);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), this.activationFxColor);

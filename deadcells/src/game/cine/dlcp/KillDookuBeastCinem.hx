@@ -24,8 +24,7 @@ class KillDookuBeastCinem extends KeyframesCinematic {
         this.tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 500.0);
         this.music = Audio.ME.playUIEvent(tool.MusicManager.get("Purple_Ending", null), null);
         var audio: Audio = Audio.ME;
-        var loader = hxd.Res.get_loader();
-        var snd: hxd.res.Sound = (cast loader.loadCache("sfx/env/purpleDLC_endingCine.wav", hxd.res.Sound) : hxd.res.Sound);
+        var snd: hxd.res.Sound = hxd.Res.sfx.env.purpleDLC_endingCine;
         this.sfx = audio.playUIEvent(snd, null);
         this.next();
     });

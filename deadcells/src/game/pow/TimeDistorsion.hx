@@ -18,8 +18,7 @@ class TimeDistorsion extends Power {
         super.setDurationS(cast(item.getItemData().props.duration, Float));
         Audio.ME.fadeTimeDistortEffect(1.0);
         var lAudio = this.owner._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEvent((cast loader.loadCache("sfx/active/active_timedist_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        lAudio.playEvent(hxd.Res.sfx.active.active_timedist_start, null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
@@ -106,11 +105,9 @@ class TimeDistorsion extends Power {
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             var remaining: Float = frames / this.cd.baseFps;
-            var duration: Float = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound); }) : hxd.res.Sound).getData().get_duration();
+            var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().get_duration();
             if (duration >= remaining) {
-                var audioTmp = this.owner._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_timedist_end, null, null, null);
                 this.endSfxLaunched = true;
             }
         }

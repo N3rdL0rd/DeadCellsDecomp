@@ -40,9 +40,9 @@ class Elevator extends en.Interactive {
     public var offSetRight: Int;
     public var canJumpThrough: Bool = true;
     public var elevatorShakeFactor: Float = 1.0;
-    public var sfxElevatorStart: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator.wav", hxd.res.Sound); }) : hxd.res.Sound);
-    public var sfxElevatorLoop: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
-    public var sfxElevatorStop: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+    public var sfxElevatorStart: hxd.res.Sound = hxd.Res.sfx.inter.elevator;
+    public var sfxElevatorLoop: hxd.res.Sound = hxd.Res.sfx.inter.elevator_loop;
+    public var sfxElevatorStop: hxd.res.Sound = hxd.Res.sfx.inter.elevator_stop;
     @:s public var sprLayer: Int = Const.DP_FOREGROUND;
     @:s public var middleChainLayer: Int = Const.DP_ROOM_BACK;
     @:s public var sideChainLayer: Int = Const.DP_FOREGROUND;

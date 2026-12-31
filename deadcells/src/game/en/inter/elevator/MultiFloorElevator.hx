@@ -21,8 +21,8 @@ class MultiFloorElevator extends en.inter.Elevator {
     public var upButtonArea: tool.Area;
     public var elevatorDoors: Array<en.inter.door.ElevatorDoor>;
     public var doorsInitDone: Bool = false;
-    public var sfxElevatorCall: hxd.res.Sound = cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound));
-    public var sfxElevatorArrival: Array<hxd.res.Sound> = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+    public var sfxElevatorCall: hxd.res.Sound = cast(hxd.Res.sfx.inter.bank_elevator_call);
+    public var sfxElevatorArrival: Array<hxd.res.Sound> = [hxd.Res.sfx.inter.bank_elevator_bell1, hxd.Res.sfx.inter.bank_elevator_bell2, hxd.Res.sfx.inter.bank_elevator_bell3, hxd.Res.sfx.inter.bank_elevator_bell4, hxd.Res.sfx.inter.bank_elevator_bell5];
     public var musicSet: Bool = false;
     public var lastMusicPos: Float = 0.0;
     public var oldTime: Float;
@@ -75,9 +75,9 @@ class MultiFloorElevator extends en.inter.Elevator {
 
     public override function init(): Void {
         super.init();
-        this.sfxElevatorStart = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_button.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.sfxElevatorLoop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_loop.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.sfxElevatorStop = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/elevator_stop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.sfxElevatorStart = hxd.Res.sfx.inter.bank_elevator_button;
+        this.sfxElevatorLoop = hxd.Res.sfx.inter.elevator_loop;
+        this.sfxElevatorStop = hxd.Res.sfx.inter.elevator_stop;
         this.canJumpThrough = false;
         this.elevatorShakeFactor = 0.0;
         this.downButtonArea = new tool.Area((this.cWid / 2.0 - 1.0) * 24.0, cast 72);

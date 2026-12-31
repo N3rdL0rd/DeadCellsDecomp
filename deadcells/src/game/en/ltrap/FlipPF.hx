@@ -109,9 +109,7 @@ class FlipPF extends en.LevelTrap {
     }, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(937426944, this.cd.baseFps, false);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/env/purpleDLC_rotatingPlatform.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_rotatingPlatform, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public function close(): Void {

@@ -102,7 +102,7 @@ class DeadCorpse extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
         if (en.deco.DeadCorpse.tingleSounds == null) {
-            en.deco.DeadCorpse.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            en.deco.DeadCorpse.tingleSounds = [hxd.Res.sfx.env.chain_flesh1, hxd.Res.sfx.env.chain_flesh2, hxd.Res.sfx.env.chain_flesh3, hxd.Res.sfx.env.chain_flesh4];
         }
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             this._level.lAudio.playEventAt(en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);

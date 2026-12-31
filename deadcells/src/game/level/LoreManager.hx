@@ -395,7 +395,7 @@ class LoreManager implements hxbit.Serializable {
             case "archAdd":
                 this.pulsing.push(sprite);
             case "bodyStackBig", "bodyStackBig_noblood", "corpses":
-                colorsData = [{ inner: 16744576, outer: 16711680, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
+                colorsData = [{ inner: 16744576, outer: 16711680, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
                 glow = new GlowKey(colorsData);
                 (cast sprite.addShader(glow) : GlowKey);
             case "candleLoreA":
@@ -695,7 +695,7 @@ class LoreManager implements hxbit.Serializable {
                 glowShader = new GlowKey(colorsData);
                 (cast sprite.addShader(glowShader) : GlowKey);
             case "loreBrewer_machine":
-                var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
                 colorsData = [{ inner: 1954782, animationTextureMask: glowAnimationMask, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
                 glowShader = new GlowKey(colorsData);
                 (cast sprite.addShader(glowShader) : GlowKey);
@@ -706,7 +706,7 @@ class LoreManager implements hxbit.Serializable {
                 (cast sprite.addShader(glowShader) : GlowKey);
             case "swLoreRoomAltar", "swLoreRoomCandles", "swLoreRoomChalice", "swLoreRoomMural", "swLoreRoomMural_noblood":
                 if (frame == 1 || spriteName == "swLoreRoomCandles" && frame == 2) {
-                    colorsData = [{ inner: 7667712, outer: 13828131, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
+                    colorsData = [{ inner: 7667712, outer: 13828131, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
                     glow = new GlowKey(colorsData);
                     (cast sprite.addShader(glow) : GlowKey);
                 }
@@ -1168,10 +1168,10 @@ class LoreManager implements hxbit.Serializable {
                         }
                     }
                     if (id == "knocking") {
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null); }, 600, null); }, 0, null);
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null); }, 600, null); }, 0, null);
                     this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 600, null); }, 0, null);
                     this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 600, null); }), 0, null);
-                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null); }, 850, null); }, 0, null);
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null); }, 850, null); }, 0, null);
                     this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 850, null); }, 0, null);
                     this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 850, null); }), 0, null);
                     }
@@ -1218,16 +1218,16 @@ class LoreManager implements hxbit.Serializable {
         var item: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "FaceFlask", e.cx, e.cy + 2);
         this.get_fx().impact((item.cx + item.xr) * 24.0, (item.cy + item.yr) * 24.0 - item.hei * 0.5 - 12.0, 20, 16777215, 1.0);
         this.get_fx().impact((item.cx + item.xr) * 24.0, (item.cy + item.yr) * 24.0 - item.hei * 0.5 - 12.0, 20, 16777215, 1.0);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.inter.drop_key, 0.8, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.inter.pick_spear, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.env.chain_bottle3, 1.0, null, null);
         return;
     }, 0.5);
             case "blasphemousLightEvent":
                 this.get_fx().attackAnnounce(h);
                 this.get_fx().impact((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 30, 11723977, 1.0);
                 this.get_fx().crush(e.cx * 24 + 12, e.cy * 24 + 24, 11723977, null);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/crypt_light.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.inter.crypt_light, 1.0, null, null);
                 var value: Null<Float> = 0.4;
                 var value2: Null<Float> = 0.6;
                 if (value2 == null) {
@@ -1243,10 +1243,10 @@ class LoreManager implements hxbit.Serializable {
             case "bloodPull":
                 this.get_viewport().bumpDir(h.dir, null);
                 this.get_viewport().shakeS(0.2, 0.4, 1.0);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
                 this.get_fx().bloodHitFree((h.cx + h.xr) * 24.0 + h.dir * 30, h.get_headY() + 5.0, -h.dir);
             case "codgCurseEvent":
-                h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/curse_end.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                h._level.lAudio.playEvent(hxd.Res.sfx.cine.curse_end, null, null, null);
                 this.get_fx().attackAnnounce(h);
                 h.bump(-h.dir * 0.15, 0.0, null);
                 var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
@@ -1305,7 +1305,7 @@ class LoreManager implements hxbit.Serializable {
                     glow.x = x;
                     glow.y = y;
                 }
-                h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                h._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_drop_potion, null, null, null);
                 var value3: Null<Float> = 0.4;
                 var value4: Null<Float> = 0.6;
                 if (value4 == null) {
@@ -1328,7 +1328,7 @@ class LoreManager implements hxbit.Serializable {
             case "codgPrepareCurseEvent":
                 this.get_fx().surprise(h, null);
                 h.bump(-h.dir * 0.06, 0.0, null);
-                h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/lore_room_quake.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                h._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.lore_room_quake, null, null, null);
                 this.get_viewport().shakeS(1.0, 1.0, 3.2);
             case "dropGardenerOutfit":
                 if (!pr.Game.ME.user.itemMeta.hasRevealedItem("PrisonerGardener")) {
@@ -1344,7 +1344,7 @@ class LoreManager implements hxbit.Serializable {
                     bp = new en.loot.Blueprint(this.level, e.cx, e.cy, "PortableDoor");
                     bp.init();
                     this.get_fx().activeDeployed((bp.cx + bp.xr) * 24.0, (bp.cy + bp.yr) * 24.0, 12407783);
-                    this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_etheral_door_deploy.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+                    this.level.lAudio.playEvent(hxd.Res.sfx.active.active_etheral_door_deploy, 0.5, null, null);
                 }
             case "dropSoulKnightBlueprints":
                 if (!pr.Game.ME.user.itemMeta.hasRevealedItem("MagicBow")) {
@@ -1388,25 +1388,25 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().knockDoor((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, -h.dir);
                 this.get_fx().surprise(h, null);
                 h.bump(-h.dir * 0.05, 0.0, null);
-                h._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_pollo.wav", hxd.res.Sound); }) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 2.0, null, null);
+                h._level.lAudio.playEventAt(hxd.Res.sfx.active.active_pollo, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 2.0, null, null);
             case "hit":
                 this.get_viewport().bumpDir(h.dir, null);
                 this.get_viewport().shakeS(0.2, 0.4, 1.0);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
             case "hitHard":
                 this.get_viewport().bumpDir(h.dir, null);
                 this.get_viewport().shakeS(0.2, 0.4, 1.0);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_kick_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_kick_hit, 0.8, null, null);
             case "hitWood":
                 this.get_viewport().bumpDir(h.dir, null);
                 this.get_viewport().shakeS(0.5, 0.3, 1.0);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
                 this.get_fx().knockDoor((h.cx + h.xr) * 24.0 + h.dir * 45, (h.cy + h.yr) * 24.0 - 28.0, -h.dir);
             case "hkDropEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "PureNail", e.cx, e.cy);
             case "hkHealEvent":
                 h.heal(h.maxLife);
-                h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/magic_cast1.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null);
+                h._level.lAudio.playEvent(hxd.Res.sfx.inter.magic_cast1, 1.0, 1.0, null);
                 var healSkill: tool.mainSkills.Heal = (cast h.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
                 var c: Null<Int> = (healSkill != null && healSkill.skillInfos.props.color != null ? healSkill.skillInfos.props.color : 13006047);
                 FlashLight.create(h._level, (h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, cast(c, Int), 288.0, cast 2, 0.5, null);
@@ -1421,7 +1421,7 @@ class LoreManager implements hxbit.Serializable {
                 var inlineL41_2: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
                 for (altar in inlineL41_2) {
                     altar.playSound = false;
-                    altar.startPulse(1.0, 1.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 15.0, 1.8);
+                    altar.startPulse(1.0, 1.0, 0.0, hxd.Res.sfx.cine.rtc_collector_potion_loop, 15.0, 1.8);
 
                     _tween = this.gc.tw.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
                     var value5: Null<Float>;
@@ -1464,15 +1464,15 @@ class LoreManager implements hxbit.Serializable {
                         }
                     }
                 }
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_glitch2.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_glitch3.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/active_denialwave.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_glitch2, 1.0, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_glitch3, 1.0, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.cine.active_denialwave, 1.0, null, null);
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "HardLightSword", e.cx, e.cy - 1);
             case "hldPrepareEvent":
                 this.get_fx().surprise(h, null);
                 var inlineL41_3: Array<en.deco.HLDAltar> = pr.Level.inlineL41(this.level.entitiesByClass, 36249);
                 for (altar in inlineL41_3) {
-                    altar.startPulse(0.58325, 0.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shielder_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.25, 2.5);
+                    altar.startPulse(0.58325, 0.0, 0.0, hxd.Res.sfx.enm.enm_shielder_loop1, 0.25, 2.5);
                 }
             case "hotlineCarEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "BaseballBat", e.cx, e.cy - 1);
@@ -1480,13 +1480,13 @@ class LoreManager implements hxbit.Serializable {
                 h.delayer.addS(null, () -> {
         this.get_viewport().bumpDir(h.dir, null);
         this.get_viewport().shakeS(0.2 * h.dir, 0.4, 1.0);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_kick_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_kick_hit, 0.8, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_broadsword, 1.0, null, null);
         h.bump(-h.dir * 0.04, 0.0, null);
         return;
     }, 0.55);
             case "hotlinePhoneEvent":
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_hotlinemiami.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.inter.loreroom_hotlinemiami, 1.0, null, null);
             case "kzEvent":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "ThrowableStuff", e.cx, e.cy - 1);
             case "lookLeft":
@@ -1522,20 +1522,20 @@ class LoreManager implements hxbit.Serializable {
         for (bonePile in (cast pr.Level.inlineL41(this.level.entitiesByClass, 54953) : Array<en.deco.SkulBonePile>)) {
             bonePile.crumble();
         }
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_wood_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_tombstone_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_bomber_stomp_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_flesh, 0.8, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_metal_hit_floor, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_wood_hit_floor, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_tombstone_hit3, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.enm.enm_bomber_stomp_hit, 1.0, null, null);
         return;
     }, 1.0);
             case "skulKickEvent":
                 h.delayer.addS(null, () -> {
         this.get_viewport().bumpDir(h.dir, null);
         this.get_viewport().shakeS(0.2, 0.4, 1.0);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_skull_bone_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
-        this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_wood_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_skull_bone_hit, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.env.hit_broadsword, 1.0, null, null);
+        this.level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_wood_hit_floor, 1.0, null, null);
         this.get_fx().stoneHit((h.cx + h.xr) * 24.0 + h.dir * 31, (h.cy + h.yr) * 24.0 - 20.0, h.dir, 14606046);
         this.get_fx().stoneHit((h.cx + h.xr) * 24.0 + h.dir * 31, (h.cy + h.yr) * 24.0 - 20.0, h.dir, 16777215);
         h.bump(-h.dir * 0.04, 0.0, null);
@@ -1547,7 +1547,7 @@ class LoreManager implements hxbit.Serializable {
             case "talkedToFisherman":
                 pr.Game.ME.user.story.counters.set("talkedToFisherman", 1);
             case "terrariaCorpseSound":
-                this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_terraria_sword.wav", hxd.res.Sound); }) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast 1, null, null);
+                this.level.lAudio.playEventAt(hxd.Res.sfx.inter.loreroom_terraria_sword, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast 1, null, null);
             case "terrariaDropItem":
                 var n2: Int = 0;
                 var inlineL41_4: Array<en.deco.TerrariaSoulsEaterCorpse> = pr.Level.inlineL41(this.level.entitiesByClass, 31092);
@@ -1738,7 +1738,7 @@ class LoreManager implements hxbit.Serializable {
                     cd2 = this.cd;
                     cd2._setF(-1749024768, 99999.0 * this.cd.baseFps, false);
                     this.get_fx().loreHint(pt.x, pt.y, 3117023, 1.0);
-                    this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/lore_room_ping.wav", hxd.res.Sound); }) : hxd.res.Sound), pt.x, pt.y, null, null, null);
+                    this.level.lAudio.playEventAt(hxd.Res.sfx.gpfeedback.lore_room_ping, pt.x, pt.y, null, null, null);
                     break;
                 }
             }

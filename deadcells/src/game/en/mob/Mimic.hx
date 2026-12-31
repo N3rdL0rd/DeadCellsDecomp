@@ -92,8 +92,7 @@ class Mimic extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get3: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Mimic0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Mimic0_n));
         this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
             if (!this.cd.fastCheck.exists(73400320)) {
                 return false;

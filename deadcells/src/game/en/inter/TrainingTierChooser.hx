@@ -34,8 +34,7 @@ class TrainingTierChooser extends en.Interactive {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.bossRushZone_n));
         var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;

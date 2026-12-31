@@ -38,7 +38,7 @@ class Cavern extends BiomeDisp {
         this.groundFoliageDeck = new RandDeck(this.rng.random);
         this.rockDeck = new RandDeck(this.rng.random);
         this.rockCeilingDeck = new RandDeck(this.rng.random);
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 65526, outer: 1490149, animationTextureMask: hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image).toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([{ inner: 65526, outer: 1490149, animationTextureMask: hxd.Res.rgbCloud.toTexture() }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         this.glowShader = new GlowKey(colorsData);
         this.groupMainProps.addShader(this.glowShader);
         this.groupGameplayProps.addShader(this.glowShader);
@@ -94,7 +94,7 @@ class Cavern extends BiomeDisp {
             this.rockDeck.push(blueRocks[i % (blueRocks.length : Int)]);
         }
         this.rockDeck.shuffle();
-        var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cavern/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var toTile2: h2d.Tile = hxd.Res.scroller.cavern.archeSmallBg_0.toTile();
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var shared: Int = 2;
         var nativeArray: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared);
@@ -102,7 +102,7 @@ class Cavern extends BiomeDisp {
         var loadCache2: hxd.res.Image = (cast loader.loadCache("scroller/cavern/archeSmallBg_1.png", hxd.res.Image) : hxd.res.Image);
         nativeArray[1] = loadCache2.toTile();
         this.scrollerBgs = cast hl.types.ArrayObj.alloc(nativeArray);
-        var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cavern/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var toTile3: h2d.Tile = hxd.Res.scroller.cavern.archeSmallFg_0.toTile();
         var loader2: hxd.res.Loader = hxd.Res.get_loader();
         var nativeArray2: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(shared);
         nativeArray2[0] = toTile3;
@@ -445,7 +445,7 @@ class Cavern extends BiomeDisp {
         var i: Int = ((Std.int(seed) & 1073741823) : Int) % scrollerBgsLength;
         this.addBgScroller(xmin, xmax, ymin, ymax, this.scrollerBgs[i], 0.85, 1.0, true, null, null);
         this.addBgScroller(xmin, xmax, ymin, ymax, this.scrollerFgs[i], 0.95, 1.0, true, null, null);
-        var fo: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cavern/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.98, 1.0, true, null, null);
+        var fo: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.cavern.fog.toTile(), 0.98, 1.0, true, null, null);
         fo.blendMode = h2d.BlendMode.Add;
         fo.alpha = 0.25;
     }, null, null, null);

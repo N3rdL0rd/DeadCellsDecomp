@@ -19,9 +19,7 @@ class GiantWhistle extends Power {
             itemData = (cast item3.getItemData());
         }
         super.setDurationS(cast(itemData.props.duration, Float) + 0.1);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_giant_whistle_call.wav", hxd.res.Sound) : hxd.res.Sound), this.owner.get_headX(), this.owner.get_headY(), null, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_call, this.owner.get_headX(), this.owner.get_headY(), null, null, null);
         this.owner._level.fx.wakeUp(this.owner, 16777215);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
@@ -80,9 +78,7 @@ class GiantWhistle extends Power {
                                 e.lockAiS(0.3);
                             }
                             this.owner._level.fx.wakeUp(e);
-                            var audioTmp2 = this.owner._level.lAudio;
-                            var loaderTmp2 = hxd.Res.get_loader();
-                            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                            this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_giant_whistle_answer, null, null, null);
                             var cd2: tool.Cooldown;
                             cd2 = this.cd;
                             var cd3: tool.Cooldown;
@@ -165,9 +161,7 @@ class GiantWhistle extends Power {
                         e.lockAiS(0.3);
                     }
                     this.owner._level.fx.wakeUp(e);
-                    var audioTmp3 = this.owner._level.lAudio;
-                    var loaderTmp3 = hxd.Res.get_loader();
-                    audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/active/active_giant_whistle_answer.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                    this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_giant_whistle_answer, null, null, null);
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
@@ -412,9 +406,7 @@ class GiantWhistle extends Power {
                 this.owner._level.fx.groundStones((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, null, 1.5);
             }
             var p: HParticle = this.owner._level.fx.playAnimOld("fxGiantFist", (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1, cast 1, 1.5, true);
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_giant_whistle_hit.wav", hxd.res.Sound) : hxd.res.Sound), e.get_headX(), e.get_headY(), null, null, null);
+            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_giant_whistle_hit, e.get_headX(), e.get_headY(), null, null, null);
             this.owner._level.viewport.shakeS(0.0, 4.0, 0.5);
             var me: Boot = Boot.ME;
             var itemData2: Rows.ItemRow2;
@@ -437,7 +429,7 @@ class GiantWhistle extends Power {
             e.bump(0.0, -cast(itemData3.props.bump, Float), null);
             if ((e.life <= 0 || e.destroyed) && Std.random(100) <= 5) {
                 var rtcGiantLaugh: (Void -> Event);
-                rtcGiantLaugh = () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/rtc_giant_laugh.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                rtcGiantLaugh = () -> this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.rtc_giant_laugh, null, null, null);
                 var rtcGiantLaugh2: (Void -> Void);
                 rtcGiantLaugh2 = rtcGiantLaugh;
                 haxe.Timer.delay(rtcGiantLaugh2, 2);

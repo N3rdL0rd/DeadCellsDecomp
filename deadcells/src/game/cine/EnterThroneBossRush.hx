@@ -130,9 +130,7 @@ class EnterThroneBossRush extends GameCinematic {
         play.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_hand_jump.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_jump, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 50, null);
@@ -165,14 +163,10 @@ class EnterThroneBossRush extends GameCinematic {
         tw2.create_(fn2, fn4, null, 1.2, null, 100.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/env/explo_stereo.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         var me: Null<Float> = 0.28;
@@ -198,7 +192,7 @@ class EnterThroneBossRush extends GameCinematic {
         }, 200, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.7, null, null); }, 200, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null); }, 200, null);
     }, 0, null);
         this.cm.__add(function() {
         var arg0Boss: en.mob.boss.KingsHand = this.boss;
@@ -259,9 +253,7 @@ class EnterThroneBossRush extends GameCinematic {
         var _tween: Tween = tw2.create_(value3, fn, null, 1.0, null, 200.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_hand_introTaunt.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_hand_introTaunt, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         var me: Null<Float> = 0.15;

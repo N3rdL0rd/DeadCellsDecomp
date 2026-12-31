@@ -65,7 +65,7 @@ class HolyRain extends Entity {
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this._level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this._level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 1000.0);
         }
-        var thunderSoundsDeck: Array<hxd.res.Sound> = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        var thunderSoundsDeck: Array<hxd.res.Sound> = [hxd.Res.sfx.env.cliff_thunder1, hxd.Res.sfx.env.cliff_thunder2, hxd.Res.sfx.env.cliff_thunder3, hxd.Res.sfx.env.cliff_thunder4];
         var sound: hxd.res.Sound = thunderSoundsDeck[Std.random(thunderSoundsDeck.length - 1 + 1)];
         var event: Event = this._level.lAudio.playEvent(sound, cast 1, null, null);
         var lowPassGain: Float = 0.4;
@@ -163,7 +163,7 @@ class HolyWater extends en.gr.GrenadeSkill {
     public override function init(): Void {
         super.init();
         if (this.item.hasAffix("ItemCrash")) {
-            this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_HolyWater_legendary.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            this.explodeSound = hxd.Res.sfx.weapon.purpleDLC_HolyWater_legendary;
             this.throwOnCreate = false;
             this.visible = false;
             (cast this.parent : en.Hero).lockControlsS(0.8);
@@ -194,7 +194,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                 }
             }
         } else {
-            this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_HolyWater.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            this.explodeSound = hxd.Res.sfx.weapon.purpleDLC_HolyWater;
             (cast this.parent : en.Hero).tryToPlayAtkSound();
         }
     }

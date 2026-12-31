@@ -218,7 +218,7 @@ class HookChainSurvival extends Process {
 
     public function retract(): Void {
         var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
         var owner3: en.mob.AmazonSurvival = this.owner;
         var owner2: en.mob.AmazonSurvival = this.owner;
         var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -315,7 +315,7 @@ class HookChainSurvival extends Process {
         }
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
-            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
             var owner3: en.mob.AmazonSurvival = this.owner;
             var owner2: en.mob.AmazonSurvival = this.owner;
             var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -567,7 +567,7 @@ class HookChainSurvival extends Process {
                     eCd = e.cd;
                     eCd._setF(-1690304512, 0.5 * e.cd.baseFps, false);
                 } else {
-                    this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), x, y, null, null, null);
+                    this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, x, y, null, null, null);
                     var cd2: Pkg_libs_Cooldown;
                     cd2 = this.cd;
                     for (item in cd2.cdList) {
@@ -756,7 +756,7 @@ class HookChainSurvival extends Process {
                         flag5 = false;
                     }
                     if (flag5) {
-                        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
+                        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;

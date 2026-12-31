@@ -50,9 +50,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
             this.boss.say(Lang.t.get("VOUS!!!",null), null, null, null);
         });
         this.cm.__add(function(): Void {
-        var audioTmp1 = Audio.ME;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playSpeechEvent((cast loaderTmp1.loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("show", null, null);
@@ -73,9 +71,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.spr.get_anim().play("show", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = Audio.ME;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playSpeechEvent((cast loaderTmp2.loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        Audio.ME.playSpeechEvent(hxd.Res.sfx.npc.npc_speech_lady_shout, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.say(Lang.t.get("PAR VOTRE FAUTE !",null), null, null, null);
@@ -118,14 +114,10 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_assassin_clock_start.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_clock_start, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = Audio.ME;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.overrideMusic((cast loaderTmp4.loadCache("sfx/cine/rtc_assassin_clock_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        Audio.ME.overrideMusic(hxd.Res.sfx.cine.rtc_assassin_clock_loop, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         topClockDisp.speedMult = -200.0;
@@ -140,9 +132,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);
@@ -176,9 +166,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.boss.spr.get_anim().play("spartanKick", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_assassin_kick.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_kick, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 200, null);
@@ -205,9 +193,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp7 = hxd.Res.get_loader();
-        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_assassin_teleport.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_teleport, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 100, null);

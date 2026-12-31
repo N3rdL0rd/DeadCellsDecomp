@@ -14,7 +14,7 @@ class HeavyBow extends tool.weap.BaseBow {
 
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        this.touchGroundSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.touchGroundSfx = hxd.Res.sfx.weapon.weapon_metal_hit_floor;
         this.bulletSprite = new HSprite(Assets.gameElements, "heavyArrow");
         var bulletSpritePivot: SpritePivot = this.bulletSprite.pivot;
         bulletSpritePivot.centerFactorX = 0.5;

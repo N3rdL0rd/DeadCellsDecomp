@@ -30,23 +30,17 @@ class UseRunicZDoor extends GameCinematic {
         pr.Game.ME.curLevel.fx.zdoorExplosion((door.cx + door.xr) * 24.0, (door.cy + door.yr) * 24.0 - door.hei * 0.5, -hero.dir, 14063996);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.4, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         door.open();
     }, 0, null);
             this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.33, null, null);
     }, 200, null);
     }, 0, null);
             this.cm.__add(function(): Void {

@@ -32,7 +32,7 @@ class MoneyDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_gold.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.openSfx = hxd.Res.sfx.inter.door_gold;
     }
 
     public function get_price(): Null<Int> {
@@ -88,9 +88,7 @@ class MoneyDoor extends en.inter.Door {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         if (this._level.game.data.money < cast(this.get_price(), Int)) {
             this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
         this.locked = false;

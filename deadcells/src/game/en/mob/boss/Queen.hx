@@ -548,14 +548,14 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_queen8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_queen8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -4657,7 +4657,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var up: Int = Std.int(fw.cy - fw.hei);
                     var clearedOne: Bool = clearAoeOnCx(fw.cx);
                     if (clearedOne) {
-                        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_throw.wav", hxd.res.Sound); }) : hxd.res.Sound), fw.cx, this.cy - 2, null, null, null);
+                        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_throw, fw.cx, this.cy - 2, null, null, null);
                     }
                     return;
                 };
@@ -5942,9 +5942,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.stopDash();
             this._level.viewport.bumpDir(this.dir, 0.5);
             this.bump(this.dir * 0.05, 0.0, null);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char1, null, null, null);
             var flag11: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;
@@ -6683,8 +6681,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 };
                 var rtPaired2309Obj = this._level.lAudio;
-                var rtPaired2309Loader = hxd.Res.get_loader();
-                rtPaired2309Obj.playEventOn((cast rtPaired2309Loader.loadCache("sfx/enm/enm_queen_split_anim.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                rtPaired2309Obj.playEventOn(hxd.Res.sfx.enm.enm_queen_split_anim, this, null, null, null);
             }
             return;
         }
@@ -6941,9 +6938,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value7: Float;
         var seed2: Float;
         this._level.fx.outOfScreenDeath(this, 13417215);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/queen_fall.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.enm.queen_fall, this, null, null, null);
         super.removeAllAffects(22);
         var values: Array<Float> = [500.0];
         var rangeRng: libs.Rand = null;
@@ -7114,10 +7109,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sbQueenFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbQueenFx, Const.DP_FOREGROUND_FX);
         }
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Queen_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Queen_tracks);
         var get2: SpriteLib = Assets.lib.get("atlas/Queen.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Queen0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Queen0_n));
         super.setColorMap("Queen", "default", null);
         this.spr.get_anim().registerStateAnim("massivecuts", 15, null, function(): Bool {
         if (this.get_isInCutScreenPhase()) {

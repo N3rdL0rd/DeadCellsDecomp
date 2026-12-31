@@ -302,9 +302,7 @@ class HeavyTurret extends en.active.Turret {
     };
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_turret_heavy.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, super.get_headX(), super.get_headY(), 0.5, null, null);
     }
 
     public override function postUpdate(): Void {

@@ -38,9 +38,7 @@ class GardenerSicklesPower extends Power {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-2000683008, cast(castTime, Float) * this.cd.baseFps, false);
         super.setDurationS(99999.0);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_sickle_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_sickle_use, null, null, null);
         (cast this.owner : en.Hero).resetCooldownForItem(this.item);
         HUD.ME.setSkillFade(this.item, true);
     }

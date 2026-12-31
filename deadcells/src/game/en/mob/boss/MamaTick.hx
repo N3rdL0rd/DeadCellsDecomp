@@ -699,7 +699,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e.open();
             }
             1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-            1600 >> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             500;
             this.kill();
             gc.destroyed = true;
@@ -713,7 +713,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         for (g in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21430) : Array<en.gr.EnemyPoisonGrenade>)) {
             g.destroy();
         }
@@ -750,9 +750,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             super.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, 1.0, 1.0, null);
     }
 
     public override function behaviourAi(): Void {

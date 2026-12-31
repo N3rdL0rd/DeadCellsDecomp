@@ -39,9 +39,7 @@ class DiverseDeckBase extends PassivePower {
         this.owner._level.game.hero.transformInventoryItem(this.item, newItem);
         var r = newItem.getItemData();
         (cast this.owner : en.Hero).startCooldownForItem(newItem, r.castCD);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent(loaderTmp.loadCache("sfx/active/card_slaythespire_use.wav", hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.card_slaythespire_use, null, null, null);
     }
 
     public override function fixedUpdate(): Void {

@@ -213,7 +213,7 @@ class UIDlc extends Process {
             id = this.dlcs.length - 1;
         }
         if (id != this.curDLCId) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.curDLCId = id;
         this.tw.completeAll();
@@ -496,7 +496,7 @@ class UIDlc extends Process {
     }
 
     public function onCancel(): Void {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(alpha: Dynamic): Void {
             var fb3: FlowBox = this.fb;

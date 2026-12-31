@@ -48,9 +48,7 @@ class ExitToAdele extends GameCinematic {
             end;
         });
         this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/env/purpleDLC_DeathChain_Loop.wav", hxd.res.Sound), null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Loop, null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
@@ -83,9 +81,7 @@ class ExitToAdele extends GameCinematic {
         pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "heroCaught");
@@ -104,9 +100,7 @@ class ExitToAdele extends GameCinematic {
         diveSkill.prepare();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var rtMotion20Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion20Loader = hxd.Res.get_loader();
-        rtMotion20Target.playEventOn(rtMotion20Loader.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);

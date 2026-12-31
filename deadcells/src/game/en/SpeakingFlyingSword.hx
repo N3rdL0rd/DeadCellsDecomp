@@ -36,14 +36,14 @@ class SpeakingFlyingSword extends Entity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_sword8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_sword8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -51,8 +51,7 @@ class SpeakingFlyingSword extends Entity {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/FlyingSword0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
         super.setGlowColor(cast((cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color, Int), (cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color2, null, null);
         this.spr.get_anim().play("idle", null, null).loop(null);
         this.visible = false;
@@ -78,9 +77,7 @@ class SpeakingFlyingSword extends Entity {
         }
         play.play("idle", 1, true);
         play.loop(null);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/active/active_sword_pop.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.active.active_sword_pop, cast 1, null, null);
     }
 
     public override function postUpdate(): Void {

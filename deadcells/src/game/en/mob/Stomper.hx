@@ -35,8 +35,7 @@ class Stomper extends en.Mob {
     public override function initGfx(): Void {
     super.initGfx();
     var get4: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
-    var loader: hxd.res.Loader = hxd.Res.get_loader();
-    super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/stomper0_n.png", hxd.res.Image) : hxd.res.Image)));
+    super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.stomper0_n));
     this.spr.get_anim().registerStateAnim("jumpLoop", 20, null, function(): Bool {
         var frames: Float;
         var flag: Bool;

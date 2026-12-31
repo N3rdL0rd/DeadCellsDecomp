@@ -215,12 +215,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         this.hero.bump(0.0, 1.0, null);
         this.hero.disableRepellingForS(2.0, null);
         if (this.sfxEnabled) {
-            var rtMotion854Target = this.hero._level.lAudio;
-            var rtMotion854Loader = hxd.Res.get_loader();
-            rtMotion854Target.playEvent(rtMotion854Loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound), 0.5, null, null);
-            var rtMotion1009Target = this.hero._level.lAudio;
-            var rtMotion1009Loader = hxd.Res.get_loader();
-            var e: Event = rtMotion1009Target.playEvent(rtMotion1009Loader.loadCache("sfx/hero/stomp_air.wav", hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
+            var e: Event = this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.stomp_air, null, null, null);
             e.holdWhile(this.isDiving, false, 0.2, null);
         }
         for (i in 0...this.heightIgnored + 1) {
@@ -292,9 +288,9 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
         }
         var r: Int = Std.int(radius);
         if (high) {
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_char2.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.stomp_char2, null, null, null);
         } else {
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/stomp_char1.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.stomp_char1, null, null, null);
         }
         var color:Null<Int> = hasMeta ? (high ? this.skillInfos.props.color3 : this.skillInfos.props.color2) : this.skillInfos.props.color;
         if (this.hero.inventory.hasEquipedAffix("DiveAttackFire")) {

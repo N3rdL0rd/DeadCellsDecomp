@@ -166,14 +166,14 @@ class Collector extends en.mob.Boss {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_collector8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_collector8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -191,8 +191,7 @@ class Collector extends en.mob.Boss {
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
         var get2: SpriteLib = Assets.lib.get("atlas/observatoryBoss.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/observatoryBoss0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.observatoryBoss0_n));
         this.spr.get_anim().registerStateAnim("deathIdle", 13, null, () -> this.mode == en.mob.boss.BCMode.WaitForDeath);
         this.spr.get_anim().registerStateAnim("laserLoad", 12, null, function(): Bool {
         if (this.mode == en.mob.boss.BCMode.LaserBeam) {
@@ -806,9 +805,7 @@ class Collector extends en.mob.Boss {
         var cdInst2: tool.Cooldown.ToolCdInst;
         var this9: en.mob.boss.Collector;
         var randomSay: Array<Dynamic>;
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_stomp_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_stomp_release, null, null, null);
         this._level.viewport.shakeS(0.0, 1.0, 1.0);
         for (i in 1...999) {
             if (this._level == null) {
@@ -1860,9 +1857,7 @@ class Collector extends en.mob.Boss {
         this.setAffectS(28, 99999.0);
         var rtClock = this.cd;
         rtClock._setF(-1566572544, (inf5.charge + 1.0) * this.cd.baseFps, false);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
         return;
     };
         this.switchRoomSkill.dynOnCharging = function(r: Float) {
@@ -1966,9 +1961,7 @@ class Collector extends en.mob.Boss {
             }
             var marker: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + this.phase);
             this._level.viewport.stopTracking();
-            var audioTmp3 = this._level.lAudio;
-            var loaderTmp3 = hxd.Res.get_loader();
-            audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
             var gameHero: en.Hero = this._level.game.hero;
             gameHero.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
             if (this._level == null) {
@@ -2536,9 +2529,7 @@ class Collector extends en.mob.Boss {
             this._level.viewport.shakeS(1.0, 0.0, 0.5);
             var cd4: tool.Cooldown = this.cd;
             cd4._unsetK(-1577058304);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char1, null, null, null);
             var flag10: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;
@@ -2792,9 +2783,7 @@ class Collector extends en.mob.Boss {
     }
 
     public function endPopSpikeBall(): Void {
-        var audio = Audio.ME;
-        var loader = hxd.Res.get_loader();
-        audio.playUIEvent(loader.loadCache("sfx/inter/portal_depop.wav", hxd.res.Sound));
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_depop);
         if (this.ringPortal != null && this._level != null && this._level.fx != null) {
             this._level.fx.collectorPortalClose(this.ringPortal.x, this.ringPortal.y, 14849133);
         }
@@ -3023,11 +3012,10 @@ class Collector extends en.mob.Boss {
         super.cleanDOT();
         var temp: Bool = this.drinkPhase >= 4;
         var rtPaired409Obj = this._level.lAudio;
-        var rtPaired409Loader = hxd.Res.get_loader();
-        rtPaired409Obj.playEvent((cast rtPaired409Loader.loadCache("sfx/enm/enm_collector_potion_grab.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        rtPaired409Obj.playEvent(hxd.Res.sfx.enm.enm_collector_potion_grab, null, null, null);
         this.delayer.addS(null, function(): Void {
             this.powerHeal = new pow.Heal(this, this.maxLife - this.life, ((temp ? cast 5 : cast 2) : Null<Float>), null);
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(29360128), true, 0.25, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_potion_drink_loop, null, null, null).holdWhile(() -> this.cd.fastCheck.exists(29360128), true, 0.25, null);
             this.powerHeal.onFinish = () -> this.endDrinkPhase();
         }, 1.3333333333333333);
         if (this.drinkPhase < 4) {
@@ -3055,8 +3043,7 @@ class Collector extends en.mob.Boss {
         if (value <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
             var rtPaired2128Obj = this._level.lAudio;
-            var rtPaired2128Loader = hxd.Res.get_loader();
-            rtPaired2128Obj.playEvent((cast rtPaired2128Loader.loadCache("sfx/enm/enm_collector_hit_slow.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            rtPaired2128Obj.playEvent(hxd.Res.sfx.enm.enm_collector_hit_slow, null, null, null);
             this._level.game.hero.setAffectS(8, 1.0);
             var gameHero2: Entity = this._level.game.hero;
             this._level.game.hero.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (0.6 + (Math.random() * 0.20000000000000007 : Float)), -(0.2 + Math.random() * 0.3), null);
@@ -3095,9 +3082,7 @@ class Collector extends en.mob.Boss {
         var gameHero: en.Hero = this._level.game.hero;
         collDrink.dx = 0.75 * ((gameHero.cx + gameHero.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
         collDrink.dy = -0.7;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_drop_potion, null, null, null);
         this.endDrinkPhase();
         super.setAffectS(8, 4.0);
     }
@@ -3658,8 +3643,7 @@ class Collector extends en.mob.Boss {
         this.life = 1;
         Audio.ME.stopMusic(cast 1);
         var rtPaired167Obj = this._level.lAudio;
-        var rtPaired167Loader = hxd.Res.get_loader();
-        rtPaired167Obj.playEvent((cast rtPaired167Loader.loadCache("sfx/enm/enm_collector_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        rtPaired167Obj.playEvent(hxd.Res.sfx.enm.enm_collector_die, null, null, null);
         this._level.game.hud.hideBossBar();
         this.cd._setF(31457280, 99999.0 * this.cd.baseFps, false);
         super.lockAiS(99999.0);
@@ -3799,7 +3783,7 @@ class Collector extends en.mob.Boss {
         return new EndCollectorPostSmash();
         };
             new RewardPopup(get2, fn);
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.jingle_unlock_collector1, null);
         } else {
             if (this._level.game.hero.hasSkin("king", null)) {
                 new EndCollectorPostSmashKS();
@@ -3812,7 +3796,7 @@ class Collector extends en.mob.Boss {
 
     public override function onDie(): Void {
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         if (!this._level.game.isTraining()) {
             Boot.ME.slowMo(1.5, 0.35, true, false);
             this._level.fx.heavyMobDeath(this, 6843289);
@@ -3960,9 +3944,7 @@ class Collector extends en.mob.Boss {
                             directionOwner.onDirChange(dir);
                         }
                         @:bypassAccessor directionOwner.dir = dir;
-                        var audioTmp = this._level.lAudio;
-                        var loaderTmp = hxd.Res.get_loader();
-                        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/stomp_char1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                        this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char1, null, null, null);
                         this._level.viewport.shakeS(1.0, 0.0, 0.5);
                         var flag: Bool;
                         if (this._level.game.hero != null) {

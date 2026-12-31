@@ -46,9 +46,7 @@ class GuacameleeChicken extends Entity {
                 }
             }
         }
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_mushroom_jump.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_jump, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function initGfx(): Void {
@@ -91,9 +89,7 @@ class GuacameleeChicken extends Entity {
                 speed = 0.3 + Math.random() * 0.7;
             }
             this.speed = speed;
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -103,9 +99,7 @@ class GuacameleeChicken extends Entity {
             e.lookAt(this);
             var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             e.bump(dir * 0.4, -0.25, null);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_kick_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_kick_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             e.spr.get_anim().stopWithStateAnims();
             this.jumpOffScreen();
             this.dropItem("PolloPower");
@@ -139,9 +133,7 @@ class GuacameleeChicken extends Entity {
         this.collisionMode = CollisionMode.None;
         super.disableRepellingForS(99999.0, true);
         super.setDepth(Const.DP_FOREGROUND);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_mushroom_land, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public function dropItem(k: String): Void {

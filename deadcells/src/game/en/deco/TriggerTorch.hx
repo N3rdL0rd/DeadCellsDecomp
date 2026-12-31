@@ -101,13 +101,11 @@ class TriggerTorch extends en.Deco {
                 }
             }
             light._animManager.unsync();
-            this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
+            this.audioChannel = this._level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
         });
         torchStartFx.x = (this.cx + this.xr) * 24.0;
         torchStartFx.y = (this.cy + this.yr) * 24.0;
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/env/purpleDLC_candlesLighting.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.purpleDLC_candlesLighting, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.scroller.addChildAt(torchStartFx, Const.DP_ROOM_BACK_FX);
         var fx: Fx = this._level.fx;
         var startX: Null<Float> = null;

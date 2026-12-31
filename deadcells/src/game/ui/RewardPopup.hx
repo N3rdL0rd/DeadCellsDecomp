@@ -166,7 +166,7 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
         this.clYes.interactive.onClick = (e) -> {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         onValidate();
         this.destroyed = true;
         return;
@@ -186,7 +186,7 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
             throw "Cannot access tile when there is multiple pages";
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.jingle_unlock_collector2, null);
         this.onResize();
         this.delayer.addS(null, () -> {
         var x2: Float = this.root.globalToLocal(icon.localToGlobal(null)).x;

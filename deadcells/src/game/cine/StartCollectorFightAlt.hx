@@ -145,9 +145,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/cine/rtc_collector_absorb.wav", hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_absorb, null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 500, null);
@@ -162,9 +160,7 @@ class StartCollectorFightAlt extends GameCinematic {
                     this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 1.0, null, 200.0);
         _tween.end(function(): Void {
-        var rtMotion179Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion179Loader = hxd.Res.get_loader();
-        rtMotion179Target.playEventAt(rtMotion179Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
         var boss2: en.mob.boss.Collector = this.boss;
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(c_cap: Dynamic): Void {
         c.x = cast(c_cap, Float);
@@ -294,9 +290,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -357,9 +351,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         var marker2: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var rtMotion1371Target = arg0Boss._level.lAudio;
-        var rtMotion1371Loader = hxd.Res.get_loader();
-        rtMotion1371Target.playEvent(rtMotion1371Loader.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound), null, null, null);
+        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
         gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
@@ -500,9 +492,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -563,9 +553,7 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         var marker2: Marker = roomAt2.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var rtMotion1371Target = arg0Boss._level.lAudio;
-        var rtMotion1371Loader = hxd.Res.get_loader();
-        rtMotion1371Target.playEvent(rtMotion1371Loader.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound), null, null, null);
+        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
         gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);

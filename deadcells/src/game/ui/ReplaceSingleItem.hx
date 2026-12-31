@@ -151,7 +151,7 @@ class ReplaceSingleItem extends Process {
         nativeArray[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         nativeArray[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fb2: FlowBox = this.fb;
         var stageHei: Int;
@@ -491,7 +491,7 @@ class ReplaceSingleItem extends Process {
                 controller4 = this.controller;
                 var isPressed2: Bool = controller4.isPressed(16);
                 if (isPressed2) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.cd._setF(33554432, 0.3 * this.cd.baseFps, true, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 

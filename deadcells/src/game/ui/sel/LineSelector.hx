@@ -231,9 +231,7 @@ class LineSelector extends Process {
     }
 
     public function validate(): Void {
-        var audio: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.currentText.alpha; },function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); },null,1.0, null,200.0);
         this.close();
@@ -322,7 +320,7 @@ class LineSelector extends Process {
             isPressedDir = controller5.isPressedDir(13);
         }
         if (isPressedDir) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId + 1);
             this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
             var cdRecv1 = this.cd;
@@ -340,7 +338,7 @@ class LineSelector extends Process {
             isPressedDir2 = controller7.isPressedDir(11);
         }
         if (isPressedDir2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId - 1);
             this.cd._setF(25165824, 0.2 * this.cd.baseFps, true, null);
             var cdRecv2 = this.cd;

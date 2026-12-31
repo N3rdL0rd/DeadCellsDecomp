@@ -348,7 +348,7 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 0, "");
             gc3.cm.__add(function() { this.h.spr.get_anim().play("kickChest", null, null); }, 0, null);
             gc3.cm.__add(function() {}, 600, null);
-            gc3.cm.__add(function(): Void { var audioRecv = this._level.lAudio; var loader: hxd.res.Loader = hxd.Res.get_loader(); audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null); }, 0, null);
+            gc3.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null); }, 0, null);
             gc3.cm.__add(() -> this._level.fx.footKick(this.h), 0, null);
             gc3.cm.__add(() -> this.h.bump(this.dir * 0.1, 0.0, null), 0, null);
             gc3.cm.__add(() -> this.bump(-this.dir * 0.1, 0.0, null), 0, null);

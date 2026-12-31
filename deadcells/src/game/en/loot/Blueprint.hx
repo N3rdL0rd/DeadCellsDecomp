@@ -502,7 +502,7 @@ class Blueprint extends en.Loot {
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
         this._level.fx.blueprintPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance ? 15967534 : 2462669);
-        Audio.ME.playUIEvent(this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_blueprint_rare.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_blueprint.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance ? hxd.Res.sfx.inter.drop_blueprint_rare : hxd.Res.sfx.inter.drop_blueprint, null);
     }
 
     public override function initGfx(): Void {
@@ -536,9 +536,7 @@ class Blueprint extends en.Loot {
         this._level.fx.pickUpUpgrade(h, 15834369, null);
         if (h.pickBlueprint(this.itemId)) {
             HUD.ME.onBlueprintPick(this.itemId, super.get_globalSprX(), super.get_globalSprY());
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_blueprint, null);
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
             this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss");
         } else {

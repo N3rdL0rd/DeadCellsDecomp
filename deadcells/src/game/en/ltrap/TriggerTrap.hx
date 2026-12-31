@@ -209,9 +209,7 @@ class TriggerTrap extends en.LevelTrap {
         cd2._setF(924844032, 0.32 * this.cd.baseFps, false);
         this._level.fx.triggerTrapSparks((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius);
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/env/trap_log.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_log, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -375,8 +373,7 @@ class TriggerTrap extends en.LevelTrap {
             }
             if (anyHit) {
                 var rtPaired7654Obj = this._level.lAudio;
-                var rtPaired7654Loader = hxd.Res.get_loader();
-                rtPaired7654Obj.playEventAt((cast rtPaired7654Loader.loadCache("sfx/env/trap_log_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
+                rtPaired7654Obj.playEventAt(hxd.Res.sfx.env.trap_log_hit, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, null, null, null);
             }
         }
     }

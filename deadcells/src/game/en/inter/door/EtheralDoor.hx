@@ -72,7 +72,7 @@ class EtheralDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_etheral_door_open.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.openSfx = hxd.Res.sfx.active.active_etheral_door_open;
         var mobs: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
         this.cancelMobsPlannedMove(mobs);
         this.bumpOutOfTheDoor(cast mobs);
@@ -419,9 +419,7 @@ class EtheralDoor extends en.inter.Door {
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, cast 150);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
         super.applyPermanentlyOpen();
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_etheral_door_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_etheral_door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.updateDoorSkin();
         var dir2: Int = (this.lastHitDir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir2) {

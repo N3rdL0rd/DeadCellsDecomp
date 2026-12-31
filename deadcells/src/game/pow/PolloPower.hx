@@ -39,12 +39,8 @@ class PolloPower extends Entity {
         }
         @:bypassAccessor this.dir = dir;
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_pollo.wav", hxd.res.Sound) : hxd.res.Sound), 3.0, null, null);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        var loopAudio: Event = audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_pollo_loop.wav", hxd.res.Sound) : hxd.res.Sound), 2.5, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo, 3.0, null, null);
+        var loopAudio: Event = this._level.lAudio.playEvent(hxd.Res.sfx.active.active_pollo_loop, 2.5, null, null);
         loopAudio.holdWhile(() -> !this.destroyed == true, true, (null : Null<(hxd.snd.Channel) -> Void>));
         this.colLayer = 1;
     }
@@ -57,9 +53,9 @@ class PolloPower extends Entity {
         if (this.baseInf == null) {
             this.baseInf = Data.item.byId.get("PolloPower");
         }
-        this.jumpSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_land.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.jumpSound = hxd.Res.sfx.active.active_mushroom_land;
         this.hitSound = hxd.Res.load(this.pHero.get_infos().sounds.dmg).toSound();
-        this.newBombSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_pollo_egg_drop.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.newBombSound = hxd.Res.sfx.active.active_pollo_egg_drop;
         if (this.cd == null) {
             this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         }
@@ -114,8 +110,7 @@ class PolloPower extends Entity {
         this.pHero.cx = this.cx;
         this.pHero.cy = this.cy;
         var lAudio = this._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEvent((cast loader.loadCache("sfx/active/active_pollo_end.wav", hxd.res.Sound) : hxd.res.Sound), 1.2, null, null);
+        lAudio.playEvent(hxd.Res.sfx.active.active_pollo_end, 1.2, null, null);
         this.pHero.triggerOnStopAffixes(this.item);
         this.destroy();
     }

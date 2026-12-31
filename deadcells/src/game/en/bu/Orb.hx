@@ -45,12 +45,8 @@ class Orb extends en.Bullet {
         var cd3: tool.Cooldown = this.cd;
         var item5: tool.InventItem = this.item;
         cd2._setF(-1979711488, cast(item5.getItemData().props.duration, Float) * cd3.baseFps, false);
-        var audioRecv1 = this._level.lAudio;
-        var loader1: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv1.playEvent((cast loader1.loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = audioRecv.playEventOn((cast loader.loadCache("sfx/active/spell_thunder.wav", hxd.res.Sound) : hxd.res.Sound), this, 0.5, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
+        var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.active.spell_thunder, this, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 
@@ -134,9 +130,7 @@ class Orb extends en.Bullet {
                 e2.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_flash, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
 }
 
     public override function fixedUpdate(): Void {

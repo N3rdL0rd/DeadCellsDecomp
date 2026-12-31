@@ -66,8 +66,7 @@ class Screamer extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/hammer_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -305,9 +304,7 @@ class Screamer extends en.Mob {
             }
             this._level.fx.behemothScream(this.get_headX(), this.get_headY(), this.dir);
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_shout, this, null, null, null);
             this._level.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
             var n7: Int = 0;
             for (n in (cast this._level.entitiesByClass.get(32068) : Array<en.Mob>)) {

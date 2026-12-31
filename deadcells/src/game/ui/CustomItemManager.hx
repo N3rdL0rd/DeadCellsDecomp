@@ -383,14 +383,10 @@ class CustomItemManager extends Process {
 
     public function onValidate(): Void {
         if (this.getItemAt(this.curX, this.curY).isLocked) {
-            var audio: Audio = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
-        var audio2: Audio = Audio.ME;
-        var loader2: hxd.res.Loader = hxd.Res.get_loader();
-        audio2.playUIEvent((cast loader2.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
         if (this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id)) {
             this.cg.cgData.unlockItem(this.getItemAt(this.curX, this.curY).id);
         } else {
@@ -546,7 +542,7 @@ class CustomItemManager extends Process {
 
     public function toggleAll(): Void {
         if (this.getItemAt(this.curX, this.curY).isLocked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
         var isUnavailable: Bool = this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id);
@@ -687,14 +683,14 @@ class CustomItemManager extends Process {
             var controller9: tool.Controller.ControllerAccess = this.controller;
             isPressed = controller9.isPressed(22);
             if (isPressed) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                 this.destroyed = true;
                 this.cg.openPrevGroup(cast(this.group, Int));
             } else {
                 controller10 = this.controller;
                 isPressed2 = controller10.isPressed(23);
                 if (isPressed2) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     this.destroyed = true;
                     this.cg.openNextGroup(cast(this.group, Int));
                 }
@@ -703,7 +699,7 @@ class CustomItemManager extends Process {
         var controller11: tool.Controller.ControllerAccess = this.controller;
         var isPressed6: Bool = controller11.isPressed(16);
         if (isPressed6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.destroyed = true;
         }
     }

@@ -467,8 +467,7 @@ class TreasureChest extends en.Interactive {
         userUserStats.normalChestOpened++;
         var spr: HSprite = this.spr;
         spr.set(null, "chestBasicOpen");
-        var audioRecv = this._level.lAudio;
-        audioRecv.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -1096,9 +1095,7 @@ class TreasureChest extends en.Interactive {
         if (flag2) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(914358272, 99999.0 * this.cd.baseFps, false);
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom2.wav", hxd.res.Sound) : hxd.res.Sound), cast 2);
+            Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_chestroom2, cast 2);
         }
         var gameHero3: en.Hero = this._level.game.hero;
         var value4: Float;

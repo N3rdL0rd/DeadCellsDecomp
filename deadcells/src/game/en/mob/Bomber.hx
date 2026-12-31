@@ -47,8 +47,7 @@ class Bomber extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Bomber0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Bomber0_n));
         this.spr.get_anim().registerStateAnim("fly", 12, null, () -> this.isFlying);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var onSlope: Bool;
@@ -1359,7 +1358,7 @@ class Bomber extends en.Mob {
             this.bump((aTarget==null?this.dir:((this.cx+this.xr)*24.0 > (aTarget.cx+aTarget.xr)*24.0 ? -1:1)) * (cast(s.data, Int) : Int) / 100.0 * cast(inf3.props.bump, Float) * 0.4, -cast(inf3.props.bump, Float), null);
             this.lockAiS(inf3.lockAiAfter);
             s.playReleaseSfx(null, null);
-            var e: Event = this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_bomber_fly.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+            var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_bomber_fly, this, null, null, null);
             e.holdWhile(function(): Bool {
                 if (this.isFlying) {
                     var life: Int = this.life;

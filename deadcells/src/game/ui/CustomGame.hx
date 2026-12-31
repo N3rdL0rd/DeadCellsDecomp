@@ -1819,7 +1819,7 @@ class CustomGame extends Process {
                 if (userMetaValue >= indexOf2 && !this.waitingForSeed) {
                     var indexOf3: Int = nums.indexOf(bmp, null);
                     curNum = indexOf3;
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     for (i in 0...nums.length) {
                         if (i == 0) {
                             nums[i].alpha = (curNum == 0 ? 1.0 : 0.25);
@@ -1832,7 +1832,7 @@ class CustomGame extends Process {
                     this.select(indexOf4);
                     return;
                 }
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             };
             if (i == 0) {
                 iconFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
@@ -1964,10 +1964,10 @@ class CustomGame extends Process {
             } else {
                 var curNum2: Int = curNum;
                 if (curNum2 > 0) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     curNum--;
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 }
             }
             onUpdateValue(curNum);
@@ -1984,13 +1984,13 @@ class CustomGame extends Process {
                 if (curNum3 < userMetaValue) {
                     var curNum4: Int = curNum;
                     if (nums.length - 1 >= curNum4) {
-                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                         curNum++;
                     } else {
-                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                     }
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 }
             }
             onUpdateValue(curNum);
@@ -2942,7 +2942,7 @@ class CustomGame extends Process {
                 var flag: Bool;
                     if ((!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer) && (controller9.parent.mode & tool.Controller.ENABLE_KEY == 0 || n2 < 0 ? false : hxd.Key.isPressed(n2))) || { var controller = this.controller; var value2 = 96 + i; (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer) && (controller.parent.mode & tool.Controller.ENABLE_KEY == 0 || value2 < 0 ? false : hxd.Key.isPressed(value2))); }) { flag = true; } else { flag = false; }
                     if (flag) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     var curNum2: Int = curNum;
                     var string2: String = Std.string(i);
                     nums[curNum2].set_text(string2);
@@ -2966,13 +2966,13 @@ class CustomGame extends Process {
             var controller10: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir4: Bool = controller10.isPressedDir(11);
             if (isPressedDir4) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum--;
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir5: Bool = controller11.isPressedDir(13);
             if (isPressedDir5) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 curNum++;
             }
             var curNum4: Int = curNum;
@@ -2987,7 +2987,7 @@ class CustomGame extends Process {
             var isPressedDir6: Bool = controller4.isPressedDir(10);
             var n3: Null<Int>;
             if (isPressedDir6) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 n = Std.parseInt(nums[curNum].text);
                 n++;
                     if (n > 9) n = 0;
@@ -2998,7 +2998,7 @@ class CustomGame extends Process {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir7: Bool = controller5.isPressedDir(12);
             if (isPressedDir7) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 n = Std.parseInt(nums[curNum].text);
                 n--;
                     if (n < 0) n = 9;
@@ -3009,7 +3009,7 @@ class CustomGame extends Process {
             var controller6: tool.Controller.ControllerAccess = this.controller;
             var isPressed2: Bool = controller6.isPressed(16);
             if (isPressed2) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, 0.5);
                 this.waitingForSeed = !this.waitingForSeed;
                 var visible5: Bool = sel.set_visible(false);
                 var visible6: Bool = upArrow.set_visible(visible5);
@@ -3526,9 +3526,7 @@ class CustomGame extends Process {
     }
 
     public function close(launchGame: Bool): Void {
-        var audio: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
         this.destroyed = true;
         if (this.isForMod) {
             Boot.exit();
@@ -3560,7 +3558,7 @@ class CustomGame extends Process {
                 isPressedDir = controller7.isPressedDir(12);
             }
             if (isPressedDir) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown;
                 cd2 = this.cd;
@@ -3582,7 +3580,7 @@ class CustomGame extends Process {
                 isPressedDir2 = controller9.isPressedDir(10);
             }
             if (isPressedDir2) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown;
                 cd4 = this.cd;
@@ -3622,9 +3620,9 @@ class CustomGame extends Process {
             var isPressed: Bool = controller11.isPressed(14);
             if (isPressed) {
                 if (this.curPage == CGPage.CGMain || this.curPage == CGPage.CGPresets || this.curPage == CGPage.CGItems) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click4, null);
                 }
                 this.widgets[this.curWidgetId].onValidate();
             } else {
@@ -3712,7 +3710,7 @@ class CustomGame extends Process {
                         controller5 = this.controller;
                         var isPressed4: Bool = controller5.isPressed(16);
                         if (isPressed4) {
-                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                             var enumIndex3: Int;
                             enumIndex3 = Type.enumIndex(this.curPage);
                             if (enumIndex3 == 0) {

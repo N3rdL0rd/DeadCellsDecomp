@@ -115,9 +115,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         var consoleCmdId: String = this.hero.getSkinInfo().consoleCmdId;
         if (consoleCmdId == "sklaus") {
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/xmas_jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.xmas_jump, 0.5, null, null);
         } else {
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
         }
         if (wasClimbingLadder) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;

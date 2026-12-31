@@ -247,8 +247,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n));
         super.setColorMap("Gardener", "default", null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
         var levelMap: LevelMap;
@@ -595,9 +594,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_gardener_hoe_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hoe_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this._level.fx.stoneExplosion((this.cx + 3 * this.dir) * 24, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
     };
         this.atkHoe.dynOnChargeComplete = function() {
@@ -750,9 +747,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         }
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/enm_gardener_pitchfork.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_pitchfork, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkPitchFork.dynOnChargeComplete = () -> {
@@ -841,9 +836,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        var audioTmp3 = this._level.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle.dynOnAttackAnim = () -> {
@@ -854,9 +847,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
         this.sickleThrow(false);
-        var audioTmp4 = this._level.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEventAt((cast loaderTmp4.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle.dynOnChargeComplete = function(): Void { atkSickle.playReleaseSfx(null, null); };
@@ -938,9 +929,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        var audioTmp5 = this._level.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEventAt((cast loaderTmp5.loadCache("sfx/enm/enm_gardener_sickleAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_sickleAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle2.dynOnAttackAnim = () -> {
@@ -951,9 +940,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.sickleThrow(true);
         this.spr.get_anim().onEnd(this.endAirSickle);
-        var audioTmp6 = this._level.lAudio;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.playEventAt((cast loaderTmp6.loadCache("sfx/enm/enm_gardener_weapon_sickles.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_weapon_sickles, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkSickle2.dynOnChargeComplete = function(): Void { atkSickle2.playReleaseSfx(null, null); };
@@ -1062,9 +1049,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.currentSpeed;
         }
-        var audioTmp7 = this._level.lAudio;
-        var loaderTmp7 = hxd.Res.get_loader();
-        audioTmp7.playEventAt((cast loaderTmp7.loadCache("sfx/enm/enm_gardener_shovelAtk.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelAtk, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkShovel.dynOnAttackAnim = () -> {
@@ -1173,9 +1158,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, power3, null, e);
         if (a.isSuccess() && Std.is(e, en.Hero)) {
-            var audioTmp8 = this._level.lAudio;
-            var loaderTmp8 = hxd.Res.get_loader();
-            audioTmp8.playEventAt((cast loaderTmp8.loadCache("sfx/weapon/weapon_shovel_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shovel_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         return;
     };
@@ -1377,9 +1360,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         this.spr.get_anim().onEnd(this.vineEnd);
-        var audioTmp9 = this._level.lAudio;
-        var loaderTmp9 = hxd.Res.get_loader();
-        audioTmp9.playEventAt((cast loaderTmp9.loadCache("sfx/enm/enm_gardener_ligaments.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_ligaments, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         return;
     };
         atkVine.dynOnChargeComplete = () -> {
@@ -1839,9 +1820,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.spr.get_anim().play("introAngry", null, null);
                 var cd6: tool.Cooldown = this.cd;
                 cd6._setF(2002780160, this.cd.baseFps, false);
-                var audioTmp10 = this._level.lAudio;
-                var loaderTmp10 = hxd.Res.get_loader();
-                audioTmp10.playEvent(loaderTmp10.loadCache("sfx/enm/enm_gardener_shout.wav", hxd.res.Sound), 1.0, 1.0, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_gardener_shout, 1.0, 1.0, null);
                 var gameHero: en.Hero = this._level.game.hero;
                 var dir: Int;
                 if (gameHero == null) {
@@ -1879,9 +1858,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd10: tool.Cooldown = this.cd;
                 cd10._unsetK(2015363072);
             case "throwSpores":
-                var audioTmp11 = this._level.lAudio;
-                var loaderTmp11 = hxd.Res.get_loader();
-                audioTmp11.playEventAt(loaderTmp11.loadCache("sfx/weapon/weapon_throwtorch_release.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this.createSpores();
                 var i: Int = 0;
                 var n: Int = 5 + Std.random(6);
@@ -1903,11 +1880,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 @:bypassAccessor this.dir = dir4;
                 this.spr.get_anim().play("introAngryLoop", null, null).loop(null);
-                Audio.ME.playSpeechEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_hoe_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null);
+                Audio.ME.playSpeechEvent(hxd.Res.sfx.enm.enm_gardener_hoe_charge, null, null);
             case "wateringAnticipation":
-                var audioTmp12 = this._level.lAudio;
-                var loaderTmp12 = hxd.Res.get_loader();
-                var e: Event = audioTmp12.playEvent(loaderTmp12.loadCache("sfx/enm/enm_gardener_wateringCan.wav", hxd.res.Sound), 0.08, null, null);
+                var e: Event = this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_gardener_wateringCan, 0.08, null, null);
                 e.holdWhile(function(): Bool {
         var flag: Bool;
         var flag2: Bool;
@@ -2584,9 +2559,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag3 = false;
         }
         if (flag3) {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_run.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_run, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         var roomAt: Room;
         if (this._level == null) {
@@ -3180,9 +3153,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onCeiling = false;
             this.onCeilingPitchFork = false;
             this.nextStep(null);
-            var audioTmp15 = this._level.lAudio;
-            var loaderTmp15 = hxd.Res.get_loader();
-            audioTmp15.playEventAt((cast loaderTmp15.loadCache("sfx/enm/enm_gardener_stomp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_stomp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
         if (this.action == en.mob.boss.BossAction.Sickles && this.cd.fastCheck.exists(1990197248)) {
@@ -3193,9 +3164,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             this.lockAiS(super.getOldSkillInfos("stomp").coolDown);
             this.cd._unsetK(1990197248);
-            var audioTmp14 = this._level.lAudio;
-            var loaderTmp14 = hxd.Res.get_loader();
-            audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
             this.onCeiling = false;
@@ -4046,9 +4015,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().resumeCurrentAnim();
             if (!this.cd._hasSetF(2036334592, 0.75 * this.cd.baseFps, false)) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-                var audioTmp16 = this._level.lAudio;
-                var loaderTmp16 = hxd.Res.get_loader();
-                audioTmp16.playEventAt((cast loaderTmp16.loadCache("sfx/enm/enm_gardener_burry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
             var frames: Float = (get4 == null ? 0.0 : get4.frames);
@@ -4057,9 +4024,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var distXFirstMush: Float = ((mushe.cx + mushe.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
                 this.dx = distXFirstMush;
                 if (!this.cd._hasSetF(2038431744, 0.25 * this.cd.baseFps, false)) {
-                    var audioTmp17 = this._level.lAudio;
-                    var loaderTmp17 = hxd.Res.get_loader();
-                    audioTmp17.playEventAt((cast loaderTmp17.loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
             var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
@@ -4076,9 +4041,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         this.action = en.mob.boss.BossAction.ShovelUp;
                         this.spr.get_anim().stopWithStateAnims();
                         this.mushes[0].willBeThrown = true;
-                        var audioTmp18 = this._level.lAudio;
-                        var loaderTmp18 = hxd.Res.get_loader();
-                        audioTmp18.playEventAt((cast loaderTmp18.loadCache("sfx/enm/enm_gardener_digUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_digUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         var oldSkill: OldSkill = super.getOldSkill("shovelUp");
                         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                             throw "Not a OldMobSkill: " + "shovelUp";
@@ -4129,9 +4092,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             this.spr.get_anim().stopWithStateAnims();
                             this.spr.get_anim().play("shovelAppear", null, null);
                             this.spr.get_anim().stack[0].speed = this.currentSpeed;
-                            var audioTmp19 = this._level.lAudio;
-                            var loaderTmp19 = hxd.Res.get_loader();
-                            audioTmp19.playEventAt((cast loaderTmp19.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         }
                     }
             }
@@ -4172,9 +4133,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             cd3._setF(2021654528, super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * cd3.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_hide.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hide, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -4196,9 +4155,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             this.cd._setF(2030043136, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * cd2.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelEndAppear_end);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_rise, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -4454,8 +4411,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.onDie();
         var rtPaired2131Obj = Audio.ME;
-        var rtPaired2131Loader = hxd.Res.get_loader();
-        rtPaired2131Obj.playUIEvent(rtPaired2131Loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound), null);
+        rtPaired2131Obj.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         this.removeLigaments();
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 1.0, null, null, null, null, null, null);
@@ -4527,9 +4483,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent(loaderTmp.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound), 1.0, 1.0, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_gardener_die, 1.0, 1.0, null);
         var anim: AnimManager = this.spr.get_anim();
         var group: String;
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -4630,7 +4584,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
             }, 0, null);
             gc.cm.__add(function(): Void {
-                gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
             }, 0, null);
             gc.cm.__add(function(): Void {
             }, 2000, null);

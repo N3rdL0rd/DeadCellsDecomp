@@ -261,7 +261,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 decoGrid[n9] = (decoGrid[n9] : Int) | n10;
             }
         }
-        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px2, py2, 0.1);
+        this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, px2, py2, 0.1);
     }
 
     public override function render(): Void {
@@ -1128,7 +1128,7 @@ class Shipwreck extends DynamicBiomeDisp {
         (cast blorg.addShader(shaderNorm) : NormalMap);
         if (withGlow) {
             var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            nativeArray[0] = cast { inner: 5247770, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+            nativeArray[0] = cast { inner: 5247770, animationTextureMask: hxd.Res.rgbCloud.toTexture() };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast hSprite.addShader(glow) : GlowKey);
@@ -1272,7 +1272,7 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderWaterInBackground(cx: Int, cy: Int, width: Int, height: Int, waterColor: Int, waterColorLight: Int): Void {
         var padding: Int = 5;
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var waterTile: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/water.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var waterTile: h2d.Tile = hxd.Res.textures.water.toTile();
         var x: Int = cx * 24;
         var y: Int = cy * 24;
         var b: h2d.Bitmap;
@@ -1637,7 +1637,7 @@ class Shipwreck extends DynamicBiomeDisp {
                 this.dioramaFog.drawRect(posX, posY, wid, hei);
                 this.dioramaFog.endFill();
                 this.level.scroller.addChildAt(this.dioramaFog, Const.DP_ROOM_SMOKE);
-                var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
                 tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
                 var fogShader: Foggy = new Foggy(tex);
                 fogShader.speed = 0.015;
@@ -1787,13 +1787,13 @@ class Shipwreck extends DynamicBiomeDisp {
 
     public override function addHoleBackground(r: Room, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.addHoleBackground(r, xmin, xmax, ymin, ymax);
-        var scroller1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/shipwreck/prisonScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.5, null, true, null, null);
+        var scroller1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.shipwreck.prisonScrollerA.toTile(), 0.5, null, true, null, null);
         this.behindWaterfallScrollers.push(scroller1);
-        var fog2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/shipwreck/prisonScrollerB_Fog2.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.5, null, true, null, h2d.BlendMode.Alpha);
+        var fog2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.shipwreck.prisonScrollerB_Fog2.toTile(), 0.5, null, true, null, h2d.BlendMode.Alpha);
         this.behindWaterfallScrollers.push(fog2);
-        var scroller2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/shipwreck/prisonScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.6, null, true, null, null);
+        var scroller2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.shipwreck.prisonScrollerB.toTile(), 0.6, null, true, null, null);
         this.frontOfWaterfallScrollers.push(scroller2);
-        var fog1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/shipwreck/prisonScrollerB_Fog1.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.6, null, true, null, h2d.BlendMode.Alpha);
+        var fog1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.shipwreck.prisonScrollerB_Fog1.toTile(), 0.6, null, true, null, h2d.BlendMode.Alpha);
         this.frontOfWaterfallScrollers.push(fog1);
         this.addGodRays(xmin, xmax, ymin, ymax);
     }

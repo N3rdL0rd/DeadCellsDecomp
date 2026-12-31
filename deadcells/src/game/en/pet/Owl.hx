@@ -51,8 +51,7 @@ class Owl extends en.Pet {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "owl", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "owl", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.onFront = false;
         super.set_easeSpritePos(true);
         this.spr.get_anim().registerStateAnim("owl", 0, null, null);
@@ -906,14 +905,10 @@ class Owl extends en.Pet {
             baseInfCache9 = this._baseInfCache;
         }
         cd3._setF(689963008, cast(baseInfCache9.props.lock, Float) * cd2.baseFps, false);
-        var audioRecv1 = this._level.lAudio;
-        var loader1: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv1.playEventAt((cast loader1.loadCache("sfx/active/active_owl_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_shot, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
         return;
     };
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_owl_pop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_pop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
     }
 
     public override function depop(): Void {
@@ -1090,9 +1085,7 @@ class Owl extends en.Pet {
         }
         var propsFrict: Null<Float> = buffedInfCache3.props.frict;
         this.frict = cast(propsFrict, Float);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_owl_use.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_owl_use, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
     }
 
     public override function onDebuff(buffItem: tool.InventItem): Void {

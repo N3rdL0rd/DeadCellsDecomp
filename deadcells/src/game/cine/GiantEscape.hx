@@ -103,7 +103,7 @@ class GiantEscape extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_giant_fist_lavaout;
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
         curLevelLAudio.playEventAt(loadCache, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);

@@ -37,8 +37,7 @@ class Earthquaker extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/earthquaker0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n));
         this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
         var flag: Bool;
         var levelMap: LevelMap;
@@ -180,9 +179,7 @@ class Earthquaker extends en.Mob {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {
-                var rtMotion1412Target = this._level.lAudio;
-                var rtMotion1412Loader = hxd.Res.get_loader();
-                rtMotion1412Target.playEventAt(rtMotion1412Loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 var aSource: Entity;
@@ -2594,9 +2591,7 @@ class Earthquaker extends en.Mob {
             var int: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
             this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), (this.cy + this.yr) * 24.0, false);
             this._level.viewport.bumpAng(-1.57, int);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_turret_heavy.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.6, null, null);
         }
         this.lastFrame = this.spr.frame;
     }

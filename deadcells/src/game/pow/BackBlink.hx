@@ -787,8 +787,6 @@ class BackBlink extends Power {
             var oCd2: tool.Cooldown = o.cd;
             oCd2._setF(482344960, 0.2 * o.cd.baseFps, false);
         }
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_phaser, (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
     }
 }

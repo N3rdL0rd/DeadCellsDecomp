@@ -761,20 +761,20 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         var hasSetF: Bool = this.cd._hasSetF(740294656, 0.5 * this.cd.baseFps, false);
         var playFX: Bool = !hasSetF;
         if (playFX) {
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_perfectdodge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge, null, null, null);
         }
         var duration: Null<Float>;
         if (this.hero.inventory.hasItem("P_DodgeHeal")) {
             duration = (cast Data.item.byId.get("P_DodgeHeal") : Rows.ItemRow2).props.duration;
             this.hero.setAffectS(41, cast(duration, Float));
             if (playFX) {
-                this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_perfectdodge_frenzy.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge_frenzy, null, null, null);
             }
         }
         if (this.hero.inventory.hasItem("P_DodgeSlow")) {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_DodgeSlow");
             if (playFX) {
-                this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/perk_perfectdodge_tactical_retreat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge_tactical_retreat, null, null, null);
                 var lightX: en.Hero = this.hero;
                 var lightY: en.Hero = this.hero;
                 FlashLight.create(this.hero._level, (lightX.cx + lightX.xr) * 24.0, (lightY.cy + lightY.yr) * 24.0 - lightY.hei * 0.5, 7625956, cast(inf.props.range, Float) * 24.0 * 1.3, 0.5, null, null);

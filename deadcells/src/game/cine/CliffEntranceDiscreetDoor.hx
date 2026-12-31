@@ -6,11 +6,9 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         super();
         var sfx: hxd.res.Sound;
         if (Std.is(door, en.inter.exit.BgDoor)) {
-            var loaderTmp: hxd.res.Loader = hxd.Res.get_loader();
-            sfx = (cast loaderTmp.loadCache("sfx/gpfeedback/daily_endbonus.wav", hxd.res.Sound) : hxd.res.Sound);
+            sfx = hxd.Res.sfx.gpfeedback.daily_endbonus;
         } else {
-            var loaderTmp: hxd.res.Loader = hxd.Res.get_loader();
-            sfx = (cast loaderTmp.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound);
+            sfx = hxd.Res.sfx.inter.door_knock;
         }
         this.cm.create({
             this.heroWalkUntilEntity(hero, door, 19.200000000000003, 2.0, null);

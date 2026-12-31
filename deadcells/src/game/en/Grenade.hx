@@ -100,7 +100,7 @@ class Grenade extends Entity {
 
     public override function init(): Void {
         super.init();
-        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/explode.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.explodeSound = hxd.Res.sfx.env.explode;
     }
 
     public override function shouldSave(): Bool {
@@ -1133,8 +1133,7 @@ if (t <= 0.0) {
     public function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
         if (playSound) {
             var la: level.LevelAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            la.playEventOn((cast loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            la.playEventOn(hxd.Res.sfx.env.arrow_block, this, null, null, null);
         }
         var e: en.gr.RepeledGrenade = new en.gr.RepeledGrenade(pr.Game.ME.hero, this, item, tier);
         e.init();

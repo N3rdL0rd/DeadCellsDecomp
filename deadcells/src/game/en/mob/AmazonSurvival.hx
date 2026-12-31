@@ -45,7 +45,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
         super(lvl, x, y, "AmazonSurvival", dmgTier, lifeTier, reveal);
-        this.animTracks = cast Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Servante_tracks.json", hxd.res.Resource); }));
+        this.animTracks = cast Assets.getAnimationTracks(hxd.Res.atlas.Servante_tracks);
         super.setAffectS(27, 99999.0);
         super.setAffectS(25, 99999.0);
         super.setAffectS(5, 99999.0);
@@ -211,8 +211,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this._level.scroller.addChildAt(this.sbFx, Const.DP_FOREGROUND_FX);
         }
         var get2: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Servante0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Servante0_n));
         super.setColorMap("Servante", "default", null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
         if (!this.hasSkillCharging()) {
@@ -1065,9 +1064,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public function scream(): Void {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_amazon_s_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_s_yell, cast 1, null, null);
     }
 
     public function teleportIf(): Bool {
@@ -1829,7 +1826,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null); }, 0, null);
         if (this.inFirstBossFight || this.inSecondBossFight) {
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
@@ -1937,7 +1934,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
                 gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
                 }, 0, null);
             } else {
                 gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
@@ -1948,12 +1945,12 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
                 gc.cm.__add(function(): Void {
-                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
                 }, 0, null);
             }
             gc.cm.__add(function(): Void {
             }, 350, null);
-            gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
+            gc.cm.__add(function(): Void { this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null); }, 0, null);
             gc.cm.__add(function(): Void { this.kill(); }, 0, null);
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);

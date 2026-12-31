@@ -50,9 +50,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             300;
         });
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_hotk_kneel.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_kneel, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
@@ -77,9 +75,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -92,9 +88,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -107,9 +101,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -122,9 +114,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -137,9 +127,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -152,9 +140,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp7 = hxd.Res.get_loader();
-        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -164,9 +150,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("show", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp8 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp8 = hxd.Res.get_loader();
-        audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.surprise(this.boss, null);
@@ -183,9 +167,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.say(Lang.t.get("Vous lui avez volé son corps !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp9 = Audio.ME;
-        var loaderTmp9 = hxd.Res.get_loader();
-        audioTmp9.playSpeechEvent((cast loaderTmp9.loadCache("sfx/cine/rtc_hotk_shout1.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("pasContent", null, null);
@@ -199,9 +181,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("imposteur", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp10 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp10 = hxd.Res.get_loader();
-        audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);
@@ -209,9 +189,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.say(Lang.t.get("IMPOSTEUR !!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp11 = Audio.ME;
-        var loaderTmp11 = hxd.Res.get_loader();
-        audioTmp11.playSpeechEvent((cast loaderTmp11.loadCache("sfx/cine/rtc_hotk_shout2.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
+        Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout2, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -287,9 +265,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.impactY = (this.hero.cy + this.hero.yr - 1.5) * 24.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp12 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp12 = hxd.Res.get_loader();
-        audioTmp12.playEvent((cast loaderTmp12.loadCache("sfx/cine/rtc_hotk_hit_hero.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_hit_hero, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.impact(this.impactX, this.impactY, 50, -1, 0.8);
@@ -421,9 +397,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 animFrame = anim.spr.totalFrames() - 1;
             }
             if (animFrame == 9 || animFrame == 26) {
-                var audioTmp13 = pr.Game.ME.curLevel.lAudio;
-                var loaderTmp13 = hxd.Res.get_loader();
-                audioTmp13.playEvent((cast loaderTmp13.loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_step, null, null, null);
             }
         }
         if (this.cd.fastCheck.exists(541065216)) {
@@ -439,9 +413,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 animFrame = anim2.spr.totalFrames() - 1;
             }
             if (animFrame == 1 || animFrame == 7) {
-                var audioTmp14 = pr.Game.ME.curLevel.lAudio;
-                var loaderTmp14 = hxd.Res.get_loader();
-                audioTmp14.playEvent((cast loaderTmp14.loadCache("sfx/cine/rtc_hotk_step.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_step, null, null, null);
             }
         }
         if (this.cd.fastCheck.exists(545259520)) {

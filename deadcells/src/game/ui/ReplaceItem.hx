@@ -250,7 +250,7 @@ class ReplaceItem extends Process {
         var backpackIco: h2d.Tile = this.backpackIco;
         backpackIco.dx = -Std.int(0.0 * backpackIco.width);
         backpackIco.dy = -Std.int(0.0 * backpackIco.height);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
@@ -354,7 +354,7 @@ class ReplaceItem extends Process {
         var itemData: Rows.ItemRow2 = (cast item.getItemData());
         heroInventory.swapItems(itemData.group == 4 || itemData.group == 5 || itemData.group == 6);
         pr.Game.ME.hero.onEquipedItemsChange(true);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_weapon, null);
         if (this.curDesc != null) {
             if (leftIsSelected) {
                 liDesc = this.liDesc;
@@ -390,7 +390,7 @@ class ReplaceItem extends Process {
             this.resizeDescs();
         }
         if (this.curDesc != null && prevDesc != this.curDesc) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.tw.completeAll();
         if (this.curDesc == null) {
@@ -927,7 +927,7 @@ class ReplaceItem extends Process {
                 isPressedDir2 = true;
             }
             if (isPressedDir2) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
                     var controller12: tool.Controller.ControllerAccess = this.controller;
                     var liDesc: NewItemDesc = (controller12.isPressedDir(11) ? this.liDesc : this.riDesc);
@@ -1069,7 +1069,7 @@ class ReplaceItem extends Process {
                         } else {
                             var controller16: tool.Controller.ControllerAccess = this.controller;
                             if (((controller16.isPressed(16)) : Bool)) {
-                                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
                                 var cd3: Cooldown = this.cd;

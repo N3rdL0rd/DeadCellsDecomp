@@ -92,11 +92,11 @@ class PetMob extends en.Mob {
     public static var __eclids: Array<Int> = [35936, 32068, 38538];
 
     public function getDepopSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.enm.enm_sidekick_worm_die;
     }
 
     public function getUseSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_mushroom_use.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.active.active_mushroom_use;
     }
 
     public override function init(): Void {

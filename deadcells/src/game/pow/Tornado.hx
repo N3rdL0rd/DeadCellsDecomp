@@ -222,9 +222,7 @@ class Tornado extends Power {
                 itemData2 = (cast item4.getItemData());
             }
             this.area = new tool.Area(value, cast(itemData2.props.height, Float) * 24.0);
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            var sfx: Event = audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_tornado.wav", hxd.res.Sound) : hxd.res.Sound), this.curX, this.curY, 0.4, null, null);
+            var sfx: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_tornado, this.curX, this.curY, 0.4, null, null);
             sfx.holdWhile(() -> !this.destroyed, true, 0.2, this.updateSoundPosition);
         }
     }

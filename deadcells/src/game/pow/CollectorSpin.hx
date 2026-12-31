@@ -194,9 +194,7 @@ class CollectorSpin extends Power {
                 itemData11 = (cast item13.getItemData());
             }
             owner4.lockControlsS(cast(itemData11.props.castTime, Float));
-            var audioTmp1 = this.owner._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_spin_charge2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            this.owner._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_spin_charge2, cast 1, null, null);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var itemData12: Rows.ItemRow2;
@@ -213,7 +211,7 @@ class CollectorSpin extends Power {
             var arg0Cd: tool.Cooldown = this.cd;
             arg0Cd._unsetK(-1967128576);
             var lAudio: LevelAudio = this.owner._level.lAudio;
-            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_collector_spin_release2;
             var bind: (Void -> Bool) = this.owner.hasAffect.bind(62);
             lAudio.playEvent(loadCache, cast 1, null, null).holdWhile(bind, true, 0.5, null);
         }
@@ -281,9 +279,7 @@ class CollectorSpin extends Power {
                 itemData17 = (cast item19.getItemData());
             }
             cd6._setF(1264582656, (timeLeft + cast(itemData17.props.duration, Float) + 1.0) * cd7.baseFps, false);
-            var audioTmp2 = Audio.ME;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/active/absorb2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.active.absorb2, null);
             var level2: pr.Level = (cast this.owner : en.Hero)._level;
             var owner7: en.Hero = (cast this.owner : en.Hero);
             var value: Float = owner7.cx + owner7.xr;
@@ -394,9 +390,7 @@ class CollectorSpin extends Power {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "chargingCollectorSpin") {
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            var playEvent: Event = audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            var playEvent: Event = this.owner._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_spin_release2, cast 1, null, null);
             playEvent.holdWhile(function(): Bool {
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         if (arg0Owner.life > 0 && !arg0Owner.destroyed) {

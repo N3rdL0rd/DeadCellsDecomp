@@ -90,8 +90,6 @@ class KnivesCircle extends Power {
             this.owner._level.fx.shoot(owner.get_shootX(), owner.get_shootY(), ang, b.getTailColor());
         }
         FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 16711680, 48.0, 0.8, null, null);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_knives.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_knives, null, null, null);
     }
 }

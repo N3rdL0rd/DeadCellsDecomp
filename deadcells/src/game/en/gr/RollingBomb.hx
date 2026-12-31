@@ -54,8 +54,7 @@ class RollingBomb extends en.Grenade {
     public override function init(): Void {
         super.init();
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = la.playEventOn((cast loader.loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var e: Event = la.playEventOn(hxd.Res.sfx.enm.enm_pirate_balls_loop, this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(this.isAlive, true, 0.1, function(chan: hxd.snd.Channel) {
         var levelMap: LevelMap;
@@ -115,9 +114,7 @@ class RollingBomb extends en.Grenade {
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_pirate_balls_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_pirate_balls_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

@@ -78,9 +78,7 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         this._level.fx.stoneExplosion(super.get_pfCenterX(), super.get_rFootY(), 120.0, 1841690, null, null);
         this._level.fx.dispShockWave(super.get_pfCenterX(), super.get_rFootY(), 120.0, null, null);
         this._level.fx.shockwave(super.get_pfCenterX(), super.get_rFootY(), 120.0);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_destroyed.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_destroyed, null, null, null);
         super.clearCol();
         super.setAsNotAStablePos(true);
         this.enabled = false;

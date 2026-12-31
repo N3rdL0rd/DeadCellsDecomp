@@ -37,10 +37,10 @@ class BankMoneyCheckDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_gold.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.repaymentSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.fullyRepayedSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_shield_block2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.cantRepayedSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.openSfx = hxd.Res.sfx.inter.door_gold;
+        this.repaymentSound = hxd.Res.sfx.inter.pick_buy;
+        this.fullyRepayedSound = hxd.Res.sfx.weapon.weapon_shield_block2;
+        this.cantRepayedSound = hxd.Res.sfx.env.arrow_block;
     }
 
     public override function initGfx(): Void {
@@ -85,9 +85,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
             if (unchanged) {
                 super.popError(Lang.t.get("U28_MONEY_CHECKDOOR_REFUSAL",null), null);
                 this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
             } else {
                 var fx2: Fx;

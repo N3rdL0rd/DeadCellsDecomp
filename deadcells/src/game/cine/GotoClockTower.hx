@@ -16,9 +16,7 @@ class GotoClockTower extends GameCinematic {
         hero.cancelVelocities();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/clock_bell2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, cast 1, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.clock_bell2, cast 1, cast 1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 300, null);
@@ -37,9 +35,7 @@ class GotoClockTower extends GameCinematic {
         portal[0].setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 + 10.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_assassin_portal_open.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_assassin_portal_open, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.portalStart((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041, 16301458);

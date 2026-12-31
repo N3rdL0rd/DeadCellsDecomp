@@ -26,9 +26,7 @@ class ToxicCloud extends Power {
         var kind5: tool.InventItemKind;
         var level2: String;
         super.onEnd();
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_poisongas.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_poisongas, null, null, null);
         FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 8435783, 168.0, cast 1, 1.5, null);
         var owner3: Entity = this.owner;
         var owner2: Entity = this.owner;

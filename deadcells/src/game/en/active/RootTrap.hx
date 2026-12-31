@@ -640,8 +640,7 @@ class RootTrap extends en.Active {
                         }
 
                         var lAudio: LevelAudio = this._level.lAudio;
-                        var loader: hxd.res.Loader = hxd.Res.get_loader();
-                        lAudio.playEventAt((cast loader.loadCache("sfx/active/active_trap_root.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        lAudio.playEventAt(hxd.Res.sfx.active.active_trap_root, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, 1);
                         tool.atk.AttackUtils.hit(a, this.victim);
                         break;

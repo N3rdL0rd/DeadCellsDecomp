@@ -39,8 +39,7 @@ class SkulTomb extends en.Interactive {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "update26_CemeteryTombSkul_Clean", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "update26_CemeteryTombSkul_Clean", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
     }
@@ -86,10 +85,10 @@ class SkulTomb extends en.Interactive {
         this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         this.spr.set(null, "update26_CemeteryTombSkul_Broken");
         this._level.lAudio.playEventAt(switch (Std.random(4)) {
-            case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break3.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            case 0: hxd.Res.sfx.env.item_break1;
+            case 1: hxd.Res.sfx.env.item_break2;
+            case 2: hxd.Res.sfx.env.item_break3;
+            default: hxd.Res.sfx.env.item_break4;
         }, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         this.isBreak = true;
     }

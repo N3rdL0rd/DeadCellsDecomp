@@ -383,9 +383,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion19Loader = hxd.Res.get_loader();
-        rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/cine/rtc_collector_cells_load.wav", hxd.res.Sound), this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_cells_load, this.hero.get_headX(), this.hero.get_headY() - 48.0, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
@@ -409,9 +407,7 @@ class MeetCollectorEnd extends GameCinematic {
             this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(this_: Dynamic): Void { c.cellScale = cast(this_, Float); }, null, 1.0, null, 200.0);
         _tween.end(function(): Void {
-        var rtMotion105Target = pr.Game.ME.curLevel.lAudio;
-        var rtMotion105Loader = hxd.Res.get_loader();
-        rtMotion105Target.playEventAt(rtMotion105Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.upgrade_invest, c.x, c.y, null, null, null);
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(this_: Dynamic): Void {
         c.x = cast(this_, Float);
         }, null, posCureMachineHole.x, null, (0.1 + Math.random() * 0.1) * 1000.0);
@@ -462,9 +458,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1143Target = arg0CureMachine._level.lAudio;
-            var rtMotion1143Loader = hxd.Res.get_loader();
-            rtMotion1143Target.playEventAt(rtMotion1143Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -475,9 +469,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2487Target = arg0CureMachine._level.lAudio;
-                var rtMotion2487Loader = hxd.Res.get_loader();
-                rtMotion2487Target.playEventAt(rtMotion2487Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -495,7 +487,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -516,9 +508,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1145Target = arg0CureMachine._level.lAudio;
-            var rtMotion1145Loader = hxd.Res.get_loader();
-            rtMotion1145Target.playEventAt(rtMotion1145Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -529,9 +519,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2489Target = arg0CureMachine._level.lAudio;
-                var rtMotion2489Loader = hxd.Res.get_loader();
-                rtMotion2489Target.playEventAt(rtMotion2489Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -549,7 +537,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -676,9 +664,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1147Target = arg0CureMachine._level.lAudio;
-            var rtMotion1147Loader = hxd.Res.get_loader();
-            rtMotion1147Target.playEventAt(rtMotion1147Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -689,9 +675,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2491Target = arg0CureMachine._level.lAudio;
-                var rtMotion2491Loader = hxd.Res.get_loader();
-                rtMotion2491Target.playEventAt(rtMotion2491Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -709,7 +693,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -747,9 +731,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1140Target = arg0CureMachine._level.lAudio;
-            var rtMotion1140Loader = hxd.Res.get_loader();
-            rtMotion1140Target.playEventAt(rtMotion1140Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -760,9 +742,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2484Target = arg0CureMachine._level.lAudio;
-                var rtMotion2484Loader = hxd.Res.get_loader();
-                rtMotion2484Target.playEventAt(rtMotion2484Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -780,7 +760,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -834,9 +814,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1150Target = arg0CureMachine._level.lAudio;
-            var rtMotion1150Loader = hxd.Res.get_loader();
-            rtMotion1150Target.playEventAt(rtMotion1150Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -847,9 +825,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2494Target = arg0CureMachine._level.lAudio;
-                var rtMotion2494Loader = hxd.Res.get_loader();
-                rtMotion2494Target.playEventAt(rtMotion2494Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -867,7 +843,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -889,13 +865,13 @@ class MeetCollectorEnd extends GameCinematic {
         this.cureMachine.cd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_ping.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_ping, null, null, null); }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 700, null);
         this.cm.__add(function(): Void {
         var potionAudio = pr.Game.ME.curLevel.lAudio;
-        var potionSound = ((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        var potionSound = (hxd.Res.sfx.cine.rtc_collector_potion_loop);
         var potionA = this.collector;
         var potionB = this.collector;
         potionAudio.playEventAt(potionSound, (potionA.cx + potionA.xr) * 24.0, (potionB.cy + potionB.yr) * 24.0 - potionB.hei * 0.5, null, null, null).holdWhile(() -> !this.destroyed, true, (null : (hxd.snd.Channel -> Void)));
@@ -918,9 +894,7 @@ class MeetCollectorEnd extends GameCinematic {
         arg0CureMachine.state = lockHole;
         if (lockHole == en.inter.CMState.LockHole) {
             arg0CureMachine.hole.setFrame(0);
-            var rtMotion1144Target = arg0CureMachine._level.lAudio;
-            var rtMotion1144Loader = hxd.Res.get_loader();
-            rtMotion1144Target.playEventAt(rtMotion1144Loader.loadCache("sfx/cine/rtc_collector_closemachine.wav", hxd.res.Sound), arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
+            arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_closemachine, arg0CureMachine.hole.x, arg0CureMachine.hole.y, null, null, null);
         } else {
             if (lockHole == en.inter.CMState.EmptyBigTank) {
                 var tw2: Tweenie = arg0CureMachine.tw;
@@ -931,9 +905,7 @@ class MeetCollectorEnd extends GameCinematic {
                 tw3.create_(function(): Dynamic { return arg0CureMachine.frontSmallBlue.alpha; }, function(realX: Dynamic): Void {
         (arg0CureMachine).frontSmallBlue.alpha = cast(realX, Float);
         }, null, 1.0, null, cast 4000);
-                var rtMotion2488Target = arg0CureMachine._level.lAudio;
-                var rtMotion2488Loader = hxd.Res.get_loader();
-                rtMotion2488Target.playEventAt(rtMotion2488Loader.loadCache("sfx/cine/rtc_potion_transfert.wav", hxd.res.Sound), (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
+                arg0CureMachine._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_potion_transfert, (arg0CureMachine.cx + arg0CureMachine.xr) * 24.0, (arg0CureMachine.cy + arg0CureMachine.yr) * 24.0 - arg0CureMachine.hei * 0.5, null, null, null);
             } else {
                 if (lockHole == en.inter.CMState.EmptyLittleTank) {
                     var tw4: Tweenie = arg0CureMachine.tw;
@@ -951,7 +923,7 @@ class MeetCollectorEnd extends GameCinematic {
         var play: AnimManager = (arg0CureMachine).potion.get_anim().play("cureMachinePotion", null, null);
         play.genSpeed = 0.1;
         play.stopOnLastFrame();
-        (arg0CureMachine)._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_serve.wav", hxd.res.Sound); }) : hxd.res.Sound), (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
+        (arg0CureMachine)._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_serve, (arg0CureMachine).potion.x, (arg0CureMachine).potion.y, null, null, null);
         }, 0.35);
                 } else {
                     if (lockHole == en.inter.CMState.WaitFinal) {
@@ -1032,15 +1004,13 @@ class MeetCollectorEnd extends GameCinematic {
         play.stopOnLastFrame().onEnd(() -> this.cm.signal("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp15 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp15 = hxd.Res.get_loader();
-        audioTmp15.playEventAt((cast loaderTmp15.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound) : hxd.res.Sound), this.collector.get_headX(), this.collector.get_headY(), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_collector_potion_drink, this.collector.get_headX(), this.collector.get_headY(), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 2000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 2000, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 2000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "anim");
@@ -1048,9 +1018,7 @@ class MeetCollectorEnd extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp16 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp16 = hxd.Res.get_loader();
-        audioTmp16.playEvent((cast loaderTmp16.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null);
     }, 0, null);
         this.cm.__add(function() {
         var play: AnimManager = this.collector.spr.get_anim().play("npcCollectorFall", null, null);
@@ -1063,9 +1031,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp17 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp17 = hxd.Res.get_loader();
-        audioTmp17.playEvent((cast loaderTmp17.loadCache("sfx/cine/rtc_collector_fall2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_fall2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 300, null);
@@ -1074,12 +1040,12 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.customMask(16777215, 0.35, 0.04, 0.1, 0.15000000000000002, null), 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_white_screen.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 300, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_white_screen, null, null, null); }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
         var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_collector_fall;
         var arg0Collector: en.inter.npc.Collector = (this).collector;
         var arg0Collector2: en.inter.npc.Collector = (this).collector;
         curLevelLAudio.playEventAt(loadCache, (arg0Collector.cx + arg0Collector.xr) * 24.0, (arg0Collector2.cy + arg0Collector2.yr) * 24.0, null, null, null);

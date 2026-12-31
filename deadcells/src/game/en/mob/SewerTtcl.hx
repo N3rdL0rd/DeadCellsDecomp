@@ -184,7 +184,7 @@ class SewerTtcl extends en.Mob {
         }
         super.setPosCase(newPos.cx, newPos.cy, null, null);
         this.delayer.addS(null, function() {
-        var e: Event = this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentacleloop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+        var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_beholder_tentacleloop, this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var sqSpeed: Float = this.dx * this.dx + this.dy * this.dy;
@@ -201,7 +201,7 @@ class SewerTtcl extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
-        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
+        this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.strokeAtk.dynOnExecute = (this_) -> {
         var n: Float;
         var value: Float;
@@ -239,7 +239,7 @@ class SewerTtcl extends en.Mob {
                 throw "this bLevel " + this.bLevel + " is not handled";
         }
         cd2._setF(2074083328, lockAiAfter3 * value * cd3.baseFps, false);
-        this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_beholder_tentaclepop, this, null, null, null);
         return;
     };
         this.strokeAtk.dynOnTouchEntity = function(this_): Void {
@@ -328,7 +328,7 @@ class SewerTtcl extends en.Mob {
             default: "A";
         }
         this.idLevel = idLevel;
-        super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(Assets.lib.get("atlas/beholder.atlas"), ("groundTentacleIdle" + this.idLevel), 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr: HSprite = this.spr;
@@ -733,8 +733,7 @@ class SewerTtcl extends en.Mob {
         this.idLevel = idLevel;
         var get2: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
         var str: String = "groundTentacleIdle" + this.idLevel;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, str, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beholder_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, str, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr: HSprite = this.spr;

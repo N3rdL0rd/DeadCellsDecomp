@@ -18,7 +18,7 @@ class Club extends tool.Cooldown.Weapon {
         this.fullChargeAnnounceDone = false;
         this.trueChargeF = 0.0;
         super(o, i);
-        this.touchGroundSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_wood_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.touchGroundSfx = hxd.Res.sfx.weapon.weapon_wood_hit_floor;
         if (i.hasAffix("Legendary") && !i.hasAffix(this.itemInf.legendAffixes[0].affix)) {
             var brokenAffixes = (cast Data.item.byId.get("ClubBroken") : Rows.ItemRow2).legendAffixes;
             var idx = 0;
@@ -84,7 +84,7 @@ class Club extends tool.Cooldown.Weapon {
         } else {
             if (!this.fullChargeAnnounceDone && this.getFullChargeRatio() >= 1.1) {
                 this.fullChargeAnnounceDone = true;
-                this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_club_charge_max.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_club_charge_max, null, null, null);
                 this.setCritFeedback(null);
             }
         }

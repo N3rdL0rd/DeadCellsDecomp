@@ -87,7 +87,7 @@ class Decoy extends en.Mob {
         this._level.fx.smokeBomb((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 72.0, 10204360, null, null);
         var item3: tool.InventItem = this.item;
         owner.setAffectS(48, cast(item3.getItemData().props.duration, Float));
-        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_dummy_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.active.active_dummy_pop, null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 7928) : Array<en.mob.Decoy>)) {
             if (e != this) {
                 e.destroy();
@@ -581,9 +581,7 @@ class Decoy extends en.Mob {
             aSource4.bdy *= 0.3;
             a.source.setAffectS(8, 0.5 * a.source.getDiminishingFactor(55, 1, 5, null));
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
     }
 
     public override function postUpdate(): Void {
@@ -867,9 +865,7 @@ class Decoy extends en.Mob {
         }
         var r: Float = 24.0 * cast(item3._itemData.props.distance, Float);
         this._level.fx.decoyExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_grenade_explo.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_explo, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 1, null, null);
         this._level.viewport.shakeS(0.7, 1.5, 2.0);
         var item4: tool.InventItem = this.item;
         if (item4._itemData == null) {

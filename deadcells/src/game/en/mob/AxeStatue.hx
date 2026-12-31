@@ -77,8 +77,7 @@ class AxeStatue extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "inactive", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Statue40_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "inactive", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n));
         this.sprScaleX = 1.0;
         this.sprScaleY = 1.0;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
@@ -617,9 +616,7 @@ class AxeStatue extends en.Mob {
 
     public override function playDamageSounds(a: tool.atk.AttackData): Void {
         if (this.life <= 0) {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_statue_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         } else {
             var dotCd: Float = 0.25;
             var enumIndex: Int = Type.enumIndex(a.dmgType);
@@ -627,24 +624,24 @@ class AxeStatue extends en.Mob {
             switch (enumIndex) {
                 case 2, 11:
                     if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                        snd = hxd.Res.sfx.weapon.hit_blood;
                     } else {
                         snd = null;
                     }
                 case 3:
                     if (!this.cd._hasSetF(585105408, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_poison.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                        snd = hxd.Res.sfx.weapon.hit_poison;
                     } else {
                         snd = null;
                     }
                 case 5:
                     if (!this.cd._hasSetF(587202560, dotCd * this.cd.baseFps, false)) {
-                        snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                        snd = hxd.Res.sfx.weapon.hit_fire;
                     } else {
                         snd = null;
                     }
                 default:
-                    snd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    snd = hxd.Res.sfx.enm.enm_zmb_dmg;
             }
             if (snd != null) {
                 this._level.lAudio.playEventAt(snd, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
@@ -710,7 +707,7 @@ class AxeStatue extends en.Mob {
         }
         this.isRevealed = true;
         this._level.cm.__beginNewQueue();
-        this._level.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_statue_wake.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
+        this._level.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
         this._level.cm.__add(function() {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

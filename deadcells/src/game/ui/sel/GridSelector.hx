@@ -113,7 +113,7 @@ class GridSelector extends Process {
             hSprite.smooth = zzSmooth;
         }
         this.sliderScroller = hSprite;
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.initRightFlow();
         this.initGrid();
         this.onResize();
@@ -352,7 +352,7 @@ class GridSelector extends Process {
     }
 
     public function updateSelection(scroll: Bool = true): Void {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         if (scroll) {
             this.updateScrollingBox();
         }
@@ -423,14 +423,10 @@ class GridSelector extends Process {
 
     public function onValidate(): Void {
         if (this.getEntryAt(this.curX, this.curY).isLocked) {
-            var audio: Audio = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             return;
         }
-        var audio2: Audio = Audio.ME;
-        var loader2: hxd.res.Loader = hxd.Res.get_loader();
-        audio2.playUIEvent((cast loader2.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
         if (this.closeOnValidate) {
             this.close();
         }
@@ -630,8 +626,7 @@ class GridSelector extends Process {
         }
         if (isPressed2) {
             var rtPaired5074Obj = Audio.ME;
-            var rtPaired5074Loader = hxd.Res.get_loader();
-            rtPaired5074Obj.playUIEvent((cast rtPaired5074Loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            rtPaired5074Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.close();
         }
         return true;

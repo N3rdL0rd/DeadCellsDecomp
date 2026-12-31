@@ -75,17 +75,17 @@ class Assets {
         Assets.fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
         Assets.gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
         Assets.fxTile = new tool.FxTileCache(Assets.fx);
-        Assets.truelleIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("cardIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.truelleIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.itemIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("cardIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.itemIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.passiveIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("cardIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.passiveIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.skillIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("cardIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.skillIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.mobIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("mobIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.mobIcons = hxd.Res.mobIcons.toTile();
         Boot.tryRender();
-        Assets.infectionIcons = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("cardIcons.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        Assets.infectionIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
         Assets.levelLogos = new LevelLogos();
         Boot.tryRender();
@@ -299,15 +299,15 @@ class Assets {
     public static function getNoiseTexture(noise: NoiseTexture): h3d.mat.Texture {
         switch (noise) {
             case PerlinNoise:
-                return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                return hxd.Res.perlinNoise.toTexture();
             case RgbCloud:
-                return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                return hxd.Res.rgbCloud.toTexture();
             case RgbNoise:
-                return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                return hxd.Res.rgbNoise.toTexture();
             case DarknessCloud:
-                return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("darknessCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                return hxd.Res.darknessCloud.toTexture();
             case DarknessScreenEffect:
-                return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("darknessScreenEffect.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                return hxd.Res.darknessScreenEffect.toTexture();
             default:
                 return null;
         }
@@ -462,7 +462,7 @@ class Assets {
         }
         Assets.font27.defaultChar = glyph3;
         Assets.font27.charset = Assets.fontConf.charset;
-        Assets.fontOnlyNum16 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/nova_flat_book_16.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont).toFont();
+        Assets.fontOnlyNum16 = hxd.Res.fonts.nova_flat_book_16.toFont();
         Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
     }
 
@@ -472,113 +472,113 @@ class Assets {
             case "adys":
                 switch (chars) {
                     case "cyrillic", "greek":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_adys_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_adys_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_adys_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.cyrillic_adys_12;
+                        fConf.font18 = hxd.Res.fonts.exported.cyrillic_adys_18;
+                        fConf.font27 = hxd.Res.fonts.exported.cyrillic_adys_27;
+                        fConf.buttonFont = hxd.Res.fonts.franklin_gothic_medium_regular_7_pixel;
                     case "latin":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_adys_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_adys_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_adys_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.latin_adys_12;
+                        fConf.font18 = hxd.Res.fonts.exported.latin_adys_18;
+                        fConf.font27 = hxd.Res.fonts.exported.latin_adys_27;
+                        fConf.buttonFont = hxd.Res.fonts.victor_pixel_8;
                 }
             case "arial":
                 switch (chars) {
                     case "cyrillic", "greek":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_arial_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_arial_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_arial_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.cyrillic_arial_12;
+                        fConf.font18 = hxd.Res.fonts.exported.cyrillic_arial_18;
+                        fConf.font27 = hxd.Res.fonts.exported.cyrillic_arial_27;
+                        fConf.buttonFont = hxd.Res.fonts.franklin_gothic_medium_regular_7_pixel;
                     case "latin":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_arial_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_arial_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_arial_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.latin_arial_12;
+                        fConf.font18 = hxd.Res.fonts.exported.latin_arial_18;
+                        fConf.font27 = hxd.Res.fonts.exported.latin_arial_27;
+                        fConf.buttonFont = hxd.Res.fonts.victor_pixel_8;
                 }
             case "avril":
                 if (chars == "latin") {
-                    fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont48 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont100 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/avril_48.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                    fConf.font12 = hxd.Res.fonts.exported.avril_18;
+                    fConf.font18 = hxd.Res.fonts.exported.avril_27;
+                    fConf.font27 = hxd.Res.fonts.exported.avril_48;
+                    fConf.medievalFont18 = hxd.Res.fonts.exported.avril_18;
+                    fConf.medievalFont27 = hxd.Res.fonts.exported.avril_27;
+                    fConf.medievalFont48 = hxd.Res.fonts.exported.avril_48;
+                    fConf.medievalFont100 = hxd.Res.fonts.exported.avril_48;
+                    fConf.buttonFont = hxd.Res.fonts.franklin_gothic_medium_regular_7_pixel;
                 }
             case "classic", "legacy":
                 switch (chars) {
                     case "cyrillic", "greek":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/cyrillic_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.cyrillic_12;
+                        fConf.font18 = hxd.Res.fonts.exported.cyrillic_18;
+                        fConf.font27 = hxd.Res.fonts.exported.cyrillic_27;
+                        fConf.buttonFont = hxd.Res.fonts.franklin_gothic_medium_regular_7_pixel;
                     case "japanese":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/japanese_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/japanese_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/japanese_26.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.japanese_12;
+                        fConf.font18 = hxd.Res.fonts.exported.japanese_18;
+                        fConf.font27 = hxd.Res.fonts.exported.japanese_26;
+                        fConf.buttonFont = hxd.Res.fonts.victor_pixel_8;
                     case "korean":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/korean_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/korean_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/korean_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/noto_sans_cjk_kr_regular_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.korean_12;
+                        fConf.font18 = hxd.Res.fonts.exported.korean_18;
+                        fConf.font27 = hxd.Res.fonts.exported.korean_27;
+                        fConf.buttonFont = hxd.Res.fonts.noto_sans_cjk_kr_regular_pixel;
                     case "langs":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/langs_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/langs_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/langs_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.langs_12;
+                        fConf.font18 = hxd.Res.fonts.exported.langs_18;
+                        fConf.font27 = hxd.Res.fonts.exported.langs_27;
                     case "latin":
-                        fConf.font8 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/nova_flat_book_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font8 = hxd.Res.fonts.nova_flat_book_8;
                         if (font == "classic") {
-                            latin = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                            latin = hxd.Res.fonts.exported.latin_12;
                         } else {
-                            latin = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/nova_flat_book_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                            latin = hxd.Res.fonts.nova_flat_book_12;
                         }
                         fConf.font12 = latin;
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.medievalFont18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_medieval_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.medievalFont27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_medieval_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.medievalFont48 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_medieval_48.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.medievalFont100 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/latin_medieval_100.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font18 = hxd.Res.fonts.exported.latin_18;
+                        fConf.font27 = hxd.Res.fonts.exported.latin_27;
+                        fConf.medievalFont18 = hxd.Res.fonts.exported.latin_medieval_18;
+                        fConf.medievalFont27 = hxd.Res.fonts.exported.latin_medieval_27;
+                        fConf.medievalFont48 = hxd.Res.fonts.exported.latin_medieval_48;
+                        fConf.medievalFont100 = hxd.Res.fonts.exported.latin_medieval_100;
+                        fConf.buttonFont = hxd.Res.fonts.victor_pixel_8;
                     case "schinese":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/schinese_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/schinese_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/schinese_26.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.schinese_12;
+                        fConf.font18 = hxd.Res.fonts.exported.schinese_18;
+                        fConf.font27 = hxd.Res.fonts.exported.schinese_26;
+                        fConf.buttonFont = hxd.Res.fonts.ar_pl_pixel;
                     case "tchinese":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/tchinese_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/tchinese_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/tchinese_26.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/ar_pl_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.tchinese_12;
+                        fConf.font18 = hxd.Res.fonts.exported.tchinese_18;
+                        fConf.font27 = hxd.Res.fonts.exported.tchinese_26;
+                        fConf.buttonFont = hxd.Res.fonts.ar_pl_pixel;
                     case "thai":
-                        fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/thai_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/thai_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/thai_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                        fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/victor_pixel_8.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                        fConf.font12 = hxd.Res.fonts.exported.thai_12;
+                        fConf.font18 = hxd.Res.fonts.exported.thai_18;
+                        fConf.font27 = hxd.Res.fonts.exported.thai_27;
+                        fConf.buttonFont = hxd.Res.fonts.victor_pixel_8;
                 }
             case "hotline":
                 if (chars == "numbers") {
-                    fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/hotline_20.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/hotline_30.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/hotline_45.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                    fConf.font12 = hxd.Res.fonts.exported.hotline_20;
+                    fConf.font18 = hxd.Res.fonts.exported.hotline_30;
+                    fConf.font27 = hxd.Res.fonts.exported.hotline_45;
                 }
             case "monoUbuntu":
                 if (chars == "latin") {
-                    fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_12.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_18.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.medievalFont48 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/monoUbuntu_27.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.buttonFont = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/franklin_gothic_medium_regular_7_pixel.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                    fConf.font12 = hxd.Res.fonts.exported.monoUbuntu_12;
+                    fConf.font18 = hxd.Res.fonts.exported.monoUbuntu_18;
+                    fConf.font27 = hxd.Res.fonts.exported.monoUbuntu_27;
+                    fConf.medievalFont18 = hxd.Res.fonts.exported.monoUbuntu_12;
+                    fConf.medievalFont27 = hxd.Res.fonts.exported.monoUbuntu_18;
+                    fConf.medievalFont48 = hxd.Res.fonts.exported.monoUbuntu_27;
+                    fConf.buttonFont = hxd.Res.fonts.franklin_gothic_medium_regular_7_pixel;
                 }
             case "sts":
                 if (chars == "numbers") {
-                    fConf.font12 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/sts_25.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font18 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/sts_38.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
-                    fConf.font27 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("fonts/exported/sts_48.fnt", hxd.res.BitmapFont); }) : hxd.res.BitmapFont);
+                    fConf.font12 = hxd.Res.fonts.exported.sts_25;
+                    fConf.font18 = hxd.Res.fonts.exported.sts_38;
+                    fConf.font27 = hxd.Res.fonts.exported.sts_48;
                 }
         }
     }
@@ -985,7 +985,7 @@ class Assets {
                     hSprite.smooth = rpSmooth105;
                 }
                 spr = hSprite;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/AgressiveZombi0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.AgressiveZombi0_n);
             case "AmazonBrutal":
                 var get3: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
                 var centerFactorX2: Null<Float> = 0.5;
@@ -1011,7 +1011,7 @@ class Assets {
                     hSprite2.smooth = rpSmooth104;
                 }
                 spr = hSprite2;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ServanteC0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ServanteC0_n);
             case "AmazonSurvival":
                 var get4: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
                 var centerFactorX3: Null<Float> = 0.5;
@@ -1037,7 +1037,7 @@ class Assets {
                     hSprite3.smooth = rpSmooth103;
                 }
                 spr = hSprite3;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Servante0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Servante0_n);
             case "AmazonTactic":
                 var get5: SpriteLib = Assets.lib.get("atlas/ServanteB.atlas");
                 var centerFactorX4: Null<Float> = 0.5;
@@ -1063,7 +1063,7 @@ class Assets {
                     hSprite4.smooth = rpSmooth102;
                 }
                 spr = hSprite4;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ServanteB0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ServanteB0_n);
             case "AnchorGuy":
                 var get6: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
                 var centerFactorX5: Null<Float> = 0.5;
@@ -1089,7 +1089,7 @@ class Assets {
                     hSprite5.smooth = rpSmooth101;
                 }
                 spr = hSprite5;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/AnchorBoy0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.AnchorBoy0_n);
             case "Arbiter":
                 var get7: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
                 var centerFactorX6: Null<Float> = 0.5;
@@ -1115,7 +1115,7 @@ class Assets {
                     hSprite6.smooth = rpSmooth100;
                 }
                 spr = hSprite6;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/arbiter0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n);
             case "Archer":
                 var get8: SpriteLib = Assets.lib.get("atlas/skeletonArcher.atlas");
                 var centerFactorX7: Null<Float> = 0.5;
@@ -1141,7 +1141,7 @@ class Assets {
                     hSprite7.smooth = rpSmooth99;
                 }
                 spr = hSprite7;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/skeletonArcher_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.skeletonArcher_n);
             case "AxeStatue":
                 var get9: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
                 var centerFactorX8: Null<Float> = 0.5;
@@ -1167,7 +1167,7 @@ class Assets {
                     hSprite8.smooth = rpSmooth98;
                 }
                 spr = hSprite8;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Statue40_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n);
             case "AxeThrower":
                 var get10: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
                 var centerFactorX9: Null<Float> = 0.5;
@@ -1193,7 +1193,7 @@ class Assets {
                     hSprite9.smooth = rpSmooth97;
                 }
                 spr = hSprite9;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/axeKnight_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.axeKnight_n);
             case "BatDasher":
                 var centerFactorX10: Null<Float> = 0.5;
                 var centerFactorY10: Null<Float> = cast 0;
@@ -1291,7 +1291,7 @@ class Assets {
                     hSprite13.smooth = rpSmooth93;
                 }
                 spr = hSprite13;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/behemoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n);
             case "Blobby":
                 var get12: SpriteLib = Assets.lib.get("atlas/blobby.atlas");
                 var centerFactorX14: Null<Float> = 0.5;
@@ -1342,7 +1342,7 @@ class Assets {
                     hSprite15.smooth = rpSmooth91;
                 }
                 spr = hSprite15;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Blowgunner0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Blowgunner0_n);
             case "BoilerRoom":
                 var get14: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
                 var centerFactorX16: Null<Float> = 0.5;
@@ -1368,7 +1368,7 @@ class Assets {
                     hSprite16.smooth = rpSmooth90;
                 }
                 spr = hSprite16;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/boilerroom_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.boilerroom_n);
             case "Bomber":
                 var get15: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
                 var centerFactorX17: Null<Float> = 0.5;
@@ -1394,7 +1394,7 @@ class Assets {
                     hSprite17.smooth = rpSmooth89;
                 }
                 spr = hSprite17;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Bomber0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Bomber0_n);
             case "BoneThrower":
                 var get16: SpriteLib = Assets.lib.get("atlas/BoneThrower.atlas");
                 var centerFactorX18: Null<Float> = 0.5;
@@ -1420,7 +1420,7 @@ class Assets {
                     hSprite18.smooth = rpSmooth88;
                 }
                 spr = hSprite18;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BoneThrower0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BoneThrower0_n);
             case "BootlegBowman":
                 var get17: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
                 var centerFactorX19: Null<Float> = 0.5;
@@ -1446,7 +1446,7 @@ class Assets {
                     hSprite19.smooth = rpSmooth87;
                 }
                 spr = hSprite19;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedBow0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedBow0_n);
             case "BootlegHomunculus", "BootlegRandom":
                 var get18: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
                 var centerFactorX20: Null<Float> = 0.5;
@@ -1472,7 +1472,7 @@ class Assets {
                     hSprite20.smooth = rpSmooth86;
                 }
                 spr = hSprite20;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheaded0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheaded0_n);
             case "BootlegShovelman":
                 var get19: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
                 var centerFactorX21: Null<Float> = 0.5;
@@ -1498,7 +1498,7 @@ class Assets {
                     hSprite21.smooth = rpSmooth85;
                 }
                 spr = hSprite21;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedShovel0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedShovel0_n);
             case "BootlegSwordsman":
                 var get20: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
                 var centerFactorX22: Null<Float> = 0.5;
@@ -1524,7 +1524,7 @@ class Assets {
                     hSprite22.smooth = rpSmooth84;
                 }
                 spr = hSprite22;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedSword0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedSword0_n);
             case "Buer":
                 var get21: SpriteLib = Assets.lib.get("atlas/buer.atlas");
                 var centerFactorX23: Null<Float> = 0.5;
@@ -1550,7 +1550,7 @@ class Assets {
                     hSprite23.smooth = rpSmooth83;
                 }
                 spr = hSprite23;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/buer0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n);
             case "CastleKnight":
                 var get22: SpriteLib = Assets.lib.get("atlas/basher.atlas");
                 var centerFactorX24: Null<Float> = 0.5;
@@ -1576,7 +1576,7 @@ class Assets {
                     hSprite24.smooth = rpSmooth82;
                 }
                 spr = hSprite24;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/basher_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.basher_n);
             case "ClusterGrenader":
                 var get23: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
                 var centerFactorX25: Null<Float> = 0.5;
@@ -1602,7 +1602,7 @@ class Assets {
                     hSprite25.smooth = rpSmooth81;
                 }
                 spr = hSprite25;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/grenadierCluster_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.grenadierCluster_n);
             case "Comboter":
                 var get24: SpriteLib = Assets.lib.get("atlas/comboter.atlas");
                 var centerFactorX26: Null<Float> = 0.5;
@@ -1628,7 +1628,7 @@ class Assets {
                     hSprite26.smooth = rpSmooth80;
                 }
                 spr = hSprite26;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/comboter_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.comboter_n);
             case "CrossbowMan":
                 var get25: SpriteLib = Assets.lib.get("atlas/CrossbowMan.atlas");
                 var centerFactorX27: Null<Float> = 0.5;
@@ -1654,7 +1654,7 @@ class Assets {
                     hSprite27.smooth = rpSmooth79;
                 }
                 spr = hSprite27;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/CrossbowMan0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.CrossbowMan0_n);
             case "Curser":
                 var get26: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
                 var centerFactorX28: Null<Float> = 0.5;
@@ -1680,7 +1680,7 @@ class Assets {
                     hSprite28.smooth = rpSmooth78;
                 }
                 spr = hSprite28;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Curser0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Curser0_n);
             case "Death":
                 var get27: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var centerFactorX29: Null<Float> = 0.5;
@@ -1706,7 +1706,7 @@ class Assets {
                     hSprite29.smooth = rpSmooth77;
                 }
                 spr = hSprite29;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Gardener0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n);
             case "DeathMage":
                 var get28: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
                 var centerFactorX30: Null<Float> = 0.5;
@@ -1732,7 +1732,7 @@ class Assets {
                     hSprite30.smooth = rpSmooth76;
                 }
                 spr = hSprite30;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/deathMage0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.deathMage0_n);
             case "Defender":
                 var get29: SpriteLib = Assets.lib.get("atlas/defender.atlas");
                 var centerFactorX31: Null<Float> = 0.5;
@@ -1758,7 +1758,7 @@ class Assets {
                     hSprite31.smooth = rpSmooth75;
                 }
                 spr = hSprite31;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/defender0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.defender0_n);
             case "Demon":
                 var get30: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
                 var centerFactorX32: Null<Float> = 0.5;
@@ -1784,7 +1784,7 @@ class Assets {
                     hSprite32.smooth = rpSmooth74;
                 }
                 spr = hSprite32;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Demon0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Demon0_n);
             case "Dooku":
                 var get31: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
                 var centerFactorX33: Null<Float> = 0.5;
@@ -1810,7 +1810,7 @@ class Assets {
                     hSprite33.smooth = rpSmooth73;
                 }
                 spr = hSprite33;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n);
             case "DookuBeast":
                 var get32: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
                 var centerFactorX34: Null<Float> = 0.5;
@@ -1836,7 +1836,7 @@ class Assets {
                     hSprite34.smooth = rpSmooth72;
                 }
                 spr = hSprite34;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/behemoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n);
             case "DoomBringer":
                 var get33: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
                 var centerFactorX35: Null<Float> = 0.5;
@@ -1862,7 +1862,7 @@ class Assets {
                     hSprite35.smooth = rpSmooth71;
                 }
                 spr = hSprite35;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/DoomBringer0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.DoomBringer0_n);
             case "Duelist":
                 var get34: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
                 var centerFactorX36: Null<Float> = 0.5;
@@ -1888,7 +1888,7 @@ class Assets {
                     hSprite36.smooth = rpSmooth70;
                 }
                 spr = hSprite36;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Duelist0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Duelist0_n);
             case "Earthquaker":
                 var get35: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
                 var centerFactorX37: Null<Float> = 0.5;
@@ -1914,7 +1914,7 @@ class Assets {
                     hSprite37.smooth = rpSmooth69;
                 }
                 spr = hSprite37;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/earthquaker0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n);
             case "EliteSideKick":
                 var get36: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var centerFactorX38: Null<Float> = 0.5;
@@ -1940,7 +1940,7 @@ class Assets {
                     hSprite38.smooth = rpSmooth68;
                 }
                 spr = hSprite38;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n);
             case "Enforcer":
                 var get37: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
                 var centerFactorX39: Null<Float> = 0.5;
@@ -1966,7 +1966,7 @@ class Assets {
                     hSprite39.smooth = rpSmooth67;
                 }
                 spr = hSprite39;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Enforcer0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Enforcer0_n);
             case "FatZombie":
                 var get38: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
                 var centerFactorX40: Null<Float> = 0.5;
@@ -1992,7 +1992,7 @@ class Assets {
                     hSprite40.smooth = rpSmooth66;
                 }
                 spr = hSprite40;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/FatZombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.FatZombie0_n);
             case "Fly":
                 var get39: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var centerFactorX41: Null<Float> = 0.5;
@@ -2018,7 +2018,7 @@ class Assets {
                     hSprite41.smooth = rpSmooth65;
                 }
                 spr = hSprite41;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n);
             case "FlyZombie":
                 var get40: SpriteLib = Assets.lib.get("atlas/immortalZombie.atlas");
                 var centerFactorX42: Null<Float> = 0.5;
@@ -2044,7 +2044,7 @@ class Assets {
                     hSprite42.smooth = rpSmooth64;
                 }
                 spr = hSprite42;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/immortalZombie_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.immortalZombie_n);
             case "Fogger":
                 var get41: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
                 var centerFactorX43: Null<Float> = 0.5;
@@ -2070,7 +2070,7 @@ class Assets {
                     hSprite43.smooth = rpSmooth63;
                 }
                 spr = hSprite43;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/fogger_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n);
             case "Fugitive":
                 var get42: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
                 var centerFactorX44: Null<Float> = 0.5;
@@ -2096,7 +2096,7 @@ class Assets {
                     hSprite44.smooth = rpSmooth62;
                 }
                 spr = hSprite44;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Fugitive0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Fugitive0_n);
             case "GardenerBoss":
                 var get43: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var centerFactorX45: Null<Float> = 0.5;
@@ -2122,7 +2122,7 @@ class Assets {
                     hSprite45.smooth = rpSmooth61;
                 }
                 spr = hSprite45;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Gardener0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n);
             case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl":
             case "Giant":
             case "GoldenBatKamikaze":
@@ -2174,7 +2174,7 @@ class Assets {
                     hSprite47.smooth = rpSmooth59;
                 }
                 spr = hSprite47;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/golem_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.golem_n);
             case "Grenader":
                 var get45: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
                 var centerFactorX48: Null<Float> = 0.5;
@@ -2200,7 +2200,7 @@ class Assets {
                     hSprite48.smooth = rpSmooth58;
                 }
                 spr = hSprite48;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/grenadier_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.grenadier_n);
             case "Hammer":
                 var get46: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
                 var centerFactorX49: Null<Float> = 0.5;
@@ -2226,7 +2226,7 @@ class Assets {
                     hSprite49.smooth = rpSmooth57;
                 }
                 spr = hSprite49;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/hammer_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n);
             case "Harpy":
                 var get47: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
                 var centerFactorX50: Null<Float> = 0.5;
@@ -2252,7 +2252,7 @@ class Assets {
                     hSprite50.smooth = rpSmooth56;
                 }
                 spr = hSprite50;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Harpy0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Harpy0_n);
             case "HauntedArmor":
                 var get48: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
                 var centerFactorX51: Null<Float> = 0.5;
@@ -2278,7 +2278,7 @@ class Assets {
                     hSprite51.smooth = rpSmooth55;
                 }
                 spr = hSprite51;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/HauntedArmor0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.HauntedArmor0_n);
             case "Hooker":
                 var get49: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
                 var centerFactorX52: Null<Float> = 0.5;
@@ -2304,7 +2304,7 @@ class Assets {
                     hSprite52.smooth = rpSmooth54;
                 }
                 spr = hSprite52;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/hooker_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.hooker_n);
             case "Hurler":
                 var get50: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
                 var centerFactorX53: Null<Float> = 0.5;
@@ -2330,7 +2330,7 @@ class Assets {
                     hSprite53.smooth = rpSmooth53;
                 }
                 spr = hSprite53;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hurler0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hurler0_n);
             case "Imp":
                 var get51: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
                 var centerFactorX54: Null<Float> = 0.5;
@@ -2356,7 +2356,7 @@ class Assets {
                     hSprite54.smooth = rpSmooth52;
                 }
                 spr = hSprite54;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Imp0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n);
             case "JavelinSnake":
                 var get52: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
                 var centerFactorX55: Null<Float> = 0.5;
@@ -2382,7 +2382,7 @@ class Assets {
                     hSprite55.smooth = rpSmooth51;
                 }
                 spr = hSprite55;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Serpent0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Serpent0_n);
             case "KingsFinger":
                 var get53: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
                 var centerFactorX56: Null<Float> = 0.5;
@@ -2408,7 +2408,7 @@ class Assets {
                     hSprite56.smooth = rpSmooth50;
                 }
                 spr = hSprite56;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/fingerOfTheKing0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n);
             case "KunaiMaster":
                 var get54: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
                 var centerFactorX57: Null<Float> = 0.5;
@@ -2434,7 +2434,7 @@ class Assets {
                     hSprite57.smooth = rpSmooth49;
                 }
                 spr = hSprite57;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/kunai0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.kunai0_n);
             case "Lancer":
                 var get55: SpriteLib = Assets.lib.get("atlas/lancer.atlas");
                 var centerFactorX58: Null<Float> = 0.5;
@@ -2460,7 +2460,7 @@ class Assets {
                     hSprite58.smooth = rpSmooth48;
                 }
                 spr = hSprite58;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancer_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.lancer_n);
             case "LancerPurple":
                 var get56: SpriteLib = Assets.lib.get("atlas/lancerPurple.atlas");
                 var centerFactorX59: Null<Float> = 0.5;
@@ -2486,7 +2486,7 @@ class Assets {
                     hSprite59.smooth = rpSmooth47;
                 }
                 spr = hSprite59;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancerPurple0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.lancerPurple0_n);
             case "LeapingDuelyst":
                 var get57: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
                 var centerFactorX60: Null<Float> = 0.5;
@@ -2512,7 +2512,7 @@ class Assets {
                     hSprite60.smooth = rpSmooth46;
                 }
                 spr = hSprite60;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/leapingDuelyst_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n);
             case "Librarian":
                 var get58: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
                 var centerFactorX61: Null<Float> = 0.5;
@@ -2538,7 +2538,7 @@ class Assets {
                     hSprite61.smooth = rpSmooth45;
                 }
                 spr = hSprite61;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Librarian0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Librarian0_n);
             case "Mage360":
                 var get59: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
                 var centerFactorX62: Null<Float> = 0.5;
@@ -2564,7 +2564,7 @@ class Assets {
                     hSprite62.smooth = rpSmooth44;
                 }
                 spr = hSprite62;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/mago360_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.mago360_n);
             case "Medusa":
                 var get60: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
                 var centerFactorX63: Null<Float> = 0.5;
@@ -2590,7 +2590,7 @@ class Assets {
                     hSprite63.smooth = rpSmooth43;
                 }
                 spr = hSprite63;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Medusa0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Medusa0_n);
             case "Merman":
                 var get61: SpriteLib = Assets.lib.get("atlas/Merman.atlas");
                 var centerFactorX64: Null<Float> = 0.5;
@@ -2616,7 +2616,7 @@ class Assets {
                     hSprite64.smooth = rpSmooth42;
                 }
                 spr = hSprite64;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Merman0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Merman0_n);
             case "Mimic":
                 var get62: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
                 var centerFactorX65: Null<Float> = 0.5;
@@ -2642,7 +2642,7 @@ class Assets {
                     hSprite65.smooth = rpSmooth41;
                 }
                 spr = hSprite65;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Mimic0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Mimic0_n);
             case "MiniWerewolf":
                 var get63: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var centerFactorX66: Null<Float> = 0.5;
@@ -2668,7 +2668,7 @@ class Assets {
                     hSprite66.smooth = rpSmooth40;
                 }
                 spr = hSprite66;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/werewolf0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.werewolf0_n);
             case "Minimoth":
                 var get64: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
                 var centerFactorX67: Null<Float> = 0.5;
@@ -2694,7 +2694,7 @@ class Assets {
                     hSprite67.smooth = rpSmooth39;
                 }
                 spr = hSprite67;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Minimoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n);
             case "Necromant":
                 var get65: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
                 var centerFactorX68: Null<Float> = 0.5;
@@ -2720,7 +2720,7 @@ class Assets {
                     hSprite68.smooth = rpSmooth38;
                 }
                 spr = hSprite68;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Necromant0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Necromant0_n);
             case "Ninja":
                 var get66: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
                 var centerFactorX69: Null<Float> = 0.5;
@@ -2746,7 +2746,7 @@ class Assets {
                     hSprite69.smooth = rpSmooth37;
                 }
                 spr = hSprite69;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ninja_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ninja_n);
             case "OrbLauncher":
                 var get67: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
                 var centerFactorX70: Null<Float> = 0.5;
@@ -2772,7 +2772,7 @@ class Assets {
                     hSprite70.smooth = rpSmooth36;
                 }
                 spr = hSprite70;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/rockLauncher_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.rockLauncher_n);
             case "PirateChief":
                 var get68: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
                 var centerFactorX71: Null<Float> = 0.5;
@@ -2798,7 +2798,7 @@ class Assets {
                     hSprite71.smooth = rpSmooth35;
                 }
                 spr = hSprite71;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/pirate_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.pirate_n);
             case "Pitcher":
                 var get69: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
                 var centerFactorX72: Null<Float> = 0.5;
@@ -2824,7 +2824,7 @@ class Assets {
                     hSprite72.smooth = rpSmooth34;
                 }
                 spr = hSprite72;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Laurel0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n);
             case "Rampager":
                 var get70: SpriteLib = Assets.lib.get("atlas/Rampager.atlas");
                 var centerFactorX73: Null<Float> = 0.5;
@@ -2850,7 +2850,7 @@ class Assets {
                     hSprite73.smooth = rpSmooth33;
                 }
                 spr = hSprite73;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Rampager0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Rampager0_n);
             case "Rat":
                 var get71: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
                 var centerFactorX74: Null<Float> = 0.5;
@@ -2876,7 +2876,7 @@ class Assets {
                     hSprite74.smooth = rpSmooth32;
                 }
                 spr = hSprite74;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Rat0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Rat0_n);
             case "Runner":
                 var get72: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
                 var centerFactorX75: Null<Float> = 0.5;
@@ -2902,7 +2902,7 @@ class Assets {
                     hSprite75.smooth = rpSmooth31;
                 }
                 spr = hSprite75;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroTracker_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.heroTracker_n);
             case "S_Fly":
                 var get73: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var centerFactorX76: Null<Float> = 0.5;
@@ -2928,7 +2928,7 @@ class Assets {
                     hSprite76.smooth = rpSmooth30;
                 }
                 spr = hSprite76;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n);
                 var value: Null<Float> = 0.7;
                 if (value == null) {
                     value = 1.0;
@@ -2983,7 +2983,7 @@ class Assets {
                     hSprite77.smooth = rpSmooth29;
                 }
                 spr = hSprite77;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hardypet0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n);
             case "S_WallEggWorm":
                 var centerFactorX78: Null<Float> = 0.5;
                 var centerFactorY78: Null<Float> = cast 0;
@@ -3057,7 +3057,7 @@ class Assets {
                     hSprite80.smooth = rpSmooth26;
                 }
                 spr = hSprite80;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n);
                 var value8: Null<Float> = 0.7;
                 if (value8 == null) {
                     value8 = 1.0;
@@ -3112,7 +3112,7 @@ class Assets {
                     hSprite81.smooth = rpSmooth25;
                 }
                 spr = hSprite81;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Samurai0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Samurai0_n);
             case "Scarecrow":
                 var centerFactorX82: Null<Float> = 0.5;
                 var centerFactorY82: Null<Float> = cast 0;
@@ -3162,7 +3162,7 @@ class Assets {
                     hSprite83.smooth = rpSmooth23;
                 }
                 spr = hSprite83;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/spitter_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.spitter_n);
             case "Shield":
                 var get78: SpriteLib = Assets.lib.get("atlas/zombieShield.atlas");
                 var centerFactorX84: Null<Float> = 0.5;
@@ -3188,7 +3188,7 @@ class Assets {
                     hSprite84.smooth = rpSmooth22;
                 }
                 spr = hSprite84;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombieShield_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombieShield_n);
             case "Shielder":
                 var centerFactorX85: Null<Float> = 0.5;
                 var centerFactorY85: Null<Float> = cast 0;
@@ -3238,7 +3238,7 @@ class Assets {
                     hSprite86.smooth = rpSmooth20;
                 }
                 spr = hSprite86;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/shocker_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n);
             case "ShopMimic":
                 var get80: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
                 var centerFactorX87: Null<Float> = 0.5;
@@ -3264,7 +3264,7 @@ class Assets {
                     hSprite87.smooth = rpSmooth19;
                 }
                 spr = hSprite87;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ShopMimic0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n);
             case "SoreLooser":
                 var get81: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
                 var centerFactorX88: Null<Float> = 0.5;
@@ -3290,7 +3290,7 @@ class Assets {
                     hSprite88.smooth = rpSmooth18;
                 }
                 spr = hSprite88;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/soreLooser0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n);
             case "Spawner":
                 var centerFactorX89: Null<Float> = 0.5;
                 var centerFactorY89: Null<Float> = cast 0;
@@ -3340,7 +3340,7 @@ class Assets {
                     hSprite90.smooth = rpSmooth16;
                 }
                 spr = hSprite90;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/limon_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.limon_n);
             case "SpikedSatyr":
                 var get83: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
                 var centerFactorX91: Null<Float> = 0.5;
@@ -3366,7 +3366,7 @@ class Assets {
                     hSprite91.smooth = rpSmooth15;
                 }
                 spr = hSprite91;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/satyrSpike_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n);
             case "Spiker":
                 var get84: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
                 var centerFactorX92: Null<Float> = 0.5;
@@ -3392,7 +3392,7 @@ class Assets {
                     hSprite92.smooth = rpSmooth14;
                 }
                 spr = hSprite92;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/mushroom_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n);
             case "Spinner":
                 var get85: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
                 var centerFactorX93: Null<Float> = 0.5;
@@ -3418,7 +3418,7 @@ class Assets {
                     hSprite93.smooth = rpSmooth13;
                 }
                 spr = hSprite93;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/spinner_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.spinner_n);
             case "StompSkeleton":
                 var get86: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
                 var centerFactorX94: Null<Float> = 0.5;
@@ -3444,7 +3444,7 @@ class Assets {
                     hSprite94.smooth = rpSmooth12;
                 }
                 spr = hSprite94;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/StompSkeleton0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.StompSkeleton0_n);
             case "Stomper":
                 var get87: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
                 var centerFactorX95: Null<Float> = 0.5;
@@ -3470,7 +3470,7 @@ class Assets {
                     hSprite95.smooth = rpSmooth11;
                 }
                 spr = hSprite95;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/stomper0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.stomper0_n);
             case "ThrowableMushroom":
                 var get88: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
                 var centerFactorX96: Null<Float> = 0.5;
@@ -3496,7 +3496,7 @@ class Assets {
                     hSprite96.smooth = rpSmooth10;
                 }
                 spr = hSprite96;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hardy0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hardy0_n);
             case "Tick":
                 var get89: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
                 var centerFactorX97: Null<Float> = 0.5;
@@ -3522,7 +3522,7 @@ class Assets {
                     hSprite97.smooth = rpSmooth9;
                 }
                 spr = hSprite97;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Tick0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n);
             case "TimeKeeper":
                 var get90: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
                 var centerFactorX98: Null<Float> = 0.5;
@@ -3548,7 +3548,7 @@ class Assets {
                     hSprite98.smooth = rpSmooth8;
                 }
                 spr = hSprite98;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/timeKeeper0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.timeKeeper0_n);
             case "TimeKeeperBot":
                 var get91: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
                 var centerFactorX99: Null<Float> = 0.5;
@@ -3574,7 +3574,7 @@ class Assets {
                     hSprite99.smooth = rpSmooth7;
                 }
                 spr = hSprite99;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/TimeKeeperBot0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n);
             case "U28_Steal":
                 var get92: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas");
                 var centerFactorX100: Null<Float> = 0.5;
@@ -3600,7 +3600,7 @@ class Assets {
                     hSprite100.smooth = rpSmooth6;
                 }
                 spr = hSprite100;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n);
             case "U28_VacuumCleaner":
                 var get93: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
                 var centerFactorX101: Null<Float> = 0.5;
@@ -3626,7 +3626,7 @@ class Assets {
                     hSprite101.smooth = rpSmooth5;
                 }
                 spr = hSprite101;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/golem_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.golem_n);
             case "Werewolf":
                 var get94: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var centerFactorX102: Null<Float> = 0.5;
@@ -3652,7 +3652,7 @@ class Assets {
                     hSprite102.smooth = rpSmooth4;
                 }
                 spr = hSprite102;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/werewolf0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.werewolf0_n);
             case "Worm":
                 var get95: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
                 var centerFactorX103: Null<Float> = 0.5;
@@ -3678,7 +3678,7 @@ class Assets {
                     hSprite103.smooth = rpSmooth3;
                 }
                 spr = hSprite103;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/unstableWorm_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n);
             case "WormZombie":
                 var get96: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
                 var centerFactorX104: Null<Float> = 0.5;
@@ -3704,7 +3704,7 @@ class Assets {
                     hSprite104.smooth = rpSmooth2;
                 }
                 spr = hSprite104;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombieWorm_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombieWorm_n);
             case "Zombie":
                 var get97: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var centerFactorX105: Null<Float> = 0.5;
@@ -3730,7 +3730,7 @@ class Assets {
                     hSprite105.smooth = rpSmooth;
                 }
                 spr = hSprite105;
-                nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
+                nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n);
             default:
                 spr = new HSprite(null, null);
                 nrmTex = null;

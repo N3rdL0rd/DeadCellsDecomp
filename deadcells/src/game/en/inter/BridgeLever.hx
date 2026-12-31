@@ -128,8 +128,7 @@ class BridgeLever extends en.Interactive {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Levier.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "Start", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Levier0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "Start", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Levier0_n));
         super.setGlowColor(9459750, null, null, null);
     }
 
@@ -157,7 +156,7 @@ class BridgeLever extends en.Interactive {
             by.lookAt(this);
             by.spr.get_anim().play("activationLevier", null, null);
             865;
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_leverBridge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_leverBridge, null, null, null);
         });
         gc.cm.__add(function() {
         var play: AnimManager = this.spr.get_anim().play("Activation", null, null);

@@ -46,8 +46,7 @@ class BossRushTierHotel extends Entity {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/bossRushZone_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.bossRushZone_n));
         var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;
@@ -300,9 +299,7 @@ class BossRushTierHotel extends Entity {
 
     public function activationFx(tier: String): Void {
         this._level.viewport.shakeS(6.0, 6.0, 1.0);
-        var audioRecv = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playJingle((cast loader.loadCache("sfx/inter/bossrush_scrollaltar.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+        Audio.ME.playJingle(hxd.Res.sfx.inter.bossrush_scrollaltar, cast 1);
         var spr: HSprite;
         var glow: GradientHiLo;
         switch (tier) {

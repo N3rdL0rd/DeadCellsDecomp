@@ -1266,9 +1266,7 @@ class DashShield extends tool.weap.BaseShield {
                         if (!Std.is(e2, en.inter.BreakableProp)) {
                             var lAudio: LevelAudio;
                             lAudio = this.owner._level.lAudio;
-                            var loader: hxd.res.Loader;
-                            loader = hxd.Res.get_loader();
-                            lAudio.playEventOn((cast loader.loadCache("sfx/weapon/weapon_shovel_hit.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.4, null, null);
+                            lAudio.playEventOn(hxd.Res.sfx.weapon.weapon_shovel_hit, this.owner, 0.4, null, null);
                             var owner11: en.Hero;
                             owner11 = this.owner;
                             var owner12: en.Hero;

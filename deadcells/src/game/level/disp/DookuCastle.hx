@@ -1224,7 +1224,7 @@ class DookuCastle extends BiomeDisp {
         bounds.xMax = (roomX : Float) + roomWidth;
         bounds.yMax = (roomY : Float) + roomHeight;
         var roomBounds: h2d.col.Bounds = bounds;
-        var bg: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/dookuCastle/wallWindowScroller.png", hxd.res.Image) : hxd.res.Image).toTile(), BG_SPEED_X, BG_SPEED_Y, true, null, null);
+        var bg: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.dookuCastle.wallWindowScroller.toTile(), BG_SPEED_X, BG_SPEED_Y, true, null, null);
         bg.adjustColor({ saturation: BG_SATURATION, lightness: BG_LIGHTNESS, contrast: BG_CONTRAST, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA } });
         var curStatueX: Int = xmin;
         while (curStatueX < xmax) {
@@ -1264,7 +1264,7 @@ class DookuCastle extends BiomeDisp {
         var fogParallax: ParallaxGroup = new ParallaxGroup(fogTile, roomBounds, this.level.viewport, null, null, null, null, null, null, null);
         fogParallax.hfill([fogTile], ymax * 24 - fogTile.height, null, null, null, null, null);
         fogParallax.autoScrollX = -0.05;
-        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var smokeShader: Foggy = new Foggy(tex);
         (cast fogParallax.addShader(smokeShader) : Foggy);

@@ -43,7 +43,7 @@ class DeathSickle extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var cd3b: tool.Cooldown = this.cd;
         cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * cd3b.baseFps, false);
-        this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.enm.purpleDLC_Death_scytheSmall_spawn, this, null, null, null);
     }
 
     public override function init(): Void {
@@ -73,8 +73,7 @@ class DeathSickle extends Entity {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/AdeleSytheProjectile.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.initSprite(get2, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/AdeleSytheProjectile0_n.png", hxd.res.Image) : hxd.res.Image)));
+        this.initSprite(get2, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSytheProjectile0_n));
         var setFrame: AnimManager = this.spr.get_anim().play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
         var speed: Float = 0.8 + Math.random() * 0.3999999999999999;
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
@@ -138,9 +137,7 @@ class DeathSickle extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.kill();
         this._level.fx.deathSickleDestroy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4678275);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_Death_scytheSmall_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

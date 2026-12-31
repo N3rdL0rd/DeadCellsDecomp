@@ -34,8 +34,7 @@ class KingsFinger extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/fingerOfTheKing0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n));
         this.spr.get_anim().registerStateAnim("runShield", 12, null, function(): Bool {
         if (this.cd.fastCheck.exists(134217728)) {
             return !this.cd.fastCheck.exists(1845493760);
@@ -437,9 +436,7 @@ class KingsFinger extends en.Mob {
         var value: Float = scx - this.stompStart;
         var pow: Float = (inf.props.distance == null ? 1.0 : 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_char3, scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {

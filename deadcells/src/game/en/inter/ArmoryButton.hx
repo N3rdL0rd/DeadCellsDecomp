@@ -53,8 +53,7 @@ class ArmoryButton extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var rtPaired105Obj = this._level.lAudio;
-        var rtPaired105Loader = hxd.Res.get_loader();
-        rtPaired105Obj.playEventAt((cast rtPaired105Loader.loadCache("sfx/inter/temple_switch.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        rtPaired105Obj.playEventAt(hxd.Res.sfx.inter.temple_switch, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.isActivated = true;
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);

@@ -39,9 +39,7 @@ class Skinner extends en.Interactive {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(function(): Void {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/npc/skinner_exit.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.npc.skinner_exit, null, null, null);
         }, 0, null);
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, (null : (Void -> Void))), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
@@ -68,7 +66,7 @@ class Skinner extends en.Interactive {
         gc.cm.create({
             gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));
             end("walk");
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/skinner_enter.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.npc.skinner_enter, null, null, null);
             gc.destroyed = true;
         });
         gc.disableBars();

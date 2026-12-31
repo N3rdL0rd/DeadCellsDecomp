@@ -34,14 +34,14 @@ class Blacksmith extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_forge8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_forge8);
         this.speechSfxDeck.shuffle();
     }
 

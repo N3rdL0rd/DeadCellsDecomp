@@ -224,9 +224,7 @@ class MoreMobs extends pr.InfectionRule {
             mobCd3._setF(322961408, 99999.0 * mob.cd.baseFps, false);
             var game: pr.Game = super.get_game();
             mob.setAttackTarget(game.hero);
-            var audioTmp = mob._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/gpfeedback/malaise_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            mob._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tp, null, null, null);
             super.get_game().curLevel.fx.risingMob((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0, 0.5, 14305573, 1501552);
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);

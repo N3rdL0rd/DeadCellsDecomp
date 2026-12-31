@@ -182,7 +182,7 @@ if (centerFactorY6 == null) {
         (cast this.lowerGlow.addShader(this.glowShader) : GlowKey);
         (cast this.braceletGlow.addShader(this.glowShader) : GlowKey);
         this.time = 0.0;
-        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulse.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.textures.impulse.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.upperMaskShader = new h3d.shader.AlphaMap(t);
         var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale;

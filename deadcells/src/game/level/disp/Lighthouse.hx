@@ -292,10 +292,10 @@ class Lighthouse extends DynamicBiomeDisp {
 
     public function addWater(): Void {
         var w: Water = new Water(null);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         w.shader.normal = t;
-        var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/lighthouseWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tile: h2d.Tile = hxd.Res.textures.lighthouseWaterGradient.toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         tile.setSize(Math.ceil(lmapBounds.xMax - lmapBounds.xMin), tile.height);
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);

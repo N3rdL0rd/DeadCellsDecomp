@@ -31,9 +31,7 @@ class BatVolley extends Power {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(257949696, 14.0, false);
         var p: HSprite = this.owner._level.fx.playWeaponFx(o, "fxBatVolley", spd, null, null, null);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_BatFlock.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_BatFlock, null, null, null);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
@@ -195,9 +193,7 @@ class BatVolley extends Power {
             itemData8 = (cast item11.getItemData());
         }
         if (leftToThrow == itemData8.props.count || this.leftToThrow == 1) {
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            var e: Event = audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_BatFlock_Loop.wav", hxd.res.Sound) : hxd.res.Sound), b, 0.3, null, null);
+            var e: Event = this.owner._level.lAudio.playEventOn(hxd.Res.sfx.weapon.purpleDLC_BatFlock_Loop, b, 0.3, null, null);
             e.holdWhile(() -> !b.destroyed, true, 0.2, null);
         }
         this.leftToThrow--;

@@ -71,16 +71,13 @@ class GardenerSickleBullet extends en.Bullet {
 
     public override function playBlockSound(): Void {
         var lAudio: LevelAudio = this._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEventAt(loader.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shield_block, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
         this.itemInf = Data.item.byId.get("GardenerSickles");
         this.pickupWidth = cast(this.itemInf.props.width, Float) * 24.0;
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = audioRecv.playEventOn((cast loader.loadCache("sfx/enm/enm_axe_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_axe_loop, this, null, null, null);
         e.holdWhile(this.isAlive, true, 0.1, null);
         super.init();
         if (this.atk == null) {
@@ -92,8 +89,7 @@ class GardenerSickleBullet extends en.Bullet {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap((cast loader.loadCache("atlas/Gardener_Sickle_Bullet0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.spr.get_anim().play("spin", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 0.75;
         var retinas: Array<HSprite> = ([] : Array<HSprite>);
@@ -400,7 +396,7 @@ class GardenerSickleBullet extends en.Bullet {
                 var lAudio: LevelAudio;
                 lAudio = this._level.lAudio;
                 var loadCache: hxd.res.Sound;
-                loadCache = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                loadCache = hxd.Res.sfx.active.active_sickle_grab;
                 var parent8: Entity;
                 parent8 = this.parent;
                 var parent3: Entity;

@@ -46,8 +46,7 @@ class Librarian extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Librarian0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Librarian0_n));
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);

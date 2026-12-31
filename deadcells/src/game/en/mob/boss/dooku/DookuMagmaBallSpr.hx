@@ -10,14 +10,14 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
         this.magmaBall = magmaBall;
         this.rx = rx;
         this.ry = ry;
-        var img: hxd.res.Image = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuMagmaBall/dookuMagmaBall.png", hxd.res.Image); }) : hxd.res.Image);
-        var satlas: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuMagmaBall/dookuMagmaBall.satlas", hxd.res.Resource); });
+        var img: hxd.res.Image = hxd.Res.anims.dookuMagmaBall.dookuMagmaBall_png;
+        var satlas: hxd.res.Resource = hxd.Res.anims.dookuMagmaBall.dookuMagmaBall_satlas;
         var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
         var animAtlasData: String = satlas.entry.getText();
         var animAtlas: spine.support.graphics.TextureAtlas = new spine.support.graphics.TextureAtlas(animAtlasData, animLoader);
         var json: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(animAtlas));
         json.scale = 1.0;
-        var jsonFile: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuMagmaBall/dookuMagmaBall.json", hxd.res.Resource); });
+        var jsonFile: hxd.res.Resource = hxd.Res.anims.dookuMagmaBall.dookuMagmaBall_json;
         var handle: spine.HeapsSkeletonFileHandle = new spine.HeapsSkeletonFileHandle(null, jsonFile);
         var animData: spine.SkeletonData = json.readSkeletonData(handle);
         this.anim = new spine.SpineAnimation(animData, null, magmaBall.spr);

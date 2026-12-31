@@ -285,7 +285,7 @@ class MobStatue extends Entity {
     public function release(onMobGenCB: ((en.Mob) -> Void)): Void {
         this.isReleased = true;
         this._level.cm.create({
-            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.temple_enmpop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
             100;
             this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);

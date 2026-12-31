@@ -20,9 +20,9 @@ class PreciseBow extends tool.weap.BaseBow {
         }
         if (super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) && !this.owner.cd._hasSetF(1535115264, 0.3 * this.owner.cd.baseFps, false)) {
             if (this.owner.getSkinInfo().consoleCmdId == "sklaus") {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/xmas_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                Audio.ME.playUIEvent(hxd.Res.sfx.weapon.xmas_crit, 0.3);
             } else {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                Audio.ME.playUIEvent(hxd.Res.sfx.weapon.hit_crit, 0.3);
             }
         }
     }

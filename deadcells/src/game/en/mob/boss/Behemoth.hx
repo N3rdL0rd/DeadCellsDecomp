@@ -79,8 +79,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/behemoth0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n));
         super.setColorMap("behemoth", "default", null);
         this.spr.get_anim().registerStateAnim("behemothFall", 10, null, function(): Bool {
         var get2: LevelMap;
@@ -286,7 +285,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("anim"));
                 1600 >> this._level.viewport.shakeS(0.1, 1.1, 3.0);
-                1600 >> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                1600 >> this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 end("anim");
                 500;
                 this.kill();
@@ -337,7 +336,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         this._level.fx.heavyMobDeath(this, 6785688);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
         en.BodyPart.fromEntity(this, [5669022], 2.0, null, null, null, null, null, null);
@@ -356,9 +355,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 super.giveAchievements();
                 this._level.game.hero.noDamageDuringBossBattle = null;
-                var audioTmp = this._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, 1.0, 1.0, null);
             }
         }
     }
@@ -454,7 +451,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.radiusCase((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16711680, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1828716544, cast(inf.props.duration, Float) * this.cd.baseFps, false);
-            this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_auraloop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, 0.5, null, null).holdWhile(function(): Bool {
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_auraloop, this, 0.5, null, null).holdWhile(function(): Bool {
             if (!this.destroyed) {
                 return this.cd.fastCheck.exists(1828716544);
             }
@@ -692,9 +689,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.viewport.shakeS(0.0, 1.0, 3.0);
             this._level.fx.behemothScream(this.get_headX() + 20 * this.dir, this.get_headY() + 35.0, this.dir, 0.5);
             this.spr.get_anim().play("behemothShout", null, null);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_behemoth_shout, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1837105152, 0.5 * this.cd.baseFps, false);
         }
@@ -717,9 +712,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onLand(f: Float): Void {
         super.onLand(f);
         if (f > 0.1) {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_land.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_land, this, null, null, null);
             this._level.viewport.shakeS(0.0, 0.75, 0.5);
         }
         if (this.onLandCb != null) {
@@ -730,9 +723,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
         if (k == "blazeArmor") {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_behemoth_auraend.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_behemoth_auraend, this, null, null, null);
         }
         if (k == "screamBump") {
             for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {

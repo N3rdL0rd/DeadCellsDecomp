@@ -29,8 +29,7 @@ class Minimoth extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Minimoth0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n));
         this.spr.get_anim().registerStateAnim("roll", 12, cast 2, () -> this.cd.fastCheck.exists(595591168));
         this.spr.get_anim().registerStateAnim("fall", 11, 1.5, function(): Bool {
         var get2: LevelMap;
@@ -499,9 +498,7 @@ class Minimoth extends en.Mob {
         super.onTouchWall(wDir);
         if (this.cd.fastCheck.exists(595591168)) {
             this.stopRoll();
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_minimoth_wall_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_minimoth_wall_hit, this, cast 1, null, null);
         }
     }
 

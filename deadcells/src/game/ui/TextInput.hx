@@ -38,7 +38,7 @@ class TextInput extends Process {
         super(Main.ME);
         this.from = from;
         this.onValidate = onValidate;
-        var menuSelect: hxd.res.Sound = (validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : validSfx);
+        var menuSelect: hxd.res.Sound = (validSfx == null ? hxd.Res.sfx.ui.menu_select : validSfx);
         this.validSfx = menuSelect;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);
@@ -170,9 +170,7 @@ class TextInput extends Process {
     }
 
     public function cancel(): Void {
-        var audio: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
         this.close();
     }
 

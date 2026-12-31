@@ -167,7 +167,7 @@ class Tumulus extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
-        var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;

@@ -1033,6 +1033,7 @@ def main() -> int:
         + "-D hl_check_align\n"
         "-D windowSize=1280x720\n"
         "-dce full\n"
+        "--macro GameSetup.resources()\n"
         "--macro GameSetup.run(['src'])\n"
         "-main _StubMain\n"
         f'-hl "{hl_path}"\n',

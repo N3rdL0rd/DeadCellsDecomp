@@ -36,8 +36,7 @@ class Worm extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/unstableWorm_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
@@ -78,9 +77,7 @@ class Worm extends en.Mob {
         for (i in 0...cast(inf.props.count, Int)) {
             var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn(loaderTmp.loadCache("sfx/enm/enm_leech_egg_charge.wav", hxd.res.Sound), g, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_leech_egg_charge, g, null, null, null);
             var value: Float = 0.05 + Math.random() * 0.3;
             var value2: Float = 0.1 + Math.random() * 0.5;
             g.throwFree(value * (i % 2 == 0 ? -1 : 1), -value2);

@@ -41,8 +41,7 @@ class SharkAmmo extends en.loot.Ammo {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Gnaw.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "gnaw", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Shark_Weapon_Gnaw0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "gnaw", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Gnaw0_n));
         this.spr.get_anim().registerStateAnim("gnaw", 0, null, null);
     }
 
@@ -626,9 +625,7 @@ class SharkAmmo extends en.loot.Ammo {
 
     public override function stickInWall(b: en.Bullet): Void {
         super.stickInWall(b);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_shark_hitfloor.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_shark_hitfloor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

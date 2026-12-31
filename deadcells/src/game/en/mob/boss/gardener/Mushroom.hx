@@ -50,9 +50,7 @@ class Mushroom extends en.Interactive {
     }
 
     public function createMushroom(): Void {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.spr.get_anim().resumeCurrentAnim();
         this.spr.get_anim().unsuspend();
         var cd2: tool.Cooldown = this.cd;
@@ -262,14 +260,12 @@ class Mushroom extends en.Interactive {
         cd3._setF(1751121920, this.cd.baseFps, false);
         if (this.sideOfTheRoom == 0) {
             var get3: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(get3, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/GardenerMushroom0_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(get3, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
             this.spr.get_anim().play("appear", null, null);
         } else {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(assetsGameElements, "mushroomSide_bounce", 0.5, cast 1, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(assetsGameElements, "mushroomSide_bounce", 0.5, cast 1, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
             this.spr.get_anim().play("mushroomSide_bounce", null, null);
         }
         if (this.coll != null && this.sideOfTheRoom == 0) {
@@ -379,9 +375,7 @@ class Mushroom extends en.Interactive {
             heroCd._setF(1092616192, this._level.game.hero.cd.baseFps, false);
             if (this.unKillable != false && this.sideOfTheRoom == 0 || this.gardenerBoss == null) {
             }
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_bounce.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_bounce, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1755316224, 0.5 * this.cd.baseFps, false);
             this.willExplode();
@@ -399,9 +393,7 @@ class Mushroom extends en.Interactive {
         if (this.thrown) {
             return;
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_popUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_popUp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         if (this.spr != null && this.spr.get_anim() != null) {
             this.spr.get_anim().play("throw", null, null).loop(null);
         }
@@ -599,9 +591,7 @@ class Mushroom extends en.Interactive {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, 600.0, 2.5, 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097);
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_gardener_mushroom_explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_mushroom_explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var flag2: Bool;
         if (this.coll != null) {
             var coll3: en.mob.boss.GardenerBoss = this.coll;

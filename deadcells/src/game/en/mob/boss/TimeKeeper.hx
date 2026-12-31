@@ -104,7 +104,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd2._setF(171966464, 99999.0 * this.cd.baseFps, false);
         this.needLevelUp = false;
         this.isDashing = false;
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/timeKeeper_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.timeKeeper_tracks);
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: function(): Bool {
         var value: Float;
@@ -136,18 +136,18 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_lady8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_lady8);
         this.speechSfxDeck.shuffle();
         this.battleVoices = new RandDeck(null);
-        this.battleVoices.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_berserk_voice1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.battleVoices.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_berserk_voice2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.battleVoices.push(hxd.Res.sfx.enm.enm_berserk_voice1);
+        this.battleVoices.push(hxd.Res.sfx.enm.enm_berserk_voice2);
         this.battleVoices.shuffle();
     }
 
@@ -200,8 +200,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initGfx(): Void {
         super.initGfx();
         var atlas: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/timeKeeper0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.timeKeeper0_n));
         super.setColorMap("timeKeeper", "default", null);
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         if (!this.isBeaten) {
@@ -482,9 +481,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var tw2: Tweenie = viewport.tw;
             tw2.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, 0.85, null, cast 1000).update(viewport.updateSizes);
             this.lockAiS(99999.0);
-            var audioTmp1 = this._level.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_lvluploop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(function(): Bool {
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_lvluploop, null, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
                     return this.cd.fastCheck.exists(1761607680);
                 }
@@ -981,9 +978,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.hook.launch(a, ang);
             this.lockAiS(1.0);
-            var audioTmp2 = this._level.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_berserk_hookshot, null, null, null);
             return;
         };
         this.hook.onRetractStart = function() {
@@ -2864,10 +2859,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_berserk_die.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_berserk_die, this, null, null, null);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
                 e.open();

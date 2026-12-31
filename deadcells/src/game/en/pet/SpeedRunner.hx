@@ -37,8 +37,7 @@ class SpeedRunner extends en.Pet {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "shard", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "shard", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         super.set_easeSpritePos(true);
     }
 

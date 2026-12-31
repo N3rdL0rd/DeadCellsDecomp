@@ -53,14 +53,14 @@ class Tailor extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_taylor8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_taylor8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -188,10 +188,8 @@ class Tailor extends en.inter.Npc {
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.5;
         }
-        var rtMotion1265Target = this._level.lAudio;
-        var rtMotion1265Loader = hxd.Res.get_loader();
-        rtMotion1265Target.playEventAt(rtMotion1265Loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; var loader = hxd.Res.get_loader(); target.playEventAt(loader.loadCache("sfx/npc/skinner_cissor.wav", hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); });
+        this._level.lAudio.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); });
     }
 
     public override function onFocus(): Void {

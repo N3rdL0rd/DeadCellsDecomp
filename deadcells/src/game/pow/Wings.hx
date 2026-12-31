@@ -32,12 +32,8 @@ class Wings extends Power {
         Boot.ME.slowMo(0.4, 0.3, null, null);
         this.owner._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
         FlashLight.create(owner._level, owner.get_shootX(), owner.get_shootY(), 826611, 48.0, 0.8, null, null);
-        var audioTmp1 = this.owner._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/active/active_feather_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        var audioTmp2 = this.owner._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/active/active_feather_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> !this.destroyed, true, (null : Null<(hxd.snd.Channel) -> Void>));
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_release, null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_loop, 0.75, null, null).holdWhile(() -> !this.destroyed, true, (null : Null<(hxd.snd.Channel) -> Void>));
         var heroSignals: tool.signals.HeroSignals = (cast this.owner : en.Hero).heroSignals;
         heroSignals.cleanSignal.add(this.destroy, true, null, null);
         heroSignals.startHoldPullSignal.add(this.destroy, true, null, null);
@@ -518,10 +514,8 @@ class Wings extends Power {
             followUpAtk.dmgType = DamageType.Electricity;
             followUpAtk.addTag(14);
             tool.atk.AttackUtils.hit(followUpAtk, e);
-            var loader1 = hxd.Res.get_loader();
-            var snd: hxd.res.Sound = (cast loader1.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound);
-            var loader2 = hxd.Res.get_loader();
-            var sounds: Array<hxd.res.Sound> = [snd, (cast loader2.loadCache("sfx/weapon/weapon_electricwhip_release2.wav", hxd.res.Sound) : hxd.res.Sound)];
+            var snd: hxd.res.Sound = hxd.Res.sfx.weapon.weapon_electricwhip_release1;
+            var sounds: Array<hxd.res.Sound> = [snd, hxd.Res.sfx.weapon.weapon_electricwhip_release2];
             pr.Game.ME.curLevel.lAudio.playEventOn(sounds[Std.random(2)], this.owner, 0.75, null, null);
             var value6: Float = ((target.cy + target.yr) * 24.0) - target.hei * 0.5;
             var value7: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
@@ -969,8 +963,7 @@ class Wings extends Power {
         var owner2: Entity = this.owner;
         this.owner._level.fx.dotsExplosion((owner4.cx + owner4.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 96.0, 16711680);
         var lAudio = this.owner._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEvent((cast loader.loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, null, null, null);
     }
 
     public function onOwnerJump(isDoubleJump: Bool): Void {
@@ -1000,8 +993,7 @@ class Wings extends Power {
     public function onOwnerLand(height: Float): Void {
         this.owner.removeAllAffects(61);
         var lAudio = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        lAudio.playEventOn((cast loaderTmp.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound), this.owner, 0.75, null, null);
+        lAudio.playEventOn(hxd.Res.sfx.weapon.weapon_electricwhip_release1, this.owner, 0.75, null, null);
     }
 
     public function shootGround(): Void {
@@ -1739,9 +1731,7 @@ class Wings extends Power {
         if (flag && !this.isHovering && !this.cd.fastCheck.exists(1094713344)) {
             (cast this.owner : en.Hero).removeAllAffects(61);
             (cast this.owner : en.Hero).dy = 1.0;
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_feather_end.wav", hxd.res.Sound) : hxd.res.Sound), 0.66, null, null);
+            this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_feather_end, 0.66, null, null);
             return;
         }
         var isJumping: Bool = this.cd.fastCheck.exists(1094713344);

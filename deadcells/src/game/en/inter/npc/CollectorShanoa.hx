@@ -26,21 +26,21 @@ class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Shanoa_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_001);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_002);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_003);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_004);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_005);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_006);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_007);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_008);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_009);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_010);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_011);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_012);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_013);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_014);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Shanoa_text_015);
         this.speechSfxDeck.shuffle();
     }
 

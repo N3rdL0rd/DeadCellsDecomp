@@ -79,7 +79,7 @@ class SuspendedChest extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
         if (en.deco.SuspendedChest.tingleSounds == null) {
-            en.deco.SuspendedChest.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            en.deco.SuspendedChest.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             this._level.lAudio.playEventAt(en.deco.SuspendedChest.tingleSounds[Std.random(en.deco.SuspendedChest.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);

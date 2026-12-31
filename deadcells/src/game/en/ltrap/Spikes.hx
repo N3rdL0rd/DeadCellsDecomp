@@ -215,9 +215,7 @@ class Spikes extends en.LevelTrap {
             flag = false;
         }
         if (flag) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_spike.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_spike, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.25, null, null);
         }
         if (!ignoreOnOut && this.onOut != null) {
             this.onOut();

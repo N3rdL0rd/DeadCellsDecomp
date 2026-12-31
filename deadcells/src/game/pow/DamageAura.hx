@@ -36,9 +36,7 @@ class DamageAura extends Power {
             itemData2 = (cast item4.getItemData());
         }
         this.range = cast(itemData2.props.distance, Float) * 24.0;
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_laceration.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_laceration, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.5, null, null);
         if (this.get_hudSkill() != null) {
             this.get_hudSkill().hideIcon();
         }
@@ -77,7 +75,7 @@ class DamageAura extends Power {
             }
         }
         var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_laceration_end.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_laceration_end;
         var owner3: Entity = this.owner;
         var owner2: Entity = this.owner;
         lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 0.5, null, null);

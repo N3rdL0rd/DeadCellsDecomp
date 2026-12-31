@@ -58,9 +58,9 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                     wasDeclaredReady2 = wasDeclaredReady;
                     if (!wasDeclaredReady2) {
                         if (!this.item.hasAffix("InstantCharge")) {
-                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.weapon.hit_crit, 0.3);
                         }
-                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.enm.enm_behemoth_cc_charge2, 0.3);
                         wasDeclaredReady = true;
                         playWeaponFx = this.owner._level.fx.playWeaponFx(this.owner, this.animations[this.animIndex].loadFx, (null : Array<Int>), null, null);
                         loadFX = playWeaponFx;

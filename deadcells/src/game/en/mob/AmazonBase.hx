@@ -795,7 +795,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         super.cleanDOT();
         this.delayer.addS(null, function() {
         var powerHeal: pow.Heal = new pow.Heal(this, this.maxLife - this.life, cast 3, null);
-        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_drink, 0.5, null, null);
     }, 0.5);
     }
 
@@ -1294,9 +1294,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (!stopOnLastFrame.destroyed && stopOnLastFrame.stack.length > 0) {
             stopOnLastFrame.stack[stopOnLastFrame.stack.length - 1].speed = 0.6;
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_amazon_b_charge4.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_b_charge4, cast 1, null, null);
         this._level.fx.servantChaseDefeat(this);
     }
 

@@ -39,7 +39,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         this.chainRadius = 6.0;
         super(owner, i);
         var inf: Rows.StrikeRow = this.wInfos.strikeChain[0];
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beheaded_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.beheaded_tracks);
         var s: tool.Weapon.WeaponSkill = this.skills[0];
         s.dynOnChargeStart = function(): Void { this.shouldUpdateChain = true; };
         s = this.skills[1];
@@ -428,7 +428,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         }
         if (applyInfluence && !this.isPlayingWiggleSound) {
             this.isPlayingWiggleSound = true;
-            var sfx: Event = this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_ChainMace_Loop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            var sfx: Event = this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_ChainMace_Loop, null, null, null);
             sfx.holdWhile(() -> this.isPlayingWiggleSound, true, 0.2, null);
         }
     }

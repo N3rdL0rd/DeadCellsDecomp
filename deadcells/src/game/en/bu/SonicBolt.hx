@@ -68,7 +68,7 @@ class SonicBolt extends en.Bullet {
 
     public override function playBlockSound(): Void {
         var lAudio: LevelAudio = this._level.lAudio;
-        lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.magic_arrow_hit, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

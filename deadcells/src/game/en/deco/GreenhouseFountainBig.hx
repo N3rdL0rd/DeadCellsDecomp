@@ -21,16 +21,14 @@ class GreenhouseFountainBig extends en.Deco {
         this.waterfalls = ([] : Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
         this.onScreenPadding = 480;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.addAmbientPoint((cast loader.loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.4);
+        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.4);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
         var dpRoomBackDeco: Int = Const.DP_ROOM_BACK_DECO;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(slib, "fountainBig", 0.5, 1.0, dpRoomBackDeco, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/greenhouse_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(slib, "fountainBig", 0.5, 1.0, dpRoomBackDeco, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.greenhouse_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps");
         this.initWaterfall(78.0, 189.0, 32.0, 120.0, 20.0, 50.0);
@@ -38,7 +36,7 @@ class GreenhouseFountainBig extends en.Deco {
     }
 
     public function initWaterfall(xmin: Float, xmax: Float, ymin: Float, ymax: Float, widmin: Float, widmax: Float): Void {
-        var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         var wid: Float = widmin + Math.random() * (widmax - widmin);
         var cont: h2d.Object = new h2d.Object(null);
         var value: Float = xmin + Math.random() * (xmax - wid - xmin);

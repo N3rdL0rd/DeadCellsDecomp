@@ -430,7 +430,7 @@ class PerkSelect extends Process {
         gbColor.z = (n9 & 255) / 255.0;
         gbColor.w = (n9 >>> 24) / 255.0;
         this.curPerkId = 0;
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -3032,7 +3032,7 @@ class PerkSelect extends Process {
         var prevId: Int = this.curPerkId;
         this.curPerkId = id;
         if (prevId != this.curPerkId) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.tw.completeAll();
         var tile: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
@@ -3205,7 +3205,7 @@ class PerkSelect extends Process {
         return x;
     });
             }
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
         }
     }
 
@@ -3219,14 +3219,11 @@ class PerkSelect extends Process {
         if (this.hero._level.game.data.money < this.getResetCost()) {
             return;
         }
-        var audio: Audio = Audio.ME;
-        var loaderSfx: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loaderSfx.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
             var inlineL113: String = Lang.t.get("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ _gold: this.getResetCost() });
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
             new Confirmation(this, inlineL113, () -> this.resetPerks(), function(): Void {
-            }, null, null, (cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound));
+            }, null, null, hxd.Res.sfx.inter.pick_buy);
         } else {
             this.resetPerks();
             this.onResize();
@@ -3415,7 +3412,7 @@ class PerkSelect extends Process {
         var flag: Bool;
         var pt: h2d.col.Point;
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
         } else {
             var iiKind: tool.InventItemKind = this.perks[this.curPerkId].ii.kind;
             switch (iiKind) {
@@ -3493,7 +3490,7 @@ class PerkSelect extends Process {
                 flag = true;
             }
             if (flag) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             } else {
                 this.hero.applyItemPickEffect(this.source, this.perks[this.curPerkId].ii);
                 pt = this.perks[this.curPerkId].fb.localToGlobal(null);
@@ -4492,7 +4489,7 @@ class PerkSelect extends Process {
                         controller5 = this.controller;
                         var isPressed4: Bool = controller5.isPressed(16);
                         if (isPressed4) {
-                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
 
                             this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 

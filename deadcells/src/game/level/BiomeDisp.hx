@@ -2023,7 +2023,7 @@ class BiomeDisp extends LevelDisp {
         this.waterPools = cast ([] : Array<Array<{ var b: h2d.Bitmap; var dx: Float; }>>);
         var padding: Int = 5;
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var waterTile: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/waterSurface.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var waterTile: h2d.Tile = hxd.Res.textures.waterSurface.toTile();
         for (room in this.lmap.rooms) {
             for (m in room.getMarkersOfType("Water")) {
                 var dh: Float = m.yr * 24.0;
@@ -3198,7 +3198,7 @@ class BiomeDisp extends LevelDisp {
                 decoGrid[n9] = (decoGrid[n9] : Int) | n10;
             }
         }
-        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px2, py2, 0.1);
+        this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, px2, py2, 0.1);
     }
 
     public function addLantern(px: Float, py: Float, fxOnly: Bool = false): Void {
@@ -4667,7 +4667,7 @@ class BiomeDisp extends LevelDisp {
                                                     var sfxAscendingDone2: Bool = sfxAscendingDone;
                                                     if (!sfxAscendingDone2) {
                                                         sfxAscendingDone = true;
-                                                        this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound); }) : hxd.res.Sound), hammerBot.x, hammerBot.y, 0.5, null, null);
+                                                        this.level.lAudio.playEventAt(hxd.Res.sfx.inter.forge_piston_up, hammerBot.x, hammerBot.y, 0.5, null, null);
                                                     }
                                                     var hammerTop2: HSprite = hammerTop;
                                                     var centerFactorX: Float = hammerTop2.y - speedUp * this.tmod;
@@ -4787,7 +4787,7 @@ class BiomeDisp extends LevelDisp {
                                                                 }
                                                                 this.level.viewport.shakeS(0.0, 0.2, 1.0);
                                                                 this.level.viewport.bumpAng(1.57, 0.66);
-                                                                this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), hammerBot.x, hammerBot.y, 0.5, null, null);
+                                                                this.level.lAudio.playEventAt(hxd.Res.sfx.inter.forge_piston_hit, hammerBot.x, hammerBot.y, 0.5, null, null);
                                                                 this.level.fx.blacksmithDrop();
                                                                 var levelFx: Fx = this.level.fx;
                                                                 var x2: Float = hammerBot.x;
@@ -5017,7 +5017,7 @@ class BiomeDisp extends LevelDisp {
                                                 var y8: Bool = sfxInDone;
                                                 if (!y8) {
                                                     sfxInDone = true;
-                                                    this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
+                                                    this.level.lAudio.playEventAt(hxd.Res.sfx.inter.forge_bellows_in, bellow.x, bellow.y, 0.25, null, null);
                                                 }
                                                 var randomFn2: HSprite = bellow;
                                                 var scaleY4: Float = randomFn2.scaleY + speedUp * this.tmod;
@@ -5033,7 +5033,7 @@ class BiomeDisp extends LevelDisp {
                                                 var sfxOutDone2: Bool = sfxOutDone;
                                                 if (!sfxOutDone2) {
                                                     sfxOutDone = true;
-                                                    this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
+                                                    this.level.lAudio.playEventAt(hxd.Res.sfx.inter.forge_bellows_out, bellow.x, bellow.y, 0.25, null, null);
                                                 }
                                                 var bellow2: HSprite = bellow;
                                                 var scaleY: Float = bellow2.scaleY - speedDown * this.tmod;

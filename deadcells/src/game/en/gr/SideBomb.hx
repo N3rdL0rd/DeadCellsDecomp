@@ -18,7 +18,7 @@ class SideBomb extends en.gr.GrenadeSkill {
 
     public override function init(): Void {
         super.init();
-        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_oil.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.explodeSound = hxd.Res.sfx.active.active_grenade_oil;
     }
 
     public override function initGfx(): Void {
@@ -394,8 +394,6 @@ class SideBomb extends en.gr.GrenadeSkill {
             var duration: Null<Float> = props3.duration;
             e.setDurationS(cast(props3.duration, Float) * (0.85 + Math.random() * 0.15000000000000002));
         }
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_sidekick_worm_pop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_sidekick_worm_pop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, null, null);
     }
 }

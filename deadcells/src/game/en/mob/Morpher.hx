@@ -43,8 +43,7 @@ class Morpher extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/morpher.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/morpher_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.morpher_n));
         this.spr.get_anim().registerStateAnim("explodeLoad", 21, 2.5, () -> this.phase == 3);
         this.spr.get_anim().registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {

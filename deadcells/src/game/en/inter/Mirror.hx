@@ -44,8 +44,7 @@ class Mirror extends en.Interactive {
         this.libMonsters = Assets.lib.get("atlas/monsters.atlas");
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "miroir", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = cast 1;
         if (centerFactorY == null) {

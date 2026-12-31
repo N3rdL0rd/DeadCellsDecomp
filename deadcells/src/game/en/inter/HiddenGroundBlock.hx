@@ -38,11 +38,9 @@ class HiddenGroundBlock extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var firstImpact = ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound); });
-        var loader = hxd.Res.get_loader();
-        this.dmgSounds = [firstImpact, loader.loadCache("sfx/env/rock_impact2.wav", hxd.res.Sound)];
-        var deathLoader = hxd.Res.get_loader();
-        this.dieSounds = [deathLoader.loadCache("sfx/env/rock_impact3.wav", hxd.res.Sound)];
+        var firstImpact = hxd.Res.sfx.env.rock_impact1;
+        this.dmgSounds = [firstImpact, hxd.Res.sfx.env.rock_impact2];
+        this.dieSounds = [hxd.Res.sfx.env.rock_impact3];
     }
 
     public override function initGfx(): Void {
@@ -225,9 +223,7 @@ class HiddenGroundBlock extends en.Interactive {
         }
         gameLog.text(inlineL113, 16777215, item3, 0.6);
         tool.vote.SecretTip.onSecretFound();
-        var audioRecv = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_secret.wav", hxd.res.Sound) : hxd.res.Sound));
+        Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.prison_secret);
         var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.5, 0.25);

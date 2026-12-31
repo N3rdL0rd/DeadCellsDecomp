@@ -33,7 +33,7 @@ class QueenDefeated extends GameCinematic {
         this.cm.create({
             queen.spr.get_anim().play("idleDeathLoop", null, null).onEnd(() -> this.cm.signal("anim")).play("deathLoop", 99999, true);
             1600 >> pr.Game.ME.curLevel.viewport.shakeS(0.1, 1.1, 3.0);
-            1600 >> pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null);
+            1600 >> pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null);
             end("anim");
             queen.say(dialogEnd, null, null, null);
             3000;

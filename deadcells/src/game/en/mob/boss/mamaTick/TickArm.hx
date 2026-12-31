@@ -20,14 +20,14 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
         this.mama = mama;
         this.rx = rx;
         this.ry = ry;
-        var img: hxd.res.Image = (isBack ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/mama_arms_back/skeleton.png", hxd.res.Image); }) : hxd.res.Image) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/mama_arms/skeleton.png", hxd.res.Image); }) : hxd.res.Image));
-        var satlas: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/mama_arms/skeleton.satlas", hxd.res.Resource); });
+        var img: hxd.res.Image = (isBack ? hxd.Res.anims.mama_arms_back.skeleton_png : hxd.Res.anims.mama_arms.skeleton_png);
+        var satlas: hxd.res.Resource = hxd.Res.anims.mama_arms.skeleton_satlas;
         var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
         var animAtlasData: String = satlas.entry.getText();
         var animAtlas: spine.support.graphics.TextureAtlas = new spine.support.graphics.TextureAtlas(animAtlasData, animLoader);
         var json: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(animAtlas));
         json.scale = 0.7;
-        var jsonFile: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/mama_arms/skeleton.json", hxd.res.Resource); });
+        var jsonFile: hxd.res.Resource = hxd.Res.anims.mama_arms.skeleton_json;
         var handle: spine.HeapsSkeletonFileHandle = new spine.HeapsSkeletonFileHandle(null, jsonFile);
         var animData: spine.SkeletonData = json.readSkeletonData(handle);
         this.anim = new spine.SpineAnimation(animData, null, mama != null ? mama.spr : null);

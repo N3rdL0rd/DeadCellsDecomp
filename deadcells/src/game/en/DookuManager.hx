@@ -48,9 +48,9 @@ class DookuManager extends Entity {
         if (this.middleM != null) {
             this.roomMiddle = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.middleM.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + this.middleM.cy);
         }
-        var dookuMainTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image).toTile().innerTex;
-        ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });
-        ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource); });
+        var dookuMainTex: h3d.mat.Texture = hxd.Res.anims.dookuBeast.dookuBeast_png.toTile().innerTex;
+        hxd.Res.anims.dookuBeast.dookuBeast_satlas;
+        hxd.Res.anims.dookuBeast.dookuBeast_json;
         var dookuHeadTex: SpriteLib = Assets.lib.get("atlas/dookuHead.atlas");
         var path: String = "cinematics/purple_end/";
         var endCineFile: Array<String> = ["cinefinal.aep.comp-1-Composition 1", "cinefinal.aep.comp-54-Composition 2", "cinefinal.aep.comp-138-Composition 4", "cinefinal.aep.comp-217-Composition 5", "cinefinal.aep.comp-266-Composition 6"];
@@ -63,7 +63,7 @@ class DookuManager extends Entity {
             this.dookuBatManager = dookuBatManager;
         }
         if (this.phase == 0) {
-            this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_ambDookuArena.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0);
+            this.ambiantChannel = this._level.lAudio.addAmbientLoop(hxd.Res.sfx.env.purpleDLC_ambDookuArena, 1.0);
         }
     }
 
@@ -92,7 +92,7 @@ class DookuManager extends Entity {
     }
 
     public function startBeastPhase(dooku: en.mob.boss.DookuBeast, noParralax: Bool = false): Void {
-        this.ambiantChannel = this._level.lAudio.addAmbientLoop((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/purpleDLC_amb_DookuBeastArena.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0);
+        this.ambiantChannel = this._level.lAudio.addAmbientLoop(hxd.Res.sfx.env.purpleDLC_amb_DookuBeastArena, 1.0);
         if (dooku == null) {
             return;
         }
@@ -138,9 +138,7 @@ class DookuManager extends Entity {
 
     public function prepareDookuBeast(intensity: Int): Void {
         var lvlDisp: DookuArena = (cast this.hero._level.lDisp : DookuArena);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/cine/rtc_dracula_impact.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_impact, cast 1, null, null);
         if (this.roomMiddle != null && lvlDisp != null) {
             if (this.fe == null) {
                 var focusEntity: en.FocusEntity;

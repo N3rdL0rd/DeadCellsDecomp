@@ -279,7 +279,7 @@ class HookChainTimeKeeper extends Process {
             p.set_visible(true);
         }
         var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
         var owner3: en.Mob = this.owner;
         var owner2: en.Mob = this.owner;
         var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -312,7 +312,7 @@ class HookChainTimeKeeper extends Process {
 
     public function retract(): Void {
         var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
         var owner3: en.Mob = this.owner;
         var owner2: en.Mob = this.owner;
         var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -447,12 +447,12 @@ class HookChainTimeKeeper extends Process {
                         tool.atk.AttackUtils.hit(this.atkData, e);
                         this.oscil = 1.0;
                         if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
-                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_hit, this.wx, this.wy, null, null, null);
                             e.removeAllAffects(15);
                             this.hooked = e;
                             this.onHook(this.hooked);
                         } else {
-                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, null, null, null);
                             var cd2: Pkg_libs_Cooldown;
                             cd2 = this.cd;
                             for (item in cd2.cdList) {
@@ -493,7 +493,7 @@ class HookChainTimeKeeper extends Process {
             var flag3: Bool = (!hasColl ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
             if (flag3 || this.hooked != null) {
                 if (this.hooked != null) {
-                    this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                    this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_hit, this.wx, this.wy, null, null, null);
                     this.owner._level.fx.hookedMult(this, true);
                     var hooked3: Entity;
                     hooked3 = this.hooked;
@@ -513,7 +513,7 @@ class HookChainTimeKeeper extends Process {
                     n4 = Std.int(this.wy / 24.0);
                     var flag4: Bool = (!(map3.hasColl(n3, n4)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
                     if (flag4) {
-                        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
+                        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;

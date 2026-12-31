@@ -212,7 +212,7 @@ class PurpleGarden extends BiomeDisp {
 
     public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
         if (inf.name == "PGarden_fogtest") {
-            var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+            var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
             tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
             var smokeShader: Foggy = new Foggy(tex);
             (cast pg.addShader(smokeShader) : Foggy);

@@ -272,7 +272,7 @@ class HookChain extends Process {
         cd6._setF(637534208, ((getCdObject == null ? 0.0 : getCdObject.frames) / this.cd.baseFps + 0.2) * cd7.baseFps, true, null);
         if (this.audible) {
             var lAudio: LevelAudio = this.owner._level.lAudio;
-            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookshot.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookshot;
             var owner3: Entity = this.owner;
             var owner2: Entity = this.owner;
             var e: Event = lAudio.playEventAt(loadCache, (owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -495,7 +495,7 @@ class HookChain extends Process {
                 this.owner._level.fx.hooked(this, false);
             }
             if (this.audible) {
-                this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), 0.75, null, null);
+                this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), 0.75, null, null);
             }
             var cd2: Pkg_libs_Cooldown = this.cd;
             for (item in cd2.cdList) {
@@ -558,7 +558,7 @@ class HookChain extends Process {
         if (flag3) {
             if (this.audible) {
                 var lAudio: LevelAudio = this.owner._level.lAudio;
-                var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                var loadCache: hxd.res.Sound = hxd.Res.sfx.active.active_hookpull;
                 var owner5: Entity = this.owner;
                 var owner2: Entity = this.owner;
                 var e: Event = lAudio.playEventAt(loadCache, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
@@ -646,7 +646,7 @@ class HookChain extends Process {
                             owner12._level.fx.hooked(this, true);
                         }
                         if (this.audible) {
-                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
+                            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_hit, this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
                         }
                         e.removeAllAffects(15);
                         this.hooked = e;
@@ -655,7 +655,7 @@ class HookChain extends Process {
                     } else {
                         this.onBlockedBy(e);
                         if (this.audible) {
-                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
+                            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
                         }
                         var cd10: Pkg_libs_Cooldown = this.cd;
                         for (item3 in cd10.cdList) {

@@ -43,16 +43,14 @@ class MobThrowingAxe extends en.Bullet {
     public override function init(): Void {
         super.init();
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = la.playEventOn((cast loader.loadCache("sfx/enm/enm_axe_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var e: Event = la.playEventOn(hxd.Res.sfx.enm.enm_axe_loop, this, null, null, null);
         e.holdWhile(this.isAlive, true, 0.1, null);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         var spr: HSprite = this.spr;
         spr.set(null, "axe");
         this.rot = this.spr.rotation;
@@ -132,7 +130,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         this.comeBack();
         this.dx = 0.0;
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_blade.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_blade, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
         while (true) {
             var levelMap: LevelMap;
             if (this._level == null) {

@@ -515,12 +515,8 @@ class FireTurret extends en.active.Turret {
     public override function shoot(e: Entity): Void {
         super.shoot(e);
         if (!this.isFiring()) {
-            var audioRecv1 = this._level.lAudio;
-            var loader1: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv1.playEventAt((cast loader1.loadCache("sfx/active/active_turret_fire.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/fire_spell2_loop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_fire, super.get_headX(), super.get_headY(), null, null, null);
+            var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.fire_spell2_loop, super.get_headX(), super.get_headY(), null, null, null);
             e.holdWhile(this.isFiring, true, 0.2, null);
         }
         var cd2: tool.Cooldown = this.cd;

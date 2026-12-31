@@ -49,7 +49,7 @@ class Cemetery extends BiomeDisp {
             this.level.scroller.addChildAt(this.sbAlcovesTorches, Const.DP_ROOM_WALLS_FX);
         }
         this.smallDoorTiles = [{ tile: "smallDoor", space: 3 }];
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1160175, outer: 63231, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1160175, outer: 63231, animationTextureMask: hxd.Res.rgbCloud.toTexture() }];
         this.glowShader = new GlowKey(colorsData);
         this.normalShader = new NormalMap(this.level.norm);
         this.groupMainProps.addShader(this.glowShader);
@@ -624,7 +624,7 @@ class Cemetery extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
-        var tfog: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;

@@ -124,16 +124,12 @@ class EDBR_Any extends EnterDookuBRCineBase {
         play.onEnd(() -> this.cm.signal("next"));
         }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_dracula_drink.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_drink, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 2700, null);
             this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_dracula_break_glass.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_break_glass, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "next");
@@ -159,9 +155,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         play.onEnd(() -> this.cm.signal("next1"));
         }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_stand_up.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_stand_up, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "next1");
@@ -191,9 +185,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         play.onEnd(() -> fakeDooku.destroy());
     }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_dracula_teleport.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_teleport, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 2500, null);

@@ -226,7 +226,7 @@ class Swamp extends BiomeDisp {
         this.waters = waters;
         this.waterHeight = this.waterSurfaceY - this.waterY;
         for (i in 0...this.waters.length) {
-            var t: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            var t: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
             t.dx = -Std.int(0.5 * t.width);
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterHeight));
@@ -1158,7 +1158,7 @@ class Swamp extends BiomeDisp {
 
     public function addWater(): Void {
         var w: Water = new Water(null);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         w.shader.normal = t;
         var wShader: SSReflection = w.shader;
@@ -1166,7 +1166,7 @@ class Swamp extends BiomeDisp {
         this.level.scroller.hasReflectBg = false;
         this.level.scroller.addChildAt(w, Const.DP_FOREGROUND_BG);
         for (zone in this.waterZones) {
-            var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/swampWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            var tile: h2d.Tile = hxd.Res.textures.swampWaterGradient.toTile().clone();
             tile.setSize((Math.ceil(((zone.right : Int) - (zone.left : Int)) * 24)), tile.height);
             var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
             g.x = (zone.left : Int) * 24;

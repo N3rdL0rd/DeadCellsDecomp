@@ -83,9 +83,7 @@ class SeismicStomp extends Power {
             this.onOwnerDiveAttackLand();
         } else {
             o.bump(bX, bY, true);
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/hero/jump2.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+            this.owner._level.lAudio.playEvent(hxd.Res.sfx.hero.jump2, 0.75, null, null);
             if (inAir) {
                 var owner4: Entity;
                 owner4 = this.owner;
@@ -496,9 +494,7 @@ class SeismicStomp extends Power {
             varPow = pow;
         }
         this.owner._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, this.fxRc, this.fxC, this.fxBigRockTile, this.fxSmallRockTile);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
+        this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.stomp_char3, scx * 24.0, scy * 24, null, null, null);
         this.owner._level.viewport.shakeS(0.0, 0.3, 1.0);
         var owner2: Entity = this.owner;
         var e: tool.Team.TeamIterator;

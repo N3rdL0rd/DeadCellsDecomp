@@ -32,8 +32,7 @@ class TeslaCoil extends en.active.Turret {
         super.initGfx();
         super.initSprite(Assets.gameElements, "turretCoil", 0.5, 0.5, Const.DP_ROOM_BACK, null, null, null);
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = la.playEventAt((cast loader.loadCache("sfx/active/active_teslaCoil_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_teslaCoil_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
         super.setGlowColor(47871, null, null, null);
     }
@@ -808,9 +807,7 @@ class TeslaCoil extends en.active.Turret {
                             itemData4 = (cast item7._itemData);
                         }
                         fx2.lightningBolt(headX, headY, value3 * 24.0, value4, 0.2, cast(propsColor, Int), cast(itemData4.props.color, Int), null, null, null);
-                        var audioRecv = this._level.lAudio;
-                        var loader: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_teslaCoil_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_teslaCoil_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                         if (this.item == null) {
                             itemData5 = null;
                         } else {

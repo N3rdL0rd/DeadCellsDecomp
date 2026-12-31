@@ -361,7 +361,7 @@ class CellFlask extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
         if (en.deco.CellFlask.tingleSounds == null) {
-            en.deco.CellFlask.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            en.deco.CellFlask.tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
         }
         if (fromHero) {
             this._level.lAudio.playEventAt(en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);

@@ -35,9 +35,7 @@ class ExtraHeal extends Power {
         var oldSkill: OldSkill = (cast this.owner : en.Hero).activeSkillsManager.getOldSkill(i);
         this.cooldownToSet = oldSkill.framesToSec(oldSkill.coolDownF);
         (cast this.owner : en.Hero).resetCooldownForItem(i);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
         this.get_hudSkill().hideIcon();
     }
 

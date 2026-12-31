@@ -276,7 +276,7 @@ class ReplaceItemWithDual extends Process {
             hSprite6.smooth = zzSmooth6;
         }
         this.arrowRight = hSprite6;
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
         var backpackTile: h2d.Tile = Assets.ui.getTile("btnBackpack");
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
@@ -463,7 +463,7 @@ class ReplaceItemWithDual extends Process {
             itemRight.posID = 0;
         }
         pr.Game.ME.hero.onEquipedItemsChange(true);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_switch_weapon, null);
         if (this.curDesc != null) {
             if (leftIsSelected) {
                 liDesc = this.liDesc;
@@ -495,7 +495,7 @@ class ReplaceItemWithDual extends Process {
         var prevDesc: NewItemDesc = this.curDesc;
         this.curDesc = newDesc;
         if (this.curDesc != null && prevDesc != this.curDesc) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.tw.completeAll();
         var nextSelX: Float;
@@ -1078,7 +1078,7 @@ class ReplaceItemWithDual extends Process {
                 isPressedDir2 = true;
             }
             if (isPressedDir2) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
                     var controller12: tool.Controller.ControllerAccess = this.controller;
                     var liDesc: NewItemDesc = (((controller12.isPressedDir(11)) : Bool) ? this.liDesc : this.riDesc);
@@ -1149,7 +1149,7 @@ class ReplaceItemWithDual extends Process {
                     } else {
                         var controller6: tool.Controller.ControllerAccess = this.controller;
                         if (((controller6.isPressed(16)) : Bool)) {
-                            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                             SynergyUIHandler.resetIncludedAndExcluded();
                             this.closing = true;
                             var tw4: Tweenie = this.tw;

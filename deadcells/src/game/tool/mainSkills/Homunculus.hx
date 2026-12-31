@@ -100,7 +100,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         this.hero._level.fx.dirtExplosion(this.hero.get_headX(), this.hero.get_headY(), 24.0, 6725166, 4026967);
         this.hero._level.fx.bloodHitFree(this.hero.get_headX(), this.hero.get_headY(), this.hero.dir);
         this.hero.heroHead.killAllParticles();
-        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/homunculus_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+        this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.homunculus_release, null, null, null);
         this.hero.eyeShine = false;
     }
 
@@ -117,9 +117,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             if (this.hero.heroHead.eye != null) {
                 this.hero.heroHead.eyeShine(772192);
             }
-            var audioRecv: level.LevelAudio = this.hero._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/hero/homunculus_ready.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.homunculus_ready, null, null, null);
             this.hero.eyeShine = true;
         }
     }

@@ -77,15 +77,15 @@ class U28_VacuumCleaner extends en.Mob {
         var enumIndex: Int = Type.enumIndex(this.state);
         switch (enumIndex) {
             case 0:
-                super.initSprite((Assets.lib.get("atlas/GoldGorgerSmall.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerSmall0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerSmall.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerSmall0_n));
             case 1:
-                super.initSprite((Assets.lib.get("atlas/GoldGorgerMiddle.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerMiddle0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerMiddle.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerMiddle0_n));
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
                 super.setGlowColor(cast(this._infos.glowInnerColor, Int), 16768303, null, this.spr);
             case 2:
-                super.initSprite((Assets.lib.get("atlas/GoldGorgerbig.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast (hxd.Res.get_loader()).loadCache("atlas/GoldGorgerbig0_n.png", hxd.res.Image) : hxd.res.Image)));
+                super.initSprite((Assets.lib.get("atlas/GoldGorgerbig.atlas")), null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GoldGorgerbig0_n));
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
@@ -568,7 +568,7 @@ class U28_VacuumCleaner extends en.Mob {
             if (atkPo2 == null) {
                 return;
             }
-            pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_vaccum_ground_release.wav", hxd.res.Sound); }) : hxd.res.Sound), atkPos[0].cx * 24, atkPos[0].cy * 24, null, null, null);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_ground_release, atkPos[0].cx * 24, atkPos[0].cy * 24, null, null, null);
             this.addSpikes(atkPos[0].cx,atkPos[0].cy,cast(inf3.props.width,Float)*(this.upgradeMultiplier*2.5));
             var aTarget: Entity = this.aTarget;
             var area: tool.Area = atk3.getArea(1);
@@ -936,9 +936,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (!this._level.cd.fastCheck.exists(138412032)) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(476053504, 0.05 * this.cd.baseFps, false);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_vaccum_absorb.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_absorb, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 
@@ -1009,9 +1007,7 @@ class U28_VacuumCleaner extends en.Mob {
         }
         this._level.fx.customMask(7379394, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this.setAffectResistPerState();
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_vaccum_evolve.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_vaccum_evolve, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var enumIndex: Int = Type.enumIndex(this.state);
         switch (enumIndex) {
             case 0:

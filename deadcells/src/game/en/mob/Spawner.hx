@@ -173,8 +173,7 @@ class Spawner extends en.Mob {
         this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
         Splatter.explosion(this);
         var lAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        lAudio.playEventAt((cast loader.loadCache("sfx/enm/enm_spawner_die.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.enm.enm_spawner_die, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onPlatformParse(): Void {

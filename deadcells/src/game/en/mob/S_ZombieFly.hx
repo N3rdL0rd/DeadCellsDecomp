@@ -56,8 +56,7 @@ class S_ZombieFly extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/zombieFly.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "fly", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/zombieFly_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "fly", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombieFly_n));
         this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
         this.sprScaleX = this.sprScaleY = 0.7 + Math.random() * 0.10000000000000009;
         super.colorize(11577190, 0.7);
@@ -872,9 +871,7 @@ class S_ZombieFly extends en.Mob {
                 }
             }
             this._level.fx.batWakeUp(this);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_bat_trigger.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_bat_trigger, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
     }
 

@@ -153,14 +153,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_giant8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_giant8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -268,7 +268,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             dur *= this.cd.baseFps;
             cd2._setF(1077936128, dur, false);
             atk.playReleaseSfx(null, null);
-            var e = this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_giant_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+            var e = this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_giant_laser_loop, 0.5, null, null);
             e.holdWhile(this.isLasering, true, 0.2, null);
         };
         atk.addSurroundingCircle(20.0);
@@ -750,7 +750,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var glowShader: GlowKey = new GlowKey(colorsData);
         (cast this.leftShoulderGlow.addShader(glowShader) : GlowKey);
         (cast this.rightShoulderGlow.addShader(glowShader) : GlowKey);
-        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulse.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.textures.impulse.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.glowMaskShader = new h3d.shader.AlphaMap(t);
         var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale;
@@ -1133,9 +1133,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk.addTag(19);
             var bu: en.bu.Stalactite = new en.bu.Stalactite(this, atk);
             bu.init();
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_giant_stalactite.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_giant_stalactite, this, null, null, null);
             bu.initOrigin(x, y);
             return;
         }
@@ -1242,9 +1240,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.shakeS(3.0, 3.0, 3.0);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_giant_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_shout, null, null, null);
         if (!this._level.game.hasCinematic()) {
             var viewport: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport.tw;
@@ -1727,9 +1723,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        var audio = Audio.ME;
-        var loader = hxd.Res.get_loader();
-        audio.playUIEvent(loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         for (hand in this.hands) {
             hand.kill();
         }

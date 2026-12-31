@@ -658,14 +658,10 @@ class TitleScreen extends Pkg_ui_Process {
         var controller: tool.Controller.ControllerAccess = this.controller;
         if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer) && this.menuItems.length != 0) {
             if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
-                var audioTmp1 = Audio.ME;
-                var loaderTmp1 = hxd.Res.get_loader();
-                audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 this.menuItems[this.curMenu].cb();
             } else {
-                var audioTmp2 = Audio.ME;
-                var loaderTmp2 = hxd.Res.get_loader();
-                audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             }
         }
     };
@@ -684,9 +680,7 @@ class TitleScreen extends Pkg_ui_Process {
         var old: Bool = this.newsSelected;
         this.newsSelected = result;
         if (old != this.newsSelected) {
-            var audioTmp = Audio.ME;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         if (this.newsSelected) {
             this.news.focusIn();
@@ -717,9 +711,7 @@ class TitleScreen extends Pkg_ui_Process {
             return;
         }
         if (prevId != this.curMenu) {
-            var audioTmp = Audio.ME;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.help.set_visible(this.menuItems[this.curMenu].help != null);
         if (this.help.visible) {
@@ -1002,9 +994,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.delayer.addS("end", cb, 0.3);
         this.controller.manualLock = true;
         Audio.ME.stopMusic(2.0);
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent(loaderTmp.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_start, null);
     }
 
     public override function onResize(): Void {
@@ -1475,8 +1465,7 @@ class TitleScreen extends Pkg_ui_Process {
         var isPressed: Bool = controller11.isPressed(16);
         if (isPressed && this.fControlLabel.visible) {
             var rtPaired21997Obj = Audio.ME;
-            var rtPaired21997Loader = hxd.Res.get_loader();
-            rtPaired21997Obj.playUIEvent((cast rtPaired21997Loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            rtPaired21997Obj.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             if (this.leaderboard != null) {
                 this.leaderboard.set_visible(false);
                 if (this.news != null) {
@@ -1496,13 +1485,11 @@ class TitleScreen extends Pkg_ui_Process {
             if (isPressed2 && this.menuItems.length != 0) {
                 if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
                     var rtPaired24817Obj = Audio.ME;
-                    var rtPaired24817Loader = hxd.Res.get_loader();
-                    rtPaired24817Obj.playUIEvent((cast rtPaired24817Loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    rtPaired24817Obj.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                     this.menuItems[this.curMenu].cb();
                 } else {
                     var rtPaired25041Obj = Audio.ME;
-                    var rtPaired25041Loader = hxd.Res.get_loader();
-                    rtPaired25041Obj.playUIEvent((cast rtPaired25041Loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    rtPaired25041Obj.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 }
             }
         }

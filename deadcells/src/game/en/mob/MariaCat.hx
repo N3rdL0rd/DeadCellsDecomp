@@ -56,8 +56,7 @@ class MariaCat extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get3: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Cat0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.fastCheck.exists(73400320)) {
@@ -119,9 +118,7 @@ class MariaCat extends en.Mob {
         key.init();
         key.dx = 0.15;
         key.dy = -0.3;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
         var inlineL113: String = Lang.t.get("DLCP_MARIA_CAT_MEOW",null);
         if (this.life > 0 && !this.destroyed) {
             super.say(inlineL113, null, null, null);

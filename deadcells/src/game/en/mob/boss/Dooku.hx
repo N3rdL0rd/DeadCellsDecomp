@@ -209,33 +209,32 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_016.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_017.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_018.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_019.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_001);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_002);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_003);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_004);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_005);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_006);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_007);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_008);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_009);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_010);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_011);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_012);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_013);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_014);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_015);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_016);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_017);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_018);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.Dracula_text_019);
         this.speechSfxDeck.shuffle();
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
         super.setColorMap("DookuHumanoid", "default", null);
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
@@ -269,7 +268,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sbDookuFxAdd.blendMode = h2d.BlendMode.Add;
             this._level.scroller.addChildAt(this.sbDookuFxAdd, Const.DP_FOREGROUND_FX);
         }
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/DookuHumanoid_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.DookuHumanoid_tracks);
         this.initScarf();
         if (!this.started) {
             this.visible = false;
@@ -420,7 +419,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             Audio.ME.stopMusic(1.5);
-            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_dracula_death.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_dracula_death, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             this.spr.get_anim().play("death", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("next1"));
             end("next1");
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null);
@@ -457,7 +456,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             managerCd2._setF(1673527296, 9.3 * this.manager.cd.baseFps, false);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         this._level.game.delayer.addS(null, function() {
         if (this._level.viewport.tracked != this._level.game.hero) {
             this._level.viewport.track(this._level.game.hero, null);

@@ -463,9 +463,7 @@ class Pokecharge extends Power {
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
                         owner2.lockControlsS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.06);
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/active/active_extractor.wav", hxd.res.Sound) : hxd.res.Sound), (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
+            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_extractor, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
         }
     }
 

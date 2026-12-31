@@ -70,8 +70,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
         var get2: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ServanteC0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ServanteC0_n));
         super.setColorMap("ServanteC", "default", null);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
@@ -438,9 +437,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.tpResistance(true);
         this.cd._setF(1061158912, (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(-1719664640);
         var cd4: tool.Cooldown = this.cd;
@@ -1441,9 +1438,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function scream(): Void {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_amazon_b_yell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_b_yell, cast 1, null, null);
     }
 
     public override function onLeaveMap(): Void {
@@ -1507,13 +1502,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.startDeathAnim();
             this.cd._unsetK(-1719664640);
             this.cd._unsetK(-1717567488);
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
             if (this.manager.activeAmazon.length == 1) {
                 this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 end("deathAnim");
                 gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
                 gc.cm.__addParallel(function() {
-                    this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }, 1600, null);
             } else {
                 this.checkForBossRushEnrage();
@@ -1521,11 +1516,11 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 1300;
                 gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
                 gc.cm.__addParallel(function() {
-                    this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_floorbreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }, 1600, null);
             }
             350;
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_die, null, null, null);
             this.kill();
             gc.destroyed = true;
         });

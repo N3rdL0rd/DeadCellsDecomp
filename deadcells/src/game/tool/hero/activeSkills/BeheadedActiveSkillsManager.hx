@@ -46,10 +46,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
 
     public override function initSkills(): Void {
         this.activeSkills[0].key = 4;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_error_l.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache2: hxd.res.Sound = hxd.Res.sfx.active.active_error_l;
         this.activeSkills[0].uiSnd = loadCache2;
         this.activeSkills[1].key = 5;
-        var loadCache3: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_error_r.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache3: hxd.res.Sound = hxd.Res.sfx.active.active_error_r;
         this.activeSkills[1].uiSnd = loadCache3;
     }
 
@@ -249,7 +249,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         g.setTacticTier(relevantTierFor);
         if (g.throwOnCreate) {
             g.throwClassic(true);
-            this.hero._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_throw.wav", hxd.res.Sound); }) : hxd.res.Sound), g, null, null, null);
+            this.hero._level.lAudio.playEventOn(hxd.Res.sfx.active.active_grenade_throw, g, null, null, null);
         }
         g.set_team(this.hero._team);
     }
@@ -357,7 +357,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 enumParam2 = enumParam272;
         }
         if (enumParam2 == "PortableDoor") {
-            g.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_etheral_door_deploy.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            g.explodeSound = hxd.Res.sfx.active.active_etheral_door_deploy;
             var value: Float = this.hero.dx + this.hero.dir * 0.3;
             var hero3: en.Hero = this.hero;
             var flag: Bool = hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null && ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero3._level == null ? null : hero3._level.map); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -637,7 +637,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         if (infos.commonProps.deployTimer != null) {
             g.cd._setF(369098752, cast(infos.commonProps.deployTimer, Float) * g.cd.baseFps, false);
         }
-        this.hero._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_throw.wav", hxd.res.Sound); }) : hxd.res.Sound), g, null, null, null);
+        this.hero._level.lAudio.playEventOn(hxd.Res.sfx.active.active_grenade_throw, g, null, null, null);
     }
 
     public function spawnPowerSkill(id: Int, i: tool.InventItem, infos: Rows.ItemRow2): Bool {
@@ -808,7 +808,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         }
                         new pow.LightningRod(this.hero, i, cdPerUseF, cdProgressF);
                     case "Map":
-                        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_map_use.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                        this.hero._level.lAudio.playEvent(hxd.Res.sfx.active.active_map_use, null, null, null);
                         this.hero._level.fx.dispShockWave(this.hero.get_headX(), this.hero.get_headY(), 240.0, null, null);
                         this.hero._level.game.hud.minimap.revealAll();
                         gameLog = this.hero._level.game.log;

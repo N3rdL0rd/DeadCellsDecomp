@@ -46,9 +46,7 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
             pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.05, 2.5, 0.3);
         });
         this.cm.__add(function(): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);

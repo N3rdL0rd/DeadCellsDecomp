@@ -152,7 +152,7 @@ class SpeedrunPopUp extends Process {
         this.closing = false;
         super(Main.ME);
         this.onEnd = onEnd;
-        var menuSelect: hxd.res.Sound = (this.validSfx == null ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound) : this.validSfx);
+        var menuSelect: hxd.res.Sound = (this.validSfx == null ? hxd.Res.sfx.ui.menu_select : this.validSfx);
         this.validSfx = menuSelect;
         this.bg = new h2d.Graphics(null);
         this.parent.root.addChildAt(this.bg, Const.ROOT_DP_CINE_BARS);

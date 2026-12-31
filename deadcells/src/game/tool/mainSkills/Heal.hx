@@ -49,7 +49,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         if (this.hero.inventory.hasItem("P_CorruptedHealing")) {
             inf = Data.item.byId.get("P_CorruptedHealing");
             this.hero.setAffectS(55, cast(inf.props.duration, Float));
-            this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this.hero._level.lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
         }
         if (this.hero.inventory.hasItem("P_Hot")) {
             inf = Data.item.byId.get("P_Hot");
@@ -227,7 +227,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             if (this.hero._level.game.data.corruptedHealingKillCount >= max) {
                 this.hero._level.game.data.corruptedHealingKillCount = 0;
                 this.addHealingFlaskUnit("P_CorruptedHealing");
-                this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.hero._level.lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
             }
         }
     }
@@ -327,7 +327,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         }
         HUD.ME.setHealings(this.get_healings(), this.get_maxHealings());
         var audio = Audio.ME;
-        audio.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        audio.playUIEvent(hxd.Res.sfx.inter.pick_flask, null);
     }
 
     public function updateHealingTimers(): Void {

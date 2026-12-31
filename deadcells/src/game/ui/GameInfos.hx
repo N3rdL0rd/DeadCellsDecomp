@@ -1003,7 +1003,7 @@ class GameInfos extends Process {
             isPressed = false;
         }
         if (isPressed) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
             this.destroyed = true;
             if (this.pauseUI != null && this.pauseUI.root != null) {
                 this.pauseUI.root.set_visible(true);

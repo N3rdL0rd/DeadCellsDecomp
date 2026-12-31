@@ -154,8 +154,7 @@ class BankEntrance extends GameCinematic {
         key.dx = 0.56;
         key.dy = -0.6;
         var curLevelLAudio: level.LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loader = hxd.Res.get_loader();
-        curLevelLAudio.playEventAt((cast loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
+        curLevelLAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
         if (hasBanker) {
             (cast this.walkTo : en.inter.npc.Banker).dropKeyOnCine = true;
         } else {

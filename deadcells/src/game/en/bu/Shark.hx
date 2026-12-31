@@ -26,8 +26,7 @@ class Shark extends en.Bullet {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Thrown.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "thrown", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Shark_Weapon_Thrown0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "thrown", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Thrown0_n));
         this.spr.get_anim().registerStateAnim("thrown", 0, 2.0, null);
     }
 

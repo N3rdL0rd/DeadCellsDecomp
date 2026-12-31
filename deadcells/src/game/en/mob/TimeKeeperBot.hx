@@ -53,8 +53,7 @@ class TimeKeeperBot extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TimeKeeperBot0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var levelMap: LevelMap;
@@ -263,7 +262,7 @@ class TimeKeeperBot extends en.Mob {
     };
         this.smokebomb.dynOnExecute = function(_arg: Float) {
         this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 96.0, 15132390, null);
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tkb_smoke.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tkb_smoke, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.hide(this.revealDurationS);
         en.loot.Ammo.dropFromEntity(this, null, null);
         this.setPosCase(this.smokebombDest.cx, this.smokebombDest.cy, null, null);
@@ -735,8 +734,7 @@ class TimeKeeperBot extends en.Mob {
             this.spr.get_anim().play("slashStart", null, null).stopOnLastFrame();
             this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 96.0, 15132390, null);
             var lAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            lAudio.playEventAt((cast loader.loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
+            lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_flash, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, "enm_rise");
         }
         this.wasStunned = false;
         this.prepareDashAttk();

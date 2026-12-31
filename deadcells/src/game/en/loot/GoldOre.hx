@@ -68,7 +68,7 @@ class GoldOre extends en.Loot {
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
         var lAudio: LevelAudio = this._level.lAudio;
-        var dropGold: hxd.res.Sound = (Std.random(2) == 0 ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        var dropGold: hxd.res.Sound = (Std.random(2) == 0 ? hxd.Res.sfx.inter.drop_gold_1 : hxd.Res.sfx.inter.drop_gold_2);
         lAudio.playEventAt(dropGold, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
@@ -97,9 +97,7 @@ class GoldOre extends en.Loot {
             var cd2: Cooldown = this._level.cd;
             var value: Float = 0.05 * this._level.cd.baseFps;
             cd2._setF(134217728, value, true, null);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/inter/gold_1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.inter.gold_1, null, null, null);
         }
     }
 

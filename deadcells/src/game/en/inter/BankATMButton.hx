@@ -30,8 +30,8 @@ class BankATMButton extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        this.borrowSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_atm_withdraw.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.maxBorrowSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_atm_error.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.borrowSound = hxd.Res.sfx.inter.bank_atm_withdraw;
+        this.maxBorrowSound = hxd.Res.sfx.inter.bank_atm_error;
     }
 
     public override function initGfx(): Void {

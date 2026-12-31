@@ -33,8 +33,7 @@ class Ninja extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var atlas = Assets.lib.get("atlas/ninja.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ninja_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(atlas, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ninja_n));
         this.spr.get_anim().registerStateAnim("roll", 12, cast 3, () -> this.crawlX >= 0);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
@@ -337,7 +336,7 @@ class Ninja extends en.Mob {
             }
             @:bypassAccessor this.dir = dir4;
             this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
-            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             s.playReleaseSfx(null, null);
             this.interruptRunningEliteSkills();
         });
@@ -348,9 +347,7 @@ class Ninja extends en.Mob {
         var value2: Float;
         var value3: Float;
         var flag: Bool;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
             if (e != this) {
                 if (e == null) {

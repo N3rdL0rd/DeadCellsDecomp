@@ -57,7 +57,7 @@ class SmokeBomb extends Power {
         var owner4: Entity = this.owner;
         this.owner._level.fx.invisiblityStart((owner7.cx + owner7.xr) * 24.0, (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, 12175323);
         var lAudio: LevelAudio = this.owner._level.lAudio;
-        var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tkb_smoke.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_tkb_smoke;
         var owner8: Entity = this.owner;
         var owner5: Entity = this.owner;
         lAudio.playEventAt(loadCache, (owner8.cx + owner8.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, null, null, null);

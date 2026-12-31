@@ -70,8 +70,7 @@ class LegendaryAltar extends en.Interactive {
         } else {
             dpRoomWalls = Const.DP_ROOM_MAIN_BACK;
         }
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "steleLegendary", 0.5, cast 1, dpRoomWalls, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "steleLegendary", 0.5, cast 1, dpRoomWalls, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         if (this.item != null) {
@@ -715,9 +714,7 @@ class LegendaryAltar extends en.Interactive {
         }
         if (lp) {
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                var audioRecv1 = this._level.lAudio;
-                var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 var _createMoney: ((Int) -> Void) = (v) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
@@ -751,9 +748,7 @@ class LegendaryAltar extends en.Interactive {
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_key.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_key, 0.5, null, null);
                 }
                 by.pickItem(this, this.item, null);
             }

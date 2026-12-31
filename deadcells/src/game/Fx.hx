@@ -12742,9 +12742,7 @@ class Fx extends Process {
         p.set_lifeS(99.0);
         p.groundY = groundY;
         p.onBounce = () -> {
-        var audioTmp = this.level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/inter/glass_break.wav", hxd.res.Sound) : hxd.res.Sound), p.x, p.y, null, null, null);
+        this.level.lAudio.playEventAt(hxd.Res.sfx.inter.glass_break, p.x, p.y, null, null, null);
         p.kill();
         return;
     };

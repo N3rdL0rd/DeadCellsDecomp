@@ -75,8 +75,7 @@ class Tick extends en.Mob {
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
         var get2: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Tick0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
@@ -159,9 +158,7 @@ class Tick extends en.Mob {
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         super.setAffectS(34, 99999.0);
         super.setAffectS(8, 1.0);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
         if (enableBump) {
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -318,7 +315,7 @@ class Tick extends en.Mob {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
         var bullet: en.bu.PoisonSpit = new en.bu.PoisonSpit(this, atk, ang, 16573697, 9967360, 11518754, 13887744, 10192384, 11837440);
         bullet.init();
-        var loadCache: hxd.res.Resource = ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_blood.wav", hxd.res.Sound); });
+        var loadCache: hxd.res.Resource = hxd.Res.sfx.weapon.hit_blood;
         bullet.hitSound = bullet.blockSound = (cast loadCache : hxd.res.Sound);
         bullet.maxDist = (cast 11) * 1.5 * 24.0;
         this._level.fx.playAnimOld("shot", (bullet.cx + bullet.xr) * 24.0, (bullet.cy + bullet.yr) * 24.0 - bullet.hei * 0.5, this.dir, null, null, null);
@@ -388,7 +385,7 @@ class Tick extends en.Mob {
         this.visible = true;
         super.lockAiS(this.revealDurationS);
         this.spr.get_anim().play("appear", null, null);
-        pr.Game.ME.curLevel.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tick_rising.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.enm.enm_tick_rising, this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(262144000);

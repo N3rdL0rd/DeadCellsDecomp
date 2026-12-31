@@ -50,7 +50,7 @@ class HealFlask extends tool.mainSkills.Heal {
 
     public override function onEnd(): Void {
         this.hero.cd._unsetK(819986432);
-        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/use_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+        this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
             if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);

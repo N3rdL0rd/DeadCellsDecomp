@@ -28,9 +28,7 @@ class Magnet extends en.Interactive {
         this.infos = Data.item.byId.get("MagnetGrenade");
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(132120576, cast(this.infos.props.duration, Float) * this.cd.baseFps, false);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_gravityloop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_gravityloop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
     }
 
@@ -213,9 +211,7 @@ class Magnet extends en.Interactive {
         this._level.fx.customMask(5429502, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 3158271, 24.0 * cast(range, Float), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.onExplode();
     }
 

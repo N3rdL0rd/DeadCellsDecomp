@@ -60,9 +60,7 @@ class DeathArenaWall extends en.inter.ForceField {
         super.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_mamatick_side_charge.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_mamatick_side_charge, this, null, null, null);
         }
         this.show();
     }

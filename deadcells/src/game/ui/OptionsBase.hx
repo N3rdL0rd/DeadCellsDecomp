@@ -427,7 +427,7 @@ class OptionsBase extends Process {
         var prevWid: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
         this.curWidgetId = id;
         if (prevWid != this.widgets[this.curWidgetId]) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         if (prevWid != null && prevWid.onUpdate != null && (prevWid.isSlider || prevWid.isList)) {
             prevWid.onUpdate();
@@ -1232,7 +1232,7 @@ class OptionsBase extends Process {
                     var widget: Pkg_ui_OptionsBase_OptionWidget = this.widgets[this.curWidgetId];
                     if (ow2 != widget || this.curSubKeyboard != subs.indexOf(sub,null)) {
                         this.curSubKeyboard = subs.indexOf(sub, null);
-                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                         index = this.widgets.indexOf(ow, null);
                         this.select(index, false);
                     }
@@ -1348,7 +1348,7 @@ class OptionsBase extends Process {
         ow.onUpdate = () -> {
             if(!this.cd.fastCheck.exists(285212672) || this.cd.fastCheck.exists(293601280)) {
                 if(this.controller.isPressedDir(11)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     this.curSubKeyboard--;
                     if (this.curSubKeyboard < 0) {
                         this.curSubKeyboard = 2;
@@ -1356,7 +1356,7 @@ class OptionsBase extends Process {
                     this.updateSelectionPos(false, null);
                 }
                 if(this.controller.isPressedDir(13)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     this.curSubKeyboard++;
                     if (this.curSubKeyboard > 2) {
                         this.curSubKeyboard = 0;
@@ -2199,13 +2199,9 @@ class OptionsBase extends Process {
         if (this.widgets[this.curWidgetId] != null) {
             if (this.widgets[this.curWidgetId].onValidate != null) {
                 if (this.curSection == OptionsSection.AM_Main) {
-                    var audio: Audio = Audio.ME;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 } else {
-                    var audio2: Audio = Audio.ME;
-                    var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                    audio2.playUIEvent((cast loader2.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click4, null);
                 }
                 this.widgets[this.curWidgetId].onValidate();
                 return;
@@ -2387,9 +2383,7 @@ class OptionsBase extends Process {
     }
 
     public function onQuit(): Void {
-        var audio: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
         if (this.curSection == OptionsSection.S_Main || this.killOnBack) {
             this.destroyed = true;
             Main.ME.options.save();

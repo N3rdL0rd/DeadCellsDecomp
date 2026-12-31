@@ -17,7 +17,7 @@ class CDBManager {
     }
 
     public function getAlteredCDB(): String {
-        var jsonStr = hxd.Res.get_loader().loadCache("data.cdb", hxd.res.Resource).entry.getBytes().toString();
+        var jsonStr = hxd.Res.data.entry.getBytes().toString();
         this.linesIgnored = [];
         if (this.originalPak.exists("data.cdb_")) {
             try {

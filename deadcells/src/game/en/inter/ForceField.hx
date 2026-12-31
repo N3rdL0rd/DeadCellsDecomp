@@ -112,8 +112,7 @@ class ForceField extends en.Interactive {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
             var la: level.LevelAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            la.playEventOn((cast loader.loadCache("sfx/enm/enm_behemoth_barrierspop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            la.playEventOn(hxd.Res.sfx.enm.enm_behemoth_barrierspop, this, null, null, null);
             this._level.fx.columnWallClosing((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5988300);
         }
     }

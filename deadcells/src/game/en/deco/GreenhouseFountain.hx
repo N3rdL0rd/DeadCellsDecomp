@@ -28,20 +28,18 @@ class GreenhouseFountain extends en.Deco {
         this.waterSurfaceY = 24.0 * (this.cy + 4.3);
         this.onScreenPadding = 144;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.addAmbientPoint((cast loader.loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.2);
+        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.2);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
         var dpRoomWalls: Int = Const.DP_ROOM_WALLS;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(slib, "fountainWall", 0.5, 0.0, dpRoomWalls, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/greenhouse_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(slib, "fountainWall", 0.5, 0.0, dpRoomWalls, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.greenhouse_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
-        var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
-        var smallTileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
+        var smallTileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         this.widWater = tileWater.width;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = levelMap.biome.water;

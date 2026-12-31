@@ -31,8 +31,7 @@ class MiniGrenade extends en.Bullet {
     public override function init(): Void {
         super.init();
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var loop: Event = la.playEventOn((cast loader.loadCache("sfx/weapon/weapon_throwtorch_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var loop: Event = la.playEventOn(hxd.Res.sfx.weapon.weapon_throwtorch_loop, this, null, null, null);
         var fadeOutTime: Null<Float> = null;
         loop.holdWhile(this.isAlive, true, fadeOutTime, null);
     }

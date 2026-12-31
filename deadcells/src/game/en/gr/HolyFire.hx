@@ -22,9 +22,7 @@ class HolyFire extends Entity {
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(52428800, cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/purpleDLC_HolyWater_Loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
+        this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.purpleDLC_HolyWater_Loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null).holdWhile(() -> this.destroyed == false, true, (null : Null<(hxd.snd.Channel) -> Void>));
         super.disableAllPhysics();
     }
 

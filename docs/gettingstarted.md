@@ -31,6 +31,8 @@ For editor support, open the repository root in VS Code with the [Haxe extension
 
 Run the commands for your platform from the repository root. Use the same compiled `hlboot.dat` to run the game and score the build.
 
+The build does not need the game's assets. `hxd.Res` accessors such as `hxd.Res.sfx.ui.menu_back` are generated from the resource paths listed in `deadcells/src/support/resources.txt`; add a path there when the code reads a new resource. To build against the assets instead, pass the directory of an extracted `res.pak` with `-D resourcesPath=/path/to/res`.
+
 ### Linux
 
 ```bash

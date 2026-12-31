@@ -11,8 +11,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         super(o, i);
         this.tpArea = new tool.Area(cast(this.itemInf.props.width, Float) * 0.5 * 24.0, null);
         this.tpArea.setRelativePos(this.owner, cast(this.itemInf.props.range, Float) * 24.0, 0.0);
-        var loader = hxd.Res.get_loader();
-        this.tpSfx = (cast loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound) : hxd.res.Sound);
+        this.tpSfx = hxd.Res.sfx.enm.enm_tp;
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {

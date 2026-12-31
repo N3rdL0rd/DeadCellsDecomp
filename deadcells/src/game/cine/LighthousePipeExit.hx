@@ -45,9 +45,7 @@ class LighthousePipeExit extends GameCinematic {
             this.homMoveY((arg0Hom.cy + arg0Hom.yr) * 24.0, 0.1);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp1 = hxd.Res.get_loader();
-            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_slime_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_slime_release, null, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "move");
@@ -55,9 +53,7 @@ class LighthousePipeExit extends GameCinematic {
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, 1.5);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp2 = hxd.Res.get_loader();
-            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/weapon/weapon_shovel_hit.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_shovel_hit, 0.7, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -73,22 +69,16 @@ class LighthousePipeExit extends GameCinematic {
             this.homMoveY(baseY, 2000.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp3 = hxd.Res.get_loader();
-            audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.8, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             this.cm.__addParallel(function(): Void {
-                var audioTmp10 = pr.Game.ME.curLevel.lAudio;
-                var loaderTmp10 = hxd.Res.get_loader();
-                audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.5, null, null);
             }, 1000, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             this.cm.__addParallel(function(): Void {
-                var audioTmp11 = pr.Game.ME.curLevel.lAudio;
-                var loaderTmp11 = hxd.Res.get_loader();
-                audioTmp11.playEvent((cast loaderTmp11.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
             }, 2000, null);
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -116,9 +106,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-            var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp4 = hxd.Res.get_loader();
-            audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             this.moveViewport(0.0, -48.0);
@@ -129,9 +117,7 @@ class LighthousePipeExit extends GameCinematic {
             this.startSfxLoop(4.5);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp5 = hxd.Res.get_loader();
-            audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, insideVol, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             this.moveViewport(-150.0, 0.0);
@@ -144,9 +130,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-            var audioTmp6 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp6 = hxd.Res.get_loader();
-            audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, insideVol, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -176,9 +160,7 @@ class LighthousePipeExit extends GameCinematic {
             pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp7 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp7 = hxd.Res.get_loader();
-            audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/weapon/weapon_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound), insideVol, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_hit_floor, insideVol, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 600, null);
@@ -188,9 +170,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-            var audioTmp8 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp8 = hxd.Res.get_loader();
-            audioTmp8.playEvent((cast loaderTmp8.loadCache("sfx/cine/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound), insideVol * 0.5, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol * 0.5, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             this.moveViewport(0.0, 130.0);
@@ -220,9 +200,7 @@ class LighthousePipeExit extends GameCinematic {
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);
         }, 0, null);
         this.cm.__add(function(): Void {
-            var audioTmp9 = pr.Game.ME.curLevel.lAudio;
-            var loaderTmp9 = hxd.Res.get_loader();
-            audioTmp9.playEvent((cast loaderTmp9.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound) : hxd.res.Sound), insideVol * 0.5, null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.forge_piston_hit, insideVol * 0.5, null, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -251,9 +229,7 @@ class LighthousePipeExit extends GameCinematic {
     }
 
     public function startSfxLoop(fadeOutS: Float): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        var e: Event = audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.06, null, null);
+        var e: Event = pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move_loop, 0.06, null, null);
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
         var tw2: Tweenie = this.tw;
         var fn: (Void -> Float);

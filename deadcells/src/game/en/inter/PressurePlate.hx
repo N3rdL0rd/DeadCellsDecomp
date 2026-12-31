@@ -124,9 +124,7 @@ class PressurePlate extends en.Interactive {
             this.cd._setF(1069547520, 0.3 * this.cd.baseFps, false);
         }
         super.colorBlink(16777215, cast 1, 0.3);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/inter/mechanism1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.inter.mechanism1, null, null, null);
 }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

@@ -117,9 +117,7 @@ class GiantDeath4 extends GameCinematic {
         HUD.ME.hideBossBar();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_giant_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
@@ -245,9 +243,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);
@@ -255,9 +251,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);
@@ -309,9 +303,7 @@ class GiantDeath4 extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_giant_kof.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 300, null);

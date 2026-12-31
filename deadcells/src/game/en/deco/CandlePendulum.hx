@@ -101,7 +101,7 @@ class CandlePendulum extends en.deco.Pendulum {
         dc.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(dc, "MainBackProps");
         if (hasCandles) {
-            var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+            var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
             var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             nativeArray[0] = cast { inner: 16770048, outer: (cast 16751616 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (cast 0.5 : Null<Float>), animationIntensity: (cast 0.5 : Null<Float>), animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
@@ -118,7 +118,7 @@ class CandlePendulum extends en.deco.Pendulum {
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
         if (en.deco.CandlePendulum.tingleSounds == null) {
-            en.deco.CandlePendulum.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            en.deco.CandlePendulum.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio: LevelAudio = this._level.lAudio;

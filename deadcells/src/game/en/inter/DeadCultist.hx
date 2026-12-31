@@ -37,8 +37,7 @@ class DeadCultist extends en.Interactive {
         var get2: SpriteLib = Assets.lib.get("atlas/DeadCultist.atlas");
         var str: String = "dead" + this.deadCultistID;
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, str, 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/DeadCultist0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, str, 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DeadCultist0_n));
         this.spr.get_anim().play("dead" + this.deadCultistID, null, null).stopOnLastFrame();
     }
 

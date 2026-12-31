@@ -30,8 +30,7 @@ class DamageBuff extends Power {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(257949696, d * this.cd.baseFps, false);
         var lAudio = this.owner._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEvent((cast loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        lAudio.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
     }
 
     public override function shouldChangeLevelWithHero(): Bool {
@@ -92,8 +91,7 @@ class DamageBuff extends Power {
         this.owner._level.fx.customMask(this.color, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         this.owner._level.fx.headDotsExplosion(this.owner.get_headX(), this.owner.get_headY(), this.color);
         var lAudio = this.owner._level.lAudio;
-        var loader = hxd.Res.get_loader();
-        lAudio.playEvent((cast loader.loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
     }
 
     public override function fixedUpdate(): Void {

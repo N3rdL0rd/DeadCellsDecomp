@@ -66,18 +66,18 @@ class TailorDaughter extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_8.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_9.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_10.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_11.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_daughter_voice_12.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_8);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_9);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_10);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_11);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_daughter_voice_12);
         this.speechSfxDeck.shuffle();
     }
 

@@ -86,9 +86,7 @@ class FlyingSwordJealousCat extends GameCinematic {
         cat.spr.get_anim().play("Petting", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent(loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 3000, null);

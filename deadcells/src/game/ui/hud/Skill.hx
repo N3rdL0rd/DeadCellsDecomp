@@ -1740,9 +1740,7 @@ class Skill extends h2d.Layers {
             this.onSkillReady();
         }
         if (!this.ii.hasTag("NoCooldownReadySfx")) {
-            var audio: Audio = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audio.playUIEvent((cast loader.loadCache("sfx/active/active_cooldown.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.active.active_cooldown, null);
         }
     }
 

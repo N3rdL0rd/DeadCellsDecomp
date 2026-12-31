@@ -602,225 +602,225 @@ class Hero extends Entity {
         this.customAtkSound = ([] : Array<hxd.res.Sound>);
         if (this.hasSkin(null, "Simon")) {
             this.speechSfxDeck = new RandDeck(null);
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Simon_text_016.wav", hxd.res.Sound); }) : hxd.res.Sound));
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_001);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_002);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_003);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_004);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_005);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_006);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_007);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_008);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_009);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_010);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_011);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_012);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_013);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_014);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_015);
+            this.speechSfxDeck.push(hxd.Res.sfx.npc.Simon_text_016);
             this.speechSfxDeck.shuffle();
-            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+            this.customHitSound.push(hxd.Res.sfx.npc.simon_hit1);
+            this.customHitSound.push(hxd.Res.sfx.npc.simon_hit2);
+            this.customHitSound.push(hxd.Res.sfx.npc.simon_hit3);
+            this.customAtkSound.push(hxd.Res.sfx.npc.simon_atk1);
+            this.customAtkSound.push(hxd.Res.sfx.npc.simon_atk2);
+            this.customAtkSound.push(hxd.Res.sfx.npc.simon_atk3);
+            this.customAtkSound.push(hxd.Res.sfx.npc.simon_atk4);
+            this.customAtkSound.push(hxd.Res.sfx.npc.simon_atk5);
         } else {
             if (this.hasSkin(null, "RichterROB")) {
                 this.speechSfxDeck = new RandDeck(null);
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_016.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_017.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_018.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Richter_text_019.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_001);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_002);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_003);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_004);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_005);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_006);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_007);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_008);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_009);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_010);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_011);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_012);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_013);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_014);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_015);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_016);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_017);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_018);
+                this.speechSfxDeck.push(hxd.Res.sfx.npc.Richter_text_019);
                 this.speechSfxDeck.shuffle();
-                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/richter_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                this.customHitSound.push(hxd.Res.sfx.npc.richter_hit1);
+                this.customHitSound.push(hxd.Res.sfx.npc.richter_hit2);
+                this.customHitSound.push(hxd.Res.sfx.npc.richter_hit3);
+                this.customAtkSound.push(hxd.Res.sfx.npc.richter_atk1);
+                this.customAtkSound.push(hxd.Res.sfx.npc.richter_atk2);
+                this.customAtkSound.push(hxd.Res.sfx.npc.richter_atk3);
+                this.customAtkSound.push(hxd.Res.sfx.npc.richter_atk4);
+                this.customAtkSound.push(hxd.Res.sfx.npc.richter_atk5);
             } else {
                 if (this.hasSkin(null, "Maria")) {
                     this.speechSfxDeck = new RandDeck(null);
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Maria_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_001);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_002);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_003);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_004);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_005);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_006);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_007);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_008);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_009);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_010);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_011);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_012);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_013);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_014);
+                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Maria_text_015);
                     this.speechSfxDeck.shuffle();
-                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/maria_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                    this.customHitSound.push(hxd.Res.sfx.npc.maria_hit1);
+                    this.customHitSound.push(hxd.Res.sfx.npc.maria_hit2);
+                    this.customHitSound.push(hxd.Res.sfx.npc.maria_hit3);
+                    this.customAtkSound.push(hxd.Res.sfx.npc.maria_atk1);
+                    this.customAtkSound.push(hxd.Res.sfx.npc.maria_atk2);
+                    this.customAtkSound.push(hxd.Res.sfx.npc.maria_atk3);
+                    this.customAtkSound.push(hxd.Res.sfx.npc.maria_atk4);
+                    this.customAtkSound.push(hxd.Res.sfx.npc.maria_atk5);
                 } else {
                     if (this.hasSkin(null, "Hector")) {
                         this.speechSfxDeck = new RandDeck(null);
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_016.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Hector_text_017.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_001);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_002);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_003);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_004);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_005);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_006);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_007);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_008);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_009);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_010);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_011);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_012);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_013);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_014);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_015);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_016);
+                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Hector_text_017);
                         this.speechSfxDeck.shuffle();
-                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/hector_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                        this.customHitSound.push(hxd.Res.sfx.npc.hector_hit1);
+                        this.customHitSound.push(hxd.Res.sfx.npc.hector_hit2);
+                        this.customHitSound.push(hxd.Res.sfx.npc.hector_hit3);
+                        this.customAtkSound.push(hxd.Res.sfx.npc.hector_atk1);
+                        this.customAtkSound.push(hxd.Res.sfx.npc.hector_atk2);
+                        this.customAtkSound.push(hxd.Res.sfx.npc.hector_atk3);
+                        this.customAtkSound.push(hxd.Res.sfx.npc.hector_atk4);
+                        this.customAtkSound.push(hxd.Res.sfx.npc.hector_atk5);
                     } else {
                         if (this.hasSkin(null, "Alucard")) {
                             this.speechSfxDeck = new RandDeck(null);
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_001);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_002);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_003);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_004);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_005);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_006);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_007);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_008);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_009);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_010);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_011);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_012);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_013);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_014);
+                            this.speechSfxDeck.push(hxd.Res.sfx.npc.Alucard_text_015);
                             this.speechSfxDeck.shuffle();
-                            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                            this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Alucard_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                            this.customHitSound.push(hxd.Res.sfx.npc.Alucard_hit1);
+                            this.customHitSound.push(hxd.Res.sfx.npc.Alucard_hit2);
+                            this.customHitSound.push(hxd.Res.sfx.npc.Alucard_hit3);
+                            this.customAtkSound.push(hxd.Res.sfx.npc.Alucard_atk1);
+                            this.customAtkSound.push(hxd.Res.sfx.npc.Alucard_atk2);
+                            this.customAtkSound.push(hxd.Res.sfx.npc.Alucard_atk3);
+                            this.customAtkSound.push(hxd.Res.sfx.npc.Alucard_atk4);
+                            this.customAtkSound.push(hxd.Res.sfx.npc.Alucard_atk5);
                         } else {
                             if (this.hasSkin(null, "Sypha")) {
                                 this.speechSfxDeck = new RandDeck(null);
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Sypha_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_001);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_002);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_003);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_004);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_005);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_006);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_007);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_008);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_009);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_010);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_011);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_012);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_013);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_014);
+                                this.speechSfxDeck.push(hxd.Res.sfx.npc.Sypha_text_015);
                                 this.speechSfxDeck.shuffle();
-                                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/sypha_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                                this.customHitSound.push(hxd.Res.sfx.npc.sypha_hit1);
+                                this.customHitSound.push(hxd.Res.sfx.npc.sypha_hit2);
+                                this.customHitSound.push(hxd.Res.sfx.npc.sypha_hit3);
+                                this.customAtkSound.push(hxd.Res.sfx.npc.sypha_atk1);
+                                this.customAtkSound.push(hxd.Res.sfx.npc.sypha_atk2);
+                                this.customAtkSound.push(hxd.Res.sfx.npc.sypha_atk3);
+                                this.customAtkSound.push(hxd.Res.sfx.npc.sypha_atk4);
+                                this.customAtkSound.push(hxd.Res.sfx.npc.sypha_atk5);
                             } else {
                                 if (this.hasSkin(null, "Trevor")) {
                                     this.speechSfxDeck = new RandDeck(null);
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Trevor_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_001);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_002);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_003);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_004);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_005);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_006);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_007);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_008);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_009);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_010);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_011);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_012);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_013);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_014);
+                                    this.speechSfxDeck.push(hxd.Res.sfx.npc.Trevor_text_015);
                                     this.speechSfxDeck.shuffle();
-                                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_atk4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                    this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/trevor_atk5.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                                    this.customHitSound.push(hxd.Res.sfx.npc.trevor_hit1);
+                                    this.customHitSound.push(hxd.Res.sfx.npc.trevor_hit2);
+                                    this.customHitSound.push(hxd.Res.sfx.npc.trevor_hit3);
+                                    this.customAtkSound.push(hxd.Res.sfx.npc.trevor_atk1);
+                                    this.customAtkSound.push(hxd.Res.sfx.npc.trevor_atk2);
+                                    this.customAtkSound.push(hxd.Res.sfx.npc.trevor_atk3);
+                                    this.customAtkSound.push(hxd.Res.sfx.npc.trevor_atk4);
+                                    this.customAtkSound.push(hxd.Res.sfx.npc.trevor_atk5);
                                 } else {
                                     if (this.hasSkin(null, "HauntedArmor")) {
                                         this.speechSfxDeck = new RandDeck(null);
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_002.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_003.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_004.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_005.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_006.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_007.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_008.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_009.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_010.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_011.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_012.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_013.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_014.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_text_015.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_001);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_002);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_003);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_004);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_005);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_006);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_007);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_008);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_009);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_010);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_011);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_012);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_013);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_014);
+                                        this.speechSfxDeck.push(hxd.Res.sfx.npc.Armor_text_015);
                                         this.speechSfxDeck.shuffle();
-                                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_hit1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_hit2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.customHitSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_hit3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_atk1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_atk2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.customAtkSound.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Armor_atk3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-                                        this.footStepAdd = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/armor_step6.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+                                        this.customHitSound.push(hxd.Res.sfx.npc.Armor_hit1);
+                                        this.customHitSound.push(hxd.Res.sfx.npc.Armor_hit2);
+                                        this.customHitSound.push(hxd.Res.sfx.npc.Armor_hit3);
+                                        this.customAtkSound.push(hxd.Res.sfx.npc.Armor_atk1);
+                                        this.customAtkSound.push(hxd.Res.sfx.npc.Armor_atk2);
+                                        this.customAtkSound.push(hxd.Res.sfx.npc.Armor_atk3);
+                                        this.footStepAdd = [hxd.Res.sfx.hero.armor_step1, hxd.Res.sfx.hero.armor_step2, hxd.Res.sfx.hero.armor_step3, hxd.Res.sfx.hero.armor_step4, hxd.Res.sfx.hero.armor_step5, hxd.Res.sfx.hero.armor_step6];
                                     }
                                 }
                             }
@@ -882,9 +882,7 @@ class Hero extends Entity {
         this._level.game.data.infectionTier = Std.int(this._level.game.data.heroInfection / tierInfectionValue);
         this.refreshInfectionHud();
         if (oldTier < this._level.game.data.infectionTier && !this.cd._hasSetF(247463936, 5.0 * this.cd.baseFps, false)) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_tier.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_tier, null, null, null);
             this.notifyAboutInfectionTier(cast(notify, Bool));
         }
     }
@@ -1015,16 +1013,12 @@ class Hero extends Entity {
                 if (this._level.game.data.maxKillCount == Std.int(this.perfectKillsCount * 0.5)) {
                     super.popText(Std.string("x" + Std.int(this.perfectKillsCount * 0.5)), 14626093);
                     this._level.fx.perfectKillsDeathFeedback(this, false);
-                    var audioRecv1 = Audio.ME;
-                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv1.playUIEvent((cast loader1.loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.perfectKillsStep, null);
                 }
                 if (this._level.game.data.maxKillCount == this.perfectKillsCount) {
                     super.popText(Std.string("x" + this.perfectKillsCount), 15375872);
                     this._level.fx.perfectKillsDeathFeedback(this, true);
-                    var audioRecv = Audio.ME;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playUIEvent((cast loader.loadCache("sfx/gpfeedback/perfectKillsStep.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.perfectKillsStep, null);
                 }
             }
         }
@@ -2985,8 +2979,7 @@ class Hero extends Entity {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_Food");
             this.setAffectS(118, cast(inf.props.duration, Float), cast 1, null);
             var la: level.LevelAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            la.playEvent((cast loader.loadCache("sfx/active/active_corruptdmg.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            la.playEvent(hxd.Res.sfx.active.active_corruptdmg, null, null, null);
         }
     }
 
@@ -3188,13 +3181,9 @@ class Hero extends Entity {
                 var iKind13: tool.InventItemKind = i.kind;
                 switch (iKind13) {
                     case Weapon(_):
-                        var audioRecv13 = Audio.ME;
-                        var loader13: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv13.playUIEvent((cast loader13.loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_weapon, null);
                     case Active(_):
-                        var audioRecv12 = Audio.ME;
-                        var loader12: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv12.playUIEvent((cast loader12.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_active, null);
                     default:
                 }
             case Active(_):
@@ -3281,22 +3270,16 @@ class Hero extends Entity {
                 var iKind16: tool.InventItemKind = i.kind;
                 switch (iKind16) {
                     case Weapon(_):
-                        var audioRecv11 = Audio.ME;
-                        var loader11: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv11.playUIEvent((cast loader11.loadCache("sfx/inter/pick_weapon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_weapon, null);
                     case Active(_):
-                        var audioRecv10 = Audio.ME;
-                        var loader10: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv10.playUIEvent((cast loader10.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_active, null);
                     default:
                 }
             case Talisman(_):
                 this.inventory.add(i);
                 this.onEquipedItemsChange();
                 this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
-                var audioRecv9 = Audio.ME;
-                var loader9: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv9.playUIEvent((cast loader9.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_talisman, null);
             case BagItem(_):
                 this.inventory.add(i);
                 var iKind17: tool.InventItemKind = i.kind;
@@ -3833,9 +3816,7 @@ class Hero extends Entity {
                         super.popText(langT.get("+::prct::% PV",{ _prct: Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) }), 3132017);
                     }
                     new pow.Heal(this, hp, inf.props.duration, null);
-                    var audioRecv8 = Audio.ME;
-                    var loader8: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv8.playUIEvent((cast loader8.loadCache("sfx/inter/pick_food.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_food, null);
                     if (this.inventory.hasItem("P_EasierCurse")) {
                         inf2 = Data.item.byId.get("P_EasierCurse");
                         this.curse(Std.int(cast(inf2.props.count, Int) / cast(inf2.props.prct, Float)), null);
@@ -4005,9 +3986,7 @@ class Hero extends Entity {
                                     str = enumParam1544;
                             }
                             gameLog6.textBmp(inlineL113, 16762368, Icon.createItemIcon(str, null), null);
-                            var audioRecv7 = Audio.ME;
-                            var loader7: hxd.res.Loader = hxd.Res.get_loader();
-                            audioRecv7.playUIEvent((cast loader7.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_book, null);
                         case "AnyUp", "BSUp", "BTUp", "TSUp":
                             new TierSelect(this, from, i);
                         case "BossRushUp":
@@ -4131,9 +4110,7 @@ class Hero extends Entity {
                                         str = enumParam1556;
                                 }
                                 gameLog7.textBmp(inlineL113, 16762368, Icon.createItemIcon(str, null), null);
-                                var audioRecv6 = Audio.ME;
-                                var loader6: hxd.res.Loader = hxd.Res.get_loader();
-                                audioRecv6.playUIEvent((cast loader6.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                                Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_book, null);
                             }
                         case "CellBonus":
                             new pow.CellBonus(this, i);
@@ -4152,9 +4129,7 @@ class Hero extends Entity {
                             }
                             super.popText(inlineL113, cast(Text.COLORS.get("CE"), Int));
                             this.addCells(v, true);
-                            var audioRecv5 = Audio.ME;
-                            var loader5: hxd.res.Loader = hxd.Res.get_loader();
-                            audioRecv5.playUIEvent((cast loader5.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
                         case "DeathMoney":
                             var user3: User;
                             if (this._level == null) {
@@ -4165,9 +4140,7 @@ class Hero extends Entity {
                             var v = user3.pickDeathMoney();
                             super.popText(Lang.t.get("::n:: {iconCoin@img} retrouvé",{ _n: v }), 16760576);
                             this.addMoney(v, true);
-                            var audioRecv4 = Audio.ME;
-                            var loader4: hxd.res.Loader = hxd.Res.get_loader();
-                            audioRecv4.playUIEvent((cast loader4.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
                         case "InfectionRemedy":
                             if (i._itemData == null) {
                                 var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -4281,9 +4254,7 @@ class Hero extends Entity {
                                 }
                             }
                             new pow.Heal(this, n4, 0.5, null);
-                            var audioRecv3 = Audio.ME;
-                            var loader3: hxd.res.Loader = hxd.Res.get_loader();
-                            audioRecv3.playUIEvent((cast loader3.loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_flask, null);
                         case "TwitchAnyUp":
                             new tool.vote.ChooseScroll(true, true, true);
                         case "TwitchBSUp":
@@ -4447,9 +4418,7 @@ class Hero extends Entity {
                     }
                 }
                 this._level.fx.pickUpMoney((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
-                var audioRecv2 = Audio.ME;
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/pick_precious.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_precious, null);
             case Meta(_):
                 var user4: User;
                 if (this._level == null) {
@@ -4876,9 +4845,7 @@ class Hero extends Entity {
                 this.refillAllAmmo();
                 this.onEquipedItemsChange();
                 this.refreshInfectionHud();
-                var audioRecv1 = Audio.ME;
-                var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv1.playUIEvent((cast loader1.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_talisman, null);
             case Skin(_):
                 throw "Cannot apply item pick effect on Skin";
             case Head(_):
@@ -4888,9 +4855,7 @@ class Hero extends Entity {
                 this.refillAllAmmo();
                 this.onEquipedItemsChange();
                 this.refreshInfectionHud();
-                var audioRecv = Audio.ME;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/pick_talisman.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_talisman, null);
             case BossRushStatueUnlock(_):
                 throw "Cannot apply item pick effect on Skin";
         }
@@ -5208,16 +5173,16 @@ class Hero extends Entity {
             var typeSnd: hxd.res.Sound;
             switch (enumIndex) {
                 case 2, 11:
-                    typeSnd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    typeSnd = hxd.Res.sfx.hero.hit_blood;
                 case 3:
-                    typeSnd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    typeSnd = hxd.Res.sfx.hero.hit_blood;
                 case 5:
-                    typeSnd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    typeSnd = hxd.Res.sfx.hero.hit_fire;
                 case 7:
-                    typeSnd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hit_blood.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    typeSnd = hxd.Res.sfx.hero.hit_blood;
                 case 8:
                     baseSnd = null;
-                    typeSnd = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/hit_darkMatter.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                    typeSnd = hxd.Res.sfx.hero.hit_darkMatter;
                 default:
                     typeSnd = null;
             }
@@ -5373,9 +5338,7 @@ class Hero extends Entity {
         if (useAltSound) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_WeaponCurse", SoundType.GpFeedback));
         } else {
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/curse_pop2.wav", hxd.res.Sound) : hxd.res.Sound));
+            Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.curse_pop2);
         }
         this.setAffectS(32, 99999.0);
         if (this.curseCounter > 0) {
@@ -5423,9 +5386,7 @@ class Hero extends Entity {
         if (this.cd.fastCheck.exists(681574400)) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_CurseEnd", SoundType.GpFeedback));
         } else {
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/curse_end.wav", hxd.res.Sound) : hxd.res.Sound));
+            Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.curse_end);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(681574400, 15.0 * this.cd.baseFps, false);
@@ -5601,9 +5562,7 @@ class Hero extends Entity {
         super.removeAllAffects(44);
         this.setHeadMode(tool.HeadMode.Normal, 99999.0, null);
         new cine.HeroDeathRespawn(this);
-        var audioRecv = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playUIEvent((cast loader.loadCache("sfx/hero/hero_die.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.hero.hero_die, null);
         HUD.ME.hide(null);
     }
 
@@ -6355,9 +6314,7 @@ class Hero extends Entity {
                 }
                 this.cells = 0;
                 this.hudSetCells(this.cells);
-                var me: Audio = Audio.ME;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                me.playJingle((cast loader.loadCache("sfx/gpfeedback/perc_yolo.wav", hxd.res.Sound) : hxd.res.Sound));
+                Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.perc_yolo);
                 var featKillyourselfNope: EAchievement = EAchievement.FEAT_KILLYOURSELF_NOPE;
                 Achievements.setAchievement(featKillyourselfNope);
                 return true;
@@ -6585,9 +6542,7 @@ class Hero extends Entity {
                 }
                 this._level.fx.customMask(15843890, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 15843890);
-                var audioRecv = Audio.ME;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playJingle((cast loader.loadCache("sfx/inter/epic_mutation.wav", hxd.res.Sound) : hxd.res.Sound));
+                Audio.ME.playJingle(hxd.Res.sfx.inter.epic_mutation);
                 var gameLog: LogManager = this._level.game.log;
                 var rtNeutral: Bool = false;
                 var itemToLegKind4: tool.InventItemKind = itemToLeg.kind;
@@ -6983,9 +6938,7 @@ class Hero extends Entity {
             }
         }
         if (any) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/hero/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, null, null, null);
         }
     }
 
@@ -7050,9 +7003,7 @@ class Hero extends Entity {
             this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20);
         }
         if (height >= 0.3) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/hero/land.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.hero.land, 0.25, null, null);
             this.playStepSound();
         }
         if (!(0.6 >= height)) {
@@ -9087,9 +9038,7 @@ class Hero extends Entity {
 
     public function triggerExplorerInstinct(feedback: Bool = true): Void {
         if (feedback) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/active/active_map_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.active.active_map_use, null, null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
             this._level.game.log.text(Lang.t.get("Instinct de l'explorateur",null), null, null, null);
         }
@@ -9125,9 +9074,7 @@ class Hero extends Entity {
                     this._level.game.scoring.started = true;
                     this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, null, null);
                     this._level.game.log.text(Lang.t.get("C'est parti !",null), 12898011, null, null);
-                    var audioRecv = Audio.ME;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/daily_start1.wav", hxd.res.Sound) : hxd.res.Sound));
+                    Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.daily_start1);
                 }
             case "Shop", "ShopMimic":
                 Audio.ME.stopOverrideMusic(1.33);
@@ -14450,8 +14397,7 @@ class Hero extends Entity {
     public override function onEnterWater(): Void {
         super.onEnterWater();
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.playEventAt((cast loader.loadCache("sfx/hero/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        la.playEventAt(hxd.Res.sfx.hero.step_water_splash, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
     }
 
     public override function onTouch(e: Entity): Void {
@@ -15079,9 +15025,7 @@ class Hero extends Entity {
                         cd6._setF(1258291200,0.4 * this.cd.baseFps,false);
                         this.bump(0.0, -0.2, null);
                         this._level.fx.wallGrabPush(this, null);
-                        var audioRecv1 = this._level.lAudio;
-                        var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                        audioRecv1.playEvent((cast loader1.loadCache("sfx/hero/climb1.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+                        this._level.lAudio.playEvent(hxd.Res.sfx.hero.climb1, 0.4, null, null);
                         var cd7: tool.Cooldown = this.cd;
                         cd7._setF(1260388352,0.2 * this.cd.baseFps,false);
                     } else {
@@ -15109,9 +15053,7 @@ class Hero extends Entity {
                     play2.stack[play2.stack.length - 1].speed = speed;
                 }
             }
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/hero/climb2.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.hero.climb2, 0.4, null, null);
         }
         if (this.collisionMode == CollisionMode.WallGrab && !this.cd.fastCheck.exists(1258291200) && this.bdy < 0.0) {
             this.bdy *= 0.7;
@@ -17219,9 +17161,7 @@ class Hero extends Entity {
             }
             if (flag3 && this._level.game.infection.isLessThanTenPrctMobsLeft == false) {
                 infectionToRemove = this._level.get_mobsLeftCount() * this.infectionReductionOnMobKill;
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_clear.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.malaise_clear, null, null, null);
                 this.removeInfection(infectionToRemove, false, null);
                 this._level.game.log.text(Lang.t.get("Malaise cleared",null), 5215927, null, null);
                 this._level.game.infection.isLessThanTenPrctMobsLeft = true;
@@ -17273,8 +17213,7 @@ class Hero extends Entity {
     public function onBuffEnds(): Void {
         this._level.fx.kingsSpearPowerOut(this);
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.playEvent((cast loader.loadCache("sfx/gpfeedback/end_buff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        la.playEvent(hxd.Res.sfx.gpfeedback.end_buff, null, null, null);
     }
 
     public override function heal(v: Int): Void {
@@ -17409,21 +17348,21 @@ class Hero extends Entity {
     }
 
     public function initSFXArrays(): Void {
-        this.edgeClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb2.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.chainClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_chain2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_chain3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_chain4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.vineClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_plant1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_plant2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_plant3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.pipeClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_pipe1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_pipe2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_pipe3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.woodClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_wood1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_wood2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_wood3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.ropeLadderClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope_wood1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope_wood2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope_wood3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope_wood4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.ropeLadderPurpleClimbSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/climb_rope4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepStoneSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step6.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepWetStoneSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wet6.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepPipeSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe6.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepWetPipeSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_pipe_wet6.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        this.edgeClimbSounds = [hxd.Res.sfx.hero.climb1, hxd.Res.sfx.hero.climb2];
+        this.chainClimbSounds = [hxd.Res.sfx.hero.climb_chain2, hxd.Res.sfx.hero.climb_chain3, hxd.Res.sfx.hero.climb_chain4];
+        this.vineClimbSounds = [hxd.Res.sfx.hero.climb_plant1, hxd.Res.sfx.hero.climb_plant2, hxd.Res.sfx.hero.climb_plant3];
+        this.pipeClimbSounds = [hxd.Res.sfx.hero.climb_pipe1, hxd.Res.sfx.hero.climb_pipe2, hxd.Res.sfx.hero.climb_pipe3];
+        this.woodClimbSounds = [hxd.Res.sfx.hero.climb_wood1, hxd.Res.sfx.hero.climb_wood2, hxd.Res.sfx.hero.climb_wood3];
+        this.ropeLadderClimbSounds = [hxd.Res.sfx.hero.climb_rope_wood1, hxd.Res.sfx.hero.climb_rope_wood2, hxd.Res.sfx.hero.climb_rope_wood3, hxd.Res.sfx.hero.climb_rope_wood4];
+        this.ropeLadderPurpleClimbSounds = [hxd.Res.sfx.hero.climb_rope1, hxd.Res.sfx.hero.climb_rope2, hxd.Res.sfx.hero.climb_rope3, hxd.Res.sfx.hero.climb_rope4];
+        this.footStepStoneSounds = [hxd.Res.sfx.hero.step1, hxd.Res.sfx.hero.step2, hxd.Res.sfx.hero.step3, hxd.Res.sfx.hero.step4, hxd.Res.sfx.hero.step5, hxd.Res.sfx.hero.step6];
+        this.footStepWetStoneSounds = [hxd.Res.sfx.hero.step_wet1, hxd.Res.sfx.hero.step_wet2, hxd.Res.sfx.hero.step_wet3, hxd.Res.sfx.hero.step_wet4, hxd.Res.sfx.hero.step_wet5, hxd.Res.sfx.hero.step_wet6];
+        this.footStepPipeSounds = [hxd.Res.sfx.hero.step_pipe1, hxd.Res.sfx.hero.step_pipe2, hxd.Res.sfx.hero.step_pipe3, hxd.Res.sfx.hero.step_pipe4, hxd.Res.sfx.hero.step_pipe5, hxd.Res.sfx.hero.step_pipe6];
+        this.footStepWetPipeSounds = [hxd.Res.sfx.hero.step_pipe_wet1, hxd.Res.sfx.hero.step_pipe_wet2, hxd.Res.sfx.hero.step_pipe_wet3, hxd.Res.sfx.hero.step_pipe_wet4, hxd.Res.sfx.hero.step_pipe_wet5, hxd.Res.sfx.hero.step_pipe_wet6];
         this.footStepAdd = ([] : Array<hxd.res.Sound>);
-        this.footStepWaterSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_water1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_water2.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepWoodSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.footStepWetWoodSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood_wet1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood_wet2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/step_wood_wet3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+        this.footStepWaterSounds = [hxd.Res.sfx.hero.step_water1, hxd.Res.sfx.hero.step_water2];
+        this.footStepWoodSounds = [hxd.Res.sfx.hero.step_wood1, hxd.Res.sfx.hero.step_wood2, hxd.Res.sfx.hero.step_wood3];
+        this.footStepWetWoodSounds = [hxd.Res.sfx.hero.step_wood_wet1, hxd.Res.sfx.hero.step_wood_wet2, hxd.Res.sfx.hero.step_wood_wet3];
     }
 
     public function createGrenadeFromAffix(item: tool.InventItem): Void {

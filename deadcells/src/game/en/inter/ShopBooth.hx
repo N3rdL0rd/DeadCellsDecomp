@@ -522,8 +522,7 @@ class ShopBooth extends en.Interactive {
             this._level.fx.buyItem((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, this.item);
         }
         var la: Audio = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.playUIEvent((cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        la.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
         this.item = null;
         var icon: Icon = this.icon;
         if (icon != null && icon.parent != null) {

@@ -253,11 +253,11 @@ class PrisonCourtyard extends BiomeDisp {
         var cy: Int = z.ymax - 1;
         super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (xmin2, xmax2, ymin2, ymax2, pxmin2, pxmax2, pymin2, pymax) -> {
         if (withParallax) {
-            var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+            var toTile2: h2d.Tile = hxd.Res.scroller.courtyard.archeSmallBg_0.toTile();
             this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile2, 0.75, 1.0, true, null, null);
-            var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+            var toTile3: h2d.Tile = hxd.Res.scroller.courtyard.archeSmallFg_0.toTile();
             this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile3, 0.85, 1.0, true, null, null);
-            var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+            var toTile4: h2d.Tile = hxd.Res.scroller.courtyard.fog.toTile();
             var fo: h2d.Bitmap = this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile4, 0.9, 1.0, true, null, null);
             fo.blendMode = h2d.BlendMode.Add;
             fo.alpha = 0.25;
@@ -273,7 +273,7 @@ class PrisonCourtyard extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
-        var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;

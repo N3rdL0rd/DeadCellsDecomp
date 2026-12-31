@@ -41,8 +41,7 @@ class Buer extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/buer.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/buer0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n));
         this.spr.get_anim().registerStateAnim("Atk", 4, null, function(): Bool {
         if (!this.cd.fastCheck.exists(1700790272)) {
             return this.cd.fastCheck.exists(1702887424);

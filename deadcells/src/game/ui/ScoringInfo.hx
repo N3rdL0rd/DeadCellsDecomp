@@ -340,10 +340,10 @@ class ScoringInfo extends Process {
                 scoring = me.scoring;
                 if (Std.int(me.scoring.getTimeLeftS()) == v) {
                     if (v == 120) {
-                        Audio.ME.playJingle((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/daily_voice21.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                        Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.daily_voice21);
                     }
                     if (v == 60) {
-                        Audio.ME.playJingle((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/daily_voice11.wav", hxd.res.Sound); }) : hxd.res.Sound));
+                        Audio.ME.playJingle(hxd.Res.sfx.gpfeedback.daily_voice11);
                     }
                     this.fxTime();
                     break;

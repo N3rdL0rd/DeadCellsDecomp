@@ -167,9 +167,7 @@ class TierItemFound extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 250, null);
                 this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.pick_power, 1.0, 1.0, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
@@ -263,15 +261,13 @@ class TierItemFound extends GameCinematic {
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 250.0);
         }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7); }, 400, null);
         }, 0, null);
                 this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_shield_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null); }, 400, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_shield_charge, 0.5, null, null); }, 400, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 250, null);

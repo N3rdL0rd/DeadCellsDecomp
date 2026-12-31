@@ -52,9 +52,7 @@ class FlyingCrow extends en.Mob {
         var outerColor: Int = 16580863;
         super.setGlowColor(innerColor, outerColor, null, null);
         var fadeOutTime: Null<Float> = null;
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/trap_crow_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.env.trap_crow_loop, this, 1.0, 1.0, "crow_loop").holdWhile(this.isAlive, true, fadeOutTime, null);
         this.isNew = true;
         if (this.hero == null) {
             this.hero = this._level.game.hero;
@@ -71,8 +69,7 @@ class FlyingCrow extends en.Mob {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpForeground: Int = Const.DP_FOREGROUND;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "crow", 0.6, 0.7, dpForeground, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "crow", 0.6, 0.7, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         var loop: AnimManager = this.spr.get_anim().play("crow", null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = 0.4;
@@ -157,18 +154,14 @@ class FlyingCrow extends en.Mob {
                     e.setAffectS(8, 0.3);
                     e.bump(this.dir, 0.0, null);
                     this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
-                    var audioTmp2 = this._level.lAudio;
-                    var loaderTmp2 = hxd.Res.get_loader();
-                    audioTmp2.playEventAt((cast loaderTmp2.loadCache("sfx/enm/enm_fly_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_fly_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     super.destroy();
                 }
                 return;
             }
         }
         this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, 6955315);
-        var audioTmp3 = this._level.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEventAt((cast loaderTmp3.loadCache("sfx/enm/enm_crow_dead.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_crow_dead, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         super.destroy();
     }
 
@@ -196,9 +189,7 @@ class FlyingCrow extends en.Mob {
         }
         if (this.isNew) {
             this._level.fx.attackAnnounceOutOfScreen(this, null, null, this._level.viewport);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/trap_crow_announce.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, "crowAnnounce");
+            this._level.lAudio.playEventOn(hxd.Res.sfx.env.trap_crow_announce, this, 1.0, 1.0, "crowAnnounce");
             this.isNew = false;
         }
     }
@@ -210,9 +201,7 @@ class FlyingCrow extends en.Mob {
 
     public override function onDie(): Void {
         this._level.fx.featherExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0, 6955315);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/env/trap_crow_death.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.env.trap_crow_death, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         super.onDie();
     }
 

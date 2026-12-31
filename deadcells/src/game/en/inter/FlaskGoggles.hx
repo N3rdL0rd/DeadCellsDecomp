@@ -220,9 +220,7 @@ class FlaskGoggles extends en.Interactive {
         if (this._level.game.data.money >= this.price) {
             this._level.game.hero.substractMoney(this.price);
             this._level.game.hero.popText(Lang.t.get("-::n:: {iconCoin@img}", { _n: this.price }), 16744448);
-            var audio: Audio = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audio.playUIEvent((cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
             var gc: GameCinematic = new GameCinematic();
             gc.cm.create({
                 gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));

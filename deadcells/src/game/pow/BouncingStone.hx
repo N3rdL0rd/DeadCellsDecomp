@@ -12,9 +12,7 @@ class BouncingStone extends Power {
         var itemData;
         super(o, i);
         this.throwStone();
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent(loaderTmp.loadCache("sfx/weapon/purpleDLC_boucingStone.wav", hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_boucingStone, null, null, null);
         if (this.item == null) {
             itemData = null;
         } else {

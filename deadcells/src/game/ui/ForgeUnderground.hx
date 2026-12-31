@@ -137,7 +137,7 @@ class ForgeUnderground extends Process {
                 this.choices[this.currentIdx].onSelect();
             }
         }
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.currentIdx = 0;
         var flag2: Bool;
         if (this.choices.length != 0) {
@@ -430,7 +430,7 @@ class ForgeUnderground extends Process {
         var cost: Int = i.getForgeRerollCost();
         this.reforge(i, null);
         rerollFlow.reflow();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
         pr.Game.ME.hero.substractMoney(cost);
         this.count.setValue(pr.Game.ME.data.money, true);
         this.setItemDesc(i);
@@ -451,7 +451,7 @@ class ForgeUnderground extends Process {
         rerollFlow.interactive.onMove = function(e: hxd.Event): Void {
             var currentIdx: Int = this.currentIdx;
             if (currentIdx != this.choices.indexOf(choiceReroll, null)) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             }
             this.currentIdx = this.choices.indexOf(choiceReroll, null);
             this.select(true, false);
@@ -533,7 +533,7 @@ class ForgeUnderground extends Process {
         this.reforge(i, 1);
         i.removeAllAffixes("Rerolled");
         i.addAffix("ForgeRefined");
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_buy, null);
         pr.Game.ME.hero.substractMoney(cost);
         pr.Game.ME.hud.moneyCount.setValue(pr.Game.ME.data.money, true);
         this.count.setValue(pr.Game.ME.data.money, true);
@@ -555,7 +555,7 @@ class ForgeUnderground extends Process {
         refineFlow.interactive.onMove = function(e: hxd.Event): Void {
             var currentIdx: Int = this.currentIdx;
             if (currentIdx != this.choices.indexOf(choiceRefine, null)) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             }
             this.currentIdx = this.choices.indexOf(choiceRefine, null);
             this.select(true, false);
@@ -884,7 +884,7 @@ class ForgeUnderground extends Process {
 
     public function onValidate(): Void {
         if (!this.choices[this.currentIdx].canBeUsed()) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, cast 1);
             if (!this.cd.fastCheck.exists(75497472)) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
                 this.cd._setF(75497472, 0.4 * this.cd.baseFps, true, function(): Float {
@@ -1155,7 +1155,7 @@ class ForgeUnderground extends Process {
                         f2.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     while (true) {
                         var currentIdx2: Int;
                         currentIdx2 = this.currentIdx;
@@ -1207,7 +1207,7 @@ class ForgeUnderground extends Process {
                         f3.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                     while (true) {
                         var currentIdx4: Int;
                         currentIdx4 = this.currentIdx;
@@ -1350,7 +1350,7 @@ class ForgeUnderground extends Process {
             var rtInputAction44229: Int = 16;
             var isPressed2: Bool = controller13.isPressed(16);
             if (isPressed2) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
                 this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(alpha: Dynamic): Void { this.fCount.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 

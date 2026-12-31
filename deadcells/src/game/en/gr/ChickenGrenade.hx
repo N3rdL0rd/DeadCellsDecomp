@@ -21,7 +21,7 @@ class ChickenGrenade extends en.Grenade {
 
     public override function init(): Void {
         super.init();
-        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_explo.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.explodeSound = hxd.Res.sfx.active.active_grenade_explo;
     }
 
     public override function initGfx(): Void {

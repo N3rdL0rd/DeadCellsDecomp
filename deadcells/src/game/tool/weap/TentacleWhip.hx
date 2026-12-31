@@ -29,8 +29,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         super(o, i);
         var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
         var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
+        this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
         this.sprLevel = this.owner._level;
         this.spr.set_visible(false);
     }
@@ -1045,8 +1044,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         if (sprLevel != this.owner._level) {
             var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
             var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
+            this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
             this.sprLevel = this.owner._level;
         }
         var otherPlaying: Bool = false;

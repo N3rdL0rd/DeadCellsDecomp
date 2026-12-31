@@ -63,9 +63,7 @@ class ComboMultDrop extends en.Loot {
         this._level.viewport.shakeS(0.2, 0.8, 1.0);
         this._level.fx.dispShockWave((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 10.0, null, null);
         new ScoreTip(h, null, null, true);
-        var audioRecv = Audio.ME;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playUIEvent((cast loader.loadCache("sfx/gpfeedback/daily_pickbonus.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_pickbonus, null);
     }
 
     public override function dispose(): Void {

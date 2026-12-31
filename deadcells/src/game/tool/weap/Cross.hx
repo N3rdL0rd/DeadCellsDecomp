@@ -11,9 +11,9 @@ class Cross extends tool.Cooldown.Weapon {
         this.itemInf = item.getItemData();
         this.throwHeight = cast(this.itemInf.props.height, Float);
         this.putain = ([] : Array<hxd.res.Sound>);
-        this.putain.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_bighorn1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.putain.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_bighorn2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.putain.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/simon_bighorn3.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.putain.push(hxd.Res.sfx.npc.simon_bighorn1);
+        this.putain.push(hxd.Res.sfx.npc.simon_bighorn2);
+        this.putain.push(hxd.Res.sfx.npc.simon_bighorn3);
     }
 
     public override function get_shootY(): Float {

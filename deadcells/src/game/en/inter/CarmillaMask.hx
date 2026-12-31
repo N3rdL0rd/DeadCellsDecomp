@@ -118,9 +118,9 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function(): Void {
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
         }, 0, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_active.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.inter.purpleDLC_bloodFountain_active, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
         gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/purpleDLC_bloodFountain_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
         gc.cm.__add(function(): Void {
             var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
             var n: Null<Int> = 2;

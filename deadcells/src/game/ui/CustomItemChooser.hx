@@ -399,9 +399,9 @@ class CustomItemChooser extends Process {
                         lSkill4 = var99;
                 }
                 if (!userItemMeta.hasUnlockedItem(lSkill4)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         ii3 = this.getItemAt(this.curX, this.curY).ii;
                         if (ii3._itemData == null) {
@@ -1243,9 +1243,9 @@ class CustomItemChooser extends Process {
                         lSkill4 = var99;
                 }
                 if (!userItemMeta.hasUnlockedItem(lSkill4)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         ii3 = this.getItemAt(this.curX, this.curY).ii;
                         if (ii3._itemData == null) {
@@ -2088,9 +2088,9 @@ class CustomItemChooser extends Process {
                         lSkill4 = rSkill2;
                 }
                 if (!userItemMeta.hasUnlockedItem(lSkill4)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         ii3 = this.getItemAt(this.curX, this.curY).ii;
                         if (ii3._itemData == null) {
@@ -2933,9 +2933,9 @@ class CustomItemChooser extends Process {
                         lSkill4 = rSkill2;
                 }
                 if (!userItemMeta.hasUnlockedItem(lSkill4)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         ii3 = this.getItemAt(this.curX, this.curY).ii;
                         if (ii3._itemData == null) {
@@ -3753,9 +3753,9 @@ class CustomItemChooser extends Process {
                     hasUnlockedItem3 = var72;
             }
             if (!userItemMeta.hasUnlockedItem(hasUnlockedItem3)) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
             } else {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                 if (this.curSkillSelected == null) {
                     var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                     if (ii2._itemData == null) {
@@ -4838,9 +4838,9 @@ class CustomItemChooser extends Process {
                         enumParam = var566;
                 }
                 if (!userItemMeta.hasUnlockedItem(enumParam2)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         var ii2: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                         if (ii2._itemData == null) {
@@ -5503,7 +5503,7 @@ class CustomItemChooser extends Process {
                                 var controller8: tool.Controller.ControllerAccess = this.controller;
                                 var isPressed6: Bool = controller8.isPressed(16);
                                 if (isPressed6) {
-                                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                                     this.destroyed = true;
                                 }
                             }
@@ -5571,9 +5571,9 @@ class CustomItemChooser extends Process {
                         enumParam = var2437;
                 }
                 if (!userItemMeta2.hasUnlockedItem(enumParam2)) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, null);
                 } else {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, null);
                     if (this.curSkillSelected == null) {
                         var ii7: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
                         if (ii7._itemData == null) {

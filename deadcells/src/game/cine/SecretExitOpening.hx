@@ -29,9 +29,7 @@ class SecretExitOpening extends GameCinematic {
         hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/cine/rune_summon.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.cine.rune_summon, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 750, null);

@@ -181,7 +181,7 @@ class DookuArena extends DynamicBiomeDisp {
             nativeArray[4] = Assets.lib.get("atlas/lancerPurple.atlas");
             nativeArray[5] = Assets.lib.get("atlas/werewolf.atlas");
             this.mobPreload = cast hl.types.ArrayObj.alloc(nativeArray);
-            this.thunderSoundsDeck = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/cliff_thunder4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            this.thunderSoundsDeck = [hxd.Res.sfx.env.cliff_thunder1, hxd.Res.sfx.env.cliff_thunder2, hxd.Res.sfx.env.cliff_thunder3, hxd.Res.sfx.env.cliff_thunder4];
         }
     }
 
@@ -811,7 +811,7 @@ class DookuArena extends DynamicBiomeDisp {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
         }
         getCdObject.cb = this.initFallingObject.bind(true);
-        var noiseTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var noiseTex: h3d.mat.Texture = hxd.Res.perlinNoise.toTexture();
         noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
         for (p in this.fallingObject) {

@@ -51,8 +51,7 @@ class Golem extends en.Mob {
         super.initGfx();
         this.orgues = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
         var get2: SpriteLib = Assets.lib.get("atlas/golem.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/golem_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.fastCheck.exists(46137344);

@@ -49,10 +49,9 @@ class Pitcher extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Laurel_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Laurel_tracks);
         var get2: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Laurel0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;

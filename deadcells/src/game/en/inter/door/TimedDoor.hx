@@ -75,7 +75,7 @@ class TimedDoor extends en.inter.Door {
 
     public override function init(): Void {
         super.init();
-        this.openSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.openSfx = hxd.Res.sfx.inter.door_iron1;
     }
 
     public override function initGfx(): Void {
@@ -291,9 +291,7 @@ class TimedDoor extends en.inter.Door {
                 }
                 if (value3 <= 3.0 && (e.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || e.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>)))) {
                     this._level.fx.timedDoorReached(this);
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_speed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_speed, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;

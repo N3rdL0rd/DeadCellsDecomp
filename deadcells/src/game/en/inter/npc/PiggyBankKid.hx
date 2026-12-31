@@ -24,14 +24,14 @@ class PiggyBankKid extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_boy8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_boy8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -58,8 +58,7 @@ class PiggyBankKid extends en.inter.Npc {
         this._level.fx.dispShockWave(super.get_headX(), super.get_headY(), 72.0, cast 1, 0.15);
         this.crying = true;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.playEventAt((cast loader.loadCache("sfx/npc/bank_piggybank_cry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        la.playEventAt(hxd.Res.sfx.npc.bank_piggybank_cry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 
     public override function onGreet(h: en.Hero): Void {

@@ -97,7 +97,7 @@ class FireBall extends tool.Cooldown.Weapon {
     public function explode(cycle: Int, x: Float, y: Float, victim: Entity, overrideRadius: Null<Int>): Void {
         var cycleInf: Rows.StrikeRow = this.wInfos.strikeChain[cycle];
         if (cycle >= 3 || overrideRadius != null) {
-            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_grenade_fire.wav", hxd.res.Sound); }) : hxd.res.Sound), x, y, null, null, null);
+            this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, x, y, null, null, null);
             var fx2: Fx = this.owner._level.fx;
             fx2.fireNova(x, y, ((overrideRadius != null ? cast(overrideRadius, Int) * 24 : 24.0)));
             var value: Null<Float> = 0.2;

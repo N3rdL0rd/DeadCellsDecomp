@@ -62,9 +62,7 @@ class S_Cat extends en.pet.PetMob {
             this.radius *= this.statusMultiplier;
         }
         super.init();
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_spawn, null, null, null);
         en.mob.S_Cat.heroHasCatAttached = this.attached;
     }
 
@@ -72,12 +70,10 @@ class S_Cat extends en.pet.PetMob {
         super.initGfx();
         if (this.item.hasAffix("MaineCoon")) {
             var get3: SpriteLib = Assets.lib.get("atlas/CatBig.atlas");
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/CatBig0_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CatBig0_n));
         } else {
             var get4: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/Cat0_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
             if (this.cd.fastCheck.exists(73400320)) {
@@ -182,17 +178,15 @@ class S_Cat extends en.pet.PetMob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }
 
     public override function getDepopSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.enm.enm_sidekick_worm_die;
     }
 
     public override function getUseSound(): hxd.res.Sound {
-        return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_cat_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        return hxd.Res.sfx.weapon.purpleDLC_cat_spawn;
     }
 
     public function canHit(e: Entity, area: tool.Area): Bool {
@@ -775,9 +769,7 @@ class S_Cat extends en.pet.PetMob {
             flag = true;
         }
         if (!flag && this.canAttach() && !en.mob.S_Cat.heroHasCatAttached) {
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_onShoulders.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_onShoulders, null, null, null);
             this.attached = true;
             en.mob.S_Cat.heroHasCatAttached = true;
             this.trackParent();
@@ -2642,9 +2634,7 @@ class S_Cat extends en.pet.PetMob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

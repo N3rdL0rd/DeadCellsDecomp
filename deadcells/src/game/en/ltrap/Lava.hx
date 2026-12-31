@@ -515,9 +515,7 @@ class Lava extends en.LevelTrap {
                         this._level.fx.entityTeleport(from.x, from.y, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 16711680);
                         this._level.fx.heroRespawnArrival((e2.cx + e2.xr) * 24.0 + e2.dir * 5, (e2.cy + e2.yr) * 24.0, 13796397);
                     }
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_fire.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.33, null, null);
+                    this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_grenade_fire, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.33, null, null);
                 }
             }
         }

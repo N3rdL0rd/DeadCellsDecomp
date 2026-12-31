@@ -68,8 +68,7 @@ class Richter extends en.Hero {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/beheadedRichterROB_tracks.json"));
         var get2: SpriteLib = Assets.lib.get("atlas/beheadedRichterROB.atlas");
         var dpRoomMainHero: Int = Const.DP_ROOM_MAIN_HERO;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/beheadedRichterROB0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beheadedRichterROB0_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("richterMode_tackle_end", 15, 0.6, function(): Bool {

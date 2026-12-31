@@ -79,8 +79,7 @@ class CollectorEnergyBall extends Entity {
         this._level.viewport.shakeS(Math.random(), Math.random(), 1.0);
         this._level.fx.radiusExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 16773012);
         var lAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        lAudio.playEventAt((cast loader.loadCache("sfx/env/explode.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        lAudio.playEventAt(hxd.Res.sfx.env.explode, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var coll: en.mob.boss.Collector = this.coll;
         if (coll.life <= 0 || coll.destroyed) {
             super.destroy();

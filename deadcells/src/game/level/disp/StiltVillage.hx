@@ -117,12 +117,12 @@ class StiltVillage extends BiomeDisp {
     public function addWater(): Void {
         var _capturedThis: level.disp.StiltVillage = this;
         var w: light.Water = new light.Water(null);
-        var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         w.shader.normal = t;
         var wShader: shader.SSReflection = w.shader;
         wShader.applyNoiseOnOriginalColor = true;
-        var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/stiltVillageWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tile: h2d.Tile = hxd.Res.textures.stiltVillageWaterGradient.toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         tile.setSize(Math.ceil(lmapBounds.xMax - lmapBounds.xMin), tile.height);
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
@@ -633,7 +633,7 @@ class StiltVillage extends BiomeDisp {
             tiles3.push(rpThis.level.slib.getTile("bg/bgB", item2, 0.0, 1.0, null));
         }
         p2.hfill(tiles3, this.reflectY, null, null, 1.0, this.rng.random, null);
-        var tfog: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var tfog: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
         cloudShader.speed = 0.033;

@@ -31,9 +31,7 @@ class CellBonus extends Power {
         this.owner._level.fx.heroHeadPopFinal(h, this.col, null, null);
         this.owner._level.viewport.shakeS(0.2, 0.8, 1.0);
         this.owner._level.fx.dispShockWave((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 10.0, null, null);
-        var audioTmp = this.owner._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/active_cell_bonus.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_cell_bonus, null, null, null);
         if (this.item == null) {
             itemData2 = null;
         } else {

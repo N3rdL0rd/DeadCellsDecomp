@@ -329,7 +329,7 @@ class PrisonRoof extends BiomeDisp {
                         }
                     }
                     be._animManager.unsync();
-                    this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/flag.wav", hxd.res.Sound); }) : hxd.res.Sound), be.x, be.y, null);
+                    this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.flag, be.x, be.y, null);
                 }
             }
             return;
@@ -1185,7 +1185,7 @@ class PrisonRoof extends BiomeDisp {
                         }
                     }
                     be._animManager.unsync();
-                    this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/flag.wav", hxd.res.Sound); }) : hxd.res.Sound), be.x, be.y, null);
+                    this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.flag, be.x, be.y, null);
                 }
             }
         }

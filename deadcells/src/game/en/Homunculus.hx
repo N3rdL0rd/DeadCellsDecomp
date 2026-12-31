@@ -510,9 +510,7 @@ class Homunculus extends Entity {
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/hero/homunculus_comeback.wav", hxd.res.Sound) : hxd.res.Sound), 0.6, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.hero.homunculus_comeback, 0.6, null, null);
     }
 
     public function controlsToHero(): Void {
@@ -540,19 +538,11 @@ class Homunculus extends Entity {
         }
         if (this.hasMoveSounds) {
             if (this.forCinematic) {
-                var audioRecv3 = this._level.lAudio;
-                var loader3: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv3.playEvent((cast loader3.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
-                var audioRecv2 = this._level.lAudio;
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv2.playEvent((cast loader2.loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move1, 0.75, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_land, 0.75, null, null);
             } else {
-                var audioRecv1 = this._level.lAudio;
-                var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv1.playEvent((cast loader1.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound), 0.25, null, null);
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_land.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move1, 0.25, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_land, 0.33, null, null);
             }
         }
         if (floors >= 1.0) {
@@ -867,9 +857,7 @@ class Homunculus extends Entity {
                     this.cd._setF(-1499463680,0.06*this.cd.baseFps,false);
                     this.dy= -(0.4:Float);
                     this.jumpExtra = Std.int(cast 3);
-                    var audioRecv1 = this._level.lAudio;
-                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv1.playEvent((cast loader1.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     if (Main.ME.options.holdToJump) {
                         this.isHoldJumpLock = true;
                         this.cd._setF(1174405120,this.holdNormalJumpLock*this.cd.baseFps,false);
@@ -897,9 +885,7 @@ class Homunculus extends Entity {
                     this.cd._setF(-1499463680,99999.*this.cd.baseFps,false);
                     this.dy= -(0.8:Float);
                     this.fallStartY = (this.cy + this.yr) * 24.0;
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
                     this._level.fx.homunculusJump(this, this.color);
                 }
             }
@@ -1642,7 +1628,7 @@ class Homunculus extends Entity {
             }
             fx3.homunculusWalk(this,red<<16|green<<8|blue);
             var lAudio: LevelAudio = this._level.lAudio;
-            var introSlimeMove: hxd.res.Sound = (this.moveSoundToggle ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound));
+            var introSlimeMove: hxd.res.Sound = (this.moveSoundToggle ? hxd.Res.sfx.enm.intro_slime_move1 : hxd.Res.sfx.enm.intro_slime_move2);
             lAudio.playEvent(introSlimeMove, 0.5, null, null);
             var moveSoundToggle: Bool = this.moveSoundToggle;
             this.moveSoundToggle = !moveSoundToggle;
@@ -1668,9 +1654,7 @@ class Homunculus extends Entity {
         }
         if (flag10 && !this.cd.fastCheck.exists(1908408320)) {
             this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            var e: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+            var e: Event = this._level.lAudio.playEvent(hxd.Res.sfx.enm.intro_slime_move_loop, 0.7, null, null);
             e.holdWhile(function(): Bool {
                 var headY: LevelMap;
                 var flag2: Int;

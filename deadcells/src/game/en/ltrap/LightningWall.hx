@@ -218,8 +218,7 @@ class LightningWall extends en.LevelTrap {
         var soundX: Float = (this.cx + this.xr) * 24.0 + (this.endBallX - (this.cx + this.xr) * 24.0) * 0.5;
         var soundY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.endBallY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * 0.5;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        this.soundEvent = la.playEventAt((cast loader.loadCache("sfx/env/trap_electric_loop.wav", hxd.res.Sound) : hxd.res.Sound), soundX, soundY, 0.25, null, null);
+        this.soundEvent = la.playEventAt(hxd.Res.sfx.env.trap_electric_loop, soundX, soundY, 0.25, null, null);
         this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, function(chan: hxd.snd.Channel): Void {
             var hero1: en.Hero = this._level.game.hero;
             var heroX: Float = (hero1.cx + hero1.xr) * 24.0;
@@ -351,9 +350,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function tpFeedback(e: en.Hero, from: tool.FPoint): Void {
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/env/trap_electric_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.env.trap_electric_tp, null, null, null);
         this._level.fx.entityTeleport(from.x, from.y, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16711680);
         this._level.fx.heroRespawnArrival((e.cx + e.xr) * 24.0 + e.dir * 5, (e.cy + e.yr) * 24.0, 13796397);
     }

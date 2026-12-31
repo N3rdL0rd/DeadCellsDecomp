@@ -32,8 +32,7 @@ class Crusher extends en.Active {
         super.initGfx();
         super.initSprite(Assets.gameElements, "trinket", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = la.playEventAt((cast loader.loadCache("sfx/active/active_crusher_loop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
+        var e: Event = la.playEventAt(hxd.Res.sfx.active.active_crusher_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
         super.setGlowColor(47871, null, null, null);
     }
@@ -65,9 +64,7 @@ class Crusher extends en.Active {
         var value3: Float;
         var value4: Float;
         var value5: Float;
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_crusher_release.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_crusher_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.viewport.shakeS(0.2, 0.75, 0.5);
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
         while (c.hasNext()) {

@@ -49,7 +49,7 @@ class Astrolab extends BiomeDisp {
         this.groupBackStructures = new StaticGeometryGroup([this.level.slib], null);
         this.groupBackStructures.setBlendMode(h2d.BlendMode.None);
         super.applyGroupLayerConf(this.groupBackStructures, "MainBackWalls");
-        var glowAnimationMask: h3d.mat.Texture = hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         var backWallsGlowShader: GlowKey = new GlowKey(colorsData2);
         this.groupBackWalls.addShader(backWallsGlowShader);

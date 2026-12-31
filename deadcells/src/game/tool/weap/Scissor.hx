@@ -120,7 +120,7 @@ class Scissor extends tool.Cooldown.Weapon {
                                                         var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone, n, cast 1, cast(this.itemInf.props.duration, Float) * 1.3, false, true, 0.6);
                             this.owner.lockControlsS(cast(this.itemInf.props.duration, Float) * 1.2);
                             this.owner._level.fx.scissorKillAnnounce((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 1);
-                            this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/scissors_Combo.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                            this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
                             var get3: Rows.MobRow;
                             var flag: Bool;

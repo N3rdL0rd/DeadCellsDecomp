@@ -264,18 +264,12 @@ class SuspendedWeight extends Entity {
             }
             this.frict = 0.7;
             if (this.weightName == "cage") {
-                var audioRecv2 = this._level.lAudio;
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv2.playEvent((cast loader2.loadCache("sfx/env/lighthouse_weight_landing_metal.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_weight_landing_metal, 0.8, null, null);
             } else {
                 if (this.weightName == "fishBag") {
-                    var audioRecv1 = this._level.lAudio;
-                    var loader1: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv1.playEvent((cast loader1.loadCache("sfx/env/lighthouse_weight_landing_wet.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_weight_landing_wet, 0.8, null, null);
                 } else {
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/env/lighthouse_weight_landing.wav", hxd.res.Sound) : hxd.res.Sound), 0.8, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_weight_landing, 0.8, null, null);
                 }
             }
             this._level.fx.etheralDoorExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, 6702080, 2.0, null);

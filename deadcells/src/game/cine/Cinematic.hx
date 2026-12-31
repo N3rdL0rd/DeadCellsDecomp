@@ -77,9 +77,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1250, null);
                 this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), this.boss.leftHand, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
@@ -127,9 +125,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var audioTmp2 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), this.boss.rightHand, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
@@ -166,9 +162,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_giant_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
@@ -255,9 +249,7 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "sniff", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp4 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 100, null);
@@ -280,9 +272,7 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "sniff", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp5 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp5 = hxd.Res.get_loader();
-        audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 100, null);
@@ -334,9 +324,7 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "smile", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp6 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp6 = hxd.Res.get_loader();
-        audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_giant_laugh.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_laugh, null, null, null);
     }, 0, null);
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
@@ -469,9 +457,7 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.say(Lang.t.get("MOUREZ!!!",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp7 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp7 = hxd.Res.get_loader();
-        audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_giant_vox_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_vox_die, null, null, null);
     }, 0, null);
                 this.cm.__add(function() {
         var pivot: SpritePivot;
@@ -547,9 +533,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1250, null);
                 this.cm.__add(function(): Void {
-        var audioTmp8 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp8 = hxd.Res.get_loader();
-        audioTmp8.playEventOn((cast loaderTmp8.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), this.boss.leftHand, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
@@ -601,9 +585,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        var audioTmp9 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp9 = hxd.Res.get_loader();
-        audioTmp9.playEventOn((cast loaderTmp9.loadCache("sfx/cine/rtc_giant_fist_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), this.boss.rightHand, null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
@@ -640,9 +622,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        var audioTmp10 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp10 = hxd.Res.get_loader();
-        audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/rtc_giant_lavaout.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
@@ -829,14 +809,10 @@ class UseChallengeZDoor extends GameCinematic {
                 pr.Game.ME.curLevel.fx.footKick(hero);
             });
             this.cm.__add(function(): Void {
-        var audioTmp11 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp11 = hxd.Res.get_loader();
-        audioTmp11.playEvent((cast loaderTmp11.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.2, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.2, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-        var audioTmp12 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp12 = hxd.Res.get_loader();
-        audioTmp12.playEvent((cast loaderTmp12.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         hero.bump(-hero.dir * 0.3, -0.15, true);
@@ -872,23 +848,17 @@ class UseChallengeZDoor extends GameCinematic {
         pr.Game.ME.curLevel.fx.zdoorExplosion((door.cx + door.xr) * 24.0, (door.cy + door.yr) * 24.0 - door.hei * 0.5, -hero.dir, 14063996);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp13 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp13 = hxd.Res.get_loader();
-        audioTmp13.playEvent((cast loaderTmp13.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), 0.4, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.4, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp14 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp14 = hxd.Res.get_loader();
-        audioTmp14.playEvent((cast loaderTmp14.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         door.open();
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-        var audioTmp15 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp15 = hxd.Res.get_loader();
-        audioTmp15.playEvent((cast loaderTmp15.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.33, null, null);
     }, 200, null);
     }, 0, null);
                 this.cm.__add(function(): Void {

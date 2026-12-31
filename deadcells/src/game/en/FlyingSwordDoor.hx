@@ -125,9 +125,7 @@ class FlyingSwordDoor extends Entity {
             this._level.fx.flyingSwordDoorDust(this.cachedPosition, this.startingPosY, 2);
             this._level.fx.flyingSwordDoorDust(this.startingPosX, this.startingPosY, 1);
             if (!this.cd._hasSetF(916455424, 3.0 * this.cd.baseFps, false)) {
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEvent((cast loader.loadCache("sfx/env/tumulus_rolling_stone.wav", hxd.res.Sound) : hxd.res.Sound), 0.75, null, null);
+                this._level.lAudio.playEvent(hxd.Res.sfx.env.tumulus_rolling_stone, 0.75, null, null);
             }
         }
         if (this.cd.fastCheck.exists(413138944)) {

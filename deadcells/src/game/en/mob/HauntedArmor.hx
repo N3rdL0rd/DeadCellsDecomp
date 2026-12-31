@@ -84,8 +84,7 @@ class HauntedArmor extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/HauntedArmor0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.HauntedArmor0_n));
         this.spr.get_anim().registerStateAnim("statuePose", 6, null, () -> !this.awaken);
         this.spr.get_anim().registerStateAnim("fall", 4, null, function(): Bool {
         var get2: LevelMap;
@@ -1257,9 +1256,7 @@ class HauntedArmor extends en.Mob {
         }, function(_setV: Dynamic): Void {
             this.fakeStatue.color.w = cast(_setV, Float);
         }, null, 0.0, TType.TLinear, fadeTime * 2.0 * 1000.0);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_HauntedArmor_Awake.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_HauntedArmor_Awake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this.delayer.addS(null, () -> this.endAwake(), fadeTime);
     }
 

@@ -186,7 +186,7 @@ class HandBase extends en.Mob {
         }
         this.glowFx = hSprite2;
         (cast this.glowFx.addShader(glowShader) : GlowKey);
-        var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulseH.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var t: h3d.mat.Texture = hxd.Res.textures.impulseH.toTexture();
         t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.maskShader = new h3d.shader.AlphaMap(t);
         var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale;
@@ -682,9 +682,7 @@ class HandBase extends en.Mob {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1067450368);
-                var audioTmp = this._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_giant_stomp_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_giant_stomp_hit, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
         }
         if (this._level.game.hasCinematic() || !this.giant.isReady()) {
@@ -727,9 +725,7 @@ class HandBase extends en.Mob {
         this.bump(0.0, -0.2, true);
         this.justGotKilled = true;
         this.stopMove();
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_giant_fist_die.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_giant_fist_die, null, null, null);
         return false;
     }
 

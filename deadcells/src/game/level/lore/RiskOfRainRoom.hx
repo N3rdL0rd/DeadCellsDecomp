@@ -76,7 +76,7 @@ class RiskOfRainRoom extends LoreManager {
                 (new en.RorMagmaWorm(h._level, e.cx, e.cy)).init();
             case "rorChest":
                 tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "LaserGlaive", e.cx, e.cy);
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_ror_chest.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.inter.loreroom_ror_chest, null, null, null);
             case "rorStayAlive":
                 if (this.stayAliveText == null) {
                     this.stayAliveText = new Text(null, false, false, 1.0, null, null);
@@ -96,7 +96,7 @@ class RiskOfRainRoom extends LoreManager {
                     }
                 }
             case "rorUkulele":
-                this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/loreroom_ror_ukulele.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.level.lAudio.playEvent(hxd.Res.sfx.inter.loreroom_ror_ukulele, null, null, null);
         }
     }
 

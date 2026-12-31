@@ -61,14 +61,14 @@ class BossRushNPC extends en.inter.Npc {
 
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor1.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor2.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor3.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor4.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor5.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor6.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor7.wav", hxd.res.Sound); }) : hxd.res.Sound));
-        this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/npc_speech_mentor8.wav", hxd.res.Sound); }) : hxd.res.Sound));
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor1);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor2);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor3);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor4);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor5);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor6);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor7);
+        this.speechSfxDeck.push(hxd.Res.sfx.npc.npc_speech_mentor8);
         this.speechSfxDeck.shuffle();
     }
 
@@ -103,9 +103,7 @@ class BossRushNPC extends en.inter.Npc {
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 0.35;
             }
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/mentor_sword_anim.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.mentor_sword_anim, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             this.talkBossRushFinish();
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 99999.0 * this.cd.baseFps;

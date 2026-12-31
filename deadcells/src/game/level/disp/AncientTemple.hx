@@ -34,7 +34,7 @@ class AncientTemple extends BiomeDisp {
         this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>);
         super(p, m, null);
         this.biome = biome;
-        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
         this.glowShader = new GlowKey([{ inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask }]);
         this.bgGlowShader = new GlowKey([{ inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }]);
         this.groupBackWalls.addShader(this.glowShader);
@@ -409,7 +409,7 @@ class AncientTemple extends BiomeDisp {
         fx.a = 0.5;
         this.lightFxs.push(fx);
         this.torchLights.push(l);
-        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/temple_lightloop.wav", hxd.res.Sound); }) : hxd.res.Sound), px2, py2, 0.1);
+        this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.temple_lightloop, px2, py2, 0.1);
     }
 
     public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
@@ -426,7 +426,7 @@ class AncientTemple extends BiomeDisp {
 
     public override function addHoleBackground(r: Room, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
         super.addHoleBackground(r, xmin, xmax, ymin, ymax);
-        var tbg: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/archeBigD_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var tbg: h2d.Tile = hxd.Res.scroller.ancientTemple.archeBigD_0.toTile();
         tbg.scaleToSize((xmax - xmin) * 24, (ymax - ymin) * 24);
         tbg.dx = -Std.int(1.0 * tbg.width);
         tbg.dy = -Std.int(0.0 * tbg.height);
@@ -436,14 +436,14 @@ class AncientTemple extends BiomeDisp {
         bg.y = ymin * 24;
         this.sprGc.push(bg);
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
-        var fo3: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/smokeD.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.55, null, true, -0.25, null);
-        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/archeBigC_0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.5, null, (null : Null<Float>), null);
-        var fo2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/smokeC.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.55, null, true, -0.35, null);
-        var bg0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/archeBigB_0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.6, null, (null : Null<Float>), null);
-        var fo1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/smokeB.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.75, null, true, -0.4, null);
-        var fg0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/archeBigA_0.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.7, null, (null : Null<Float>), null);
-        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/smokeA.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.75, null, true, -0.5, null);
-        var fo4: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ancientTemple/smokeZ.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.75, null, true, -0.6, null);
+        var fo3: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.smokeD.toTile(), 0.55, null, true, -0.25, null);
+        var bg1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.archeBigC_0.toTile(), 0.5, null, (null : Null<Float>), null);
+        var fo2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.smokeC.toTile(), 0.55, null, true, -0.35, null);
+        var bg0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.archeBigB_0.toTile(), 0.6, null, (null : Null<Float>), null);
+        var fo1: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.smokeB.toTile(), 0.75, null, true, -0.4, null);
+        var fg0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.archeBigA_0.toTile(), 0.7, null, (null : Null<Float>), null);
+        var fo0: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.smokeA.toTile(), 0.75, null, true, -0.5, null);
+        var fo4: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.ancientTemple.smokeZ.toTile(), 0.75, null, true, -0.6, null);
         fo0.blendMode = fo1.blendMode = fo2.blendMode = fo3.blendMode = fo4.blendMode = h2d.BlendMode.Add;
         (cast bg1.addShader(this.bgGlowShader) : GlowKey);
         (cast bg0.addShader(this.bgGlowShader) : GlowKey);
@@ -752,7 +752,7 @@ class AncientTemple extends BiomeDisp {
             scrollerShadowColor2.z = 0.06666666666666667;
             scrollerShadowColor2.w = 1.0;
         }
-        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var glowAnimationMask: h3d.mat.Texture = hxd.Res.perlinNoise.toTexture();
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowColor, animationTextureMask: glowAnimationMask }];
         this.glowShader.setGlowDatas(colorsData);
         this.glowShader.setGlowDatas(colorsData);

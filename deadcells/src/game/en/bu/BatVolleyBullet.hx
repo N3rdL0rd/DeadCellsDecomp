@@ -37,7 +37,7 @@ class BatVolleyBullet extends en.Bullet {
         cd2._setF(1035993088, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
         this.isAlwaysUpdated = true;
         this.bigBrains = bigBrains;
-        this.hitSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_zmb_dmg.wav", hxd.res.Sound); }) : hxd.res.Sound);
+        this.hitSound = hxd.Res.sfx.enm.enm_zmb_dmg;
         this.hitFrequency = 1.0;
         this.colLayer = 32;
     }

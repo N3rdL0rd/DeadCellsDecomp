@@ -48,8 +48,7 @@ class DarknessRemover extends en.Interactive {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "empty", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "empty", 0.5, cast 1, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.updateSprite();
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
@@ -263,9 +262,7 @@ class DarknessRemover extends en.Interactive {
         cd2._setF(132120576, (cast 35) * this.cd.baseFps, false);
         this.updateSprite();
         this._level.fx.darknessRemoverSpawn(super.get_headX(), super.get_headY(), this.getLightRadius(), this.getParticuleColorBright());
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/inter/crypt_light.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.inter.crypt_light, super.get_headX(), super.get_headY(), null, null, null);
     }
 
     public function getLightColor(): Int {
@@ -1042,9 +1039,7 @@ class DarknessRemover extends en.Interactive {
                     value21 = 1.0;
                 }
                 FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lightColor, 120.0, value21, null, null);
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break1, super.get_headX(), super.get_headY(), null, null, null);
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var n2: Null<Int>;
                 n2 = 3;

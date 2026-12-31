@@ -198,12 +198,10 @@ class Dash extends Power {
         tool.OnionSkin.fromEntity((cast this.owner : en.Hero), null, 16777011, 1.0, 1.0, false);
         if (isBack) {
             var rtPaired26693Obj = this.owner._level.lAudio;
-            var rtPaired26693Loader = hxd.Res.get_loader();
-            rtPaired26693Obj.playEvent((cast rtPaired26693Loader.loadCache("sfx/enm/enm_berserk_release1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            rtPaired26693Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release1, null, null, null);
         } else {
             var rtPaired26882Obj = this.owner._level.lAudio;
-            var rtPaired26882Loader = hxd.Res.get_loader();
-            rtPaired26882Obj.playEvent((cast rtPaired26882Loader.loadCache("sfx/enm/enm_berserk_release2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            rtPaired26882Obj.playEvent(hxd.Res.sfx.enm.enm_berserk_release2, null, null, null);
         }
         this.startCX = o.cx;
         this.startX = (o.cx + o.xr) * 24.0;

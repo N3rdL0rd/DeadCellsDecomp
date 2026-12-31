@@ -149,8 +149,7 @@ class MedusaHeadBullet extends en.Bullet {
         this.fakeOriginX = this.ox;
         this.fakeOriginY = this.oy;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var e: Event = la.playEventOn((cast loader.loadCache("sfx/enm/enm_pirate_balls_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var e: Event = la.playEventOn(hxd.Res.sfx.enm.enm_pirate_balls_loop, this, null, null, null);
         e.volume = 0.0;
         e.holdWhile(function(): Bool {
         if (this.life > 0 && !this.destroyed && !this.destroyed) {
@@ -178,8 +177,7 @@ class MedusaHeadBullet extends en.Bullet {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/MedusaHead.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/MedusaHead0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.MedusaHead0_n));
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 0.5;

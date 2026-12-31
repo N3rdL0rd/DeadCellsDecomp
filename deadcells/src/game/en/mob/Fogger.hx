@@ -27,17 +27,14 @@ class Fogger extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        var loop: Event = audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_fogger_loop.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
+        var loop: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_fogger_loop, this, 1.0, 1.0, null);
         loop.holdWhile(this.isAlive, true, 0.25, null);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/fogger_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 

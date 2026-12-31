@@ -170,8 +170,7 @@ class EliteShrine extends en.Interactive {
         this.used = true;
         if (!this._level.game.isScoring() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType != "Boss") {
             var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            popJingle = audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/jingle_elite_pop.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 0.25, 1.0);
+            popJingle = audioRecv.playJingle(hxd.Res.sfx.gpfeedback.jingle_elite_pop, 1.0, 0.25, 1.0);
             r = this._level.lDisp.lmap.getRoomAt(this.cx, this.cy);
             rType = r.rType;
             overrideMusic = switch (rType) {

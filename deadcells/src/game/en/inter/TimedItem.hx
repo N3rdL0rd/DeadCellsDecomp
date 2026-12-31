@@ -890,9 +890,7 @@ class TimedItem extends en.Interactive {
     }
     if (lp) {
         if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.inter.pick_sell, cast 1, null, null);
             this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
             var _createMoney: ((Int) -> Void);
             _createMoney = (v) -> {
@@ -1434,9 +1432,7 @@ class TimedItem extends en.Interactive {
                     this.updateRender();
                     var level4: pr.Level;
                     level4 = this._level;
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/rune_ping.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+                    this._level.lAudio.playEvent(hxd.Res.sfx.inter.rune_ping, cast 1, null, null);
                     break;
                 }
             }

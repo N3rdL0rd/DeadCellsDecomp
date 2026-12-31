@@ -234,7 +234,7 @@ class WorkshopManager {
                         h.removeKeyValueTag("warnMeta");
                         var warn = false;
                         tool.mod.ModManager.instance.loadModPak(path + "/res.pak");
-                        var jsonStr: String = ({ var loader = hxd.Res.get_loader(); loader.loadCache("data.cdb", hxd.res.Resource); }).entry.getBytes().toString();
+                        var jsonStr: String = hxd.Res.data.entry.getBytes().toString();
                         var filesContent: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap<Dynamic>();
                         var fileTree: haxe.ds.StringMap<Array<Dynamic>> = new haxe.ds.StringMap<Array<Dynamic>>();
                         tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);

@@ -29,15 +29,14 @@ class Arbiter extends en.Mob {
     }
 
     public override function init(): Void {
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/arbiter_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.arbiter_tracks);
         super.init();
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/arbiter0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
@@ -574,8 +573,7 @@ class Arbiter extends en.Mob {
         if (inf.sfxRelease != null) {
             this._level.lAudio.playEventAt(hxd.Res.load(inf.sfxRelease).toSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        g.explodeSound = (cast loader.loadCache("sfx/enm/enm_arbiter_grenade.wav", hxd.res.Sound) : hxd.res.Sound);
+        g.explodeSound = hxd.Res.sfx.enm.enm_arbiter_grenade;
         g.onFixedUpdate = () -> {
         var flag: Bool;
         var this2: Float;

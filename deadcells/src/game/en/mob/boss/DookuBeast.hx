@@ -590,7 +590,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     e.kill();
                 }
             }
-            this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_beast_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.npc.Dracula_beast_die, null, null, null);
             2000;
             3000;
             Audio.ME.stopMusic(null);
@@ -887,7 +887,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
             this._level.fx.heavyMobDeath(this, 9987943);
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
             en.BodyPart.fromEntity(this, [535815], 2.0, cast 2, null, null, null, null, null);
             en.BodyPart.fromEntity(this, [12271937], 2.0, cast 2, null, null, null, null, null);
             this._level.viewport.cancelShake();
@@ -2327,7 +2327,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(this.phaseAttackInf);
         atk7.addSurroundingCircle(this.phaseAttackInf.radius);    atk7.dynOnExecute = function(_arg: Float) {
             var seed7: (Void -> Void);
-            var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+            var tex: h3d.mat.Texture = hxd.Res.rgbCloud.toTexture();
             tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
             var fogShader: Foggy = new Foggy(tex);
             fogShader.speed = 0.015;
@@ -3821,9 +3821,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             dookuRock.init();
             bu = dookuRock;
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/purpleDLC_dookuBeast_wallRocks_release.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.purpleDLC_dookuBeast_wallRocks_release, this.get_headX(), this.get_headY(), null, null, null);
         bu.initOrigin(x, y);
         var rseed: Rand = this.rseed;
         var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
@@ -4289,9 +4287,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.3, 1.0);
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_shout.wav", hxd.res.Sound) : hxd.res.Sound), this.get_headX(), this.get_headY(), null, null, null);
+        this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_shout, this.get_headX(), this.get_headY(), null, null, null);
     }
 
     public override function canLevelUp(): Bool {

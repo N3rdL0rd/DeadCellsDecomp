@@ -29,13 +29,9 @@ class Shielder extends en.Mob {
 
     public override function init(): Void {
         super.init();
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        var loop: Event = audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_shielder_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, 1.0, 1.0, null);
+        var loop: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_shielder_loop1, this, 1.0, 1.0, null);
         loop.holdWhile(this.isAlive, true, 0.25, null);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        var activeLoop: Event = audioTmp2.playEventOn((cast loaderTmp2.loadCache("sfx/enm/enm_shielder_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+        var activeLoop: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_shielder_loop2, this, null, null, null);
         activeLoop.holdWhile(this.isAlive, true, 0.25, function(chan: hxd.snd.Channel) {
         var target: Float = (this.shieldingSomeone ? 1.0 : 0.0);
         chan.set_volume(chan.volume + (target - chan.volume) * 0.1);

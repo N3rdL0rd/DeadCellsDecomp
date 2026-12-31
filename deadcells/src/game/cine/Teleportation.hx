@@ -38,9 +38,7 @@ class Teleportation extends GameCinematic {
         }
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(chromaticAberration: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(chromaticAberration, Float); }, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use1.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use1, null);
         var cd3: Cooldown = this.cd;
         cd3._setF(792723456, df, true, () -> {
             hero.visible = false;
@@ -101,9 +99,7 @@ class Teleportation extends GameCinematic {
 
     public function end(): Void {
         var getCdObject: CdInst;
-        var audioTmp = Audio.ME;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playUIEvent((cast loaderTmp.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.inter.portal_use2, null);
         this.hero.visible = true;
         if (Std.is(this.to, en.inter.Teleport)) {
             pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);

@@ -1115,7 +1115,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
         var value6: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (value6 == super.get_cycle()) {
             this.owner.tryToKickGrenades(this.areas != null ? this.areas[super.get_cycle()] : null, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, function():Void {
-                this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+                this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_bumphield_block, null, null, null);
             });
         }
         return anyHit;

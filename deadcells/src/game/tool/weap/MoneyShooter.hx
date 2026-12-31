@@ -89,7 +89,7 @@ class MoneyShooter extends tool.Cooldown.Weapon {
                 (cast owner3 : Entity).bump(value, 0.0, true);
             }
         }
-        this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_moneyshot_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_moneyshot_release, null, null, null);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.addTag(2);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);

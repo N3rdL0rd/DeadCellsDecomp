@@ -45,7 +45,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
     public override function onEnd(): Void {
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._unsetK(819986432);
-        this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/use_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+        this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
             if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
@@ -173,9 +173,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             var trueMaxHealing: Int = Std.int((maxHealings2 > 0.0 ? maxHealings2 + 0.5 : (maxHealings2 < 0.0 ? maxHealings2 - 0.5 : 0.0)));
             super.set_healings(trueMaxHealing);
             HUD.ME.setHealings(super.get_healings(), trueMaxHealing);
-            var audio = Audio.ME;
-            var loader = hxd.Res.get_loader();
-            audio.playUIEvent(loader.loadCache("sfx/inter/pick_flask.wav", hxd.res.Sound), null);
+            Audio.ME.playUIEvent(hxd.Res.sfx.inter.pick_flask, null);
         }
     }
 

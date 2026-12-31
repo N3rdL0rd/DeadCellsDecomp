@@ -177,9 +177,7 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
     }, 0, null);
         gc.cm.__add(function(): Void {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_platform_stomp.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_purpleDLC_dookuBeast_platform_stomp, cast 1, null, null);
     }, 0, null);
         gc.cm.__add(function() {
         var value: Null<Float> = 0.35;
@@ -454,14 +452,10 @@ class FakeKillDooku extends GameCinematic {
             } else {
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
-        var audioTmp2 = Audio.ME;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playJingle((cast loaderTmp2.loadCache("sfx/cine/Dracula_phase_transition.ogg", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, 1.0);
+        Audio.ME.playJingle(hxd.Res.sfx.cine.Dracula_phase_transition, 1.0, 1.0, 1.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_quake, cast 1, null, null);
     }, 0, null);
                 var flag: Bool;
                 if (manager != null && manager.roomMiddle != null) {

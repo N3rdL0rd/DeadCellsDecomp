@@ -509,9 +509,7 @@ class Pulley extends en.LevelTrap {
             return;
         }
         if (fromHero) {
-            var audioRecv1 = this._level.lAudio;
-            var loader1: hxd.res.Loader = hxd.Res.get_loader();
-            var e: Event = audioRecv1.playEventAt((cast loader1.loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
+            var e: Event = this._level.lAudio.playEventAt(hxd.Res.sfx.inter.pulley_gear, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8, null, null);
             e.holdWhile(function(): Bool {
         if (!this.end) {
             if (this.life > 0) {
@@ -521,9 +519,7 @@ class Pulley extends en.LevelTrap {
         }
         return false;
     }, true, 0.6, null);
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/pulley_gear.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.pulley_gear, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var heroXOnRope: Float = (this.directionPlacement == 1 ? this.get_chainLeftEndPointX() - 10.0 : this.get_chainRightEndPointX() - 10.0);
             this.heroXOnRope = heroXOnRope;
             pr.Game.ME.hero.setPosPixel(this.heroXOnRope, cy * 24);
@@ -549,9 +545,7 @@ class Pulley extends en.LevelTrap {
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
         this.triggerPlate.active = false;
         if (fromHero) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEvent((cast loader.loadCache("sfx/env/lighthouse_rope.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this._level.lAudio.playEvent(hxd.Res.sfx.env.lighthouse_rope, null, null, null);
             var heroXOnRope: Float = (this.directionPlacement == 1 ? this.get_chainLeftEndPointX() - 10.0 : this.get_chainRightEndPointX() - 10.0);
             this.heroXOnRope = heroXOnRope;
             var hero: en.Hero = pr.Game.ME.hero;

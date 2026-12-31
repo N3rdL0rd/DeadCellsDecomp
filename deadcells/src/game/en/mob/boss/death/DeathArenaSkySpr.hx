@@ -10,14 +10,14 @@ class DeathArenaSkySpr implements hxbit.Serializable implements spine.AnimationS
         this.parallax = parallax_;
         this.offsetX = cast(inf.props.offsetX, Float);
         this.offsetY = cast(inf.props.offsetY, Float);
-        var img: hxd.res.Image = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/adeleArena/skeleton.png", hxd.res.Image); }) : hxd.res.Image);
-        var satlas: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/adeleArena/skeleton.satlas", hxd.res.Resource); });
+        var img: hxd.res.Image = hxd.Res.anims.adeleArena.skeleton_png;
+        var satlas: hxd.res.Resource = hxd.Res.anims.adeleArena.skeleton_satlas;
         var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
         var animAtlasData: String = satlas.entry.getText();
         var animAtlas: spine.support.graphics.TextureAtlas = new spine.support.graphics.TextureAtlas(animAtlasData, animLoader);
         var json: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(animAtlas));
         json.scale = 1.0;
-        var jsonFile: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/adeleArena/skeleton.json", hxd.res.Resource); });
+        var jsonFile: hxd.res.Resource = hxd.Res.anims.adeleArena.skeleton_json;
         var handle: spine.HeapsSkeletonFileHandle = new spine.HeapsSkeletonFileHandle(null, jsonFile);
         var animData: spine.SkeletonData = json.readSkeletonData(handle);
         this.anim = new spine.SpineAnimation(animData, null, null);

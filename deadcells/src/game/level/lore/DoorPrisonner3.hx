@@ -17,13 +17,11 @@ class DoorPrisonner3 extends LoreManager {
         super.onCustomEvent(id, e);
         if (id == "death") {
             var la: level.LevelAudio = this.level.lAudio;
-            var loader = hxd.Res.get_loader();
-            la.playEvent((cast loader.loadCache("sfx/cine/scream.wav", hxd.res.Sound) : hxd.res.Sound), 0.3, null, null);
+            la.playEvent(hxd.Res.sfx.cine.scream, 0.3, null, null);
         }
         if (id == "splash") {
             var la2: level.LevelAudio = this.level.lAudio;
-            var loader2 = hxd.Res.get_loader();
-            la2.playEvent((cast loader2.loadCache("sfx/cine/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), 0.3, null, null);
+            la2.playEvent(hxd.Res.sfx.cine.step_water_splash, 0.3, null, null);
         }
     }
 }

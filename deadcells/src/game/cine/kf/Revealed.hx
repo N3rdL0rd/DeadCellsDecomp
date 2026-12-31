@@ -60,8 +60,8 @@ class Revealed extends GameCinematic {
             end;
             this.closeAllSays();
             this.hero.spr.get_anim().play("snif", null, null);
-            300 >> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-            600 >> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            300 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
+            600 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
             2000;
             this.hero.say(Lang.t.get("Oumpf ! Par contre, je sens que mon corps commence déja à se dégrader à cause de la corruption du Mal-Être environnant...", null), null, null, null);
             end;

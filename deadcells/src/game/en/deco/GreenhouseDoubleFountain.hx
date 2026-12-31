@@ -21,16 +21,14 @@ class GreenhouseDoubleFountain extends en.Deco {
         this.waterfalls = ([] : Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
         this.onScreenPadding = 480;
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.addAmbientPoint((cast loader.loadCache("sfx/env/garden_fountain.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6);
+        la.addAmbientPoint(hxd.Res.sfx.env.garden_fountain, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6);
     }
 
     public override function initGfx(): Void {
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(slib, "fountainSmall", 0.5, 1.0, dpRoomMainBack, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/greenhouse_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(slib, "fountainSmall", 0.5, 1.0, dpRoomMainBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.greenhouse_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         this.initWaterfall(38.0, 48.0, 76.0, 110.0, 3.0 + Math.random() * 2.0);
@@ -38,7 +36,7 @@ class GreenhouseDoubleFountain extends en.Deco {
     }
 
     public function initWaterfall(xmin: Float, xmax: Float, ymin: Float, ymax: Float, speed: Float): Void {
-        var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+        var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
         var wid: Float = xmax - xmin;
         var cont: h2d.Object = new h2d.Object(null);
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tileWater, cont);

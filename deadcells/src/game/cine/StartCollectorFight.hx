@@ -117,9 +117,7 @@ class StartCollectorFight extends GameCinematic {
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -170,9 +168,7 @@ class StartCollectorFight extends GameCinematic {
         }
         var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var audioTmp2 = arg0Boss._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         {
         var gameHero: en.Hero = arg0Boss._level.game.hero;
         gameHero.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);
@@ -347,9 +343,7 @@ class StartCollectorFight extends GameCinematic {
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp3 = hxd.Res.get_loader();
-        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
@@ -400,9 +394,7 @@ class StartCollectorFight extends GameCinematic {
         }
         var marker2: Marker = roomAt.getMarker("CustomSpot", "spawnHero" + arg0Boss.phase);
         arg0Boss._level.viewport.stopTracking();
-        var audioTmp4 = arg0Boss._level.lAudio;
-        var loaderTmp4 = hxd.Res.get_loader();
-        audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/enm/enm_golem_tprelease.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         {
         var gameHero: en.Hero = arg0Boss._level.game.hero;
         gameHero.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);

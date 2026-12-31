@@ -30,8 +30,7 @@ class SpikedSatyr extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/satyrSpike_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n));
         this.spr.get_anim().registerStateAnim("roll", 12, null, () -> this.cd.fastCheck.exists(595591168));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
@@ -254,7 +253,7 @@ class SpikedSatyr extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
                 var cd2: tool.Cooldown = this.cd;
                 cd2._setF(595591168, cast(inf4.props.duration, Float) * this.cd.baseFps, false);
-                this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_satyr_roll_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, 0.5, null, null).holdWhile(function(): Bool {
+                this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_loop, this, 0.5, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
                     return this.cd.fastCheck.exists(595591168);
                 }
@@ -359,9 +358,7 @@ class SpikedSatyr extends en.Mob {
         super.onTouchWall(wDir);
         if (this.cd.fastCheck.exists(595591168)) {
             this.stopRoll(true, -this.dir);
-            var audioTmp = this._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_hit, this, cast 1, null, null);
         }
     }
 
@@ -866,9 +863,7 @@ class SpikedSatyr extends en.Mob {
                         if (a.hitResult != HitResult.Miss && !Std.is(e2, en.PerfectDodgeCollision)) {
                             var dir4: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             this.stopRoll(true, -dir4);
-                            var audioTmp = this._level.lAudio;
-                            var loaderTmp = hxd.Res.get_loader();
-                            audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/enm/enm_satyr_roll_hit.wav", hxd.res.Sound) : hxd.res.Sound), this, cast 1, null, null);
+                            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_satyr_roll_hit, this, cast 1, null, null);
                             break;
                         }
                     }

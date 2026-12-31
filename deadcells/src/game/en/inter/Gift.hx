@@ -95,8 +95,7 @@ class Gift extends en.Interactive {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(assetsGameElements, "christmasGift", 0.5, cast 1, dpRoomMain, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, "christmasGift", 0.5, cast 1, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.gameElements_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
         super.enableBar(12857172, false);
@@ -145,8 +144,7 @@ class Gift extends en.Interactive {
         this.dx = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
         this.dy = -(0.05 + Math.random() * 0.05);
         var la: level.LevelAudio = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        la.playEventAt((cast loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5 + Math.random() * 0.09999999999999998, null, null);
+        la.playEventAt(hxd.Res.sfx.inter.door_knock, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5 + Math.random() * 0.09999999999999998, null, null);
         this._level.viewport.bumpAng(-1.57, 0.4 + Math.random() * 0.29999999999999993);
     }
 
@@ -171,9 +169,7 @@ class Gift extends en.Interactive {
 		}
 		this._level.fx.customMask(5154541, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
 		this._level.viewport.shakeS(0.1, 0.3, 0.4);
-		var audioRecv = this._level.lAudio;
-		var loader: hxd.res.Loader = hxd.Res.get_loader();
-		audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+		this._level.lAudio.playEventAt(hxd.Res.sfx.env.item_break4, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
 		super.onDie();
 	}
 

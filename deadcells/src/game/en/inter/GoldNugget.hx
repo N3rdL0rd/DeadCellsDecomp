@@ -38,11 +38,9 @@ class GoldNugget extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var firstImpact = ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/rock_impact1.wav", hxd.res.Sound); });
-        var loader = hxd.Res.get_loader();
-        this.dmgSounds = [firstImpact, loader.loadCache("sfx/env/rock_impact2.wav", hxd.res.Sound)];
-        var deathLoader = hxd.Res.get_loader();
-        this.dieSounds = [deathLoader.loadCache("sfx/env/rock_impact3.wav", hxd.res.Sound)];
+        var firstImpact = hxd.Res.sfx.env.rock_impact1;
+        this.dmgSounds = [firstImpact, hxd.Res.sfx.env.rock_impact2];
+        this.dieSounds = [hxd.Res.sfx.env.rock_impact3];
     }
 
     public override function initGfx(): Void {

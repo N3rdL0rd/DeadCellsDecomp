@@ -565,9 +565,7 @@ class OldShopCategory extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEvent((cast loader.loadCache("sfx/inter/mechanism2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.inter.mechanism2, cast 1, null, null);
         var left: Int = this.cx;
         var e: en.inter.OldShopCategory = null;
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {

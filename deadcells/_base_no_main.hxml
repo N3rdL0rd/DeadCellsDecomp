@@ -9,3 +9,5 @@
 -lib format
 -lib spine-hx
 -lib hxbit
+
+--macro GameSetup.resources()

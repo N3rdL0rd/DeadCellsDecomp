@@ -29,6 +29,6 @@ class ComboMult extends Power {
         this.owner._level.viewport.shakeS(0.2, 0.8, 1.0);
         this.owner._level.fx.dispShockWave((h.cx + h.xr) * 24.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5, 10.0, null, null);
         new ScoreTip(h, null, null, true);
-        this.owner._level.lAudio.playEvent(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound); }), null, null, null);
+        this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_dmgup, null, null, null);
     }
 }

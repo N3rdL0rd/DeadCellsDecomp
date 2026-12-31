@@ -482,7 +482,7 @@ class StatsPanel extends Process {
             this.fContent.reflow();
             return;
         };
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.curStatId = 0;
         this.onResize();
         var fb3: FlowBox = this.fb;
@@ -7400,7 +7400,7 @@ class StatsPanel extends Process {
             id = this.stats.length - 1;
         }
         if (id != this.curStatId) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.curStatId = id;
         var fContent: h2d.Flow = this.fContent;
@@ -7738,7 +7738,7 @@ class StatsPanel extends Process {
             var rtInputAction32633: Int = 16;
             var isPressed: Bool = controller12.isPressed(16);
             if (isPressed) {
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
+                Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, cast 1);
 
                 this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);
 

@@ -163,13 +163,13 @@ class BoilerRoom extends en.Mob {
         super.setAffectS(64, 99999.0);
         this.updateIsInCeilingState();
         this.moveSounds = [
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound); }) : hxd.res.Sound),
-            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound); }) : hxd.res.Sound)
+            hxd.Res.sfx.enm.enm_staphy_move1,
+            hxd.Res.sfx.enm.enm_staphy_move2,
+            hxd.Res.sfx.enm.enm_staphy_move3,
+            hxd.Res.sfx.enm.enm_staphy_move4,
+            hxd.Res.sfx.enm.enm_staphy_move5,
+            hxd.Res.sfx.enm.enm_staphy_move6,
+            hxd.Res.sfx.enm.enm_staphy_move7
         ];
     }
 
@@ -315,12 +315,10 @@ class BoilerRoom extends en.Mob {
         super.initGfx();
         if (this.black) {
             var get2: SpriteLib = Assets.lib.get("atlas/blackboilerroom.atlas");
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/blackboilerroom_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.blackboilerroom_n));
         } else {
             var get3: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/boilerroom_n.png", hxd.res.Image) : hxd.res.Image)));
+            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.boilerroom_n));
         }
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
@@ -884,7 +882,7 @@ class BoilerRoom extends en.Mob {
             }
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
@@ -1208,7 +1206,7 @@ class BoilerRoom extends en.Mob {
             this.lockAiS(inf.lockAiAfter);
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }
@@ -1347,9 +1345,7 @@ class BoilerRoom extends en.Mob {
         atk3.dynOnExecute = (inf) -> {
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
-                var audioTmp = this._level.lAudio;
-                var loaderTmp = hxd.Res.get_loader();
-                audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/enm/enm_staphy_break_wall.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_staphy_break_wall, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 for (e in this.oneWayToDestroyCandidates) {
                     e.kill();
                 }

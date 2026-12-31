@@ -60,10 +60,10 @@ class ShovelPaint extends Entity {
         var lAudio: LevelAudio = this._level.lAudio;
         var random: Int = Std.random(4);
         var itemBreak: hxd.res.Sound = switch (random) {
-            case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break3.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            case 0: hxd.Res.sfx.env.item_break1;
+            case 1: hxd.Res.sfx.env.item_break2;
+            case 2: hxd.Res.sfx.env.item_break3;
+            default: hxd.Res.sfx.env.item_break4;
         }
         lAudio.playEventAt(itemBreak, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
     }

@@ -397,7 +397,7 @@ class Game extends Process implements hxbit.Serializable {
             outlineColor3.z = (n3 & 255) / 255.0;
             outlineColor3.w = (n3 >>> 24) / 255.0;
         }
-        var t: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("darknessScreenEffect.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+        var t: h2d.Tile = hxd.Res.darknessScreenEffect.toTile();
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
         var darkness: Array<h2d.Bitmap> = ([] : Array<h2d.Bitmap>);
@@ -1865,15 +1865,11 @@ class Game extends Process implements hxbit.Serializable {
                         }
                         if (self.isScoring()) {
                             self.log.textWithTitle(Lang.t.get("Défi Quotidien",null), Lang.t.get(lInfos.name, null), null, null);
-                            var audioTmp1 = Audio.ME;
-                            var loaderTmp1 = hxd.Res.get_loader();
-                            audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/gpfeedback/gong.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.gong, null);
                         }
                         if (hasExplorationBonusIncentive) {
                             self.log.textWithTitle(Lang.t.get("Incentivized biomes || Incentive popup on enter level",null), Lang.t.get("Mobs will drop more cells and gold here.",null), null, null);
-                            var audioTmp2 = Audio.ME;
-                            var loaderTmp2 = hxd.Res.get_loader();
-                            audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/gpfeedback/gong.wav", hxd.res.Sound) : hxd.res.Sound), null);
+                            Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.gong, null);
                         }
                     }
                 }

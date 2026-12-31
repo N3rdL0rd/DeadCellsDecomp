@@ -21,8 +21,7 @@ class CultistStatue extends Entity {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/CultistStatue.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get2, "Lock", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/CultistStatue0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get2, "Lock", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CultistStatue0_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         var loop: AnimManager = this.spr.get_anim().play("Lock", null, null).loop(null);

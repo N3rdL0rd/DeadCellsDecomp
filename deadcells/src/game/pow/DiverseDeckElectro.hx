@@ -40,9 +40,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var item: tool.InventItem;
         var diverseDeckLightningBall: en.DiverseDeckLightningBall;
         if (this.ddLightningBalls.length < this.endLightningCount) {
-            var audioTmp = this.owner._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/active/orb_slaythespire.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.orb_slaythespire, null, null, null);
         }
         for (dd in this.ddLightningBalls) {
             dd.destroy();

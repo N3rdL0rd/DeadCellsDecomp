@@ -110,7 +110,7 @@ class Bat extends Critter {
         var value6: Float = value5 + (((0 & 255) : UInt) - value5) * rtRgbMix;
         spr5.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
         if (Bat.flySounds == null) {
-            Bat.flySounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/bat_fly3.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+            Bat.flySounds = [hxd.Res.sfx.env.bat_fly1, hxd.Res.sfx.env.bat_fly2, hxd.Res.sfx.env.bat_fly3];
         }
     }
 

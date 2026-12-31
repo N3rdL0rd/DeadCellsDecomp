@@ -94,9 +94,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         disp.switchColors(this.isOpened);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
-        var audioTmp = this.lvl.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this.lvl.lAudio.playEvent(hxd.Res.sfx.cine.temple_change, null, null, null);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
         }, 5500, null);

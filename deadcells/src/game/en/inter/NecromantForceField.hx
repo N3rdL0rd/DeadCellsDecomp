@@ -207,7 +207,7 @@ class NecromantForceField extends en.Interactive {
                 p.set_lifeS(rnd(0.25, 0.5));
             }
             var lAudio: LevelAudio = this._level.lAudio;
-            var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_necromant_break_barrier.wav", hxd.res.Sound); }) : hxd.res.Sound);
+            var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_necromant_break_barrier;
             var hitbox4: en.inter.NecromantForceField.Hitbox = this.hitbox;
             var hitbox5: en.inter.NecromantForceField.Hitbox = this.hitbox;
             lAudio.playEventAt(loadCache, (hitbox4.cx + hitbox4.xr) * 24.0, (hitbox5.cy + hitbox5.yr) * 24.0 - hitbox5.hei * 0.5, null, null, null);
@@ -250,9 +250,7 @@ class NecromantForceField extends en.Interactive {
         this.applyCollisions();
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         if (cast(feedbacks, Bool)) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventOn((cast loader.loadCache("sfx/enm/enm_necromancer_barrier.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+            this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_necromancer_barrier, this, null, null, null);
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

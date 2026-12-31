@@ -161,8 +161,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initGfx(): Void {
         super.initGfx();
         var get3: SpriteLib = Assets.lib.get("atlas/Adele.atlas");
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/Adele0_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Adele0_n));
         super.setColorMap("Adele", "default", null);
         super.set_easeSpritePos(true);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
@@ -190,7 +189,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().registerTransition("idle", "walk", "walk_toIdle", null, true, null);
         this.spr.get_anim().registerTransition("walkBack", "idle", "walkBack_toIdle", null, null, null);
         this.spr.get_anim().registerTransition("idle", "walkBack", "walkBack_toIdle", null, true, null);
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Adele_tracks.json", hxd.res.Resource); }));
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Adele_tracks);
         if (this.sbFx != null) {
             var sbFx: HSpriteBatch = this.sbFx;
             if (sbFx != null && sbFx.parent != null) {
@@ -1564,9 +1563,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.shakeS(0.0, 1.0, 3.0);
         this._level.fx.scream(super.get_headX() + 20 * this.dir, super.get_headY() + 35.0, this.dir, 1.2, 8);
         this.spr.get_anim().play("scream", null, null);
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/purpleDLC_Death_interphaseScream.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.purpleDLC_Death_interphaseScream, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1602224128, 2.0 * this.cd.baseFps, false);
         this.setAffectS(28, 2.0);
@@ -1804,9 +1801,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     var gc: GameCinematic = new GameCinematic();
     gc.cm.__beginNewQueue();
     gc.cm.__add(function() {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_death_die1.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die1, cast 1, null, null);
     }, 0, null);
     gc.cm.__add(function() {
         var play: AnimManager = this.spr.get_anim().play("implosion", null, null);
@@ -1856,9 +1851,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true);
     }, 0, null);
     gc.cm.__add(function() {
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/rtc_death_die2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_die2, cast 1, null, null);
     }, 0, null);
     gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
@@ -1902,7 +1895,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         super.onDie();
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.jingle_boss_win, null);
         Boot.ME.slowMo(1.5, 0.35, true, false);
         var viewport: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport.tw;
@@ -1919,9 +1912,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
             e.openAndUnlock();
         }
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_beholder_die.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
+        this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, 1.0, 1.0, null);
         super.giveAchievements();
     }
 
@@ -2434,9 +2425,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor gameHero3.dir = dir;
         this.startHeroChoke();
         super.unlockAi();
-        var audioTmp = this._level.lAudio;
-        var loaderTmp = hxd.Res.get_loader();
-        audioTmp.playEventOn((cast loaderTmp.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound) : hxd.res.Sound), this._level.game.hero, null, null, null);
+        this._level.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_Grab, this._level.game.hero, null, null, null);
         return true;
     }
 

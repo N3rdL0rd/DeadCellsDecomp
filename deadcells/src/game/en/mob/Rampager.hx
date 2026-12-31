@@ -40,7 +40,7 @@ class Rampager extends en.Mob {
     }
 
     public function getNormalMap(): h3d.mat.Texture {
-        return ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Rampager0_n.png", hxd.res.Image); }) : hxd.res.Image));
+        return ImageExtender.toNormalMap(hxd.Res.atlas.Rampager0_n);
     }
 
     public override function initGfx(): Void {
@@ -113,7 +113,7 @@ class Rampager extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             if (anim.stack[0].group == "run" && (f == 3 || f == 9)) {
-                this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_rampager_step.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("rampage").props.height, null, null);
+                this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_rampager_step, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.getOldSkillInfos("rampage").props.height, null, null);
             }
         }
     };

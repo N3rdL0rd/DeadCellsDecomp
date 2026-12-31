@@ -57,7 +57,7 @@ class PrisonFountain extends en.Deco {
         this.waters = waters;
         for (i in 0...this.waters.length) {
             var t: h2d.Tile;
-            t = (cast hxd.Res.get_loader().loadCache("prisonFountainWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            t = hxd.Res.prisonFountainWater.toTile().clone();
             t.dx = -Std.int(0.5 * t.width);
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));

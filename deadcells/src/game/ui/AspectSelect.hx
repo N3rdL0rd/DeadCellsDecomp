@@ -288,7 +288,7 @@ class AspectSelect extends Process {
         gbColor.w = (n7 >>> 24) / 255.0;
         this.warning = Assets.makeText(Lang.t.get("U34_ASPECT_WARNING || Aspect warning",null), 16711680, true, this.fbMain);
         this.curAspectId = 0;
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+        Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -2635,7 +2635,7 @@ class AspectSelect extends Process {
         var prevId: Int = this.curAspectId;
         this.curAspectId = id;
         if (prevId != this.curAspectId) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
         }
         this.tw.completeAll();
         this.selection.tile = Assets.ui.getTile("boxSelect");
@@ -3160,7 +3160,7 @@ class AspectSelect extends Process {
                 controller3 = this.controller;
                 var isPressed2: Bool = controller3.isPressed(16);
                 if (isPressed2) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                     if (Std.is(this.source, en.inter.npc.AspectMaster)) {
                         (cast this.source : en.inter.npc.AspectMaster).selectedAspectId = this.selectedAspectId;
                     }

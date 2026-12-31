@@ -219,9 +219,7 @@ class TriggeredDoor extends en.inter.Door {
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
-            var audioRecv = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var value: Float = by.cx + by.xr - (this.cx + this.xr);
             var value2: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(value * value + value2 * value2) >= 6.0 && !this.cd._hasSetF(-1780482048, 99999.0 * this.cd.baseFps, false)) {

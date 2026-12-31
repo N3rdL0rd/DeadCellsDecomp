@@ -328,13 +328,13 @@ class ScoringDoor extends en.Interactive {
                 gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0 - 20.0, 1, (null:Void->Void));
                 end("walk");
                 by.spr.get_anim().play("knocking", null, null).loop(null);
-                300 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null);
+                300 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.8, null, null);
                 300 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
                 300 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
-                550 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null);
+                550 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
                 550 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
                 550 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
-                800 >> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null);
+                800 >> this._level.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.6, null, null);
                 800 >> this._level.viewport.shakeS(0.0, 0.5, 0.25);
                 800 >> this._level.fx.knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir);
                 800;
@@ -357,7 +357,7 @@ class ScoringDoor extends en.Interactive {
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.hourClock.alpha; }, function(_setV:Dynamic) { this.hourClock.alpha = cast(_setV, Float); }, null, 0.0, TType.TBurnOut, (1000:Float));
     }, 0, null);
             gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(function() { Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound); }) : hxd.res.Sound), null); }, 0, null);
+            gc.cm.__add(function() { Audio.ME.playUIEvent(hxd.Res.sfx.inter.door_iron2, null); }, 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
@@ -407,7 +407,7 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.None; }, 0, null);
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(function() { Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/gpfeedback/daily_doorclose.wav", hxd.res.Sound); }) : hxd.res.Sound), null); }, 300, null), 0, null);
+            gc.cm.__add(() -> gc.cm.__addParallel(function() { Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null); }, 300, null), 0, null);
             gc.cm.__add(function() {
         var user: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
@@ -466,7 +466,7 @@ class ScoringDoor extends en.Interactive {
         me.launchGame(this._level.game.isScoring() ? LaunchMode.LoadSave : LaunchMode.NewScoringGame, null, null);
     };
         } else {
-            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_lock1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             var inlineL113: String = Lang.t.get("Impossible de l'ouvrir...",null);
             if (by.life > 0 && !by.destroyed) {
                 by.say(inlineL113, null, null, null);

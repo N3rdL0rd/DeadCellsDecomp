@@ -208,12 +208,10 @@ class TriggeredPF extends en.LevelTrap {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy + cast(n, Int)));
         if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
             var la: level.LevelAudio = this._level.lAudio;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            la.playEventAt((cast loader.loadCache("sfx/hero/step_trap.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, null, null);
+            la.playEventAt(hxd.Res.sfx.hero.step_trap, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, null, null);
         } else {
             var la2: level.LevelAudio = this._level.lAudio;
-            var loader2: hxd.res.Loader = hxd.Res.get_loader();
-            la2.playEventAt((cast loader2.loadCache("sfx/inter/crystal_trap_open.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
+            la2.playEventAt(hxd.Res.sfx.inter.crystal_trap_open, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
         }
     }
 

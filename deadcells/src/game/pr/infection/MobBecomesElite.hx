@@ -192,9 +192,7 @@ class MobBecomesElite extends pr.InfectionRule {
             for (loot in this.currentMobTransformed.loots) {
                 elite.addToLoot(loot);
             }
-            var audioTmp = this.currentMobTransformed._level.lAudio;
-            var loaderTmp = hxd.Res.get_loader();
-            audioTmp.playEvent((cast loaderTmp.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            this.currentMobTransformed._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_elite_phase, null, null, null);
             this.currentMobTransformed.destroy();
         }
         var cd2: Cooldown = this.cd;

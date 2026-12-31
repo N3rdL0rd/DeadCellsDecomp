@@ -17,8 +17,8 @@ class WreckingBall extends tool.Cooldown.Weapon {
         this.onWorldAmmo = null;
         this.chainedEntity = null;
         super(o, i);
-        this.touchGroundSfx = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beheaded_tracks.json", hxd.res.Resource); }));
+        this.touchGroundSfx = hxd.Res.sfx.weapon.weapon_metal_hit_floor;
+        this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.beheaded_tracks);
         this.chain = new tool.Chain(null, "servanteChain", (null : Null<h3d.mat.Texture>));
         this.chain.canCollide = true;
         this.chain.init(this.owner._level, 20, null, null);
