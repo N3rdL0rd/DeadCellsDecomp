@@ -109,62 +109,28 @@ class EnterModifiedGiantRoom extends GameCinematic {
                 this.tw.createMs(this.nameBossTxt.alpha, 1.0, 400.0);
                 500;
                 Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+                this.boss.screamIfAlive();
+                this.boss._level.viewport.tweenZoom(1.0, 500.0);
+                2000;
+                for (e in forceFields) {
+                    e.close(null);
+                }
+                500;
+                game.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
+                500;
+                Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
+                500;
+                pr.Game.ME.curLevel.viewport.track(hero, false);
+                this.boss.setHeadOffset(0.0, 0.0, null, null);
+                HUD.ME.show(null);
+                this.boss.setNemesisTarget(hero);
+                this.boss.unlockAi();
+                this.boss.setReady();
+                for (hand in this.boss.hands) {
+                    hand.forceClosed = false;
+                }
+                this.destroyed = true;
             });
-            this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Giant = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-            this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2000, null);
-            for (e in forceFields) {
-                this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        game.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-            for (hand in this.boss.hands) {
-                this.cm.__add(function(): Void {
-        hand.forceClosed = false;
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         }
         this.onSkip = () -> {
         var length3: Int;

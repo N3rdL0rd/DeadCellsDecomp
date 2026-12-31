@@ -28,24 +28,13 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
                 Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
                 this.heroWalkUntil(h, (boss.getRoom().x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
                 1000;
+                pr.Game.ME.curLevel.viewport.turbo(3.0);
+                h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
+                end("start");
+                h.say(Lang.t.get("DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER",null), null, null, null);
+                end;
+                h.closeSay();
             });
-            this.cm.__add(function(): Void {
-        var viewport: Viewport = pr.Game.ME.curLevel.viewport;
-        viewport.cd.setS("turbo", 3.0, true, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "start");
-            this.cm.__add(function(): Void {
-        h.say(Lang.t.get("DLCP_DOOKU_SYPHA_INTRO_1 || DIE MONSTER",null), null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "");
-            this.cm.__add(function(): Void {
-        h.closeSay();
-    }, 0, null);
             this.cm.__add(function(): Void {
         var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
         if (!play.destroyed && play.stack.length > 0) {

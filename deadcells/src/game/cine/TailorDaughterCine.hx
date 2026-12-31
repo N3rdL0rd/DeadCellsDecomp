@@ -31,94 +31,40 @@ class TailorDaughterCine extends GameCinematic {
                 fe.isActive = false;
             }
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var hero: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, cast((daughter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (daughter.cx + daughter.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(daughter);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(daughter, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        tailor.say(Lang.t.get("U34_TAILOR_CINE_1", null), null, -24, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        tailor.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        daughter.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        tailor.say(Lang.t.get("U34_TAILOR_CINE_2", null), null, -24, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        tailor.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        daughter.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        tailor.say(Lang.t.get("U34_TAILOR_CINE_3", null), null, -24, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        tailor.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_4", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        daughter.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        tailor.say(Lang.t.get("U34_TAILOR_CINE_4", null), null, -24, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        daughter.onEndCine();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, this.hero.dirTo(daughter), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(daughter);
+            pr.Game.ME.curLevel.viewport.track(daughter, null);
+            500;
+            tailor.say(Lang.t.get("U34_TAILOR_CINE_1", null), null, -24, null);
+            end;
+            tailor.closeSay();
+            daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_1", null), null, null, null);
+            end;
+            daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_2", null), null, null, null);
+            end;
+            daughter.closeSay();
+            tailor.say(Lang.t.get("U34_TAILOR_CINE_2", null), null, -24, null);
+            end;
+            tailor.closeSay();
+            daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_3", null), null, null, null);
+            end;
+            daughter.closeSay();
+            tailor.say(Lang.t.get("U34_TAILOR_CINE_3", null), null, -24, null);
+            end;
+            tailor.closeSay();
+            daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_4", null), null, null, null);
+            end;
+            daughter.closeSay();
+            tailor.say(Lang.t.get("U34_TAILOR_CINE_4", null), null, -24, null);
+            end;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.closeAllSays();
+            daughter.onEndCine();
+            this.destroyed = true;
+        });
     }
 
     public override function onDispose(): Void {

@@ -21,24 +21,12 @@ class DiscoverPurpleBridge extends GameCinematic {
             1000;
             pr.Game.ME.curLevel.viewport.track(bridge, null);
             1000;
+            pr.Game.ME.curLevel.viewport.slowDown(3.0);
+            pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null);
+            4000;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            1000;
         });
-        this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 3.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((bridge.cx + bridge.xr) * 24.0, (lever.cy + lever.yr) * 24.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 4000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
         this.cm.__add(function(): Void {
         var cdInst2: CdInst;
         var cdInst3: CdInst;

@@ -98,17 +98,9 @@ class CarmillaMask extends en.Interactive {
             h.spr.get_anim().play("idleInteract", null, null).play("interact", 99999, true);
             850;
             blood.get_anim().play(blood.groupName, 1, null).setSpeed(0.2);
-        });
-        gc.cm.__add(function() {
-        var bloodPivot: SpritePivot = blood.pivot;
-        bloodPivot.centerFactorX = 0.5;
-        bloodPivot.centerFactorY = 1.0;
-        bloodPivot.usingFactor = true;
-        bloodPivot.isUndefined = false;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
+            blood.setCenterRatio(0.5, 1.0);
             blood.get_anim().stack[0].onEnd = () -> this.startBloodLoop(loreAtlas);
-        }, 0, null);
+        });
         gc.cm.__add(function(): Void {
             var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
@@ -133,7 +125,7 @@ class CarmillaMask extends en.Interactive {
         }, 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
         gc.cm.__add(() -> {
-        h.bump((h == null ? this.dir : ((this.cx + this.xr) * 24.0 > (h.cx + h.xr) * 24.0 ? -1 : 1)) * 0.5, -0.3, null);
+        h.bump(this.dirTo(h) * 0.5, -0.3, null);
         return;
     }, 0, null);
         gc.cm.__add(function() {}, 0, "anim");

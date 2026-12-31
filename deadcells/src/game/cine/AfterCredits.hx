@@ -30,110 +30,37 @@ class AfterCredits extends GameCinematic {
         this.cm.create({
             HUD.ME.hide(null);
             pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 200.0, true);
+            pr.Game.ME.curLevel.viewport.slowDown(99999.0);
+            pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
+            3000;
+            pile.shakeForS(0.3);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.2, null, null);
+            2000;
+            pile.shakeForS(0.6);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.6, null, null);
+            pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 5, 0.3);
+            600;
+            pr.Game.ME.curLevel.viewport.track(pile, null);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 2500.0);
+            3000;
+            pile.shakeForS(1.5);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, cast 1, null, null);
+            pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 15, 0.4);
+            3000;
+            pile.shakeForS(2.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, cast 1, null, null);
+            pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 25, 1.0);
+            1000;
+            pile.explode();
+            this.hom.visible = true;
+            this.hom.setPosPixel(pile.hole.x, pile.hole.y);
+            this.hom.bump(-0.6, -0.5, null);
+            this.hom.bodyScale = 0.2;
+            this.hom.cd.setF("ctrlLock", 0.4 * this.hom.cd.baseFps, false);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, cast 1, null, null);
+            pr.Game.ME.curLevel.fx.thronePileExtraction(this.hom.getFootX(), this.hom.getCenterY(), 72.0, pile.rockColor, this.hom.color);
+            pr.Game.ME.curLevel.fx.flashMask(12932666, 0.3, 1);
         });
-        this.cm.__add(function(): Void {
-        var cdInst2: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        pile.shakeForS(0.3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.2, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        pile.shakeForS(0.6);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.6, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 5, 0.3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(pile, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 2500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        pile.shakeForS(1.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 15, 0.4);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3000, null);
-        this.cm.__add(function(): Void {
-        pile.shakeForS(2.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 25, 1.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pile.explode();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.visible = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.setPosPixel(pile.hole.x, pile.hole.y);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.bump(-0.6, -0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hom.bodyScale = 0.2;
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var homCd: tool.Cooldown = this.hom.cd;
-        homCd.setF("ctrlLock", 0.4 * this.hom.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.hero.stomp_floorbreak, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(() -> {
-        var hom2: en.Homunculus = this.hom;
-        var hom3: en.Homunculus = this.hom;
-        pr.Game.ME.curLevel.fx.thronePileExtraction((hom2.cx + hom2.xr) * 24.0, (hom3.cy + hom3.yr) * 24.0 - hom3.hei * 0.5, 72.0, pile.rockColor, this.hom.color);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var value2: Null<Float> = 0.3;
-        var value: Null<Float> = cast 1;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(12932666, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
-        }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;

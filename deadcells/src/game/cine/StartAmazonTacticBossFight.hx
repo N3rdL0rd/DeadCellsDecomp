@@ -35,16 +35,16 @@ class StartAmazonTacticBossFight extends GameCinematic {
         if (flag) {
             servante = this.servanteSurvival;
         }
-        var spot: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossSpot");
-        var spotTac: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "airShootRight");
-        var spotTacEnd: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "airShootLeft");
+        var spot: Marker = hero.getRoom().getMarker("CustomSpot", "bossSpot");
+        var spotTac: Marker = hero.getRoom().getMarker("CustomSpot", "airShootRight");
+        var spotTacEnd: Marker = hero.getRoom().getMarker("CustomSpot", "airShootLeft");
         if (this.servanteSurvival != null) {
             this.servanteSurvival.setAffectS(27, 99999.0);
             this.servanteSurvival.setAffectS(25, 99999.0);
             this.servanteSurvival.setAffectS(5, 99999.0);
             this.servanteSurvival.didIntroduce = true;
             this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
-            this.servanteSurvival.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
+            this.servanteSurvival.setPosCase(hero.getRoom().x + spot.cx, hero.getRoom().y + spot.cy, null, null);
             this.servanteSurvival.lookAt(hero);
             var servanteSurvival5: en.mob.AmazonSurvival = this.servanteSurvival;
             var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
@@ -60,7 +60,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.setAffectS(25, 99999.0);
         servante.setAffectS(5, 99999.0);
         servante.teleJump.interrupt();
-        servante.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spotTac.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spotTac.cy, null, null);
+        servante.setPosCase(hero.getRoom().x + spotTac.cx, hero.getRoom().y + spotTac.cy, null, null);
         pr.Game.ME.curLevel.fx.smokeBomb((servante.cx + servante.xr) * 24.0, (servante.cy + servante.yr) * 24.0 - servante.hei * 0.5, 72.0, 16777215, null, null);
         servante.interruptSkills();
         servante.cleanDOT();
@@ -68,7 +68,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.cd.unset("tpAway");
         servante.cd.unset("tpAwayFromHero");
         servante.didIntroduce = true;
-        var dir: Int = ((hero == null ? servante.dir : ((servante.cx + servante.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+        var dir: Int = (servante.dirTo(hero) >= 0 ? 1 : -1);
         if (servante.onDirChange != null && servante.dir != dir) {
             servante.onDirChange(dir);
         }
@@ -89,10 +89,10 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
-        var m: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomEntity", "verticalGate");
+        var m: Marker = hero.getRoom().getMarker("CustomEntity", "verticalGate");
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
-        var cellX: Int = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + m.cx;
-        var cellRoom: Room = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy));
+        var cellX: Int = hero.getRoom().x + m.cx;
+        var cellRoom: Room = hero.getRoom();
         var cdat: Int = curLevelMap.collisions[cellX + (cellRoom.y + m.cy) * curLevelMap.wid];
         cdat = cdat | 1;
         cdat = cdat & -129;
@@ -104,38 +104,38 @@ class StartAmazonTacticBossFight extends GameCinematic {
             me = pr.Game.ME;
             var curLevelMap2: LevelMap;
             curLevelMap2 = me.curLevel.map;
-            var setX: Int = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + m.cx + x;
-            var setRoom: Room = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy));
+            var setX: Int = hero.getRoom().x + m.cx + x;
+            var setRoom: Room = hero.getRoom();
             curLevelMap2.collisions[setX + (setRoom.y + m.cy) * curLevelMap2.wid] = cdat;
             var me2: pr.Game;
             me2 = pr.Game.ME;
-            me2.curLevel.map.removeSpot(0, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy);
+            me2.curLevel.map.removeSpot(0, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy);
             var me3: pr.Game;
             me3 = pr.Game.ME;
-            me3.curLevel.map.removeSpot(1, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy);
+            me3.curLevel.map.removeSpot(1, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy);
             var me4: pr.Game;
             me4 = pr.Game.ME;
-            me4.curLevel.map.removeSpot(2, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy);
+            me4.curLevel.map.removeSpot(2, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy);
             var me5: pr.Game;
             me5 = pr.Game.ME;
-            me5.curLevel.map.removeSpot(0, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 1);
+            me5.curLevel.map.removeSpot(0, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 1);
             var me6: pr.Game;
             me6 = pr.Game.ME;
-            me6.curLevel.map.removeSpot(1, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 1);
+            me6.curLevel.map.removeSpot(1, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 1);
             var me7: pr.Game;
             me7 = pr.Game.ME;
-            me7.curLevel.map.removeSpot(2, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 1);
+            me7.curLevel.map.removeSpot(2, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 1);
             var me8: pr.Game;
             me8 = pr.Game.ME;
-            me8.curLevel.map.removeSpot(0, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 2);
+            me8.curLevel.map.removeSpot(0, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 2);
             var me9: pr.Game;
             me9 = pr.Game.ME;
-            me9.curLevel.map.removeSpot(1, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 2);
+            me9.curLevel.map.removeSpot(1, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 2);
             var me10: pr.Game;
             me10 = pr.Game.ME;
-            me10.curLevel.map.removeSpot(2, (((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).x + m.cx + x), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy))).y + m.cy - 2);
+            me10.curLevel.map.removeSpot(2, ((hero.getRoom()).x + m.cx + x), (hero.getRoom()).y + m.cy - 2);
         }
-        hero.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + m.cx + 1, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + m.cy - 1, null, null);
+        hero.setPosCase(hero.getRoom().x + m.cx + 1, hero.getRoom().y + m.cy - 1, null, null);
         var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.cm.create({
             HUD.ME.hide(null);
@@ -144,7 +144,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         });
         if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
             for (e in bossDoors) {
-                if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (servante._level == null ? null : (servante._level == null ? null : servante._level.map).getRoomAt(servante.cx, servante.cy))) {
+                if (e.getRoom() == servante.getRoom()) {
                     this.cm.__add(function(): Void {
         e.closeAndLock(function() {
         if (e.isMain) {
@@ -159,7 +159,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }, 750, null);
             this.cm.__add(function(): Void { servante.teleJump.setTeleJumpData(jumpData); }, 0, null);
             this.cm.__add(function(): Void {
-        servante.teleJump.forceSetPoint((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spotTacEnd.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spotTacEnd.cy);
+        servante.teleJump.forceSetPoint(hero.getRoom().x + spotTacEnd.cx, hero.getRoom().y + spotTacEnd.cy);
         }, 0, null);
             this.cm.__add(function(): Void {
         servante.teleJump.dynOnExecute(0.0);

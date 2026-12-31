@@ -11,62 +11,27 @@ class AlucardPrison extends GameCinematic {
         this.cm.create({
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             pr.Game.ME.curLevel.fx.attackAnnounce(npc);
+            npc.headFlip = npc.dirTo(this.hero) != npc.dir;
+            this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(npc);
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            100;
+            npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_1", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_2", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_3", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_4", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_5", null), null, null, null);
+            end;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.closeAllSays();
+            npc.onEndCine(true);
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var hero: en.Hero = this.hero;
-        npc.headFlip = cast((hero == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        var hero: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, cast((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_4", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_5", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.onEndCine(true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

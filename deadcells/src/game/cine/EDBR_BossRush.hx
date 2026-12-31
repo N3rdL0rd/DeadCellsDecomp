@@ -26,18 +26,10 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
             this.cm.create({
                 this.heroWalkUntil(h, (boss.getRoom().x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
                 1000;
+                pr.Game.ME.curLevel.viewport.turbo(3.0);
+                h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
+                end("start");
             });
-            this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("turbo", 3.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 0, "start");
             this.cm.__add(function(): Void {
         var play: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
         if (!play.destroyed && play.stack.length > 0) {

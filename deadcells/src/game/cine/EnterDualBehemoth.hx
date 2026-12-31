@@ -83,7 +83,7 @@ class EnterDualBehemoth extends GameCinematic {
         var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
+        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.visible = true;
@@ -134,7 +134,7 @@ class EnterDualBehemoth extends GameCinematic {
         var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
-        arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
+        arg0SecondBoss.setPosCase(arg0Boss.getRoom().x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.dy = -3.0;

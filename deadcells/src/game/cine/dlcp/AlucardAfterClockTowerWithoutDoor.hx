@@ -18,64 +18,24 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         this.cm.create({
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.heroWalkUntil(this.hero, ((npc.cx - 3 * -npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(npc);
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            100;
+            npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_1", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_2", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_3", null), null, null, null);
+            end;
+            npc.spr.get_anim().play("alucardMorphBat", null, null).setSpeed(0.4).onEnd(() -> this.cm.signal("next"));
+            end("next");
+            npc.spr.get_anim().play("alucardBatFly", null, null).loop(null).setSpeed(0.4);
+            npc.dir = 1;
+            100;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
         });
-        this.cm.__add(() -> {
-        var hero: en.Hero = this.hero;
-        var this2: AlucardAfterClockTowerWithoutDoor = this;
-        this2.heroWalkUntil(this.hero, ((npc.cx - 3 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.4;
-        }
-        play.onEnd(() -> this.cm.signal("next"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function() {
-        var loop: AnimManager = npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.4;
-        }
-    }, 0, null);
-        this.cm.__add(function() {
-        if (npc.onDirChange != null && npc.dir != 1) {
-            npc.onDirChange(1);
-        }
-        @:bypassAccessor npc.dir = 1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
         this.cm.__add(function(): Void {
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
 

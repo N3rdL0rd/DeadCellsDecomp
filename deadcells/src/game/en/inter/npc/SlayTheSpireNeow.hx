@@ -209,39 +209,23 @@ class SlayTheSpireNeow extends en.inter.Npc {
             800;
             end;
             this.closeAllSays();
-        });
-        gc.cm.__add(function() {
-        var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir) {
-            hero.onDirChange(dir);
-        }
-        @:bypassAccessor hero.dir = dir;
-    }, 0, null);
-        gc.cm.__add(function() {
+            hero.dir = hero.dir * -1;
             hero.spr.get_anim().play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "anim");
-        gc.cm.__add(function() {
-        var dir: Int = (hero.dir * -1 >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir) {
-            hero.onDirChange(dir);
-        }
-        @:bypassAccessor hero.dir = dir;
-    }, 0, null);
-        gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_4",null), null, null, null), 0, null);
-        gc.cm.__add(() -> this.talk(), 0, null);
-        gc.cm.__add(function() {}, 200, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(function() {
+            end("anim");
+            hero.dir = hero.dir * -1;
+            1000;
+            this.closeAllSays();
+            this.say(Lang.t.get("U32_NEOW_CINE_4",null), null, null, null);
+            this.talk();
+            200;
+            end;
+            this.closeAllSays();
             hero.spr.get_anim().play("ohYes", null, null).onEnd(function() { gc.cm.signal("anim"); });
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "anim");
-        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(() -> this._level.viewport.track(hero, null), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            end("anim");
+            hero.spr.get_anim().stopWithStateAnims();
+            this._level.viewport.track(hero, null);
+            gc.destroyed = true;
+        });
         gc.onSkip = onComplete;
     }
 

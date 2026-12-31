@@ -1891,6 +1891,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
     }
 
+    /** The direction towards `e`, or the current one without a target. **/
+    extern public inline function dirTo(e: Entity): Int {
+        return e == null ? this.dir : (this.getFootX() > e.getFootX() ? -1 : 1);
+    }
+
     extern public inline function getFootX(): Float {
         return (this.cx + this.xr) * 24.0;
     }

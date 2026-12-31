@@ -27,10 +27,10 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.servanteBrutal = (cast hero._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
-        var spot: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossSpot");
-        var spotTacEnd: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "airShootLeft");
-        var spotBrutalStart: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "brutalSpawnPoint");
-        var spotSurvivalStart: Marker = (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "SurvivalSpawnPoint");
+        var spot: Marker = hero.getRoom().getMarker("CustomSpot", "bossSpot");
+        var spotTacEnd: Marker = hero.getRoom().getMarker("CustomSpot", "airShootLeft");
+        var spotBrutalStart: Marker = hero.getRoom().getMarker("CustomSpot", "brutalSpawnPoint");
+        var spotSurvivalStart: Marker = hero.getRoom().getMarker("CustomSpot", "SurvivalSpawnPoint");
         var flag: Bool;
         if (this.servanteSurvival != null) {
             var servanteSurvival5: en.mob.AmazonSurvival = this.servanteSurvival;
@@ -46,7 +46,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteSurvival.lookAt(hero);
             this.servanteSurvival.didIntroduce = true;
             this.servanteSurvival.cd.setF("deactivated", 99999.0 * this.servanteSurvival.cd.baseFps, false);
-            this.servanteSurvival.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spotSurvivalStart.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spotSurvivalStart.cy, null, null);
+            this.servanteSurvival.setPosCase(hero.getRoom().x + spotSurvivalStart.cx, hero.getRoom().y + spotSurvivalStart.cy, null, null);
             var servanteSurvival7: en.mob.AmazonSurvival = this.servanteSurvival;
             var servanteSurvival4: en.mob.AmazonSurvival = this.servanteSurvival;
             pr.Game.ME.curLevel.fx.smokeBomb((servanteSurvival7.cx + servanteSurvival7.xr) * 24.0, (servanteSurvival4.cy + servanteSurvival4.yr) * 24.0 - servanteSurvival4.hei * 0.5, 72.0, 16777215, null, null);
@@ -74,7 +74,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servanteTactic.setAffectS(5, 99999.0);
             this.servanteTactic.didIntroduce = true;
             this.servanteTactic.cd.setF("deactivated", 99999.0 * this.servanteTactic.cd.baseFps, false);
-            this.servanteTactic.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx - 3, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
+            this.servanteTactic.setPosCase(hero.getRoom().x + spot.cx - 3, hero.getRoom().y + spot.cy, null, null);
             var servanteTactic5: en.mob.AmazonTactic = this.servanteTactic;
             var servanteTactic2: en.mob.AmazonTactic = this.servanteTactic;
             pr.Game.ME.curLevel.fx.smokeBomb((servanteTactic5.cx + servanteTactic5.xr) * 24.0, (servanteTactic2.cy + servanteTactic2.yr) * 24.0 - servanteTactic2.hei * 0.5, 72.0, 16777215, null, null);
@@ -101,7 +101,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.setAffectS(25, 99999.0);
             this.servante.setAffectS(5, 99999.0);
             this.servante.hasGravity = false;
-            this.servante.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spotBrutalStart.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spotBrutalStart.cy, null, null);
+            this.servante.setPosCase(hero.getRoom().x + spotBrutalStart.cx, hero.getRoom().y + spotBrutalStart.cy, null, null);
             var servante6: en.mob.AmazonBase = this.servante;
             var servante2: en.mob.AmazonBase = this.servante;
             pr.Game.ME.curLevel.fx.smokeBomb((servante6.cx + servante6.xr) * 24.0, (servante2.cy + servante2.yr) * 24.0 - servante2.hei * 0.5, 72.0, 16777215, null, null);
@@ -113,7 +113,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.didIntroduce = true;
             var servante7: en.mob.AmazonBase = this.servante;
             var servante3: en.mob.AmazonBase = this.servante;
-            var dir: Int = ((hero == null ? servante3.dir : ((servante3.cx + servante3.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+            var dir: Int = (servante3.dirTo(hero) >= 0 ? 1 : -1);
             if (servante7.onDirChange != null && servante7.dir != dir) {
                 servante7.onDirChange(dir);
             }
@@ -161,103 +161,60 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
             pr.Game.ME.curLevel.viewport.track(this.servante, false);
             500;
-        });
-        if (bossDoors.length > 0) {
-            for (e in bossDoors) {
-                var roomAt: Room;
-                roomAt = (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
-                var servante8: en.mob.AmazonBase;
-                servante8 = this.servante;
-                if (roomAt == (servante8._level == null ? null : (servante8._level == null ? null : servante8._level.map).getRoomAt(servante8.cx, servante8.cy))) {
-                    this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            hero.lookAt(e);
-            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-        }
-    });
-        }, 0, null);
+            if (bossDoors.length > 0) {
+                for (e in bossDoors) {
+                    if (e.getRoom() == this.servante.getRoom()) {
+                        e.closeAndLock(function() {
+                            if (e.isMain) {
+                                hero.lookAt(e);
+                                pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                            }
+                        });
+                    }
                 }
+                750;
             }
-            this.cm.__add(function(): Void {
-        }, 750, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.servante);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        if (this.servanteBrutal != null) {
-            this.cm.__add(() -> {
-        this.servanteBrutal.cineTargetWallPos = { x: ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx) + 5, y: (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy };
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.move = new tool.mv.MvFly(this.servanteBrutal);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.move.speed = 0.8;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.spr.get_anim().play("wallJump", null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 100, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.spr.get_anim().play("spinAtk", null, null).loop(null);
-    }, 0, null);
-            this.cm.__add(function() {
-        this.servanteBrutal.cd.hasSetF("forceTelejump", 99999.0 * this.servanteBrutal.cd.baseFps, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 750, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (this.servanteBrutal != null) {
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.move.stop();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.dx = 0.0;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servanteBrutal.dy = 0.0;
-    }, 0, null);
-        }
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            hero.lookAt(this.servante);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            if (this.servanteBrutal != null) {
+                this.servanteBrutal.cineTargetWallPos = { x: (hero.getRoom().x + spot.cx) + 5, y: hero.getRoom().y + spot.cy };
+                this.servanteBrutal.move = new tool.mv.MvFly(this.servanteBrutal);
+                this.servanteBrutal.move.speed = 0.8;
+                this.servanteBrutal.spr.get_anim().play("wallJump", null, null);
+                100;
+                this.servanteBrutal.spr.get_anim().play("spinAtk", null, null).loop(null);
+                this.servanteBrutal.cd.hasSetF("forceTelejump", 99999.0 * this.servanteBrutal.cd.baseFps, false);
+                750;
+                this.servanteBrutal.spr.get_anim().play("idle", null, null).loop(null);
+            }
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            pr.Game.ME.curLevel.viewport.track(this.servante, false);
+            500;
+            if (this.servanteBrutal != null) {
+                this.servanteBrutal.move.stop();
+                this.servanteBrutal.dx = 0.0;
+                this.servanteBrutal.dy = 0.0;
+            }
+        });
         if (this.servanteSurvival != null) {
             this.cm.__add(() -> {
-        this.servanteSurvival.addAfterImage((((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx + 4 * this.servanteSurvival.dir * -1) * 24 : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy - 4) * 24, this.servante.dir);
+        this.servanteSurvival.addAfterImage(((hero.getRoom().x + spot.cx + 4 * this.servanteSurvival.dir * -1) * 24 : Float), (hero.getRoom().y + spot.cy - 4) * 24, this.servante.dir);
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.teleportArrival(((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx : Float), (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, 1.0, 15286550);
+        pr.Game.ME.curLevel.fx.teleportArrival((hero.getRoom().x + spot.cx : Float), hero.getRoom().y + spot.cy, 1.0, 15286550);
         return;
     }, 0, null);
             this.cm.__add(() -> {
         var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
         var servanteSurvival3: en.mob.AmazonSurvival = this.servanteSurvival;
-        pr.Game.ME.curLevel.fx.aggressiveTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx : Float), (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, 15286550, 0.0, 0.3);
+        pr.Game.ME.curLevel.fx.aggressiveTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), (hero.getRoom().x + spot.cx : Float), hero.getRoom().y + spot.cy, 15286550, 0.0, 0.3);
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        this.servanteSurvival.setPosCase((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy, null, null);
+        this.servanteSurvival.setPosCase(hero.getRoom().x + spot.cx, hero.getRoom().y + spot.cy, null, null);
         return;
     }, 0, null);
             this.cm.__add(function() {
@@ -268,7 +225,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.cm.__add(() -> {
         var servanteSurvival2: en.mob.AmazonSurvival = this.servanteSurvival;
         var servanteSurvival3: en.mob.AmazonSurvival = this.servanteSurvival;
-        pr.Game.ME.curLevel.fx.entityTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx * 24 : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
+        pr.Game.ME.curLevel.fx.entityTeleport((servanteSurvival2.cx + servanteSurvival2.xr : Float) * 24.0, ((servanteSurvival3.cy + servanteSurvival3.yr) * 24.0 - servanteSurvival3.hei * 0.5 : Float), (hero.getRoom().x + spot.cx * 24 : Float), (hero.getRoom().y + spot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
         return;
     }, 0, null);
             this.cm.__add(function() {
@@ -298,7 +255,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.servanteTactic.teleJump.setTeleJumpData(jumpDataTac);
     }, 0, null);
             this.cm.__add(() -> {
-        this.servanteTactic.teleJump.forceSetPoint((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spotTacEnd.cx, (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + spotTacEnd.cy);
+        this.servanteTactic.teleJump.forceSetPoint(hero.getRoom().x + spotTacEnd.cx, hero.getRoom().y + spotTacEnd.cy);
         return;
     }, 0, null);
             this.cm.__add(function(): Void {

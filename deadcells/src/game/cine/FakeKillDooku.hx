@@ -81,72 +81,25 @@ class SpawnTheBeast extends Entity {
             hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null);
             this._level.viewport.cancelShake();
             this._level.tw.createMs(this.mask.alpha, 1>0.0, 1000);
+            this._level.viewport.turbo(4.0);
+            this.boss.head.visible = false;
+            this.boss.sprite.setVisible(false);
+            this.boss.dir = 1;
+            2000;
+            this._level.viewport.track(this.boss, false);
+            1000;
+            hero.removeAllAffects(8);
+            hero.removeAllAffects(0);
+            hero.cd.unset("land");
+            500;
+            hero.dir = -1;
+            500;
+            hero.dir = 1;
+            500;
+            hero.spr.get_anim().play("what", 1, null);
+            500;
+            this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
         });
-        gc.cm.__add(function() {
-        var cdInst2: CdInst;
-        var viewport: Viewport = this._level.viewport;
-        var cd2: Cooldown = viewport.cd;
-        cd2.setF("turbo", 4.0 * viewport.cd.baseFps, true, null);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.head.visible = false;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        this.boss.sprite.setVisible(false);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var arg0Boss: en.mob.boss.DookuBeast = this.boss;
-        var rtBatchDir = 1;
-        if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
-            arg0Boss.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor arg0Boss.dir = rtBatchDir;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 2000, null);
-        gc.cm.__add(function(): Void {
-        this._level.viewport.track(this.boss, false);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1000, null);
-        gc.cm.__add(function(): Void {
-        hero.removeAllAffects(8);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        hero.removeAllAffects(0);
-    }, 0, null);
-        gc.cm.__add(function() {
-        var heroCd: tool.Cooldown = hero.cd;
-        heroCd.unset("land");
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function() {
-        var rtBatchDir = -1;
-        if (hero.onDirChange != null && hero.dir != rtBatchDir) {
-            hero.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor hero.dir = rtBatchDir;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function() {
-        var rtBatchDir = 1;
-        if (hero.onDirChange != null && hero.dir != rtBatchDir) {
-            hero.onDirChange(rtBatchDir);
-        }
-        @:bypassAccessor hero.dir = rtBatchDir;
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", 1, null);
-    }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 500, null);
-        gc.cm.__add(function(): Void {
-        this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
-    }, 0, null);
         gc.cm.__add(function() {
         var length: Int;
         var n: Int;

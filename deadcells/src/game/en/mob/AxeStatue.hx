@@ -750,7 +750,7 @@ class AxeStatue extends en.Mob {
         if (this.revealer != null) {
             this._level.cm.__add(function() {
         var arg0Revealer: Entity = this.revealer;
-        var dir: Int = (arg0Revealer == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0Revealer.cx + arg0Revealer.xr) * 24.0 ? -1 : 1));
+        var dir: Int = this.dirTo(arg0Revealer);
         var dir2: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir2) {
             this.onDirChange(dir2);

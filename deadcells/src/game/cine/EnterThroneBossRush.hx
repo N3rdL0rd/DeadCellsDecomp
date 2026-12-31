@@ -71,23 +71,9 @@ class EnterThroneBossRush extends GameCinematic {
             pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 100.0);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.explo_stereo, null, null, null);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.stomp_floorbreak, 0.7, null, null);
+            pr.Game.ME.curLevel.fx.flashMask(5561314, 0.28, 1);
+            pr.Game.ME.curLevel.fx.khStompCore(this.boss.getFootX() + this.boss.dir * 15, this.boss.getFootY(), 11446152, 3670010);
         });
-        this.cm.__add(function(): Void {
-        var me: Null<Float> = 0.28;
-        var value2: Null<Float> = cast 1;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (me == null) {
-            me = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(5561314, cast(me, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.fx.khStompCore((arg0Boss.cx + arg0Boss.xr) * 24.0 + this.boss.dir * 15, (arg0Boss2.cy + arg0Boss2.yr) * 24.0, 11446152, 3670010);
-    }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
         var arg0Boss: en.mob.boss.KingsHand = (this).boss;

@@ -55,68 +55,15 @@ class StartCollectorFight extends GameCinematic {
                     end;
                     this.closeAllSays();
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                    this.cd.setS("fxSwitchPhase", 2.0);
+                    this.boss.spr.get_anim().stopWithStateAnims();
+                    this.boss.spr.get_anim().play("teleport", null, null).loop(null);
+                    200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                    300 >> hero.spr.get_anim().play("travolta", null, null);
+                    600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
+                    2000;
                 });
-                this.cm.__add(function() {
-        var getCdObject2: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var rtFrames = 2.0 * this.cd.baseFps;
-        var rtCallback:Void->Void = null;
-        var frames: Float = Math.ffloor(rtFrames * 1000.0) / 1000.0;
-        var getCdObject: CdInst = arg0Cd._getCdObject(167772160);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    arg0Cd.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(167772160, frames));
-                }
-            }
-            if (rtCallback != null) {
-                if (frames <= 0.0) {
-                    rtCallback();
-                } else {
-                    getCdObject2 = arg0Cd._getCdObject(167772160);
-                    if (getCdObject2 == null) {
-                        throw 'cannot bind onComplete(${167772160}): cooldown ${167772160} isn\'t running';
-                    }
-                    getCdObject2.cb = rtCallback;
-                }
-            }
-        }
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("teleport", null, null).loop(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
-        }, 600, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
         for (getCdObject in arg0Cd.cdList) {
@@ -167,7 +114,7 @@ class StartCollectorFight extends GameCinematic {
         arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         {
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);
+        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
@@ -178,10 +125,10 @@ class StartCollectorFight extends GameCinematic {
             }
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
-        arg0Boss.setPosCase(roomAt2.x + marker.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker.cy, null, null);
+        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
         }
         for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            entitiesByCla.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);
+            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
@@ -262,68 +209,15 @@ class StartCollectorFight extends GameCinematic {
                     this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
+                    this.cd.setS("fxSwitchPhase", 2.0);
+                    this.boss.spr.get_anim().stopWithStateAnims();
+                    this.boss.spr.get_anim().play("teleport", null, null).loop(null);
+                    200 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                    300 >> hero.spr.get_anim().play("travolta", null, null);
+                    600 >> (this).boss.cd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
+                    2000;
                 });
-                this.cm.__add(function() {
-        var getCdObject2: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        var rtFrames = 2.0 * this.cd.baseFps;
-        var rtCallback:Void->Void = null;
-        var frames: Float = Math.ffloor(rtFrames * 1000.0) / 1000.0;
-        var getCdObject: CdInst = arg0Cd._getCdObject(167772160);
-        if (getCdObject != null && frames < getCdObject.frames && false) {
-        } else {
-            if (frames <= 0.0) {
-                if (getCdObject != null) {
-                    arg0Cd.cdList.remove(getCdObject);
-                    getCdObject.frames = 0.0;
-                    getCdObject.cb = null;
-                    arg0Cd.fastCheck.remove(getCdObject.k);
-                }
-            } else {
-                arg0Cd.fastCheck.set(libs.Cooldown.getKey("fxSwitchPhase"), true);
-                if (getCdObject != null) {
-                    getCdObject.frames = frames;
-                } else {
-                    arg0Cd.cdList.push(new CdInst(167772160, frames));
-                }
-            }
-            if (rtCallback != null) {
-                if (frames <= 0.0) {
-                    rtCallback();
-                } else {
-                    getCdObject2 = arg0Cd._getCdObject(167772160);
-                    if (getCdObject2 == null) {
-                        throw 'cannot bind onComplete(${167772160}): cooldown ${167772160} isn\'t running';
-                    }
-                    getCdObject2.cb = rtCallback;
-                }
-            }
-        }
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("teleport", null, null).loop(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var bossCd: tool.Cooldown = (this).boss.cd;
-        bossCd.setF("flyTeleport", 99999.0 * (this).boss.cd.baseFps, false);
-        }, 600, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
         for (getCdObject in arg0Cd.cdList) {
@@ -374,7 +268,7 @@ class StartCollectorFight extends GameCinematic {
         arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         {
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);
+        gameHero.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         if (arg0Boss._level == null) {
             roomAt2 = null;
         } else {
@@ -385,10 +279,10 @@ class StartCollectorFight extends GameCinematic {
             }
             roomAt2 = levelMap2.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
-        arg0Boss.setPosCase(roomAt2.x + marker.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker.cy, null, null);
+        arg0Boss.setPosCase(roomAt2.x + marker.cx, arg0Boss.getRoom().y + marker.cy, null, null);
         }
         for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            entitiesByCla.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + marker2.cx, (arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).y + marker2.cy, null, null);
+            entitiesByCla.setPosCase(arg0Boss.getRoom().x + marker2.cx, arg0Boss.getRoom().y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {

@@ -282,7 +282,7 @@ class FakeHeroDeath extends GameCinematic {
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
         var arg0Queen: en.mob.boss.Queen = this.queen;
-        var dir3: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
+        var dir3: Int = arg0Hero2.dirTo(arg0Queen);
         var dir4: Int = (dir3 >= 0 ? 1 : -1);
         if (arg0Hero.onDirChange != null && arg0Hero.dir != dir4) {
             arg0Hero.onDirChange(dir4);

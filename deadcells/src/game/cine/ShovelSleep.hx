@@ -53,51 +53,20 @@ class ShovelSleep extends GameCinematic {
             campFire.fire.remove();
             campFire.fireSfx.stop();
             campFire.spr.set(null, "SKR_ash");
+            campFire.spr.setCenterRatio(0.75, 1.0);
+            tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "KingScepter", campFire.cx + 2, campFire.cy);
+            hero.spr.get_anim().stopWithStateAnims();
+            hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            900;
+            this.tw.createMs(hero._level.scroller.croppingRatio, 0.0, 2000);
+            2200;
+            hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_3", null), null, null, null);
+            hero.dir = 1;
+            end;
+            hero.closeSay();
+            pr.Game.ME.hud.show(null);
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var sprPivot: SpritePivot = campFire.spr.pivot;
-        sprPivot.centerFactorX = 0.75;
-        sprPivot.centerFactorY = 1.0;
-        sprPivot.usingFactor = true;
-        sprPivot.isUndefined = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "KingScepter", campFire.cx + 2, campFire.cy);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 900, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero._level.scroller.croppingRatio, 0.0, 2000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2200, null);
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("U32_SHOVEL_CINE_DIALOG_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        if (hero.onDirChange != null && hero.dir != 1) {
-            hero.onDirChange(1);
-        }
-        @:bypassAccessor hero.dir = 1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.hud.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function postUpdate(): Void {

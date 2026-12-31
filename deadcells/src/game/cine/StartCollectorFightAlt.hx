@@ -343,10 +343,10 @@ class StartCollectorFightAlt extends GameCinematic {
         arg0Boss._level.viewport.stopTracking();
         arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
-        arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
+        gameHero.setPosCase(((arg0Boss.getRoom()).x + marker2.cx), (arg0Boss.getRoom()).y + marker2.cy, null, null);
+        arg0Boss.setPosCase(((arg0Boss.getRoom()).x + marker.cx), (arg0Boss.getRoom()).y + marker.cy, null, null);
         for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            entitiesByCla.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
+            entitiesByCla.setPosCase((arg0Boss.getRoom()).x + marker2.cx, (arg0Boss.getRoom()).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
@@ -545,10 +545,10 @@ class StartCollectorFightAlt extends GameCinematic {
         arg0Boss._level.viewport.stopTracking();
         arg0Boss._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_golem_tprelease, null, null, null);
         var gameHero: en.Hero = arg0Boss._level.game.hero;
-        gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
-        arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
+        gameHero.setPosCase(((arg0Boss.getRoom()).x + marker2.cx), (arg0Boss.getRoom()).y + marker2.cy, null, null);
+        arg0Boss.setPosCase(((arg0Boss.getRoom()).x + marker.cx), (arg0Boss.getRoom()).y + marker.cy, null, null);
         for (entitiesByCla in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            entitiesByCla.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
+            entitiesByCla.setPosCase((arg0Boss.getRoom()).x + marker2.cx, (arg0Boss.getRoom()).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {

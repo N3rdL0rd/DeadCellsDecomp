@@ -73,7 +73,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
-        var dir: Int = (((hero == null ? servante5.dir : ((servante5.cx + servante5.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1))) >= 0 ? 1 : -1);
+        var dir: Int = ((servante5.dirTo(hero)) >= 0 ? 1 : -1);
         if (servante10.onDirChange != null && servante10.dir != dir) {
             servante10.onDirChange(dir);
         }
@@ -151,19 +151,19 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 }
             }
             this.cm.__add(() -> {
-        this.servante.addAfterImage((((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + tpSpot.cx + 4 * this.servante.dir * -1) * 24), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + tpSpot.cy - 4) * 24, this.servante.dir);
+        this.servante.addAfterImage(((hero.getRoom().x + tpSpot.cx + 4 * this.servante.dir * -1) * 24), (hero.getRoom().y + tpSpot.cy - 4) * 24, this.servante.dir);
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.teleportArrival(((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + tpSpot.cx), (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + tpSpot.cy, 1.0, 15286550);
+        pr.Game.ME.curLevel.fx.teleportArrival((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 1.0, 15286550);
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.aggressiveTeleport(((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cx : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + spot.cy : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + tpSpot.cx), (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + tpSpot.cy, 15286550, 0.0, 0.3);
+        pr.Game.ME.curLevel.fx.aggressiveTeleport((hero.getRoom().x + spot.cx : Float), (hero.getRoom().x + spot.cy : Float), (hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, 15286550, 0.0, 0.3);
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        this.servante.setPosCase(((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + tpSpot.cx), (hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + tpSpot.cy, null, null);
+        this.servante.setPosCase((hero.getRoom().x + tpSpot.cx), hero.getRoom().y + tpSpot.cy, null, null);
         return;
     }, 0, null);
             this.cm.__add(function() {
@@ -174,7 +174,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             this.cm.__add(function(): Void {
         var servante2: en.mob.AmazonSurvival = this.servante;
         var servante3: en.mob.AmazonSurvival = this.servante;
-        pr.Game.ME.curLevel.fx.entityTeleport(((servante2.cx + servante2.xr) * 24.0 : Float), ((servante3.cy + servante3.yr) * 24.0 - servante3.hei * 0.5 : Float), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).x + tpSpot.cx * 24), ((hero._level == null ? null : (hero._level == null ? null : hero._level.map).getRoomAt(hero.cx, hero.cy)).y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
+        pr.Game.ME.curLevel.fx.entityTeleport(((servante2.cx + servante2.xr) * 24.0 : Float), ((servante3.cy + servante3.yr) * 24.0 - servante3.hei * 0.5 : Float), (hero.getRoom().x + tpSpot.cx * 24), (hero.getRoom().y + tpSpot.cy + 1) * 24 * 0.5, 16612096, false, true, true);
     }, 0, null);
             this.cm.__add(function() {
         var arg0Servante: en.mob.AmazonSurvival = this.servante;

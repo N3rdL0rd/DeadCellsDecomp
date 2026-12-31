@@ -152,6 +152,12 @@ class Boss extends en.Mob {
     public function onBossLevelUp(): Void {
     }
 
+    extern public inline function screamIfAlive(): Void {
+        if (this.life > 0 && !this.destroyed) {
+            this.onScream();
+        }
+    }
+
     public function onScream(): Void {
     }
 

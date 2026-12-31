@@ -19,24 +19,12 @@ class AlucardDeath extends GameCinematic {
         this.cm.create({
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_arena_alucard, null, null, null);
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            this.heroWalkUntil(this.hero, ((npc.cx + 3 * npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(npc);
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
         });
-        this.cm.__add(() -> {
-        var hero: en.Hero = this.hero;
-        var this2: AlucardDeath = this;
-        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
-    }, 0, null);
         this.cm.__add(() -> {
         var dir: Int;
         var hero: en.Hero = this.hero;

@@ -11,60 +11,26 @@ class EncounterRichter extends GameCinematic {
         this.cm.create({
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(npc);
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            100;
+            npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_1", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_2", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_3", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_4", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_5", null), null, null, null);
+            end;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.closeAllSays();
+            npc.onEndCine();
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var hero: en.Hero = this.hero;
-        var this2: cine.dlcp.EncounterRichter = this;
-        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_4", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_INTRO_CINE_5", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.onEndCine();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

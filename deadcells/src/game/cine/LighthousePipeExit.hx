@@ -37,84 +37,30 @@ class LighthousePipeExit extends GameCinematic {
             end("move");
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, 1.5);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_shovel_hit, 0.7, null, null);
-        });
-        this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setS("slow", 99999.0, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function() {
+            pr.Game.ME.curLevel.viewport.slowDown(99999.0);
+            800;
             this.tw.createMs(this.hom.bodyScale, 0.15, 2000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             this.homMoveY(baseY, 2000.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.8, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-            this.cm.__addParallel(function(): Void {
-                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.5, null, null);
-            }, 1000, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-            this.cm.__addParallel(function(): Void {
-                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
-            }, 2000, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "move");
-        this.cm.__add(function(): Void {
+            1000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.5, null, null);
+            2000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
+            end("move");
             this.hom.visible = false;
-        }, 0, null);
-        this.cm.__add(function() {
-            var arg0Hom: en.Homunculus = this.hom;
-            var arg0Hom2: en.Homunculus = this.hom;
-            pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, this.hom.color);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-            this.cm.__addParallel(function(): Void {
-                var arg0Hom: en.Homunculus = this.hom;
-                var arg0Hom2: en.Homunculus = this.hom;
-                pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, this.hom.color);
-            }, 500, null);
-        }, 0, null);
-        this.cm.__add(function() {
-            var arg0Hom: en.Homunculus = this.hom;
-            var arg0Hom2: en.Homunculus = this.hom;
-            pr.Game.ME.curLevel.fx.drips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0, 15, this.hom.color, true, cast 8);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
+            pr.Game.ME.curLevel.fx.throneFountainEnterDrips(this.hom.getFootX(), this.hom.getCenterY() + 5.0, this.hom.color);
+            500 >> pr.Game.ME.curLevel.fx.throneFountainEnterDrips(this.hom.getFootX(), this.hom.getCenterY() + 5.0, this.hom.color);
+            pr.Game.ME.curLevel.fx.drips(this.hom.getFootX(), this.hom.getFootY(), 15, this.hom.color, true, cast 8);
+            500;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             this.moveViewport(0.0, -48.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
+            1000;
             this.startSfxLoop(4.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, insideVol, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             this.moveViewport(-150.0, 0.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
+            1000;
             this.moveViewport(0.0, 100.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
+            1000;
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, insideVol, null, null);
-        }, 0, null);
+        });
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;

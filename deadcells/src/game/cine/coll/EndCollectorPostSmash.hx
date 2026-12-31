@@ -163,27 +163,11 @@ class EndCollectorPostSmash extends GameCinematic {
             this.hero.say(Lang.t.get("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?",null), null, null, null);
             end;
             this.closeAllSays();
+            pr.Game.ME.curLevel.viewport.slowDown(3.0, 0.2);
+            pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
+            this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true);
+            350 >> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5);
         });
-        this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var customSlowSpeed: Null<Float> = 0.2;
-        if (customSlowSpeed == null) {
-            customSlowSpeed = cast -1;
-        }
-        curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 3.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("idleKnee", null, null).play("knee", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.bumpAng(Math.PI / 2.0, 0.5), 350, null);
-    }, 0, null);
         this.cm.__add(function() {
         var arg0RayOfLight: HSprite = this.rayOfLight;
         var arg0Hero: en.Hero = this.hero;

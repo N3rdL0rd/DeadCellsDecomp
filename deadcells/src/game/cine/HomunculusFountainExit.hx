@@ -37,41 +37,17 @@ class HomunculusFountainExit extends GameCinematic {
             end("move");
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, 1.5);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_shovel_hit, 0.7, null, null);
+            pr.Game.ME.curLevel.viewport.slowDown(99999.0);
+            800;
+            this.tw.createMs(this.hom.bodyScale, 0.15, 3000);
+            this.homMoveY(baseY - 39.599999999999994, 3000.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.8, null, null);
+            1000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.5, null, null);
+            2000 >> pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null);
+            end("move");
+            this.hom.visible = false;
+            pr.Game.ME.curLevel.fx.throneFountainEnterDrips(this.hom.getFootX(), this.hom.getCenterY() + 5.0, this.hom.color);
         });
-        this.cm.__add(function(): Void {
-        var cdInst: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.customSlowSpeed = -1.0;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(this.hom.bodyScale, 0.15, 3000);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.homMoveY(baseY - 39.599999999999994, 3000.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move3, 0.8, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move1, 0.5, null, null); }, 1000, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_move2, insideVol, null, null); }, 2000, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "move");
-        this.cm.__add(function(): Void {
-        this.hom.visible = false;
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hom: en.Homunculus = this.hom;
-        var arg0Hom2: en.Homunculus = this.hom;
-        pr.Game.ME.curLevel.fx.throneFountainEnterDrips((arg0Hom.cx + arg0Hom.xr) * 24.0, (arg0Hom2.cy + arg0Hom2.yr) * 24.0 - arg0Hom2.hei * 0.5 + 5.0, this.hom.color);
-    }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
         var arg0Hom: en.Homunculus = (this).hom;

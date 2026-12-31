@@ -47,99 +47,52 @@ class EnterRoomBoss extends GameCinematic {
                 }
                 500;
                 this.boss._level.viewport.tweenZoom(1.3, 300.0);
-            });
-            if (skipCine) {
-                for (e in bossDoors) {
-                    this.cm.__add(function(): Void {
-        e.closeAndLock(function(): Void {
-        });
-    }, 0, null);
-                }
-                for (e in forceFields) {
-                    this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-                }
-            } else {
-                if (bossDoors.length > 0) {
+                if (skipCine) {
                     for (e in bossDoors) {
-                        this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            hero.lookAt(e);
-            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-        }
-    });
-        }, 0, null);
+                        e.closeAndLock(function(): Void {
+                        });
                     }
-                    this.cm.__add(function(): Void {
-        }, 1500, null);
+                    for (e in forceFields) {
+                        e.close(null);
+                    }
+                } else {
+                    if (bossDoors.length > 0) {
+                        for (e in bossDoors) {
+                            e.closeAndLock(function() {
+                                if (e.isMain) {
+                                    pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+                                    hero.lookAt(e);
+                                    pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                                }
+                            });
+                        }
+                        1500;
+                    }
+                    pr.Game.ME.curLevel.viewport.track(this.boss, false);
+                    500;
+                    this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                    500;
+                    this.boss.screamIfAlive();
+                    if (game.isScoring()) {
+                        500;
+                        this.triggerEliteScoring();
+                    }
+                    2000;
+                    for (e in forceFields) {
+                        e.close(null);
+                    }
+                    500;
                 }
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.boss, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.Boss = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-                if (game.isScoring()) {
-                    this.cm.__add(function(): Void {
-        }, 500, null);
-                    this.cm.__add(function(): Void {
-        this.triggerEliteScoring();
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                for (e in forceFields) {
-                    this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        }, 500, null);
-            }
-            this.cm.__add(function(): Void {
-        hero.lookAt(this.boss);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-            this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+                hero.lookAt(this.boss);
+                game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                pr.Game.ME.curLevel.viewport.track(hero, false);
+                HUD.ME.show(null);
+                this.boss.setNemesisTarget(hero);
+                this.boss.unlockAi();
+                this.boss._level.viewport.tweenZoom(1.0, 500.0);
+                this.boss.setReady();
+                this.destroyed = true;
+            });
         }
     }
 

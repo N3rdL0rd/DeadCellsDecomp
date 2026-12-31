@@ -275,29 +275,12 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.setAffectS(0, 99999.0);
                 500;
+                this.h.sayAside(Lang.t.get("Elle est MORTE.",null));
+                end;
+                this.closeAllSays();
+                this.h.removeAllAffects(0);
+                600;
             });
-            gc3.cm.__add(function() {
-                var value: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
-                var arg0H: Entity = this.h;
-                var text: String = Lang.t.get("Elle est MORTE.",null);
-                if (arg0H.life > 0 && !arg0H.destroyed) {
-                    arg0H.say(text, null, null, null);
-                    if (arg0H.lastSay != null) {
-                        var cd2: tool.Cooldown = arg0H.cd;
-                        var cd3: tool.Cooldown = arg0H.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        arg0H.lastSay.hideBg();
-                        arg0H.lastSay.tf.set_textColor(16777215);
-                    }
-                }
-            }, 0, null);
-            gc3.cm.__add(function() {}, 0, "");
-            gc3.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc3.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-            gc3.cm.__add(function() {}, 600, null);
             gc3.cm.__add(function() {
                 var arg0H: Entity = this.h;
                 var dir: Int = (arg0H.dir * -1 >= 0 ? 1 : -1);
@@ -397,34 +380,17 @@ class Knight extends en.inter.Npc {
                 100;
                 this.h.setAffectS(0, 99999.0);
                 500;
-            });
-            gc4.cm.__add(function() {
-                var value: Float;
-                var toolCdInst: tool.Cooldown.ToolCdInst;
-                var cdInst: tool.Cooldown.ToolCdInst;
-                var arg0H: Entity = this.h;
-                var text: String = Lang.t.get("Morte depuis un moment.",null);
-                if (arg0H.life > 0 && !arg0H.destroyed) {
-                    arg0H.say(text, null, null, null);
-                    if (arg0H.lastSay != null) {
-                        var cd2: tool.Cooldown = arg0H.cd;
-                        var cd3: tool.Cooldown = arg0H.cd;
-                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        arg0H.lastSay.hideBg();
-                        arg0H.lastSay.tf.set_textColor(16777215);
-                    }
+                this.h.sayAside(Lang.t.get("Morte depuis un moment.",null));
+                end;
+                this.closeAllSays();
+                if (!(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("BroadSword")) {
+                    (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init();
                 }
-            }, 0, null);
-            gc4.cm.__add(function() {}, 0, "");
-            gc4.cm.__add(() -> this.closeAllSays(), 0, null);
-            if (!(this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("BroadSword")) {
-                gc4.cm.__add(() -> (new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword")).init(), 0, null);
-            }
-            gc4.cm.__add(() -> this.h.removeAllAffects(0), 0, null);
-            gc4.cm.__add(function() {}, 600, null);
-            gc4.cm.__add(() -> this._level.viewport.track(this.h, null), 0, null);
-            gc4.cm.__add(function() { gc4.destroyed = true; }, 0, null);
+                this.h.removeAllAffects(0);
+                600;
+                this._level.viewport.track(this.h, null);
+                gc4.destroyed = true;
+            });
         }
         this.cd.setF("chatted", 99999.0 * this.cd.baseFps, false);
     }

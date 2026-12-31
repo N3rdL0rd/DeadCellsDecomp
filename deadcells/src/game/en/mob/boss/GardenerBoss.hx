@@ -4430,7 +4430,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var value5: Float;
         if (dist <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
-            this._level.game.hero.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
+            this._level.game.hero.bump(this.dirTo(gameHero2) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }
         if (!this._level.game.isTraining()) {
             var gc: GameCinematic = new GameCinematic();

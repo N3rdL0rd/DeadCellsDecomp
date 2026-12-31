@@ -1766,7 +1766,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.forceIntoPlayZone(null);
         var gameHero3: Entity = this._level.game.hero;
         var gameHero4: en.Hero = this._level.game.hero;
-        gameHero4.bump((gameHero3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero3.cx + gameHero3.xr) * 24.0 ? -1 : 1)) * 0.7, -0.15, null);
+        gameHero4.bump(this.dirTo(gameHero3) * 0.7, -0.15, null);
         var gc: GameCinematic = new GameCinematic();
         var unlockHeadItems: (Void -> Void) = function(): Void {
             var t: Int = 0;
@@ -1793,14 +1793,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var fx2: Fx = this._level.fx;
         var x: Float = (this.cx + this.xr) * 24.0 + this.dir * 3;
         var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        fx2.bloodHitFree(x, centerY, -(gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)));
+        fx2.bloodHitFree(x, centerY, -this.dirTo(gameHero));
     }, 0, null);
         gc.cm.__add(function() {
         var fx2: Fx = this._level.fx;
         var headX: Float = this.get_headX();
         var headY: Float = this.get_headY();
         var gameHero: en.Hero = this._level.game.hero;
-        fx2.bloodHitFree(headX, headY, -(gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)));
+        fx2.bloodHitFree(headX, headY, -this.dirTo(gameHero));
     }, 0, null);
         gc.cm.__add(function() {
         var value: Null<Float> = 0.35;
@@ -1839,7 +1839,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function() {
         var gameHero: Entity = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
-        gameHero2.bump((gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * 0.7, 0.0, null);
+        gameHero2.bump(this.dirTo(gameHero) * 0.7, 0.0, null);
     }, 0, null);
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;

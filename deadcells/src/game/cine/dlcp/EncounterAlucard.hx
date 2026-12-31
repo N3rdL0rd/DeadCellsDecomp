@@ -19,83 +19,33 @@ class EncounterAlucard extends GameCinematic {
         for (alu in (cast pr.Game.ME.curLevel.entitiesByClass.get(60421) : Array<en.inter.npc.AlucardNpc>)) {
             npc = alu;
         }
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var hero: en.Hero = this.hero;
-        this.heroWalkUntil(this.hero, npc.cx * 24, cast((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_alucard_coffin_open, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
+        this.cm.create({
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+            this.heroWalkUntil(this.hero, npc.cx * 24, this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_alucard_coffin_open, null, null, null);
             this.hero.lookAt(npc);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        this.heroPlayAnim(this.hero, "knocking");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroAnim");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var play: AnimManager = npc.coffin.spr.get_anim().play("ukood_coffin", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-        play.onEnd(() -> this.cm.signal("next"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.bump(-0.5, 0.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("fear", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.setDepth(Const.DP_ROOM_MAIN);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "next");
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.spr.get_anim().play("alucardWake", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.25;
-        }
-        play.onEnd(() -> this.cm.signal("next1"));
-        }, 0, null);
+            600;
+            this.heroPlayAnim(this.hero, "knocking");
+            end("heroAnim");
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            npc.coffin.spr.get_anim().play("ukood_coffin", null, null).setSpeed(0.5).onEnd(() -> this.cm.signal("next"));
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.hero.bump(-0.5, 0.0, null);
+            this.hero.spr.get_anim().play("fear", null, null);
+            npc.setDepth(Const.DP_ROOM_MAIN);
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.2);
+            end("next");
+            600;
+            this.hero.spr.get_anim().stopWithStateAnims();
+            npc.spr.get_anim().play("alucardWake", null, null).loop(null);
+            800;
+            npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_1", null), null, null, null);
+            end;
+            200;
+            this.closeAllSays();
+            npc.spr.get_anim().play("alucardCoffinTPStart", null, null).setSpeed(0.25).onEnd(() -> this.cm.signal("next1"));
+        });
         this.cm.__add(function(): Void {
         var dir: Int;
         var hero: en.Hero = this.hero;

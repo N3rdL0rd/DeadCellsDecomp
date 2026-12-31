@@ -100,305 +100,98 @@ class EnterGiantRoom extends GameCinematic {
                     this.tw.createMs(this.nameBossTxt.alpha, 1.0, 400.0);
                     500;
                     Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+                    this.boss.screamIfAlive();
+                    this.boss._level.viewport.tweenZoom(1.0, 500.0);
+                    2000;
+                    for (e in forceFields) {
+                        e.close(null);
+                    }
+                    500;
+                    game.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
+                    500;
+                    this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
+                    pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + (this.boss.getFootX() - (hero.cx + hero.xr) * 24.0) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
+                    500;
+                    this.boss.spr.set(null, "sniff", 0, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
+                    100;
+                    this.boss.spr.set(null, "leftHeadSide", 0, false);
+                    100;
+                    this.boss.spr.set(null, "sniff", 0, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
+                    100;
+                    this.boss.spr.set(null, "leftHeadSide", 0, false);
+                    1000;
+                    this.boss.say(Lang.t.get("Vous... Ici ?",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    this.boss.setHeadOffset(0.0, 0.0, null, null);
+                    300;
+                    hero.spr.get_anim().play("yes", null, null);
+                    800;
+                    this.boss.say(Lang.t.get("Le Mal-être vous a bien changé !",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    hero.spr.get_anim().play("what", null, null);
+                    this.boss.spr.set(null, "smile", 0, false);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_laugh, null, null, null);
+                    this.tw.createMs(this.boss.laughRate, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
+                    2500;
+                    this.boss.say(Lang.t.get("Ah ça oui !",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    100;
+                    this.boss.spr.set(null, "suspicious", 0, false);
+                    this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
+                    500;
+                    this.boss.say(Lang.t.get("À la hauteur de votre insolence !",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    this.boss.setHeadOffset(0.0, 0.0, null, null);
+                    this.boss.spr.set(null, "leftHeadSide", 0, false);
+                    500;
+                    this.boss.say(Lang.t.get("Celle qui aura mené le Royaume à sa perte",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    100;
+                    this.boss.say(Lang.t.get("Malgrès toutes mes mises en garde...",null), null, null, null);
+                    end;
+                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.1, null);
+                    200;
+                    this.boss.rightHand.cineStomp();
+                    100;
+                    this.boss.closeSay();
+                    2000;
+                    this.boss.spr.set(null, "sad", 0, false);
+                    this.boss.setHeadOffset(0.0, 36.0, null, null);
+                    500;
+                    this.boss.say(Lang.t.get("Il n'y a plus l'ombre d'un espoir à présent...",null), null, null, null);
+                    end;
+                    this.boss.closeSay();
+                    500;
+                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
+                    500;
+                    this.boss.leftHand.cineStomp();
+                    this.boss.rightHand.cineStomp();
+                    this.boss.setHeadOffset(0.0, 0.0, null, null);
+                    100;
+                    this.boss.say(Lang.t.get("MOUREZ!!!",null), null, null, null);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_vox_die, null, null, null);
+                    this.boss.spr.set(null, "angry", 0, false);
+                    pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.2);
+                    Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
+                    2000;
+                    pr.Game.ME.curLevel.viewport.track(hero, false);
+                    this.boss.setHeadOffset(0.0, 0.0, null, null);
+                    HUD.ME.show(null);
+                    this.boss.setNemesisTarget(hero);
+                    this.boss.unlockAi();
+                    this.boss.setReady();
+                    this.boss.leftHand.forceClosed = false;
+                    this.boss.rightHand.forceClosed = false;
+                    this.destroyed = true;
                 });
-                this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.Giant = this.boss;
-        if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
-            arg0Boss.onScream();
-        }
-    }, 0, null);
-                this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                for (e in forceFields) {
-                    this.cm.__add(function(): Void {
-        e.close(null);
-    }, 0, null);
-                }
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        game.tw.createMs(this.nameBossTxt.alpha, 0.0, 600.0).end(this.nameBossTxt.remove);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
-    }, 0, null);
-                this.cm.__add(() -> {
-        var boss2: en.mob.boss.Giant = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + ((boss2.cx + boss2.xr) * 24.0 - (hero.cx + hero.xr) * 24.0) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sniff", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sniff", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_sniff, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Vous... Ici ?",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 300, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("yes", null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 800, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Le Mal-être vous a bien changé !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "smile", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_laugh, null, null, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        this.tw.createMs(this.boss.laughRate, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2500, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Ah ça oui !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "suspicious", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("À la hauteur de votre insolence !",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, null, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "leftHeadSide", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Celle qui aura mené le Royaume à sa perte",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Malgrès toutes mes mises en garde...",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.1, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 200, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.cineStomp();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sad", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 36.0, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Il n'y a plus l'ombre d'un espoir à présent...",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.cineStomp();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.cineStomp();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 100, null);
-                this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("MOUREZ!!!",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_vox_die, null, null, null);
-    }, 0, null);
-                this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var e: LibGroup;
-        var langT: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "angry", 0, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.5;
-        var fn6: Null<Float> = 0.2;
-        if (fn6 == null) {
-            fn6 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(fn6, Float), cast(fn6, Float) * 1.5, null);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 2000, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setNemesisTarget(hero);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.unlockAi();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.setReady();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.forceClosed = false;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.forceClosed = false;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
             } else {
                 this.cm.create({
                     HUD.ME.hide(null);

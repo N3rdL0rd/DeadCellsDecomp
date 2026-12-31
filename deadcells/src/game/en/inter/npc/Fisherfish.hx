@@ -97,7 +97,7 @@ class Fisherfish extends en.inter.Npc {
     }, 0, null);
             var user3: User = (this._level == null ? null : this._level.game.user);
             if (user3.userStats.getReachedBiomeCount("BoatDock") <= 0) {
-                gc.cm.__add(() -> gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, cast((fisher == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (fisher.cx + fisher.xr) * 24.0 ? -1 : 1)), Int), (null : Null<Float>), null), 0, null);
+                gc.cm.__add(() -> gc.heroWalkUntil(hero, (fisher.cx - 6 * fisher.dir) * 24, hero.dirTo(fisher), (null : Null<Float>), null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
                 gc.cm.__add(function() { hero.spr.get_anim().play("hey", null, null).loop(null); }, 0, null);

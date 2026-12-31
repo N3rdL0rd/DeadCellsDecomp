@@ -333,6 +333,18 @@ class Viewport extends Process implements hxbit.Serializable {
         this.tw.createMs(this.zoom, target, ms).update(this.updateSizes);
     }
 
+    extern public inline function turbo(seconds: Float): Void {
+        this.cd.setS("turbo", seconds);
+    }
+
+    extern public inline function slowDown(seconds: Float, ?speed: Float): Void {
+        if (speed == null) {
+            speed = -1;
+        }
+        this.customSlowSpeed = speed;
+        this.cd.setS("slow", seconds);
+    }
+
     public function updateSizes(): Void {
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var value: Float = customStageWidth / (Main.ME.pixelScale * this.zoom);

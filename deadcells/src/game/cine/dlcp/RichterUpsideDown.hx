@@ -18,98 +18,36 @@ class RichterUpsideDown extends GameCinematic {
         this.cm.create({
             this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.lookAt(npc);
+            pr.Game.ME.curLevel.viewport.track(npc, null);
+            100;
+            npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null);
+            end;
+            npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null);
+            end;
+            this.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), this.hero.dirTo(npc), (null : (Void -> Void)));
+            end;
+            this.hero.spr.get_anim().play("kickChest", null, null);
+            600;
+            pr.Game.ME.curLevel.fx.footKick(this.hero);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
+            npc.cage.set(null, "upsideDownCage", 1);
+            500;
+            npc.spr.get_anim().play("npcRichterJump", null, null).setSpeed(0.3).onEnd(() -> this.cm.signal("jumped"));
+            200;
+            npc.setDepth(Const.DP_ROOM_MAIN);
+            end("jumped");
+            500;
+            pr.Game.ME.curLevel.viewport.track(this.hero, null);
+            this.closeAllSays();
+            npc.onEndCine();
+            this.destroyed = true;
         });
-        this.cm.__add(() -> {
-        var hero: en.Hero = this.hero;
-        var this2: RichterUpsideDown = this;
-        this2.heroWalkUntil(this.hero, ((npc.cx + 3 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.lookAt(npc);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(npc, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(() -> {
-        var hero: en.Hero = this.hero;
-        var this2: RichterUpsideDown = this;
-        this2.heroWalkUntil(this.hero, ((npc.cx + 2 * -npc.dir) * 24), ((npc == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)) : Int), (null : (Void -> Void)));
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("kickChest", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.footKick(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.75, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
-    }, 0, null);
-        this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var npcCage: HSprite = npc.cage;
-                npcCage.set(null, "upsideDownCage", 1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        var play: AnimManager = npc.spr.get_anim().play("npcRichterJump", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.3;
-        }
-        play.onEnd(() -> this.cm.signal("jumped"));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        npc.setDepth(Const.DP_ROOM_MAIN);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "jumped");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        npc.onEndCine();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

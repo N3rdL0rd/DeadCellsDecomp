@@ -23,7 +23,7 @@ class FlyingSwordJealousCat extends GameCinematic {
             cat.lookAt(sword);
             200;
             this.catTp();
-            sword.move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * (cat == null ? sword.dir : ((sword.cx + sword.xr) * 24.0 > (cat.cx + cat.xr) * 24.0 ? -1 : 1)), (cat.cy + cat.yr) * 24.0 - 24.0);
+            sword.move.gotoPixel(((cat.cx + cat.xr) * 24.0) - 36.0 * sword.dirTo(cat), (cat.cy + cat.yr) * 24.0 - 24.0);
             end("targetReached");
             sword.lockAiS(99999.0);
             500;
