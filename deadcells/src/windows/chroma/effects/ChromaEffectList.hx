@@ -24,12 +24,12 @@ class ChromaEffectList {
         ChromaEffectList.fallbackHeadsetEffect = new HeadsetCustomEffect();
         ChromaEffectList.fallbackLinkEffect = new ChromaLinkCustomEffect();
         ChromaEffectList.fallbackKeypadEffect = new KeypadCustomEffect();
-        (ChromaEffectList.mainKeyboardEffect : KeyboardCustomKeyEffect).clearWithColor(color);
-        (ChromaEffectList.fallbackMouseEffect : MouseCustomEffect).clearWithColor(color);
-        (ChromaEffectList.fallbackHeadsetEffect : HeadsetCustomEffect).clearWithColor(color);
-        (ChromaEffectList.fallbackMousepadEffect : MousepadCustomEffect).clearWithColor(color);
-        (ChromaEffectList.fallbackLinkEffect : ChromaLinkCustomEffect).clearWithColor(color);
-        (ChromaEffectList.fallbackKeypadEffect : KeypadCustomEffect).clearWithColor(color);
+        ChromaEffectList.mainKeyboardEffect.clearWithColor(color);
+        ChromaEffectList.fallbackMouseEffect.clearWithColor(color);
+        ChromaEffectList.fallbackHeadsetEffect.clearWithColor(color);
+        ChromaEffectList.fallbackMousepadEffect.clearWithColor(color);
+        ChromaEffectList.fallbackLinkEffect.clearWithColor(color);
+        ChromaEffectList.fallbackKeypadEffect.clearWithColor(color);
         ChromaEffectList.setAllDeviceToLevelColor();
         ChromaEffectList.fallbackColor = color;
     }
@@ -38,22 +38,22 @@ class ChromaEffectList {
         if (!Main.ME.options.enableChroma) {
             return;
         }
-        WindowsNative.setKeyboardKeysEffect(ChromaEffectList.mainKeyboardEffect);
-        WindowsNative.setMouseEffect(ChromaEffectList.fallbackMouseEffect);
-        WindowsNative.setHeadsetEffect(ChromaEffectList.fallbackHeadsetEffect);
-        WindowsNative.setMousepadEffect(ChromaEffectList.fallbackMousepadEffect);
-        WindowsNative.setLinkedEffect(ChromaEffectList.fallbackLinkEffect);
-        WindowsNative.setKeypadEffect(ChromaEffectList.fallbackKeypadEffect);
+        chroma.Api.setKeyboardKeysEffect(ChromaEffectList.mainKeyboardEffect);
+        chroma.Api.setMouseEffect(ChromaEffectList.fallbackMouseEffect);
+        chroma.Api.setHeadsetEffect(ChromaEffectList.fallbackHeadsetEffect);
+        chroma.Api.setMousepadEffect(ChromaEffectList.fallbackMousepadEffect);
+        chroma.Api.setLinkedEffect(ChromaEffectList.fallbackLinkEffect);
+        chroma.Api.setKeypadEffect(ChromaEffectList.fallbackKeypadEffect);
     }
 
     public static var hitEffect: ChromaBlinkEffect;
     public static var healEffect: ChromaBlinkEffect;
     public static var cellCollectEffect: ChromaBlinkEffect;
     public static var fallbackColor: Int;
-    public static var mainKeyboardEffect: hl.Bytes;
-    public static var fallbackKeypadEffect: hl.Bytes;
-    public static var fallbackMouseEffect: hl.Bytes;
-    public static var fallbackMousepadEffect: hl.Bytes;
-    public static var fallbackHeadsetEffect: hl.Bytes;
-    public static var fallbackLinkEffect: hl.Bytes;
+    public static var mainKeyboardEffect: KeyboardCustomKeyEffect;
+    public static var fallbackKeypadEffect: KeypadCustomEffect;
+    public static var fallbackMouseEffect: MouseCustomEffect;
+    public static var fallbackMousepadEffect: MousepadCustomEffect;
+    public static var fallbackHeadsetEffect: HeadsetCustomEffect;
+    public static var fallbackLinkEffect: ChromaLinkCustomEffect;
 }

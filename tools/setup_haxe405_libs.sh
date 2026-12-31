@@ -76,6 +76,10 @@ library hxbit   https://github.com/HeapsIO/hxbit.git            875ab3cfcb237e9e
 library hscript https://github.com/HaxeFoundation/hscript.git   bcd421b
 patched_library spine-hx https://github.com/jeremyfa/spine-hx.git 25c2b738ad821e842ab22747a11312d9c743a380 spine-hx-haxe405.patch
 
+# Windows flavour only: Razer Chroma and Discord Rich Presence bindings.
+library hlchroma  https://github.com/motion-twin/hlchroma.git  f84c592
+library hldiscord https://github.com/motion-twin/hldiscord.git 3bbd1f9
+
 checkout hashlink https://github.com/HaxeFoundation/hashlink.git 1.11
 register hlsdl    "$LIBS_DIR/hashlink/libs/sdl"
 register hlopenal "$LIBS_DIR/hashlink/libs/openal"

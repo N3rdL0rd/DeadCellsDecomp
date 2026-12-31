@@ -72,12 +72,12 @@ class ChromaBlinkEffect extends chroma.ChromaEffect {
     }
 
     public override function playKeyboardEffectKey(key: KeyboardEffectKey): Void {
-        (ChromaEffectList.mainKeyboardEffect : KeyboardCustomKeyEffect).copyBaseColor((key.keyboardEffect : KeyboardCustomKeyEffect).get());
-        WindowsNative.setKeyboardKeysEffect(ChromaEffectList.mainKeyboardEffect);
+        ChromaEffectList.mainKeyboardEffect.copyBaseColor(key.keyboardEffect.get());
+        chroma.Api.setKeyboardKeysEffect(ChromaEffectList.mainKeyboardEffect);
     }
 
     public override function fallback(): Void {
-        (ChromaEffectList.mainKeyboardEffect : KeyboardCustomKeyEffect).clearBaseColor(ChromaEffectList.fallbackColor);
+        ChromaEffectList.mainKeyboardEffect.clearBaseColor(ChromaEffectList.fallbackColor);
         ChromaEffectList.setAllDeviceToLevelColor();
     }
 }

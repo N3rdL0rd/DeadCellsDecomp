@@ -47,9 +47,9 @@ class Key {
 }
 
 class KeyboardEffectKey extends chroma.ChromaEffect.Key {
-    public var keyboardEffect: hl.Bytes;
+    public var keyboardEffect: chroma.Api.KeyboardCustomKeyEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _keyboardEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _keyboardEffect: chroma.Api.KeyboardCustomKeyEffect) {
         super(_effect, _timing);
         this.keyboardEffect = _keyboardEffect;
     }
@@ -60,76 +60,76 @@ class KeyboardEffectKey extends chroma.ChromaEffect.Key {
 }
 
 class MouseEffectKey extends chroma.ChromaEffect.Key {
-    public var mouseEffect: hl.Bytes;
+    public var mouseEffect: chroma.Api.MouseCustomEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _mouseEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _mouseEffect: chroma.Api.MouseCustomEffect) {
         super(_effect, _timing);
         this.mouseEffect = _mouseEffect;
     }
 
     public override function play(): Void {
         if (this.effect != null) {
-            WindowsNative.setMouseEffect(this.mouseEffect);
+            chroma.Api.setMouseEffect(this.mouseEffect);
         }
     }
 }
 
 class MousepadEffectKey extends chroma.ChromaEffect.Key {
-    public var mousepadEffect: hl.Bytes;
+    public var mousepadEffect: chroma.Api.MousepadCustomEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _mousepadEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _mousepadEffect: chroma.Api.MousepadCustomEffect) {
         super(_effect, _timing);
         this.mousepadEffect = _mousepadEffect;
     }
 
     public override function play(): Void {
         if (this.effect != null) {
-            WindowsNative.setMousepadEffect(this.mousepadEffect);
+            chroma.Api.setMousepadEffect(this.mousepadEffect);
         }
     }
 }
 
 class KeypadEffectKey extends chroma.ChromaEffect.Key {
-    public var keypadEffect: hl.Bytes;
+    public var keypadEffect: chroma.Api.KeypadCustomEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _keypadEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _keypadEffect: chroma.Api.KeypadCustomEffect) {
         super(_effect, _timing);
         this.keypadEffect = _keypadEffect;
     }
 
     public override function play(): Void {
         if (this.effect != null) {
-            WindowsNative.setKeypadEffect(this.keypadEffect);
+            chroma.Api.setKeypadEffect(this.keypadEffect);
         }
     }
 }
 
 class HeadsetEffectKey extends chroma.ChromaEffect.Key {
-    public var headsetEffect: hl.Bytes;
+    public var headsetEffect: chroma.Api.HeadsetCustomEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _headsetEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _headsetEffect: chroma.Api.HeadsetCustomEffect) {
         super(_effect, _timing);
         this.headsetEffect = _headsetEffect;
     }
 
     public override function play(): Void {
         if (this.effect != null) {
-            WindowsNative.setHeadsetEffect(this.headsetEffect);
+            chroma.Api.setHeadsetEffect(this.headsetEffect);
         }
     }
 }
 
 class LinkEffectKey extends chroma.ChromaEffect.Key {
-    public var linkEffect: hl.Bytes;
+    public var linkEffect: chroma.Api.ChromaLinkCustomEffect;
 
-    public function new(_effect: chroma.ChromaEffect, _timing: Int, _linkEffect: hl.Bytes) {
+    public function new(_effect: chroma.ChromaEffect, _timing: Int, _linkEffect: chroma.Api.ChromaLinkCustomEffect) {
         super(_effect, _timing);
         this.linkEffect = _linkEffect;
     }
 
     public override function play(): Void {
         if (this.linkEffect != null) {
-            WindowsNative.setLinkedEffect(this.linkEffect);
+            chroma.Api.setLinkedEffect(this.linkEffect);
         }
     }
 }

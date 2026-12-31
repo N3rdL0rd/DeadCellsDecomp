@@ -110,7 +110,7 @@ class Main extends Process {
 #if deadcells_windows
         tool.log.LogUtils.logInformation("chroma.Init", cast { fileName: "src/Main.hx", lineNumber: 130, className: "Main", methodName: "initChroma" });
         if (this.options.enableChroma) {
-            WindowsNative.chromaInit();
+            chroma.Api.init();
         }
         chroma.effects.ChromaEffectList.createAllEffects();
         new pr.ChromaEffectPlayer();
@@ -161,7 +161,7 @@ class Main extends Process {
         super.onDispose();
 #if deadcells_windows
         tool.log.LogUtils.logInformation("chroma.release", cast { fileName: "src/Main.hx", lineNumber: 254, className: "Main", methodName: "onDispose" });
-        WindowsNative.chromaRelease();
+        chroma.Api.release();
 #end
         if (Main.ME == this) {
             Main.ME = null;

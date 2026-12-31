@@ -6,6 +6,8 @@ _base.hxml
 -D deadcells_windows
 -lib hlsdl
 -lib hlopenal
+-lib hlchroma
+-lib hldiscord
 -cp src/windows
 -hl bin/windows/hlboot.dat
 -dce full

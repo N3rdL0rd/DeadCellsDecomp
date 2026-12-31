@@ -1048,7 +1048,7 @@ class LifeBar extends h2d.Object {
             for (keyIndex in keyIndex...lastKey) {
                 (chroma.effects.ChromaEffectList.mainKeyboardEffect : chroma.Api.KeyboardCustomKeyEffect).setPermaColor(1, keyIndex, 0);
             }
-            WindowsNative.setKeyboardKeysEffect(chroma.effects.ChromaEffectList.mainKeyboardEffect);
+            chroma.Api.setKeyboardKeysEffect(chroma.effects.ChromaEffectList.mainKeyboardEffect);
         }
 #end
     }
